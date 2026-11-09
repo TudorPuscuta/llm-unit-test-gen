@@ -1,0 +1,29 @@
+# Maven e Java
+target/
+*.class
+*.jar
+*.log
+hs_err_pid*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Python (se lo strumento sarà scritto in Python)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Windows e sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Segreti e configurazioni locali
+.env
+*.local
