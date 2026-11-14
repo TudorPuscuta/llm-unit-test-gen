@@ -9,8 +9,9 @@ import java.util.stream.Stream;
 /** Legge la classe da testare, estrae il metodo e trova le classi del progetto che usa. */
 public class SourceReader {
 
+    /** related = sorgenti grezzi delle classi del progetto nominate nella classe (usati dai prompt v3). */
     public record Target(String packageName, String className, String classSource,
-                         String methodSource, String context) {}
+                         String methodSource, String context, Map<String, String> related) {}
 
     private static final Pattern PACKAGE = Pattern.compile("^\\s*package\\s+([\\w.]+)\\s*;", Pattern.MULTILINE);
     private static final Pattern IDENT = Pattern.compile("\\b([A-Z][A-Za-z0-9_]*)\\b");
@@ -24,7 +25,8 @@ public class SourceReader {
         String cls = file.getFileName().toString().replaceFirst("\\.java$", "");
         String method = extractMethod(src, methodName);
         if (method == null) throw new IOException("Metodo '" + methodName + "' non trovato in " + file.getFileName());
-        return new Target(pkg, cls, src, method, buildContext(project, file, src, cls));
+        Map<String, String> related = relatedSources(project, file, src, cls);
+        return new Target(pkg, cls, src, method, buildContext(related), related);
     }
 
     /** Estrae il primo metodo con quel nome (con eventuali annotazioni/javadoc non incluse), contando le graffe. */
@@ -45,8 +47,8 @@ public class SourceReader {
         return null;
     }
 
-    /** Classi del progetto (stesso albero src/main/java) il cui nome compare nella classe: ne riporta i sorgenti, con limite. */
-    private String buildContext(Path project, Path self, String src, String cls) throws IOException {
+    /** Classi del progetto (stesso albero src/main/java) il cui nome compare nella classe, nell'ordine in cui compaiono. */
+    private Map<String, String> relatedSources(Path project, Path self, String src, String cls) throws IOException {
         Path root = project.resolve("src/main/java");
         Map<String, Path> byName = new HashMap<>();
         if (Files.isDirectory(root)) {
@@ -61,10 +63,17 @@ public class SourceReader {
             String n = m.group(1);
             if (!n.equals(cls) && byName.containsKey(n) && !byName.get(n).equals(self)) seen.add(n);
         }
+        Map<String, String> out = new LinkedHashMap<>();
+        for (String n : seen) out.put(n, Files.readString(byName.get(n)));
+        return out;
+    }
+
+    /** Contesto dei prompt v1/v2 (invariato): sorgenti delle classi collegate, con limite. */
+    private String buildContext(Map<String, String> related) {
         StringBuilder sb = new StringBuilder();
         int budget = 6000; // caratteri: num_ctx e' piccolo
-        for (String n : seen) {
-            String code = Files.readString(byName.get(n));
+        for (String n : related.keySet()) {
+            String code = related.get(n);
             code = code.replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("(?m)^\\s*import .*$\\n?", "").strip();
             if (code.length() > budget) code = code.substring(0, Math.max(0, budget)) + "\n// ... troncato";
             if (budget <= 0) break;

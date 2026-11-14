@@ -1,0 +1,25 @@
+You are an expert Java developer. Write a JUnit 5 test class with Mockito
+for the method {{METHOD}} of the class {{CLASS}} shown below.
+
+Requirements:
+- {{PACKAGE_RULE}}, class name {{CLASS}}LlmTest.
+- Use JUnit 5 (org.junit.jupiter.api) and Mockito
+  (@ExtendWith(MockitoExtension.class), @Mock, @InjectMocks) to isolate the
+  external dependencies of the class. Do not write any other implementation
+  of them.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw.
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test ({{CLASS}}): fields, constructors and the method {{METHOD}}
+in full; the bodies of the other methods are omitted.
+{{CLASS_CONTEXT}}
+
+Related classes used by it ({{DEPS_NOTE}}):
+{{CONTEXT}}

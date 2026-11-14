@@ -1,0 +1,20 @@
+You wrote a JUnit 5 test class with Mockito for the method {{METHOD}} of the
+class {{CLASS}}, but {{PROBLEM}}.
+
+{{FEEDBACK_TITLE}}:
+{{FEEDBACK}}
+
+Your test class:
+{{TEST_CODE}}
+
+Class under test ({{CLASS}}): fields, constructors and the method {{METHOD}}
+in full; the bodies of the other methods are omitted.
+{{CLASS_CONTEXT}}
+
+Related classes used by it ({{DEPS_NOTE}}):
+{{CONTEXT}}
+
+Fix the test class. Do not change the class under test. Use only JUnit 5
+(org.junit.jupiter.api), Mockito and the Java standard library. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.

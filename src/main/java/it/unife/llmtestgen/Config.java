@@ -9,7 +9,7 @@ public record Config(
         Path project, String sourceFile, String method, String model,
         int maxAttempts, Boolean think, double temperature, int seed,
         int numCtx, int numPredict, String ollamaUrl, String mvn,
-        Path outDir, int mvnTimeoutSec, int llmTimeoutSec) {
+        Path outDir, int mvnTimeoutSec, int llmTimeoutSec, String promptVersion, boolean dryRun, boolean keepWorkspace) {
 
     public static final String USAGE = """
             Uso: java -jar llm-unit-test-gen.jar --project <cartella> --source <file .java> --method <nome> [opzioni]
@@ -31,6 +31,9 @@ public record Config(
               --out <dir>           cartella dei risultati (default ./runs)
               --mvn-timeout <sec>   default 300
               --llm-timeout <sec>   default 900
+              --prompt <v1|v2|v3>   versione dei prompt (default v2; v1 = prime prove; v3 = contesto adattivo)
+              --dry-run             costruisce e salva solo il prompt con la stima dei token, senza modello e Maven
+              --keep-workspace      non cancella a fine prova la copia del progetto (cartella workspace)
             """;
 
     public static Config parse(String[] args) {
@@ -38,11 +41,14 @@ public record Config(
         for (int i = 0; i < args.length; i++) {
             String a = args[i];
             if (!a.startsWith("--")) throw new IllegalArgumentException("Argomento inatteso: " + a);
+            if (a.equals("--dry-run") || a.equals("--keep-workspace")) { m.put(a.substring(2), "true"); continue; }
             if (i + 1 >= args.length) throw new IllegalArgumentException("Manca il valore di " + a);
             m.put(a.substring(2), args[++i]);
         }
         for (String req : new String[]{"project", "source", "method"})
             if (!m.containsKey(req)) throw new IllegalArgumentException("Manca --" + req);
+        String prompt = m.getOrDefault("prompt", "v2");
+        if (!prompt.matches("v[123]")) throw new IllegalArgumentException("--prompt deve essere v1, v2 o v3");
         Boolean think = m.containsKey("think") ? Boolean.parseBoolean(m.get("think")) : null;
         return new Config(
                 Path.of(m.get("project")).toAbsolutePath().normalize(),
@@ -58,6 +64,9 @@ public record Config(
                 m.getOrDefault("mvn", "mvn"),
                 Path.of(m.getOrDefault("out", "runs")).toAbsolutePath().normalize(),
                 Integer.parseInt(m.getOrDefault("mvn-timeout", "300")),
-                Integer.parseInt(m.getOrDefault("llm-timeout", "900")));
+                Integer.parseInt(m.getOrDefault("llm-timeout", "900")),
+                prompt,
+                m.containsKey("dry-run"),
+                m.containsKey("keep-workspace"));
     }
 }

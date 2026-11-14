@@ -1,0 +1,107 @@
+
+package it.unife.prova;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@ExtendWith(MockitoExtension.class)
+public class OrderServiceLlmTest {
+
+    @Mock
+    private OrderRepository repository;
+
+    @InjectMocks
+    private OrderService orderService;
+
+   
+
+    @Test
+    public void testTotalPriceNormalCase() {
+        // Arrange
+        List<Order> orders = List.of(
+            new Order("Product A", 2, 100),
+            new Order("Product B", 3, 200)
+        );
+        when(repository.findByCustomer(123L)).thenReturn(orders);
+
+        // Act
+        long total = orderService.totalPrice(123L);
+
+        // Assert
+        assertEquals(800, total, "Expected total price is 800");
+    }
+
+    @Test
+    public void testTotalPriceEmptyList() {
+        // Arrange
+        when(repository.findByCustomer(123L)).thenReturn(new ArrayList<>());
+
+        // Act
+        assertThrows(IllegalArgumentException.class, () -> orderService.totalPrice(123L));
+
+        // Assert
+        // Expected exception message is "Cliente sconosciuto: 123"
+    }
+
+    @Test
+    public void testTotalPriceZeroQuantity() {
+        // Arrange
+        List<Order> orders = List.of(
+            new Order("Product A", 0, 100),
+            new Order("Product B", 3, 200)
+        );
+        when(repository.findByCustomer(123L)).thenReturn(orders);
+
+        // Act
+        long total = orderService.totalPrice(123L);
+
+        // Assert
+        assertEquals(0, total, "Expected total price is 0");
+    }
+
+    @Test
+    public void testTotalPriceZeroUnitPrice() {
+        // Arrange
+        List<Order> orders = List.of(
+            new Order("Product A", 2, 0),
+            new Order("Product B", 3, 200)
+        );
+        when(repository.findByCustomer(123L)).thenReturn(orders);
+
+        // Act
+        long total = orderService.totalPrice(123L);
+
+        // Assert
+        assertEquals(0, total, "Expected total price is 0");
+    }
+
+    @Test
+    public void testTotalPriceZeroQuantityAndUnitPrice() {
+        // Arrange
+        List<Order> orders = List.of(
+            new Order("Product A", 0, 0),
+            new Order("Product B", 3, 0)
+        );
+        when(repository.findByCustomer(123L)).thenReturn(orders);
+
+        // Act
+        long total = orderService.totalPrice(123L);
+
+        // Assert
+        assertEquals(0, total, "Expected total price is 0");
+    }
+}
+
+

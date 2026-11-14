@@ -1,0 +1,63 @@
+
+package it.unife.prova;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class OrderServiceLlmTest {
+
+    @Mock
+    private OrderRepository repository;
+
+    @InjectMocks
+    private OrderService orderService;
+
+    @Test
+    void testTotalPriceWithSeveralOrders() {
+        long customerId = 123L;
+        Order order1 = new Order("ProductA", 2, 100L);
+        Order order2 = new Order("ProductB", 1, 200L);
+        List<Order> orders = List.of(order1, order2);
+
+        when(repository.findByCustomer(customerId)).thenReturn(orders);
+
+        long expectedTotal = (2L * 100L) + (1L * 200L);
+        assertEquals(expectedTotal, orderService.totalPrice(customerId));
+    }
+
+    @Test
+    void testTotalPriceWithEmptyList() {
+        long customerId = 456L;
+        List<Order> orders = List.of();
+
+        when(repository.findByCustomer(customerId)).thenReturn(orders);
+
+        assertEquals(0L, orderService.totalPrice(customerId));
+    }
+
+    @Test
+    void testTotalPriceWithUnknownCustomer() {
+        long customerId = 789L;
+
+        when(repository.findByCustomer(customerId)).thenReturn(null);
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> orderService.totalPrice(customerId)
+        );
+
+        assertEquals("Cliente sconosciuto: " + customerId, exception.getMessage());
+    }
+}
+
+

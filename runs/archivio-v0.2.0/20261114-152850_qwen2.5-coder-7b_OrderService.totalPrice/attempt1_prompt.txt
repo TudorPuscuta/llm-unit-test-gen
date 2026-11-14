@@ -1,0 +1,72 @@
+You are an expert Java developer. Write a JUnit 5 test class with Mockito
+for the method totalPrice of the class OrderService shown below.
+
+Requirements:
+- Use the package declaration "package it.unife.prova;", class name OrderServiceLlmTest.
+- Use JUnit 5 (org.junit.jupiter.api) and Mockito
+  (@ExtendWith(MockitoExtension.class), @Mock, @InjectMocks) to isolate the
+  external dependencies of the class. Do not write any other implementation
+  of them.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw.
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (OrderService):
+package it.unife.prova;
+
+import java.util.List;
+
+public class OrderService {
+
+    private final OrderRepository repository;
+
+    public OrderService(OrderRepository repository) {
+        this.repository = repository;
+    }
+
+    public long totalPrice(long customerId) {
+        List<Order> orders = repository.findByCustomer(customerId);
+        if (orders == null) {
+            throw new IllegalArgumentException("Cliente sconosciuto: " + customerId);
+        }
+        long total = 0;
+        for (Order o : orders) {
+            total += o.quantity() * o.unitPriceCents();
+        }
+        return total;
+    }
+}
+
+Method to test:
+public long totalPrice(long customerId) {
+        List<Order> orders = repository.findByCustomer(customerId);
+        if (orders == null) {
+            throw new IllegalArgumentException("Cliente sconosciuto: " + customerId);
+        }
+        long total = 0;
+        for (Order o : orders) {
+            total += o.quantity() * o.unitPriceCents();
+        }
+        return total;
+    }
+
+Related classes used by it:
+// OrderRepository.java
+package it.unife.prova;
+
+
+public interface OrderRepository {
+    List<Order> findByCustomer(long customerId);
+}
+
+// Order.java
+package it.unife.prova;
+
+public record Order(String product, int quantity, long unitPriceCents) {
+}

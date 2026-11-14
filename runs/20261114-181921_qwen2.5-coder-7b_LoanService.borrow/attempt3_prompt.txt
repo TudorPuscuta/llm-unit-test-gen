@@ -1,0 +1,375 @@
+You wrote a JUnit 5 test class with Mockito for the method borrow of the
+class LoanService, but some of its tests fail.
+
+Failing tests:
+testBorrow_BookNotAvailable: UnnecessaryStubbingException:
+  Unnecessary stubbings detected.
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:44
+    line 44: when(books.isReservedByOthers(anyLong(), anyLong())).thenReturn(false);
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:45
+    line 45: when(loans.countActiveByMember(anyLong())).thenReturn(0);
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:46
+    line 46: when(feeCalculator.lateFee(anyInt(), any())).thenReturn(0.0);
+  Please remove unnecessary stubbings or use 'lenient' strictness.
+testBorrow_UnknownBook: UnnecessaryStubbingException:
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:44
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:45
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:46
+testBorrow_UnknownMember: UnnecessaryStubbingException:
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:43
+    line 43: when(books.findById(anyLong())).thenReturn(Optional.empty());
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:44
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:45
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:46
+testBorrow_NormalCase: UnnecessaryStubbingException:
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:44
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:46
+testBorrow_LimitReached: UnnecessaryStubbingException:
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:44
+  unnecessary stubbing in setUp, LoanServiceLlmTest.java:46
+
+Your test class:
+package it.unife.biblioteca;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator;
+
+    @InjectMocks
+    private LoanService loanService;
+
+    @BeforeEach
+    public void setUp() {
+        when(members.findById(anyLong())).thenReturn(Optional.empty());
+        when(books.findById(anyLong())).thenReturn(Optional.empty());
+        when(books.isReservedByOthers(anyLong(), anyLong())).thenReturn(false);
+        when(loans.countActiveByMember(anyLong())).thenReturn(0);
+        when(feeCalculator.lateFee(anyInt(), any())).thenReturn(0.0);
+    }
+
+    @Test
+    public void testBorrow_NormalCase() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(members.findById(memberId)).thenReturn(Optional.of(new Member(memberId, "John Doe", "john@example.com", MemberCategory.STUDENT)));
+        when(books.findById(bookId)).thenReturn(Optional.of(new Book(bookId, "1234567890", "Book Title", "Author", true)));
+        when(books.save(any(Book.class))).thenReturn(new Book(bookId, "1234567890", "Book Title", "Author", false));
+        when(loans.save(any(Loan.class))).thenReturn(new Loan(0, memberId, bookId, today, today.plusDays(LoanService.LOAN_DAYS)));
+
+        Loan loan = loanService.borrow(memberId, bookId, today);
+
+        assertNotNull(loan);
+        assertEquals(memberId, loan.getMemberId());
+        assertEquals(bookId, loan.getBookId());
+        assertEquals(today, loan.getLoanDate());
+        assertEquals(today.plusDays(LoanService.LOAN_DAYS), loan.getDueDate());
+        assertFalse(loan.isReturned());
+        assertEquals(0, loan.getRenewals());
+        assertEquals(0.0, loan.getFee());
+    }
+
+    @Test
+    public void testBorrow_UnknownMember() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(members.findById(memberId)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_UnknownBook() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(members.findById(memberId)).thenReturn(Optional.of(new Member(memberId, "John Doe", "john@example.com", MemberCategory.STUDENT)));
+        when(books.findById(bookId)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookNotAvailable() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(members.findById(memberId)).thenReturn(Optional.of(new Member(memberId, "John Doe", "john@example.com", MemberCategory.STUDENT)));
+        when(books.findById(bookId)).thenReturn(Optional.of(new Book(bookId, "1234567890", "Book Title", "Author", false)));
+
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_LimitReached() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(members.findById(memberId)).thenReturn(Optional.of(new Member(memberId, "John Doe", "john@example.com", MemberCategory.STUDENT)));
+        when(books.findById(bookId)).thenReturn(Optional.of(new Book(bookId, "1234567890", "Book Title", "Author", true)));
+        when(loans.countActiveByMember(memberId)).thenReturn(3);
+
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+}
+
+
+Class under test (LoanService):
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+public class LoanService {
+
+    static final int LOAN_DAYS = 14;
+    static final int MAX_RENEWALS = 2;
+
+    private final MemberRepository members;
+    private final BookRepository books;
+    private final LoanRepository loans;
+    private final FeeCalculator feeCalculator;
+
+    public LoanService(MemberRepository members, BookRepository books,
+                       LoanRepository loans, FeeCalculator feeCalculator) {
+        this.members = members;
+        this.books = books;
+        this.loans = loans;
+        this.feeCalculator = feeCalculator;
+    }
+
+    /**
+     * Lends a book for LOAN_DAYS days. A member may have at most 3 active loans
+     * (5 if PREMIUM). Unknown member or book: IllegalArgumentException; book
+     * not available or limit reached: IllegalStateException. The book is saved
+     * as not available.
+     */
+    public Loan borrow(long memberId, long bookId, LocalDate today) {
+        Member member = members.findById(memberId)
+                .orElseThrow(() -> new IllegalArgumentException("Socio non trovato: " + memberId));
+        Book book = books.findById(bookId)
+                .orElseThrow(() -> new IllegalArgumentException("Libro non trovato: " + bookId));
+        if (!book.available()) {
+            throw new IllegalStateException("Libro non disponibile: " + bookId);
+        }
+        int max = member.category() == MemberCategory.PREMIUM ? 5 : 3;
+        if (loans.countActiveByMember(memberId) >= max) {
+            throw new IllegalStateException("Limite di prestiti raggiunto: " + max);
+        }
+        books.save(book.withAvailable(false));
+        return loans.save(new Loan(0, memberId, bookId, today, today.plusDays(LOAN_DAYS)));
+    }
+
+    /**
+     * Closes a loan and returns the late fee (0 when not late). Unknown loan:
+     * IllegalArgumentException; loan already closed: IllegalStateException.
+     * The book becomes available again.
+     */
+    public double returnBook(long loanId, LocalDate today) {
+        Loan loan = loans.findById(loanId)
+                .orElseThrow(() -> new IllegalArgumentException("Prestito non trovato: " + loanId));
+        if (loan.isReturned()) {
+            throw new IllegalStateException("Prestito gia' chiuso: " + loanId);
+        }
+        Member member = members.findById(loan.getMemberId())
+                .orElseThrow(() -> new IllegalStateException("Socio del prestito non trovato"));
+        int daysLate = (int) Math.max(0, ChronoUnit.DAYS.between(loan.getDueDate(), today));
+        double fee = feeCalculator.lateFee(daysLate, member.category());
+        loan.setReturnDate(today);
+        loan.setFee(fee);
+        loans.save(loan);
+        books.findById(loan.getBookId()).ifPresent(b -> books.save(b.withAvailable(true)));
+        return fee;
+    }
+
+    /**
+     * Extends the due date by LOAN_DAYS days. Not possible (IllegalStateException)
+     * when the loan is closed, already renewed MAX_RENEWALS times, overdue
+     * (today after the due date; due today is still fine) or the book is
+     * reserved by another member. Unknown loan: IllegalArgumentException.
+     */
+    public Loan renew(long loanId, LocalDate today) {
+        Loan loan = loans.findById(loanId)
+                .orElseThrow(() -> new IllegalArgumentException("Prestito non trovato: " + loanId));
+        if (loan.isReturned()) {
+            throw new IllegalStateException("Prestito gia' chiuso: " + loanId);
+        }
+        if (loan.getRenewals() >= MAX_RENEWALS) {
+            throw new IllegalStateException("Limite di rinnovi raggiunto");
+        }
+        if (today.isAfter(loan.getDueDate())) {
+            throw new IllegalStateException("Prestito scaduto: non rinnovabile");
+        }
+        if (books.isReservedByOthers(loan.getBookId(), loan.getMemberId())) {
+            throw new IllegalStateException("Libro prenotato da altri");
+        }
+        loan.setDueDate(loan.getDueDate().plusDays(LOAN_DAYS));
+        loan.setRenewals(loan.getRenewals() + 1);
+        return loans.save(loan);
+    }
+}
+
+
+Related classes used by it:
+// MemberRepository.java
+package it.unife.biblioteca;
+
+public interface MemberRepository {
+    Optional<Member> findById(long id);
+    boolean existsByEmail(String email);
+    Member save(Member member);
+}
+
+// BookRepository.java
+package it.unife.biblioteca;
+
+public interface BookRepository {
+    Optional<Book> findById(long id);
+    Book save(Book book);
+    boolean isReservedByOthers(long bookId, long memberId);
+}
+
+// LoanRepository.java
+package it.unife.biblioteca;
+
+public interface LoanRepository {
+    Optional<Loan> findById(long id);
+    Loan save(Loan loan);
+    int countActiveByMember(long memberId);
+    List<Loan> findActive();
+}
+
+// FeeCalculator.java
+package it.unife.biblioteca;
+
+public class FeeCalculator {
+
+    static final int GRACE_DAYS = 2;
+    static final double MAX_FEE = 10.0;
+
+    
+    public double lateFee(int daysLate, MemberCategory category) {
+        if (daysLate < 0) {
+            throw new IllegalArgumentException("daysLate negativo: " + daysLate);
+        }
+        if (category == null) {
+            throw new IllegalArgumentException("categoria nulla");
+        }
+        if (daysLate <= GRACE_DAYS) {
+            return 0.0;
+        }
+        double rate = switch (category) {
+            case STUDENT -> 0.25;
+            case STANDARD -> 0.50;
+            case PREMIUM -> 0.30;
+            case STAFF -> 0.0;
+        };
+        double fee = Math.min((daysLate - GRACE_DAYS) * rate, MAX_FEE);
+        return Math.round(fee * 100) / 100.0;
+    }
+}
+
+// Loan.java
+package it.unife.biblioteca;
+
+public class Loan {
+
+    private long id;
+    private final long memberId;
+    private final long bookId;
+    private final LocalDate loanDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
+    private int renewals;
+    private double fee;
+
+    public Loan(long id, long memberId, long bookId, LocalDate loanDate, LocalDate dueDate) {
+        this.id = id;
+        this.memberId = memberId;
+        this.bookId = bookId;
+        this.loanDate = loanDate;
+        this.dueDate = dueDate;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    public long getMemberId() { return memberId; }
+    public long getBookId() { return bookId; }
+    public LocalDate getLoanDate() { return loanDate; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
+    public int getRenewals() { return renewals; }
+    public void setRenewals(int renewals) { this.renewals = renewals; }
+    public double getFee() { return fee; }
+    public void setFee(double fee) { this.fee = fee; }
+
+    public boolean isReturned() {
+        return returnDate != null;
+    }
+}
+
+// Member.java
+package it.unife.biblioteca;
+
+public record Member(long id, String name, String email, MemberCategory category) {
+}
+
+// Book.java
+package it.unife.biblioteca;
+
+public record Book(long id, String isbn, String title, String author, boolean available) {
+
+    public Book withAvailable(boolean available) {
+        return new Book(id, isbn, title, author, available);
+    }
+}
+
+// MemberCategory.java
+package it.unife.biblioteca;
+
+public enum MemberCategory {
+    STUDENT, STANDARD, PREMIUM, STAFF
+}
+
+Fix the test class. Do not change the class under test. Use only JUnit 5
+(org.junit.jupiter.api), Mockito and the Java standard library. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.

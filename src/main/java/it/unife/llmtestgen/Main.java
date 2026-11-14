@@ -15,6 +15,10 @@ public class Main {
             return;
         }
         try {
+            if (cfg.dryRun()) {
+                new GenerationRun(cfg).dryRun();
+                System.exit(0);
+            }
             Outcome o = new GenerationRun(cfg).run();
             System.exit(o == Outcome.PASS ? 0 : 1);
         } catch (java.io.IOException e) {

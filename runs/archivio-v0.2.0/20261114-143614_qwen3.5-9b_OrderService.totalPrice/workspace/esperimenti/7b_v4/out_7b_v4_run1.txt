@@ -1,0 +1,99 @@
+
+package it.unife.prova;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Collections;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+public class OrderServiceLlmTest {
+
+    @Mock
+    private OrderRepository repository;
+
+    @InjectMocks
+    private OrderService orderService;
+
+    @BeforeEach
+    public void setUp() {
+        Mockito.reset(repository);
+    }
+
+    @Test
+    public void testTotalPrice_NormalCase() {
+        long customerId = 12345;
+        Order order1 = new Order("Product1", 2, 100);
+        Order order2 = new Order("Product2", 3, 200);
+        List<Order> orders = List.of(order1, order2);
+
+        when(repository.findByCustomer(customerId)).thenReturn(orders);
+
+        long expected = (2 * 100) + (3 * 200);
+        long result = orderService.totalPrice(customerId);
+
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testTotalPrice_EmptyOrders() {
+        long customerId = 12345;
+        List<Order> orders = Collections.emptyList();
+
+        when(repository.findByCustomer(customerId)).thenReturn(orders);
+
+        long expected = 0;
+        long result = orderService.totalPrice(customerId);
+
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testTotalPrice_ZeroQuantity() {
+        long customerId = 12345;
+        Order order = new Order("Product1", 0, 100);
+        List<Order> orders = List.of(order);
+
+        when(repository.findByCustomer(customerId)).thenReturn(orders);
+
+        long expected = 0;
+        long result = orderService.totalPrice(customerId);
+
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testTotalPrice_ZeroUnitPrice() {
+        long customerId = 12345;
+        Order order = new Order("Product1", 2, 0);
+        List<Order> orders = List.of(order);
+
+        when(repository.findByCustomer(customerId)).thenReturn(orders);
+
+        long expected = 0;
+        long result = orderService.totalPrice(customerId);
+
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testTotalPrice_NullOrders() {
+        long customerId = 12345;
+
+        when(repository.findByCustomer(customerId)).thenReturn(null);
+
+        assertThrows(IllegalArgumentException.class, () -> orderService.totalPrice(customerId));
+    }
+}
+
+

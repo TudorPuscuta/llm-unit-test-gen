@@ -1,0 +1,40 @@
+{
+  "model" : "qwen35-test-9b",
+  "class" : "OrderService",
+  "method" : "totalPrice",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 4096,
+  "maxAttempts" : 3,
+  "think" : false,
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "evalTokens" : 2048,
+    "tokensPerSecond" : 5.5,
+    "llmSeconds" : 407.9,
+    "outcome" : "NO_CODE"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "evalTokens" : 1723,
+    "tokensPerSecond" : 5.06,
+    "llmSeconds" : 437.2,
+    "outcome" : "NO_CODE"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "evalTokens" : 379,
+    "tokensPerSecond" : 5.17,
+    "llmSeconds" : 161.2,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 12.7,
+    "testsRun" : 2,
+    "failures" : 0,
+    "errors" : 2,
+    "feedback" : "OrderServiceTest.totalPrice_returns_correct_total_when_orders_exist:35 NullPointer Cannot invoke \"it.unife.prova.OrderRepository.findByCustomer(long)\" because \"this.repository\" is null\nOrderServiceTest.totalPrice_throws_exception_when_repository_returns_null:46 NullPointer Cannot invoke \"it.unife.prova.OrderRepository.findByCustomer(long)\" because \"this.repository\" is null"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1019
+}

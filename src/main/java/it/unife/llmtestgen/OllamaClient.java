@@ -15,7 +15,7 @@ import java.time.Duration;
 public class OllamaClient {
 
     /** Risposta del modello con i dati di velocita' riportati da Ollama. */
-    public record Reply(String content, long evalCount, double evalSeconds, double totalSeconds) {
+    public record Reply(String content, long evalCount, double evalSeconds, double totalSeconds, long promptTokens) {
         public double tokensPerSecond() { return evalSeconds > 0 ? evalCount / evalSeconds : 0; }
     }
 
@@ -56,6 +56,7 @@ public class OllamaClient {
         long evalCount = root.path("eval_count").asLong(0);
         double evalSec = root.path("eval_duration").asLong(0) / 1e9;
         double totalSec = root.path("total_duration").asLong(0) / 1e9;
-        return new Reply(content, evalCount, evalSec, totalSec);
+        long promptTokens = root.path("prompt_eval_count").asLong(0);
+        return new Reply(content, evalCount, evalSec, totalSec, promptTokens);
     }
 }

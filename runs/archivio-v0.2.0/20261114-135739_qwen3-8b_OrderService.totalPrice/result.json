@@ -1,0 +1,25 @@
+{
+  "model" : "qwen3:8b",
+  "class" : "OrderService",
+  "method" : "totalPrice",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 4096,
+  "maxAttempts" : 3,
+  "think" : false,
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "evalTokens" : 682,
+    "tokensPerSecond" : 5.16,
+    "llmSeconds" : 167.9,
+    "outcome" : "PASS",
+    "mavenSeconds" : 9.9,
+    "testsRun" : 7,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "finalOutcome" : "PASS",
+  "attemptsUsed" : 1,
+  "totalSeconds" : 177
+}

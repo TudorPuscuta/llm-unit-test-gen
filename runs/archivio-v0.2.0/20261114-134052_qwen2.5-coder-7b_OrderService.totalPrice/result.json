@@ -1,0 +1,24 @@
+{
+  "model" : "qwen2.5-coder:7b",
+  "class" : "OrderService",
+  "method" : "totalPrice",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 4096,
+  "maxAttempts" : 3,
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "evalTokens" : 505,
+    "tokensPerSecond" : 6.63,
+    "llmSeconds" : 109.9,
+    "outcome" : "PASS",
+    "mavenSeconds" : 14.4,
+    "testsRun" : 4,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "finalOutcome" : "PASS",
+  "attemptsUsed" : 1,
+  "totalSeconds" : 124
+}
