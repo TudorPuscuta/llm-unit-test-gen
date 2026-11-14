@@ -1,0 +1,25 @@
+package it.unife.llmtestgen;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        if (args.length == 0 || args[0].equals("--help") || args[0].equals("-h")) {
+            System.out.println(Config.USAGE);
+            return;
+        }
+        Config cfg;
+        try {
+            cfg = Config.parse(args);
+        } catch (IllegalArgumentException e) {
+            System.err.println("Errore: " + e.getMessage() + "\n\n" + Config.USAGE);
+            System.exit(2);
+            return;
+        }
+        try {
+            Outcome o = new GenerationRun(cfg).run();
+            System.exit(o == Outcome.PASS ? 0 : 1);
+        } catch (java.io.IOException e) {
+            System.err.println("Errore: " + e.getMessage());
+            System.exit(3);
+        }
+    }
+}

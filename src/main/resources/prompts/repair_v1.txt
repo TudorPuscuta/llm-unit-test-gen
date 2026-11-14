@@ -1,0 +1,18 @@
+You wrote a JUnit 5 test class with Mockito for the method {{METHOD}} of the
+class {{CLASS}}, but {{PROBLEM}}.
+
+{{FEEDBACK_TITLE}}:
+{{FEEDBACK}}
+
+Your test class:
+{{TEST_CODE}}
+
+Class under test ({{CLASS}}):
+{{CLASS_SOURCE}}
+
+Related classes used by it:
+{{CONTEXT}}
+
+Fix the test class. Do not change the class under test. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.
