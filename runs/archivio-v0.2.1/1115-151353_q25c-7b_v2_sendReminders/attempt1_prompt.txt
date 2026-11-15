@@ -1,0 +1,129 @@
+You are an expert Java developer. Write a JUnit 5 test class with Mockito
+for the method sendReminders of the class ReminderService shown below.
+
+Requirements:
+- Use the package declaration "package it.unife.biblioteca;", class name ReminderServiceLlmTest.
+- Use JUnit 5 (org.junit.jupiter.api) and Mockito
+  (@ExtendWith(MockitoExtension.class), @Mock, @InjectMocks) to isolate the
+  external dependencies of the class. Do not write any other implementation
+  of them.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw.
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (ReminderService):
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+public class ReminderService {
+
+    static final int REMINDER_DAYS = 2;
+
+    private final LoanRepository loans;
+    private final Notifier notifier;
+
+    public ReminderService(LoanRepository loans, Notifier notifier) {
+        this.loans = loans;
+        this.notifier = notifier;
+    }
+
+    /**
+     * Notifies the member of every active loan that is due exactly in
+     * REMINDER_DAYS days ("Il prestito N scade tra 2 giorni") or already
+     * overdue ("Il prestito N e' scaduto da D giorni"). Other loans get no message.
+     */
+    public void sendReminders(LocalDate today) {
+        for (Loan loan : loans.findActive()) {
+            if (loan.getDueDate().equals(today.plusDays(REMINDER_DAYS))) {
+                notifier.notifyMember(loan.getMemberId(),
+                        "Il prestito " + loan.getId() + " scade tra " + REMINDER_DAYS + " giorni");
+            } else if (loan.getDueDate().isBefore(today)) {
+                long days = ChronoUnit.DAYS.between(loan.getDueDate(), today);
+                notifier.notifyMember(loan.getMemberId(),
+                        "Il prestito " + loan.getId() + " e' scaduto da " + days + " giorni");
+            }
+        }
+    }
+}
+
+
+Method to test:
+public void sendReminders(LocalDate today) {
+        for (Loan loan : loans.findActive()) {
+            if (loan.getDueDate().equals(today.plusDays(REMINDER_DAYS))) {
+                notifier.notifyMember(loan.getMemberId(),
+                        "Il prestito " + loan.getId() + " scade tra " + REMINDER_DAYS + " giorni");
+            } else if (loan.getDueDate().isBefore(today)) {
+                long days = ChronoUnit.DAYS.between(loan.getDueDate(), today);
+                notifier.notifyMember(loan.getMemberId(),
+                        "Il prestito " + loan.getId() + " e' scaduto da " + days + " giorni");
+            }
+        }
+    }
+
+Related classes used by it:
+// LoanRepository.java
+package it.unife.biblioteca;
+
+public interface LoanRepository {
+    Optional<Loan> findById(long id);
+    Loan save(Loan loan);
+    int countActiveByMember(long memberId);
+    List<Loan> findActive();
+}
+
+// Notifier.java
+package it.unife.biblioteca;
+
+public interface Notifier {
+    void notifyMember(long memberId, String message);
+}
+
+// Loan.java
+package it.unife.biblioteca;
+
+public class Loan {
+
+    private long id;
+    private final long memberId;
+    private final long bookId;
+    private final LocalDate loanDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
+    private int renewals;
+    private double fee;
+
+    public Loan(long id, long memberId, long bookId, LocalDate loanDate, LocalDate dueDate) {
+        this.id = id;
+        this.memberId = memberId;
+        this.bookId = bookId;
+        this.loanDate = loanDate;
+        this.dueDate = dueDate;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    public long getMemberId() { return memberId; }
+    public long getBookId() { return bookId; }
+    public LocalDate getLoanDate() { return loanDate; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
+    public int getRenewals() { return renewals; }
+    public void setRenewals(int renewals) { this.renewals = renewals; }
+    public double getFee() { return fee; }
+    public void setFee(double fee) { this.fee = fee; }
+
+    public boolean isReturned() {
+        return returnDate != null;
+    }
+}

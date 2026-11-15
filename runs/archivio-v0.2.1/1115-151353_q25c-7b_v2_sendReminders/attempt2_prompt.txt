@@ -1,0 +1,235 @@
+You wrote a JUnit 5 test class with Mockito for the method sendReminders of the
+class ReminderService, but some of its tests fail.
+
+Failing tests:
+testSendReminders_NormalCase: Wanted but not invoked:  (at ReminderServiceLlmTest.java:52)
+    line 52: verify(notifier, times(1)).notifyMember(eq(101), eq("Il prestito 1 scade tra 2 giorni"));
+  notifier.notifyMember(
+  101,
+  "Il prestito 1 scade tra 2 giorni"
+  );
+  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_NormalCase(ReminderServiceLlmTest.java:52)
+  However, there were exactly 2 interactions with this mock:
+  101L,
+  "Il prestito 1 e' scaduto da 1 giorni"
+  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30)
+  102L,
+  "Il prestito 2 e' scaduto da 3 giorni"
+testSendReminders_OverdueLoans: Wanted but not invoked:  (at ReminderServiceLlmTest.java:86)
+    line 86: verify(notifier, times(1)).notifyMember(eq(101), eq("Il prestito 1 e' scaduto da 2 giorni"));
+  "Il prestito 1 e' scaduto da 2 giorni"
+  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_OverdueLoans(ReminderServiceLlmTest.java:86)
+  "Il prestito 1 e' scaduto da 3 giorni"
+  "Il prestito 2 e' scaduto da 5 giorni"
+testSendReminders_ExceptionInNotifier: Wanted but not invoked:  (at ReminderServiceLlmTest.java:101)
+    line 101: verify(notifier, times(1)).notifyMember(eq(101), eq("Il prestito 1 scade tra 2 giorni"));
+  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_ExceptionInNotifier(ReminderServiceLlmTest.java:101)
+  However, there was exactly 1 interaction with this mock:
+
+Your test class:
+package it.unife.biblioteca;
+
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReminderServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private Notifier notifier;
+
+    @InjectMocks
+    private ReminderService reminderService;
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize mocks and reminderService
+    }
+
+    @Test
+    public void testSendReminders_NormalCase() {
+        LocalDate today = LocalDate.now();
+        Loan loan1 = new Loan(1, 101, 201, today.minusDays(3), today.minusDays(1));
+        Loan loan2 = new Loan(2, 102, 202, today.minusDays(5), today.minusDays(3));
+        List<Loan> activeLoans = Arrays.asList(loan1, loan2);
+
+        when(loans.findActive()).thenReturn(activeLoans);
+
+        reminderService.sendReminders(today);
+
+        verify(notifier, times(2)).notifyMember(anyLong(), anyString());
+        verify(notifier, times(1)).notifyMember(eq(101), eq("Il prestito 1 scade tra 2 giorni"));
+        verify(notifier, times(1)).notifyMember(eq(102), eq("Il prestito 2 scade tra 2 giorni"));
+    }
+
+    @Test
+    public void testSendReminders_EmptyCollection() {
+        when(loans.findActive()).thenReturn(Arrays.asList());
+
+        reminderService.sendReminders(LocalDate.now());
+
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_NoActiveLoans() {
+        when(loans.findActive()).thenReturn(Arrays.asList());
+
+        reminderService.sendReminders(LocalDate.now());
+
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OverdueLoans() {
+        LocalDate today = LocalDate.now();
+        Loan loan1 = new Loan(1, 101, 201, today.minusDays(5), today.minusDays(3));
+        Loan loan2 = new Loan(2, 102, 202, today.minusDays(7), today.minusDays(5));
+        List<Loan> activeLoans = Arrays.asList(loan1, loan2);
+
+        when(loans.findActive()).thenReturn(activeLoans);
+
+        reminderService.sendReminders(today);
+
+        verify(notifier, times(2)).notifyMember(anyLong(), anyString());
+        verify(notifier, times(1)).notifyMember(eq(101), eq("Il prestito 1 e' scaduto da 2 giorni"));
+        verify(notifier, times(1)).notifyMember(eq(102), eq("Il prestito 2 e' scaduto da 2 giorni"));
+    }
+
+    @Test
+    public void testSendReminders_ExceptionInNotifier() {
+        LocalDate today = LocalDate.now();
+        Loan loan1 = new Loan(1, 101, 201, today.minusDays(3), today.minusDays(1));
+        List<Loan> activeLoans = Arrays.asList(loan1);
+
+        when(loans.findActive()).thenReturn(activeLoans);
+        doThrow(new RuntimeException("Notification failed")).when(notifier).notifyMember(anyLong(), anyString());
+
+        assertThrows(RuntimeException.class, () -> reminderService.sendReminders(today));
+
+        verify(notifier, times(1)).notifyMember(eq(101), eq("Il prestito 1 scade tra 2 giorni"));
+    }
+}
+
+
+Class under test (ReminderService):
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+public class ReminderService {
+
+    static final int REMINDER_DAYS = 2;
+
+    private final LoanRepository loans;
+    private final Notifier notifier;
+
+    public ReminderService(LoanRepository loans, Notifier notifier) {
+        this.loans = loans;
+        this.notifier = notifier;
+    }
+
+    /**
+     * Notifies the member of every active loan that is due exactly in
+     * REMINDER_DAYS days ("Il prestito N scade tra 2 giorni") or already
+     * overdue ("Il prestito N e' scaduto da D giorni"). Other loans get no message.
+     */
+    public void sendReminders(LocalDate today) {
+        for (Loan loan : loans.findActive()) {
+            if (loan.getDueDate().equals(today.plusDays(REMINDER_DAYS))) {
+                notifier.notifyMember(loan.getMemberId(),
+                        "Il prestito " + loan.getId() + " scade tra " + REMINDER_DAYS + " giorni");
+            } else if (loan.getDueDate().isBefore(today)) {
+                long days = ChronoUnit.DAYS.between(loan.getDueDate(), today);
+                notifier.notifyMember(loan.getMemberId(),
+                        "Il prestito " + loan.getId() + " e' scaduto da " + days + " giorni");
+            }
+        }
+    }
+}
+
+
+Related classes used by it:
+// LoanRepository.java
+package it.unife.biblioteca;
+
+public interface LoanRepository {
+    Optional<Loan> findById(long id);
+    Loan save(Loan loan);
+    int countActiveByMember(long memberId);
+    List<Loan> findActive();
+}
+
+// Notifier.java
+package it.unife.biblioteca;
+
+public interface Notifier {
+    void notifyMember(long memberId, String message);
+}
+
+// Loan.java
+package it.unife.biblioteca;
+
+public class Loan {
+
+    private long id;
+    private final long memberId;
+    private final long bookId;
+    private final LocalDate loanDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
+    private int renewals;
+    private double fee;
+
+    public Loan(long id, long memberId, long bookId, LocalDate loanDate, LocalDate dueDate) {
+        this.id = id;
+        this.memberId = memberId;
+        this.bookId = bookId;
+        this.loanDate = loanDate;
+        this.dueDate = dueDate;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    public long getMemberId() { return memberId; }
+    public long getBookId() { return bookId; }
+    public LocalDate getLoanDate() { return loanDate; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
+    public int getRenewals() { return renewals; }
+    public void setRenewals(int renewals) { this.renewals = renewals; }
+    public double getFee() { return fee; }
+    public void setFee(double fee) { this.fee = fee; }
+
+    public boolean isReturned() {
+        return returnDate != null;
+    }
+}
+
+Fix the test class. Do not change the class under test. Use only JUnit 5
+(org.junit.jupiter.api), Mockito and the Java standard library. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.

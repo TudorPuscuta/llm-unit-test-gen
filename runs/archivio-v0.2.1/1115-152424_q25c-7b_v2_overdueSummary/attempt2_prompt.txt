@@ -1,0 +1,182 @@
+You wrote a JUnit 5 test class with Mockito for the method overdueSummary of the
+class ReportService, but it does not compile.
+
+Compiler errors:
+ReportServiceLlmTest.java:[48,40] ')' or ',' expected
+    line 48: assertEquals(1, result.get(101.intValue()));
+ReportServiceLlmTest.java:[48,50] ';' expected
+ReportServiceLlmTest.java:[49,40] ')' or ',' expected
+    line 49: assertEquals(1, result.get(102.intValue()));
+ReportServiceLlmTest.java:[49,50] ';' expected
+
+Your test class:
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    private LocalDate today;
+
+    @BeforeEach
+    public void setUp() {
+        today = LocalDate.now();
+    }
+
+    @Test
+    public void testOverdueSummary_NormalCase() {
+        List<Loan> activeLoans = Arrays.asList(
+            new Loan(1, 101, 1001, today.minusDays(2), today.minusDays(1)),
+            new Loan(2, 102, 1002, today.minusDays(3), today.minusDays(2))
+        );
+        when(loans.findActive()).thenReturn(activeLoans);
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(2, result.size());
+        assertEquals(1, result.get(101.intValue()));
+        assertEquals(1, result.get(102.intValue()));
+    }
+
+    @Test
+    public void testOverdueSummary_EmptyCollection() {
+        when(loans.findActive()).thenReturn(List.of());
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        List<Loan> activeLoans = Arrays.asList(
+            new Loan(1, 101, 1001, today, today.plusDays(1)),
+            new Loan(2, 102, 1002, today, today.plusDays(2))
+        );
+        when(loans.findActive()).thenReturn(activeLoans);
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    public void testOverdueSummary_ExceptionInFindActive() {
+        when(loans.findActive()).thenThrow(new RuntimeException("Database error"));
+
+        assertThrows(RuntimeException.class, () -> reportService.overdueSummary(today));
+    }
+}
+
+
+Class under test (ReportService):
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class ReportService {
+
+    private final LoanRepository loans;
+
+    public ReportService(LoanRepository loans) {
+        this.loans = loans;
+    }
+
+    /**
+     * Number of overdue active loans for each member, sorted by member id.
+     * A loan is overdue when its due date is before today (due today is not
+     * overdue). Members without overdue loans do not appear.
+     */
+    public Map<Long, Integer> overdueSummary(LocalDate today) {
+        Map<Long, Integer> result = new TreeMap<>();
+        for (Loan loan : loans.findActive()) {
+            if (loan.getDueDate().isBefore(today)) {
+                result.merge(loan.getMemberId(), 1, Integer::sum);
+            }
+        }
+        return result;
+    }
+}
+
+
+Related classes used by it:
+// LoanRepository.java
+package it.unife.biblioteca;
+
+public interface LoanRepository {
+    Optional<Loan> findById(long id);
+    Loan save(Loan loan);
+    int countActiveByMember(long memberId);
+    List<Loan> findActive();
+}
+
+// Loan.java
+package it.unife.biblioteca;
+
+public class Loan {
+
+    private long id;
+    private final long memberId;
+    private final long bookId;
+    private final LocalDate loanDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
+    private int renewals;
+    private double fee;
+
+    public Loan(long id, long memberId, long bookId, LocalDate loanDate, LocalDate dueDate) {
+        this.id = id;
+        this.memberId = memberId;
+        this.bookId = bookId;
+        this.loanDate = loanDate;
+        this.dueDate = dueDate;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    public long getMemberId() { return memberId; }
+    public long getBookId() { return bookId; }
+    public LocalDate getLoanDate() { return loanDate; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
+    public int getRenewals() { return renewals; }
+    public void setRenewals(int renewals) { this.renewals = renewals; }
+    public double getFee() { return fee; }
+    public void setFee(double fee) { this.fee = fee; }
+
+    public boolean isReturned() {
+        return returnDate != null;
+    }
+}
+
+Fix the test class. Do not change the class under test. Use only JUnit 5
+(org.junit.jupiter.api), Mockito and the Java standard library. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.

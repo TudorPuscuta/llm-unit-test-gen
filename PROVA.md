@@ -333,3 +333,118 @@ Valgono per tutte le versioni dei prompt: da qui le prove v2/v3 vanno rifatte pe
      when(...) in @BeforeEach"), come nuova versione dei prompt per non perdere il confronto;
   3. quando il codice si ripete, riprovare con temperatura > 0 o seed diverso invece di fermarsi;
   4. lanciare v3 sugli altri 9 metodi di biblioteca-dev per vedere se il problema e' solo di borrow.
+- DA RIVEDERE DOMANI (15/11) con gli altri metodi di biblioteca-dev: (a) il 7B che non corregge e ricopia il test, (b) la v3 con ~40% di
+  tempo in meno a parita' di esito, (c) la ripetibilita' con temperatura 0 e seed 42. Oggi sono conclusioni su UNA prova di UN metodo.
+
+## v0.2.2 (15/11/2026): nomi corti delle cartelle e script delle prove di sviluppo
+- Nomi delle cartelle delle prove: <MMdd-HHmmss>_<modello abbreviato>_<prompt>_<metodo>, es. 1115-143012_q25c-7b_v3_lateFee.
+  Abbreviazioni (GenerationRun.shortModel): qwen2.5-coder:7b -> q25c-7b, qwen3:8b -> q3-8b, qwen3.5:9b -> q35-9b.
+  La classe non e' nel nome (e' in result.json). Con progetti reali potrebbero esserci metodi omonimi in classi diverse:
+  le cartelle non si sovrascrivono (ora con i secondi), ma allora conviene rimettere la classe. Dry-run: <data-ora>_dryrun_<prompt>_<metodo>.
+- Metodi scelti per lo sviluppo (15/11, insieme di sviluppo, NON un campione: da dichiarare nella relazione):
+  FeeCalculator.lateFee (logica pura, casi limite, nessun mock), IsbnValidator.isValid (algoritmo con molti rami),
+  LoanService.borrow (molte dipendenze, eccezioni, prompt lungo), ReminderService.sendReminders (void, si verifica con verify),
+  ReportService.overdueSummary (Map ordinata, lista vuota). Esclusi perche' ripetono aspetti gia' coperti: membershipFee, search,
+  register, returnBook, renew.
+- Script scripts\prove_sviluppo.bat (da lanciare dalla cartella del prototipo, dopo mvn -q -DskipTests package):
+  scripts\prove_sviluppo.bat          tutte (7B v3+v2 sui 4 metodi nuovi, poi 8B v3 e 9B v3 sui 5 metodi; 18 prove)
+  scripts\prove_sviluppo.bat 7b       solo un gruppo (anche 8b, 9b); es. sera: scripts\prove_sviluppo.bat 9b & scripts\prove_sviluppo.bat 8b
+  Risultati in runs\archivio-v0.2.1: riepilogo.txt (una riga per prova), log_prove.txt (output completo).
+  Ripresa: salta le prove che hanno gia' result.json, quindi dopo un'interruzione basta rilanciare lo stesso comando.
+  Ctrl+C (poi S) per fermare. Limiti gia' nel prototipo: 15 min per risposta del modello, 5 min per Maven -> nessuna prova resta bloccata.
+  Prima di lasciarlo girare da solo: Impostazioni > Sistema > Alimentazione > Sospensione "Mai" con l'alimentatore collegato.
+  Stima consumo (non misurata): 30-45 W -> ~0,3 kWh per 8 h, circa 10-15 centesimi.
+- Ore: il tempo in cui si seguono le prove va nel Registro come EXTRA al 50% (durata vera), in righe separate, da togliere se non servono.
+
+## Prove di sviluppo del 15/11/2026: gruppo 7B (qwen2.5-coder:7b, num_ctx 6144, script prove_sviluppo.bat 7b)
+| metodo | v3 | v2 |
+|---|---|---|
+| FeeCalculator.lateFee | PASS al 1o (6 test, 104 s) | PASS al 1o (5 test, 85 s) |
+| IsbnValidator.isValid | FALLITO (291 s) | FALLITO, fermato da F2 (512 s) |
+| ReminderService.sendReminders | FALLITO (526 s) | FALLITO, fermato da F2 (629 s) |
+| ReportService.overdueSummary | PASS al 2o (350 s) | PASS al 2o (237 s) |
+| (14/11) LoanService.borrow | FALLITO (541 s) | FALLITO (892 s) |
+- Lo script funziona (riepilogo.txt e log corretti). Difetto minore: nel log e nel riepilogo l'ora scritta e' quella di FINE della prova.
+- v3 e v2 danno lo STESSO esito su tutti e 5 i metodi. Tempo totale sui 4 metodi nuovi: v3 1271 s, v2 1463 s (-13%), ma metodo per metodo
+  e' misto (lateFee e overdueSummary piu' veloci con v2). -> Il "~40% in meno" visto su borrow NON si generalizza: la v3 conta sulle classi
+  grandi (LoanService), sulle piccole il prompt cambia poco e il tempo dipende soprattutto da quanto scrive il modello. Esito: v3 non peggiora.
+- I fallimenti sono TUTTI valori attesi sbagliati calcolati dal modello (problema dell'oracolo), il codice e' corretto (verificato a mano):
+  isValid v3: assertFalse("123456789X") ma e' un ISBN-10 valido (somma pesata 220, multiplo di 11);
+  isValid v2: assertTrue("030640615X") ma non e' valido (resto 8); sendReminders: giorni di ritardo contati male (scadenza ieri -> "1 giorni",
+  il test si aspetta 2) e promemoria atteso per un prestito che scade oggi (il codice avvisa solo a 2 giorni dalla scadenza).
+  Il feedback mostra il valore vero ("Actual invocations ... scaduto da 1 giorni"), ma il 7B ripete il test (F2 scatta 3 volte su 4 fallimenti)
+  o lo peggiora: in sendReminders v3 ha cambiato un'aspettativa GIUSTA (1 giorno) in una sbagliata (3 giorni).
+- isValid v3, tentativi 1-2: import sbagliato org.mockito.MockitoExtension (giusto: org.mockito.junit.jupiter.MockitoExtension).
+  ImportFixer non lo corregge perche' l'import (sbagliato) c'e' gia'. Dopo l'avviso di F2 il modello ha cambiato il codice: F2 ha avuto effetto.
+  Causa a monte: il prompt chiede SEMPRE Mockito, anche per una classe senza dipendenze come IsbnValidator.
+- I test di sendReminders usano LocalDate.now(): test non ripetibili (cattiva pratica), da evitare chiedendo date fisse.
+- Idee (da decidere DOPO 8B e 9B, per non cambiare il prompt a meta' delle prove):
+  1. prompt v4: Mockito solo se la classe ha dipendenze; date fisse invece di LocalDate.now(); calcolare i valori attesi seguendo il codice;
+  2. ImportFixer: sostituire anche gli import di classi note messi nel package sbagliato (es. MockitoExtension);
+  3. script: scrivere l'ora di inizio della prova invece di quella di fine.
+- Domanda di fondo per la relazione: quando un test fallisce su codice corretto, il ciclo di riparazione dovrebbe portare il test a
+  descrivere il comportamento ATTUALE del codice (test di regressione, come fanno ChatUniTest e simili) o no? Se il codice avesse un bug,
+  cosi' il test lo "accetterebbe". Da discutere col professore.
+
+## Prove di sviluppo del 15/11/2026: gruppi 9B e 8B (prompt v3, num_ctx 6144, --think false) e confronto dei 3 modelli
+Test che passano / test eseguiti nell'ULTIMO tentativo (CE = non compila, nessun test eseguito):
+| metodo | qwen2.5-coder:7b | qwen3.5:9b | qwen3:8b |
+|---|---|---|---|
+| lateFee | PASS 6/6 | PASS 12/12 (2o tent.) | 10/12 |
+| isValid | 7/8 | CE | 12/14 |
+| borrow | 0/4 (1 fallito + 3 errori, 14/11) | 7/8 | CE |
+| sendReminders | 1/4 | 4/6 | 5/12 |
+| overdueSummary | PASS 4/4 (2o tent.) | 8/10 | 3/8 |
+| classi PASS | 2/5 | 1/5 | 0/5 |
+| test che passano | 18/26 (69%) | 31/36 (86%, piu' 1 CE) | 30/46 (65%, piu' 1 CE) |
+| tempo del gruppo | ~46 min (v3+v2) | ~76 min | ~74 min |
+- Contando le classi "PASS" il 7B sembra il migliore; contando i singoli test il 9B scrive piu' test e quasi tutti giusti. Basta UN test
+  sbagliato per far fallire tutta la classe: l'esito "tutto o niente" nasconde la qualita' -> serve una misura per singolo test.
+- Anche qui tutti i fallimenti sono errori del modello, il codice e' corretto (controllati i feedback):
+  valori attesi sbagliati (lateFee 8B ignora i 2 giorni di tolleranza; ISBN inventati non validi; giorni di ritardo contati male),
+  comportamenti inventati (9B: sendReminders(null) dovrebbe lanciare IllegalArgumentException; 8B: overdueSummary(null) NullPointerException),
+  mock non stubbato che restituisce null (9B borrow: loans.save), chiave int invece di long in una TreeMap<Long,...> (8B: ClassCastException),
+  classi interne inventate (9B isValid: IsbnValidator.Isbn13Checker), import statico mancante di assertDoesNotThrow (8B borrow).
+- Il ciclo di riparazione ha corretto solo errori di COMPILAZIONE (7B overdueSummary, 9B lateFee). Nessun valore atteso sbagliato e' stato
+  corretto da nessun modello: il codice resta identico (F2 scatta quasi sempre) o peggiora. Con temperatura 0 la riparazione delle asserzioni
+  e' di fatto inefficace con questi modelli (dato importante per la relazione).
+- Risposte arrivate al limite di 2048 token: 9B isValid e 8B borrow (1 volta ciascuno, gestite da TRUNCATED).
+- 8B in sendReminders scende a 3,5 tok/s (probabile PC usato in contemporanea: da tenere presente nei tempi).
+- RAM col 9B a num_ctx 6144: le prove sono finite senza blocchi.
+- Idee per la prossima versione (da decidere):
+  1. POTATURA: alla fine togliere i metodi di test che falliscono e tenere quelli che passano (in molti strumenti si fa qualcosa di simile,
+     da verificare nelle fonti), poi misurare test tenuti e copertura JaCoCo della classe -> misura per singolo test + copertura;
+  2. prompt v4: Mockito solo con dipendenze, date fisse, valori attesi calcolati seguendo il codice, non inventare eccezioni non presenti nel codice;
+  3. ImportFixer: tutti gli Assertions statici (assertDoesNotThrow...) e correzione degli import nel package sbagliato;
+  4. script: ora di inizio della prova.
+
+## Potatura dei test che falliscono (progetto approvato il 15/11/2026, da scrivere)
+Problema: un solo test con un valore atteso sbagliato fa fallire tutta la classe e il ciclo di riparazione non lo corregge
+(15/11: 9B con 31 test giusti su 36 ma 1 sola classe su 5 "PASS"). Soluzione, passo per passo:
+1. Quando: solo se a fine ciclo l'esito e' TEST_FAILURE (con COMPILE_ERROR non si sa quali test funzionerebbero).
+2. Quali test: dai file XML di Maven in target/surefire-reports/TEST-*.xml (nome ed esito di ogni metodo), piu' affidabili della console.
+3. Come: JavaOutline trova i metodi che falliscono e li toglie con le loro annotazioni (@Test); il resto del file non cambia.
+4. Riprova: Maven sul file potato; se qualcosa si rompe (es. un metodo tolto serviva ad altri) un secondo giro; se ancora non va,
+   si tiene il file originale e lo si segnala.
+5. Copertura: JaCoCo da riga di comando (senza toccare il pom del progetto) sui test rimasti: righe e branch della classe e del metodo.
+6. Salvataggio: FINAL_pruned, elenco dei test tolti con il messaggio d'errore, in result.json test tenuti/tolti e copertura, e accanto
+   l'esito originale "tutto o niente" (non si nasconde niente).
+Limite da scrivere nella relazione: se il codice avesse un bug, i test che falliscono sarebbero proprio quelli utili; per questo i test
+tolti vanno elencati come segnalazioni da controllare. Domanda inviata al professore nel resoconto del 16/11.
+Spiegazione completa del passaggio v1 -> v4 (cosa cambia, riscontro, risultato): tabella "Evoluzione del prototipo" nel documento del resoconto, Parte 3.
+
+## Criteri di valutazione del professore (dalla proposta, ricopiati il 15/11/2026)
+Al termine: prototipo funzionante, codice su Git e README; dato un progetto Java/Spring Boot e una classe/metodo in ingresso, genera
+automaticamente una suite JUnit 5, con Mockito per le dipendenze esterne. Test "completi" =
+- compilano ed eseguono senza errori;
+- passano sul codice corretto;
+- contengono asserzioni significative sul comportamento (non solo assenza di eccezioni);
+- isolano le dipendenze tramite mock dove necessario;
+- coprono i casi principali, inclusi quelli limite e di errore.
+Valutazione: 30-50 metodi da 2-3 progetti OPEN SOURCE (quindi non un progetto scritto da noi; biblioteca-dev resta solo per lo sviluppo).
+Metriche: % di test che compilano, % di test che passano, copertura linee e branch (JaCoCo), se c'e' tempo mutation score (PIT).
+Conta anche la qualita' del codice e la chiarezza della documentazione.
+
+Conseguenza per la potatura (decisa il 15/11): due misure separate in result.json.
+- PRIMA della potatura: test generati, % che compilano, % che passano -> sono le metriche del professore (dopo la potatura sarebbero gonfiate).
+- DOPO la potatura: test tenuti e tolti (con il motivo) e copertura JaCoCo della suite che passa -> e' la suite consegnata.

@@ -1,0 +1,31 @@
+{
+  "model" : "qwen2.5-coder:7b",
+  "class" : "FeeCalculator",
+  "method" : "lateFee",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 576,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=576" ],
+    "evalTokens" : 383,
+    "tokensPerSecond" : 6.21,
+    "llmSeconds" : 94.5,
+    "promptTokens" : 516,
+    "outcome" : "PASS",
+    "mavenSeconds" : 10.1,
+    "testsRun" : 6,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "finalOutcome" : "PASS",
+  "attemptsUsed" : 1,
+  "totalSeconds" : 104,
+  "workspaceKept" : false
+}

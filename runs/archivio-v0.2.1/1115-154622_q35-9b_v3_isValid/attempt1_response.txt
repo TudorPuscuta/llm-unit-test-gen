@@ -1,0 +1,259 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@ExtendWith(MockitoExtension.class)
+class IsbnValidatorLlmTest {
+
+    private IsbnValidator isbnValidator;
+
+    @Mock
+    private java.util.function.Predicate<String> isValidIsbn13Predicate;
+
+    @Mock
+    private java.util.function.Predicate<String> isValidIsbn10Predicate;
+
+    @BeforeEach
+    void setUp() {
+        isbnValidator = new IsbnValidator();
+    }
+
+    @Test
+    void testIsValidWithNullInput() {
+        assertFalse(isbnValidator.isValid(null));
+    }
+
+    @Test
+    void testIsValidWithEmptyString() {
+        assertFalse(isbnValidator.isValid(""));
+    }
+
+    @Test
+    void testIsValidWithShortString() {
+        assertFalse(isbnValidator.isValid("123"));
+    }
+
+    @Test
+    void testIsValidWithLongString() {
+        assertFalse(isbnValidator.isValid("123456789012345"));
+    }
+
+    @Test
+    void testIsValidWithIsbn13Format() {
+        assertTrue(isbnValidator.isValid("978-0-306-40615-7"));
+    }
+
+    @Test
+    void testIsValidWithIsbn10Format() {
+        assertTrue(isbnValidator.isValid("0-306-40615-7"));
+    }
+
+    @Test
+    void testIsValidWithMixedSeparators() {
+        assertTrue(isbnValidator.isValid("978 0 306 40615 7"));
+    }
+
+    @Test
+    void testIsValidWithInvalidIsbn13Format() {
+        assertFalse(isbnValidator.isValid("978-0-306-40615-8"));
+    }
+
+    @Test
+    void testIsValidWithInvalidIsbn10Format() {
+        assertFalse(isbnValidator.isValid("0-306-40615-8"));
+    }
+
+    @Test
+    void testIsValidWithSpacesOnly() {
+        assertFalse(isbnValidator.isValid("   "));
+    }
+
+    @Test
+    void testIsValidWithSpecialCharacters() {
+        assertFalse(isbnValidator.isValid("978!@#$%^&*()"));
+    }
+
+    @Test
+    void testIsValidWithUnicodeCharacters() {
+        assertFalse(isbnValidator.isValid("978-0-306-40615-7\u0000"));
+    }
+
+    @Test
+    void testIsValidWithVeryLongString() {
+        assertFalse(isbnValidator.isValid("123456789012345678901234567890"));
+    }
+
+    @Test
+    void testIsValidWithVeryShortString() {
+        assertFalse(isbnValidator.isValid("1"));
+    }
+
+    @Test
+    void testIsValidWithExactly13CharactersNoSeparators() {
+        assertTrue(isbnValidator.isValid("9780306406157"));
+    }
+
+    @Test
+    void testIsValidWithExactly10CharactersNoSeparators() {
+        assertTrue(isbnValidator.isValid("0306406157"));
+    }
+
+    @Test
+    void testIsValidWithExactly12Characters() {
+        assertFalse(isbnValidator.isValid("978030640615"));
+    }
+
+    @Test
+    void testIsValidWithExactly11Characters() {
+        assertFalse(isbnValidator.isValid("9780306406157"));
+    }
+
+    @Test
+    void testIsValidWithNegativeNumbers() {
+        assertFalse(isbnValidator.isValid("-123"));
+    }
+
+    @Test
+    void testIsValidWithPositiveNumbersOnly() {
+        assertTrue(isbnValidator.isValid("1234567890123"));
+    }
+
+    @Test
+    void testIsValidWithZeroValue() {
+        assertFalse(isbnValidator.isValid("0"));
+    }
+
+    @Test
+    void testIsValidWithMultipleSpaces() {
+        assertTrue(isbnValidator.isValid("978  0  306  40615  7"));
+    }
+
+    @Test
+    void testIsValidWithMultipleHyphens() {
+        assertTrue(isbnValidator.isValid("978--0--306--40615--7"));
+    }
+
+    @Test
+    void testIsValidWithMixedSeparatorsAndSpaces() {
+        assertTrue(isbnValidator.isValid("978- 0 -306 40615-7"));
+    }
+
+    @Test
+    void testIsValidWithTrailingSpaces() {
+        assertFalse(isbnValidator.isValid("978-0-306-40615-7 "));
+    }
+
+    @Test
+    void testIsValidWithLeadingSpaces() {
+        assertFalse(isbnValidator.isValid(" 978-0-306-40615-7"));
+    }
+
+    @Test
+    void testIsValidWithTrailingHyphens() {
+        assertFalse(isbnValidator.isValid("978-0-306-40615-7--"));
+    }
+
+    @Test
+    void testIsValidWithLeadingHyphens() {
+        assertFalse(isbnValidator.isValid("--978-0-306-40615-7"));
+    }
+
+    @Test
+    void testIsValidWithMixedCaseLetters() {
+        assertTrue(isbnValidator.isValid("978-0-306-40615-7"));
+    }
+
+    @Test
+    void testIsValidWithNumbersOnly() {
+        assertTrue(isbnValidator.isValid("1234567890123"));
+    }
+
+    @Test
+    void testIsValidWithLettersOnly() {
+        assertFalse(isbnValidator.isValid("abcdefghijk"));
+    }
+
+    @Test
+    void testIsValidWithMixedAlphanumeric() {
+        assertTrue(isbnValidator.isValid("1234567890123"));
+    }
+
+    @Test
+    void testIsValidWithSpecialCharactersOnly() {
+        assertFalse(isbnValidator.isValid("!@#$%^&*()"));
+    }
+
+    @Test
+    void testIsValidWithWhitespaceOnly() {
+        assertFalse(isbnValidator.isValid(" \t\n\r"));
+    }
+
+    @Test
+    void testIsValidWithTabCharacters() {
+        assertFalse(isbnValidator.isValid("\t\t\t"));
+    }
+
+    @Test
+    void testIsValidWithNewlineCharacters() {
+        assertFalse(isbnValidator.isValid("\n\n\n"));
+    }
+
+    @Test
+    void testIsValidWithCarriageReturnCharacters() {
+        assertFalse(isbnValidator.isValid("\r\r\r"));
+    }
+
+    @Test
+    void testIsValidWithMixedWhitespace() {
+        assertFalse(isbnValidator.isValid(" \t\n\r "));
+    }
+
+    @Test
+    void testIsValidWithUnicodeWhitespace() {
+        assertFalse(isbnValidator.isValid("\u00A0\u2003\u2007"));
+    }
+
+    @Test
+    void testIsValidWithMixedSeparatorsAndWhitespace() {
+        assertTrue(isbnValidator.isValid("978- \t\n\r 0 -306 40615-7"));
+    }
+
+    @Test
+    void testIsValidWithVeryLongWhitespace() {
+        assertFalse(isbnValidator.isValid(" ".repeat(100)));
+    }
+
+    @Test
+    void testIsValidWithVeryLongHyphens() {
+        assertFalse(isbnValidator.isValid("-".repeat(100)));
+    }
+
+    @Test
+    void testIsValidWithMixedSeparatorsAndHyphens() {
+        assertTrue(isbnValidator.isValid("978- - - - 0 - - - - 306 - - - - 40615 - - - - 7"));
+    }
+
+    @Test
+    void testIsValidWithVeryLongStringOfNumbers() {
+        assertFalse(isbnValidator.isValid("1234567890123456789012345678901234567890"));
+    }
+
+    @Test
+    void testIsValidWithVeryLongStringOfLetters() {
+        assertFalse(isbnValidator.isValid("abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"));
+    }
+
+    @Test
+    void testIsValidWithVeryLongStringOfMixedCharacters() {
+        assertFalse(isbnValidator.isValid("1234567890123456789012345678901234567890abcdefghijklmnopqrstuvwxyz"));
+    }
+
+    @Test
+    void testIsValidWithVeryLongStringOfSpecialCharacters() {
+        assertFalse(isbnValidator.isValid("!@#$%^&*()!@#$%^&*()!@#$%^&*

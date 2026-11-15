@@ -1,0 +1,48 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class FeeCalculatorLlmTest {
+
+    private FeeCalculator feeCalculator;
+
+    @BeforeEach
+    public void setUp() {
+        feeCalculator = new FeeCalculator();
+    }
+
+    @Test
+    public void testLateFee_NormalCase() {
+        double result = feeCalculator.lateFee(5, MemberCategory.STUDENT);
+        assertEquals(0.75, result);
+    }
+
+    @Test
+    public void testLateFee_BoundaryCase_GraceDays() {
+        double result = feeCalculator.lateFee(2, MemberCategory.STUDENT);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    public void testLateFee_BoundaryCase_MaxFee() {
+        double result = feeCalculator.lateFee(100, MemberCategory.STUDENT);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    public void testLateFee_Exception_NegativeDaysLate() {
+        assertThrows(IllegalArgumentException.class, () -> feeCalculator.lateFee(-1, MemberCategory.STUDENT));
+    }
+
+    @Test
+    public void testLateFee_Exception_NullCategory() {
+        assertThrows(IllegalArgumentException.class, () -> feeCalculator.lateFee(5, null));
+    }
+}

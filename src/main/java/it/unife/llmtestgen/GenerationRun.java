@@ -29,8 +29,9 @@ public class GenerationRun {
     /** @return l'esito finale */
     public Outcome run() throws IOException, InterruptedException {
         SourceReader.Target target = new SourceReader().read(cfg.project(), cfg.sourceFile(), cfg.method());
-        String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
-        String runName = stamp + "_" + cfg.model().replaceAll("[^A-Za-z0-9.]+", "-") + "_" + target.className() + "." + cfg.method();
+        String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMdd-HHmmss"));
+        // nome corto: data-ora, modello abbreviato, versione dei prompt, metodo (classe e dettagli sono in result.json)
+        String runName = stamp + "_" + shortModel(cfg.model()) + "_" + cfg.promptVersion() + "_" + cfg.method();
         Path runDir = cfg.outDir().resolve(runName);
         Path ws = runDir.resolve("workspace");
         Files.createDirectories(ws);
@@ -176,6 +177,13 @@ public class GenerationRun {
         return outcome;
     }
 
+    /** Nome breve del modello per le cartelle: qwen2.5-coder:7b -> q25c-7b, qwen3:8b -> q3-8b, qwen3.5:9b -> q35-9b. */
+    static String shortModel(String model) {
+        return model.toLowerCase()
+                .replace("qwen", "q").replace("-coder", "c").replace(".", "")
+                .replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
+    }
+
     /** F3: cancella la copia del progetto a fine prova (i file utili sono gia' salvati nella cartella della prova). */
     static boolean deleteTree(Path root) {
         if (!Files.exists(root)) return true;
@@ -193,8 +201,8 @@ public class GenerationRun {
     /** --dry-run: costruisce solo il prompt di generazione, lo salva con la stima dei token, non chiama ne' il modello ne' Maven. */
     public void dryRun() throws IOException {
         SourceReader.Target target = new SourceReader().read(cfg.project(), cfg.sourceFile(), cfg.method());
-        String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
-        Path dir = cfg.outDir().resolve(stamp + "_dryrun-" + cfg.promptVersion() + "_" + target.className() + "." + cfg.method());
+        String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMdd-HHmmss"));
+        Path dir = cfg.outDir().resolve(stamp + "_dryrun_" + cfg.promptVersion() + "_" + cfg.method());
         Files.createDirectories(dir);
         PromptBuilder pb = new PromptBuilder(cfg.promptVersion(), ContextBuilder.budget(cfg));
         PromptBuilder.Built b = pb.generate(target, cfg.method(), null);

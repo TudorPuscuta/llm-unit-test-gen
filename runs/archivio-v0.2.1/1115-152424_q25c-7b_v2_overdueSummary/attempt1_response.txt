@@ -1,0 +1,82 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    private LocalDate today;
+
+    @BeforeEach
+    public void setUp() {
+        today = LocalDate.now();
+    }
+
+    @Test
+    public void testOverdueSummary_NormalCase() {
+        List<Loan> activeLoans = Arrays.asList(
+            new Loan(1, 101, 1001, today.minusDays(2), today.minusDays(1)),
+            new Loan(2, 102, 1002, today.minusDays(3), today.minusDays(2))
+        );
+        when(loans.findActive()).thenReturn(activeLoans);
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(2, result.size());
+        assertEquals(1, result.get(101.intValue()));
+        assertEquals(1, result.get(102.intValue()));
+    }
+
+    @Test
+    public void testOverdueSummary_EmptyCollection() {
+        when(loans.findActive()).thenReturn(List.of());
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        List<Loan> activeLoans = Arrays.asList(
+            new Loan(1, 101, 1001, today, today.plusDays(1)),
+            new Loan(2, 102, 1002, today, today.plusDays(2))
+        );
+        when(loans.findActive()).thenReturn(activeLoans);
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    public void testOverdueSummary_ExceptionInFindActive() {
+        when(loans.findActive()).thenThrow(new RuntimeException("Database error"));
+
+        assertThrows(RuntimeException.class, () -> reportService.overdueSummary(today));
+    }
+}
+```

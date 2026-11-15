@@ -1,0 +1,42 @@
+{
+  "model" : "qwen2.5-coder:7b",
+  "class" : "ReportService",
+  "method" : "overdueSummary",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v2",
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1088,
+    "evalTokens" : 549,
+    "tokensPerSecond" : 7.21,
+    "llmSeconds" : 105.0,
+    "promptTokens" : 904,
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 3.8,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "ReportServiceLlmTest.java:[48,40] ')' or ',' expected\n    line 48: assertEquals(1, result.get(101.intValue()));\nReportServiceLlmTest.java:[48,50] ';' expected\nReportServiceLlmTest.java:[49,40] ')' or ',' expected\n    line 49: assertEquals(1, result.get(102.intValue()));\nReportServiceLlmTest.java:[49,50] ';' expected"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1602,
+    "evalTokens" : 549,
+    "tokensPerSecond" : 6.79,
+    "llmSeconds" : 122.1,
+    "promptTokens" : 1354,
+    "outcome" : "PASS",
+    "mavenSeconds" : 6.7,
+    "testsRun" : 4,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "finalOutcome" : "PASS",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 237,
+  "workspaceKept" : false
+}

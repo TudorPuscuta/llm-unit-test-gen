@@ -1,0 +1,19 @@
+data ora  modello  prompt  metodo  esito  tentativi  durata  cartella
+15/11/2026 14:44:20  q25c-7b  v3  lateFee  PASS  1  104 s  1115-144234_q25c-7b_v3_lateFee
+15/11/2026 14:49:12  q25c-7b  v3  isValid  TEST_FAILURE  3  291 s  1115-144420_q25c-7b_v3_isValid
+15/11/2026 14:58:00  q25c-7b  v3  sendReminders  TEST_FAILURE  3  526 s  1115-144913_q25c-7b_v3_sendReminders
+15/11/2026 15:03:52  q25c-7b  v3  overdueSummary  PASS  2  350 s  1115-145801_q25c-7b_v3_overdueSummary
+15/11/2026 15:05:19  q25c-7b  v2  lateFee  PASS  1  85 s  1115-150353_q25c-7b_v2_lateFee
+15/11/2026 15:13:52  q25c-7b  v2  isValid  TEST_FAILURE  3  512 s  1115-150519_q25c-7b_v2_isValid
+15/11/2026 15:24:23  q25c-7b  v2  sendReminders  TEST_FAILURE  3  629 s  1115-151353_q25c-7b_v2_sendReminders
+15/11/2026 15:28:22  q25c-7b  v2  overdueSummary  PASS  2  237 s  1115-152424_q25c-7b_v2_overdueSummary
+15/11/2026 15:46:21  q35-9b  v3  lateFee  PASS  2  640 s  1115-153540_q35-9b_v3_lateFee
+15/11/2026 15:57:19  q35-9b  v3  isValid  COMPILE_ERROR  3  656 s  1115-154622_q35-9b_v3_isValid
+15/11/2026 16:19:07  q35-9b  v3  borrow  TEST_FAILURE  3  1306 s  1115-155719_q35-9b_v3_borrow
+15/11/2026 16:32:15  q35-9b  v3  sendReminders  TEST_FAILURE  3  786 s  1115-161907_q35-9b_v3_sendReminders
+15/11/2026 16:51:29  q35-9b  v3  overdueSummary  TEST_FAILURE  3  1153 s  1115-163215_q35-9b_v3_overdueSummary
+15/11/2026 16:59:54  q3-8b  v3  lateFee  TEST_FAILURE  3  502 s  1115-165130_q3-8b_v3_lateFee
+15/11/2026 17:07:42  q3-8b  v3  isValid  TEST_FAILURE  3  467 s  1115-165954_q3-8b_v3_isValid
+15/11/2026 17:23:51  q3-8b  v3  borrow  COMPILE_ERROR  3  967 s  1115-170742_q3-8b_v3_borrow
+15/11/2026 17:50:31  q3-8b  v3  sendReminders  TEST_FAILURE  3  1599 s  1115-172351_q3-8b_v3_sendReminders
+15/11/2026 18:05:34  q3-8b  v3  overdueSummary  TEST_FAILURE  3  902 s  1115-175031_q3-8b_v3_overdueSummary
