@@ -1,0 +1,195 @@
+{
+  "model" : "qwen3:8b",
+  "class" : "ReminderService",
+  "method" : "sendReminders",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1086,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1086" ],
+    "evalTokens" : 1865,
+    "tokensPerSecond" : 4.57,
+    "llmSeconds" : 445.8,
+    "promptTokens" : 889,
+    "importsAdded" : [ "static org.mockito.ArgumentMatchers.anyString", "static org.mockito.ArgumentMatchers.anyLong" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 25.1,
+    "testsRun" : 12,
+    "failures" : 7,
+    "errors" : 0,
+    "feedback" : "testSendReminders_NormalCase: Argument(s) are different! Wanted:  (at ReminderServiceLlmTest.java:45)\n    line 45: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  notifier.notifyMember(\n  101L,\n  \"Il prestito 1 scade tra 2 giorni\"\n  );\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_NormalCase(ReminderServiceLlmTest.java:45)\n  Actual invocations have different arguments at position [1]:\n  \"Il prestito 3 e' scaduto da 1 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30)\ntestSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne: Wanted but not invoked:  (at ReminderServiceLlmTest.java:150)\n    line 150: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne(ReminderServiceLlmTest.java:150)\n  Actually, there were zero interactions with this mock.\ntestSendReminders_DueDateIsToday: Wanted but not invoked:  (at ReminderServiceLlmTest.java:95)\n    line 95: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsToday(ReminderServiceLlmTest.java:95)\ntestSendReminders_DueDateIsTomorrow: Wanted but not invoked:  (at ReminderServiceLlmTest.java:106)\n    line 106: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsTomorrow(ReminderServiceLlmTest.java:106)\ntestSendReminders_DueDateIsInFuture: Wanted but not invoked:  (at ReminderServiceLlmTest.java:128)\n    line 128: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3207,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3207" ],
+    "evalTokens" : 1883,
+    "tokensPerSecond" : 3.57,
+    "llmSeconds" : 675.3,
+    "promptTokens" : 3222,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.5,
+    "testsRun" : 12,
+    "failures" : 7,
+    "errors" : 0,
+    "feedback" : "testSendReminders_NormalCase: Argument(s) are different! Wanted:  (at ReminderServiceLlmTest.java:45)\n    line 45: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  notifier.notifyMember(\n  101L,\n  \"Il prestito 1 scade tra 2 giorni\"\n  );\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_NormalCase(ReminderServiceLlmTest.java:45)\n  Actual invocations have different arguments at position [1]:\n  \"Il prestito 3 e' scaduto da 1 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30)\ntestSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne: Wanted but not invoked:  (at ReminderServiceLlmTest.java:150)\n    line 150: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne(ReminderServiceLlmTest.java:150)\n  Actually, there were zero interactions with this mock.\ntestSendReminders_DueDateIsToday: Wanted but not invoked:  (at ReminderServiceLlmTest.java:95)\n    line 95: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsToday(ReminderServiceLlmTest.java:95)\ntestSendReminders_DueDateIsTomorrow: Wanted but not invoked:  (at ReminderServiceLlmTest.java:106)\n    line 106: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsTomorrow(ReminderServiceLlmTest.java:106)\ntestSendReminders_DueDateIsInFuture: Wanted but not invoked:  (at ReminderServiceLlmTest.java:128)\n    line 128: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3242,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3242" ],
+    "evalTokens" : 1883,
+    "tokensPerSecond" : 3.5,
+    "llmSeconds" : 543.9,
+    "promptTokens" : 3247,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 12,
+    "failures" : 7,
+    "errors" : 0,
+    "feedback" : "testSendReminders_NormalCase: Argument(s) are different! Wanted:  (at ReminderServiceLlmTest.java:45)\n    line 45: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  notifier.notifyMember(\n  101L,\n  \"Il prestito 1 scade tra 2 giorni\"\n  );\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_NormalCase(ReminderServiceLlmTest.java:45)\n  Actual invocations have different arguments at position [1]:\n  \"Il prestito 3 e' scaduto da 1 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30)\ntestSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne: Wanted but not invoked:  (at ReminderServiceLlmTest.java:150)\n    line 150: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne(ReminderServiceLlmTest.java:150)\n  Actually, there were zero interactions with this mock.\ntestSendReminders_DueDateIsToday: Wanted but not invoked:  (at ReminderServiceLlmTest.java:95)\n    line 95: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsToday(ReminderServiceLlmTest.java:95)\ntestSendReminders_DueDateIsTomorrow: Wanted but not invoked:  (at ReminderServiceLlmTest.java:106)\n    line 106: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_DueDateIsTomorrow(ReminderServiceLlmTest.java:106)\ntestSendReminders_DueDateIsInFuture: Wanted but not invoked:  (at ReminderServiceLlmTest.java:128)\n    line 128: verify(notifier, times(1)).notifyMember(101, \"Il prestito 1 scade tra 2 giorni\");\n... (truncated)",
+    "stopReason" : "same code twice in a row"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1703,
+  "evaluation" : {
+    "testsGenerated" : 12,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testSendReminders_NormalCase",
+        "round" : 1,
+        "reason" : "Argument(s) are different! Wanted: Argument(s) are different! Wanted:"
+      }, {
+        "test" : "testSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testSendReminders_DueDateIsToday",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testSendReminders_DueDateIsTomorrow",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testSendReminders_DueDateIsInFuture",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testSendReminders_NullToday",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testSendReminders_DueDateIsExactlyREMINDER_DAYS",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 5
+    },
+    "testsRun" : 12,
+    "testsPassed" : 5,
+    "testsFailing" : 7,
+    "passRate" : 41.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 14,
+          "pct" : 85.7
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 59,
+          "pct" : 84.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 10,
+          "pct" : 80.0
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 41,
+          "total" : 50,
+          "pct" : 82.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 14,
+          "pct" : 85.7
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 6,
+          "pct" : 66.7
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 59,
+          "pct" : 84.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 10,
+          "pct" : 80.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 6,
+          "pct" : 66.7
+        },
+        "instruction" : {
+          "covered" : 41,
+          "total" : 50,
+          "pct" : 82.0
+        }
+      }
+    }
+  },
+  "evaluationSeconds" : 12,
+  "workspaceKept" : false
+}

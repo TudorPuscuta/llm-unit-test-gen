@@ -1,0 +1,92 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@ExtendWith(MockitoExtension.class)
+public class IsbnValidatorLlmTest {
+
+    @Mock
+    private IsbnValidator isbn13Validator;
+
+    @Mock
+    private IsbnValidator isbn10Validator;
+
+    @InjectMocks
+    private IsbnValidatorLlmTest testClass;
+
+    @Test
+    public void testIsValid_NullInput_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid(null));
+    }
+
+    @Test
+    public void testIsValid_EmptyString_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid(""));
+    }
+
+    @Test
+    public void testIsValid_OnlyHyphens_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid("----"));
+    }
+
+    @Test
+    public void testIsValid_OnlySpaces_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid("    "));
+    }
+
+    @Test
+    public void testIsValid_InvalidLengthIsbn13_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid("123456789012"));
+    }
+
+    @Test
+    public void testIsValid_InvalidLengthIsbn10_ReturnsFalse() {
+        assertFalse(testClass.isbn10Validator.isValid("123456789"));
+    }
+
+    @Test
+    public void testIsValid_ValidIsbn13_ReturnsTrue() {
+        assertTrue(testClass.isbn13Validator.isValid("978-3-16-145165-2"));
+    }
+
+    @Test
+    public void testIsValid_ValidIsbn10_ReturnsTrue() {
+        assertTrue(testClass.isbn10Validator.isValid("0-306-40615-3"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn13_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid("1234567890123"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn10_ReturnsFalse() {
+        assertFalse(testClass.isbn10Validator.isValid("1234567890"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn13WithNonDigits_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid("12345678901a"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn10WithNonDigits_ReturnsFalse() {
+        assertFalse(testClass.isbn10Validator.isValid("123456789a"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn13WithCheckDigit_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid("978-3-16-145165-3"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn10WithCheckDigit_ReturnsFalse() {
+        assertFalse(testClass.isbn10Validator.isValid("0-306-40615-4"));
+    }
+}

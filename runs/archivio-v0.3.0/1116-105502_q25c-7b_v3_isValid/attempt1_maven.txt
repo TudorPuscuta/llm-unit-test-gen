@@ -1,0 +1,54 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< it.unife.biblioteca:biblioteca-dev >-----------------
+[INFO] Building biblioteca-dev 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24506 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ biblioteca-dev ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\archivio-v0.3.0\\1116-105502_q25c-7b_v3_isValid\\workspace\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.3.0\1116-105502_q25c-7b_v3_isValid\workspace\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ biblioteca-dev ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug release 25] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.3.0\1116-105502_q25c-7b_v3_isValid\workspace\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ biblioteca-dev ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 25] to target\test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/dev/llm-unit-test-gen/runs/archivio-v0.3.0/1116-105502_q25c-7b_v3_isValid/workspace/src/test/java/it/unife/biblioteca/IsbnValidatorLlmTest.java:[11,19] cannot find symbol
+  symbol:   class MockitoExtension
+  location: package org.mockito
+[ERROR] /C:/dev/llm-unit-test-gen/runs/archivio-v0.3.0/1116-105502_q25c-7b_v3_isValid/workspace/src/test/java/it/unife/biblioteca/IsbnValidatorLlmTest.java:[13,13] cannot find symbol
+  symbol: class MockitoExtension
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.153 s
+[INFO] Finished at: 2026-11-16T10:56:06+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project biblioteca-dev: Compilation failure: Compilation failure: 
+[ERROR] /C:/dev/llm-unit-test-gen/runs/archivio-v0.3.0/1116-105502_q25c-7b_v3_isValid/workspace/src/test/java/it/unife/biblioteca/IsbnValidatorLlmTest.java:[11,19] cannot find symbol
+[ERROR]   symbol:   class MockitoExtension
+[ERROR]   location: package org.mockito
+[ERROR] /C:/dev/llm-unit-test-gen/runs/archivio-v0.3.0/1116-105502_q25c-7b_v3_isValid/workspace/src/test/java/it/unife/biblioteca/IsbnValidatorLlmTest.java:[13,13] cannot find symbol
+[ERROR]   symbol: class MockitoExtension
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -26,4 +26,7 @@ desktop.ini
 
 # Segreti e configurazioni locali
 .env
-*.localruns/
+*.local
+
+# Prove: si tengono i risultati, non le copie del progetto usate per eseguirle
+runs/**/workspace/

@@ -1,0 +1,68 @@
+```java
+package it.unife.biblioteca;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class IsbnValidatorLlmTest {
+
+    @InjectMocks
+    private IsbnValidator isbnValidator;
+
+    @Mock
+    private IsbnValidator isbnValidatorMock;
+
+    @BeforeEach
+    public void setUp() {
+        isbnValidator = new IsbnValidator();
+    }
+
+    @Test
+    public void testIsValid_NullInput() {
+        assertFalse(isbnValidator.isValid(null));
+    }
+
+    @Test
+    public void testIsValid_EmptyString() {
+        assertFalse(isbnValidator.isValid(""));
+    }
+
+    @Test
+    public void testIsValid_InvalidLength10() {
+        assertFalse(isbnValidator.isValid("123456789"));
+    }
+
+    @Test
+    public void testIsValid_InvalidLength13() {
+        assertFalse(isbnValidator.isValid("123456789012"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn10() {
+        assertFalse(isbnValidator.isValid("123456789X"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn13() {
+        assertFalse(isbnValidator.isValid("9781234567890"));
+    }
+
+    @Test
+    public void testIsValid_ValidIsbn10() {
+        assertTrue(isbnValidator.isValid("0306406152"));
+    }
+
+    @Test
+    public void testIsValid_ValidIsbn13() {
+        assertTrue(isbnValidator.isValid("9780306406157"));
+    }
+}
+```

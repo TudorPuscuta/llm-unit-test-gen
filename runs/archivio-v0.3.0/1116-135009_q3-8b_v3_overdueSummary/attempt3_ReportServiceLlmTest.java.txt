@@ -1,0 +1,112 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @Test
+    public void testOverdueSummary_NormalCase() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        Loan loan1 = new Loan(1, 101, 1001, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+        Loan loan2 = new Loan(2, 102, 1002, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+        Loan loan3 = new Loan(3, 101, 1003, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2, loan3));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(2, result.size());
+        assertEquals(2, result.get(101));
+        assertEquals(1, result.get(102));
+    }
+
+    @Test
+    public void testOverdueSummary_EmptyLoans() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        when(loans.findActive()).thenReturn(Collections.emptyList());
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        Loan loan = new Loan(1, 101, 1001, LocalDate.of(2024, 10, 1), LocalDate.of(2024, 10, 31));
+        when(loans.findActive()).thenReturn(Collections.singletonList(loan));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_NullToday() {
+        assertThrows(NullPointerException.class, () -> reportService.overdueSummary(null));
+    }
+
+    @Test
+    public void testOverdueSummary_NullLoans() {
+        when(loans.findActive()).thenReturn(null);
+
+        assertThrows(NullPointerException.class, () -> reportService.overdueSummary(LocalDate.now()));
+    }
+
+    @Test
+    public void testOverdueSummary_NullLoanDueDate() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        Loan loan = new Loan(1, 101, 1001, LocalDate.of(2024, 9, 1), null);
+        when(loans.findActive()).thenReturn(Collections.singletonList(loan));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_OverdueWithSameMemberId() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        Loan loan1 = new Loan(1, 101, 1001, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+        Loan loan2 = new Loan(2, 101, 1002, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(1, result.size());
+        assertEquals(2, result.get(101));
+    }
+
+    @Test
+    public void testOverdueSummary_MultipleMembers() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        Loan loan1 = new Loan(1, 101, 1001, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+        Loan loan2 = new Loan(2, 102, 1002, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+        Loan loan3 = new Loan(3, 103, 1003, LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 30));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2, loan3));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(3, result.size());
+        assertEquals(1, result.get(101));
+        assertEquals(1, result.get(102));
+        assertEquals(1, result.get(103));
+    }
+}

@@ -1,0 +1,3 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testIsValid_InvalidIsbn10 (giro 1): AssertionFailedError: expected: <false> but was: <true>

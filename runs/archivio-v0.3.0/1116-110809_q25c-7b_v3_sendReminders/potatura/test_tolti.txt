@@ -1,0 +1,5 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testSendReminders_NormalCase (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testSendReminders_DueDateToday (giro 1): Wanted but not invoked: Wanted but not invoked:
+- testSendReminders_DueDateBeforeToday (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:

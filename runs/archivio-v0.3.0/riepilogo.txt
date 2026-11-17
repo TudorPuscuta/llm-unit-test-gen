@@ -1,0 +1,16 @@
+inizio  modello  prompt  metodo  esito  tentativi  durata  test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  cartella
+16/11/2026 10:53:54  q25c-7b  v3  lateFee  PASS  1  59 s  6  6  NOT_NEEDED  6  76.9%  70.0%  1116-105354_q25c-7b_v3_lateFee
+16/11/2026 10:55:02  q25c-7b  v3  isValid  TEST_FAILURE  3  199 s  8  7  PRUNED_PASS  7  100.0%  100.0%  1116-105502_q25c-7b_v3_isValid
+16/11/2026 10:58:35  q25c-7b  v3  borrow  TEST_FAILURE  3  565 s  4  0  NOTHING_LEFT  0  -  -  1116-105836_q25c-7b_v3_borrow
+16/11/2026 11:08:09  q25c-7b  v3  sendReminders  TEST_FAILURE  3  387 s  4  1  PRUNED_PASS  1  20.0%  16.7%  1116-110809_q25c-7b_v3_sendReminders
+16/11/2026 11:14:51  q25c-7b  v3  overdueSummary  PASS  2  249 s  4  4  NOT_NEEDED  4  100.0%  100.0%  1116-111451_q25c-7b_v3_overdueSummary
+16/11/2026 11:23:13  q35-9b  v3  lateFee  PASS  2  634 s  12  12  NOT_NEEDED  12  100.0%  100.0%  1116-112313_q35-9b_v3_lateFee
+16/11/2026 11:33:54  q35-9b  v3  isValid  COMPILE_ERROR  3  642 s  12  0  NOT_APPLICABLE  0  -  -  1116-113355_q35-9b_v3_isValid
+16/11/2026 11:44:39  q35-9b  v3  borrow  TEST_FAILURE  3  1308 s  8  7  PRUNED_PASS  7  100.0%  83.3%  1116-114439_q35-9b_v3_borrow
+16/11/2026 12:06:43  q35-9b  v3  sendReminders  TEST_FAILURE  3  784 s  6  4  PRUNED_PASS  4  100.0%  100.0%  1116-120643_q35-9b_v3_sendReminders
+16/11/2026 12:20:02  q35-9b  v3  overdueSummary  TEST_FAILURE  3  1163 s  10  8  PRUNED_PASS  8  100.0%  100.0%  1116-122002_q35-9b_v3_overdueSummary
+16/11/2026 12:39:39  q3-8b  v3  lateFee  TEST_FAILURE  3  565 s  12  10  PRUNED_PASS  10  100.0%  100.0%  1116-123940_q3-8b_v3_lateFee
+16/11/2026 12:49:52  q3-8b  v3  isValid  TEST_FAILURE  3  624 s  14  12  PRUNED_PASS  12  0.0%  0.0%  1116-124954_q3-8b_v3_isValid
+16/11/2026 13:01:10  q3-8b  v3  borrow  COMPILE_ERROR  3  1210 s  7  0  NOT_APPLICABLE  0  -  -  1116-130112_q3-8b_v3_borrow
+16/11/2026 13:21:27  q3-8b  v3  sendReminders  TEST_FAILURE  3  1703 s  12  5  PRUNED_PASS  5  80.0%  66.7%  1116-132128_q3-8b_v3_sendReminders
+16/11/2026 13:50:08  q3-8b  v3  overdueSummary  TEST_FAILURE  3  888 s  8  3  PRUNED_PASS  3  83.3%  75.0%  1116-135009_q3-8b_v3_overdueSummary

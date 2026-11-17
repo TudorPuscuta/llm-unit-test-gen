@@ -1,0 +1,4 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- sendReminders_multipleLoansMixedCases (giro 1): NeverWantedButInvoked: notifier.notifyMember(
+- sendReminders_nullToday (giro 1): AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.

@@ -1,0 +1,82 @@
+{
+  "model" : "qwen3:8b",
+  "class" : "LoanService",
+  "method" : "borrow",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1684,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1684" ],
+    "evalTokens" : 2048,
+    "tokensPerSecond" : 3.88,
+    "llmSeconds" : 600.8,
+    "promptTokens" : 1364,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1718,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1718" ],
+    "evalTokens" : 910,
+    "tokensPerSecond" : 4.55,
+    "llmSeconds" : 203.2,
+    "promptTokens" : 1389,
+    "importsAdded" : [ "static org.mockito.ArgumentMatchers.any", "static org.mockito.ArgumentMatchers.anyInt" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 25.5,
+    "testsRun" : 7,
+    "failures" : 5,
+    "errors" : 1,
+    "feedback" : "testBorrow_BookNotAvailable: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:91)\n    line 91: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\n  Caused by: java.lang.IllegalArgumentException: Socio non trovato: 1\n  ... 6 more\ntestBorrow_BookReserved: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:116)\n    line 116: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\ntestBorrow_BookReservedByOtherMember: AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Socio non trovato: 1  (at LoanServiceLlmTest.java:130)\n    line 130: assertDoesNotThrow(() -> loanService.borrow(memberId, bookId, today));\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:52)\n    line 52: assertNotNull(loan);\ntestBorrow_BookNotFound: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testBorrow_BookNotFound, LoanServiceLlmTest.java:76\n    line 76: when(books.findById(bookId)).thenReturn(Optional.empty());\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBorrow_LimitReached: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:102)\n    line 102: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3191,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3191" ],
+    "evalTokens" : 919,
+    "tokensPerSecond" : 3.71,
+    "llmSeconds" : 367.1,
+    "promptTokens" : 2600,
+    "importsAdded" : [ "static org.junit.jupiter.api.Assertions.assertEquals", "static org.junit.jupiter.api.Assertions.assertNotNull", "static org.junit.jupiter.api.Assertions.assertThrows" ],
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 13.7,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "LoanServiceLlmTest.java:[132,9] cannot find symbol\n    line 132: assertDoesNotThrow(() -> loanService.borrow(memberId, bookId, today));\nsymbol:   method assertDoesNotThrow(()->loanSe[...]oday))\nlocation: class it.unife.biblioteca.LoanServiceLlmTest"
+  } ],
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1210,
+  "evaluation" : {
+    "testsGenerated" : 7,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

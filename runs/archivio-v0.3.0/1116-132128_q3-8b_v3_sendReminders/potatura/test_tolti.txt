@@ -1,0 +1,9 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testSendReminders_NormalCase (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testSendReminders_DueDateIsExactlyREMINDER_DAYSPlusOne (giro 1): Wanted but not invoked: Wanted but not invoked:
+- testSendReminders_DueDateIsToday (giro 1): Wanted but not invoked: Wanted but not invoked:
+- testSendReminders_DueDateIsTomorrow (giro 1): Wanted but not invoked: Wanted but not invoked:
+- testSendReminders_DueDateIsInFuture (giro 1): Wanted but not invoked: Wanted but not invoked:
+- testSendReminders_NullToday (giro 1): AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.
+- testSendReminders_DueDateIsExactlyREMINDER_DAYS (giro 1): Wanted but not invoked: Wanted but not invoked:

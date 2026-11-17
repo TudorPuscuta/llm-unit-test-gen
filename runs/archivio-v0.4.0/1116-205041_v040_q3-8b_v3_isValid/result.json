@@ -1,0 +1,175 @@
+{
+  "prototypeVersion" : "0.4.0",
+  "model" : "qwen3:8b",
+  "class" : "IsbnValidator",
+  "method" : "isValid",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 473,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=473" ],
+    "evalTokens" : 683,
+    "tokensPerSecond" : 5.68,
+    "llmSeconds" : 136.6,
+    "promptTokens" : 400,
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 9.7,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "IsbnValidatorLlmTest.java:[62,30] cannot find symbol\n    line 62: assertFalse(testClass.isbn13Validator.isValid(\"1234567890123\"));\nsymbol:   variable isbn13Validator\nlocation: variable testClass of type it.unife.biblioteca.IsbnValidatorLlmTest\nIsbnValidatorLlmTest.java:[67,30] cannot find symbol\n    line 67: assertFalse(testClass.isbn10Validator.isValid(\"1234567890\"));\nsymbol:   variable isbn10Validator"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1164,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1164" ],
+    "evalTokens" : 723,
+    "tokensPerSecond" : 4.97,
+    "llmSeconds" : 192.7,
+    "promptTokens" : 1087,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 15.6,
+    "testsRun" : 14,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testIsValid_ValidIsbn13_ReturnsTrue: AssertionFailedError: expected: <true> but was: <false>  (at IsbnValidatorLlmTest.java:55)\n    line 55: assertTrue(testClass.isbn13Validator.isValid(\"978-3-16-145165-2\"));\ntestIsValid_ValidIsbn10_ReturnsTrue: AssertionFailedError: expected: <true> but was: <false>  (at IsbnValidatorLlmTest.java:60)\n    line 60: assertTrue(testClass.isbn10Validator.isValid(\"0-306-40615-3\"));"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1189,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1189" ],
+    "evalTokens" : 723,
+    "tokensPerSecond" : 5.66,
+    "llmSeconds" : 162.6,
+    "promptTokens" : 1142,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.3,
+    "testsRun" : 14,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testIsValid_ValidIsbn13_ReturnsTrue: AssertionFailedError: expected: <true> but was: <false>  (at IsbnValidatorLlmTest.java:55)\n    line 55: assertTrue(testClass.isbn13Validator.isValid(\"978-3-16-145165-2\"));\ntestIsValid_ValidIsbn10_ReturnsTrue: AssertionFailedError: expected: <true> but was: <false>  (at IsbnValidatorLlmTest.java:60)\n    line 60: assertTrue(testClass.isbn10Validator.isValid(\"0-306-40615-3\"));"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 523,
+  "evaluation" : {
+    "testsGenerated" : 14,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testIsValid_ValidIsbn13_ReturnsTrue",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <true> but was: <false>"
+      }, {
+        "test" : "testIsValid_ValidIsbn10_ReturnsTrue",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <true> but was: <false>"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 12
+    },
+    "testsRun" : 14,
+    "testsPassed" : 12,
+    "testsFailing" : 2,
+    "passRate" : 85.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 27,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 30,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 132,
+          "pct" : 0.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 8,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 6,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 30,
+          "pct" : 0.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 27,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 30,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 132,
+          "pct" : 0.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 8,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 6,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 30,
+          "pct" : 0.0
+        }
+      }
+    },
+    "suspicious" : [ "MOCK_CLASSE_TESTATA", "METODO_NON_ESEGUITO" ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 12,
+  "workspaceKept" : false
+}

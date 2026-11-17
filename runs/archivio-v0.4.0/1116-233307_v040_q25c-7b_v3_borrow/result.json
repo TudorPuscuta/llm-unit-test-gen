@@ -1,0 +1,150 @@
+{
+  "prototypeVersion" : "0.4.0",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "LoanService",
+  "method" : "borrow",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1684,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1684" ],
+    "evalTokens" : 839,
+    "tokensPerSecond" : 6.43,
+    "llmSeconds" : 178.0,
+    "promptTokens" : 1377,
+    "importsAdded" : [ "static org.mockito.ArgumentMatchers.any", "static org.mockito.ArgumentMatchers.anyLong" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.9,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 3,
+    "feedback" : "testBorrow_BookNotAvailable: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:41\n    line 41: when(books.findById(101L)).thenReturn(Optional.of(new Book(101L, \"1234567890\", \"Java Programming\", \"John Smith\", true))) ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:43\n    line 43: when(loans.countActiveByMember(1L)).thenReturn(2);\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBorrow_MemberNotFound: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:40\n    line 40: when(members.findById(1L)).thenReturn(Optional.of(new Member(1L, \"John Doe\", \"john.doe@example.com\", MemberCategory.STUD ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:41\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:42\n    line 42: when(books.findById(102L)).thenReturn(Optional.of(new Book(102L, \"0987654321\", \"Python Programming\", \"Jane Doe\", false)) ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:43\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:50)\n    line 50: assertNotNull(loan);\ntestBorrow_LimitReached: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:42"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2870,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2870" ],
+    "evalTokens" : 856,
+    "tokensPerSecond" : 5.52,
+    "llmSeconds" : 237.8,
+    "promptTokens" : 2491,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.6,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 3,
+    "feedback" : "testBorrow_BookNotAvailable: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:41\n    line 41: when(books.findById(101L)).thenReturn(Optional.of(new Book(101L, \"1234567890\", \"Java Programming\", \"John Smith\", true))) ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:43\n    line 43: when(loans.countActiveByMember(1L)).thenReturn(2);\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBorrow_MemberNotFound: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:40\n    line 40: when(members.findById(1L)).thenReturn(Optional.of(new Member(1L, \"John Doe\", \"john.doe@example.com\", MemberCategory.STUD ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:41\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:42\n    line 42: when(books.findById(102L)).thenReturn(Optional.of(new Book(102L, \"0987654321\", \"Python Programming\", \"Jane Doe\", false)) ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:43\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:50)\n    line 50: assertNotNull(loan);\ntestBorrow_LimitReached: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:42"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 2904,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2904" ],
+    "evalTokens" : 856,
+    "tokensPerSecond" : 5.7,
+    "llmSeconds" : 152.4,
+    "promptTokens" : 2516,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.5,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 3,
+    "feedback" : "testBorrow_BookNotAvailable: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:41\n    line 41: when(books.findById(101L)).thenReturn(Optional.of(new Book(101L, \"1234567890\", \"Java Programming\", \"John Smith\", true))) ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:43\n    line 43: when(loans.countActiveByMember(1L)).thenReturn(2);\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBorrow_MemberNotFound: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:40\n    line 40: when(members.findById(1L)).thenReturn(Optional.of(new Member(1L, \"John Doe\", \"john.doe@example.com\", MemberCategory.STUD ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:41\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:42\n    line 42: when(books.findById(102L)).thenReturn(Optional.of(new Book(102L, \"0987654321\", \"Python Programming\", \"Jane Doe\", false)) ...\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:43\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:50)\n    line 50: assertNotNull(loan);\ntestBorrow_LimitReached: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, LoanServiceLlmTest.java:42",
+    "stopReason" : "same code twice in a row"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 588,
+  "evaluation" : {
+    "testsGenerated" : 4,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testBorrow_BookNotAvailable",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testBorrow_MemberNotFound",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testBorrow_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: not <null>"
+      }, {
+        "test" : "testBorrow_LimitReached",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      } ],
+      "rounds" : 1,
+      "outcome" : "NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 4,
+    "testsPassed" : 0,
+    "testsFailing" : 4,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 43,
+          "pct" : 39.5
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 16,
+          "pct" : 31.3
+        },
+        "instruction" : {
+          "covered" : 87,
+          "total" : 251,
+          "pct" : 34.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 11,
+          "total" : 11,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 66,
+          "total" : 68,
+          "pct" : 97.1
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 6,
+  "workspaceKept" : false
+}

@@ -1,0 +1,21 @@
+inizio  versione  modello  prompt  metodo  esito  tentativi  durata  test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella
+16/11/2026 20:39:29  v040  q25c-7b  v3  lateFee  nessun-riepilogo-vedi-log  1116-203930_v040_q25c-7b_v3_lateFee
+16/11/2026 20:39:31  v040  q25c-7b  v3  isValid  nessun-riepilogo-vedi-log  1116-203932_v040_q25c-7b_v3_isValid
+16/11/2026 20:39:33  v040  q25c-7b  v3  borrow  nessun-riepilogo-vedi-log  1116-203934_v040_q25c-7b_v3_borrow
+16/11/2026 20:39:35  v040  q25c-7b  v3  sendReminders  nessun-riepilogo-vedi-log  1116-203936_v040_q25c-7b_v3_sendReminders
+16/11/2026 20:39:38  v040  q25c-7b  v3  overdueSummary  nessun-riepilogo-vedi-log  1116-203938_v040_q25c-7b_v3_overdueSummary
+16/11/2026 20:40:21  v040  q3-8b  v3  lateFee  TEST_FAILURE  3  598 s  12  10  PRUNED_PASS  10  100.0%  100.0%  10  -  1116-204022_v040_q3-8b_v3_lateFee
+16/11/2026 20:50:40  v040  q3-8b  v3  isValid  TEST_FAILURE  3  523 s  14  12  PRUNED_PASS  12  0.0%  0.0%  0  MOCK_CLASSE_TESTATA,METODO_NON_ESEGUITO  1116-205041_v040_q3-8b_v3_isValid
+16/11/2026 20:59:39  v040  q3-8b  v3  borrow  TEST_FAILURE  3  990 s  7  1  PRUNED_PASS  1  9.1%  0.0%  1  -  1116-205939_v040_q3-8b_v3_borrow
+16/11/2026 21:16:25  v040  q3-8b  v3  sendReminders  TEST_FAILURE  3  1615 s  12  5  PRUNED_PASS  5  80.0%  66.7%  5  -  1116-211626_v040_q3-8b_v3_sendReminders
+16/11/2026 21:43:35  v040  q3-8b  v3  overdueSummary  TEST_FAILURE  3  879 s  8  3  PRUNED_PASS  3  83.3%  75.0%  3  -  1116-214336_v040_q3-8b_v3_overdueSummary
+16/11/2026 21:58:29  v040  q35-9b  v3  lateFee  PASS  2  644 s  12  12  NOT_NEEDED  12  100.0%  100.0%  12  -  1116-215830_v040_q35-9b_v3_lateFee
+16/11/2026 22:09:22  v040  q35-9b  v3  isValid  COMPILE_ERROR  3  641 s  12  0  NOT_APPLICABLE  0  -  -  0  -  1116-220923_v040_q35-9b_v3_isValid
+16/11/2026 22:20:06  v040  q35-9b  v3  borrow  TEST_FAILURE  3  1329 s  8  7  PRUNED_PASS  7  100.0%  83.3%  7  -  1116-222006_v040_q35-9b_v3_borrow
+16/11/2026 22:42:30  v040  q35-9b  v3  sendReminders  TEST_FAILURE  3  790 s  6  4  PRUNED_PASS  4  100.0%  100.0%  4  -  1116-224231_v040_q35-9b_v3_sendReminders
+16/11/2026 22:55:56  v040  q35-9b  v3  overdueSummary  TEST_FAILURE  3  1177 s  10  8  PRUNED_PASS  8  100.0%  100.0%  8  -  1116-225556_v040_q35-9b_v3_overdueSummary
+16/11/2026 23:26:41  v040  q25c-7b  v3  lateFee  PASS  1  101 s  6  6  NOT_NEEDED  6  76.9%  70.0%  6  -  1116-232642_v040_q25c-7b_v3_lateFee
+16/11/2026 23:28:34  v040  q25c-7b  v3  isValid  TEST_FAILURE  3  258 s  8  7  PRUNED_PASS  7  100.0%  100.0%  7  MOCK_CLASSE_TESTATA  1116-232834_v040_q25c-7b_v3_isValid
+16/11/2026 23:33:07  v040  q25c-7b  v3  borrow  TEST_FAILURE  3  588 s  4  0  NOTHING_LEFT  0  -  -  0  -  1116-233307_v040_q25c-7b_v3_borrow
+16/11/2026 23:43:03  v040  q25c-7b  v3  sendReminders  TEST_FAILURE  3  390 s  4  1  PRUNED_PASS  1  20.0%  16.7%  1  -  1116-234303_v040_q25c-7b_v3_sendReminders
+16/11/2026 23:49:48  v040  q25c-7b  v3  overdueSummary  PASS  2  251 s  4  4  NOT_NEEDED  4  100.0%  100.0%  4  -  1116-234948_v040_q25c-7b_v3_overdueSummary

@@ -1,0 +1,134 @@
+You wrote a JUnit 5 test class with Mockito for the method isValid of the
+class IsbnValidator, but it does not compile.
+
+Compiler errors:
+IsbnValidatorLlmTest.java:[62,30] cannot find symbol
+    line 62: assertFalse(testClass.isbn13Validator.isValid("1234567890123"));
+symbol:   variable isbn13Validator
+location: variable testClass of type it.unife.biblioteca.IsbnValidatorLlmTest
+IsbnValidatorLlmTest.java:[67,30] cannot find symbol
+    line 67: assertFalse(testClass.isbn10Validator.isValid("1234567890"));
+symbol:   variable isbn10Validator
+
+Your test class:
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@ExtendWith(MockitoExtension.class)
+public class IsbnValidatorLlmTest {
+
+    @Mock
+    private IsbnValidator isbnValidator;
+
+    @InjectMocks
+    private IsbnValidatorLlmTest testClass;
+
+    @Test
+    public void testIsValid_NullInput_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid(null));
+    }
+
+    @Test
+    public void testIsValid_EmptyString_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid(""));
+    }
+
+    @Test
+    public void testIsValid_OnlyHyphens_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("----"));
+    }
+
+    @Test
+    public void testIsValid_OnlySpaces_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("    "));
+    }
+
+    @Test
+    public void testIsValid_InvalidLengthIsbn13_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("123456789012"));
+    }
+
+    @Test
+    public void testIsValid_InvalidLengthIsbn10_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("123456789"));
+    }
+
+    @Test
+    public void testIsValid_ValidIsbn13_ReturnsTrue() {
+        assertTrue(testClass.isbnValidator.isValid("978-3-16-145165-2"));
+    }
+
+    @Test
+    public void testIsValid_ValidIsbn10_ReturnsTrue() {
+        assertTrue(testClass.isbnValidator.isValid("0-306-40615-3"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn13_ReturnsFalse() {
+        assertFalse(testClass.isbn13Validator.isValid("1234567890123"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn10_ReturnsFalse() {
+        assertFalse(testClass.isbn10Validator.isValid("1234567890"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn13WithNonDigits_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("12345678901a"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn10WithNonDigits_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("123456789a"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn13WithCheckDigit_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("978-3-16-145165-3"));
+    }
+
+    @Test
+    public void testIsValid_InvalidIsbn10WithCheckDigit_ReturnsFalse() {
+        assertFalse(testClass.isbnValidator.isValid("0-306-40615-4"));
+    }
+}
+
+
+Class under test (IsbnValidator): fields, constructors and the method isValid
+in full; the bodies of the other methods are omitted.
+public class IsbnValidator {
+
+    public boolean isValid(String isbn) {
+        if (isbn == null) {
+            return false;
+        }
+        String s = isbn.replace("-", "").replace(" ", "");
+        if (s.length() == 13) {
+            return isValidIsbn13(s);
+        }
+        if (s.length() == 10) {
+            return isValidIsbn10(s);
+        }
+        return false;
+    }
+
+    // other members (bodies omitted):
+    private boolean isValidIsbn13(String s);
+    private boolean isValidIsbn10(String s);
+}
+
+Related classes used by it (full source):
+(none)
+
+Fix the test class. Do not change the class under test. Use only JUnit 5
+(org.junit.jupiter.api), Mockito and the Java standard library. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.

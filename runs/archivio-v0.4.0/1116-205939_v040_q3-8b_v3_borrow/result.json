@@ -1,0 +1,187 @@
+{
+  "prototypeVersion" : "0.4.0",
+  "model" : "qwen3:8b",
+  "class" : "LoanService",
+  "method" : "borrow",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1684,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1684" ],
+    "evalTokens" : 2048,
+    "tokensPerSecond" : 4.61,
+    "llmSeconds" : 491.5,
+    "promptTokens" : 1364,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1718,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1718" ],
+    "evalTokens" : 910,
+    "tokensPerSecond" : 5.35,
+    "llmSeconds" : 172.8,
+    "promptTokens" : 1389,
+    "importsAdded" : [ "static org.mockito.ArgumentMatchers.any", "static org.mockito.ArgumentMatchers.anyInt" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 7.0,
+    "testsRun" : 7,
+    "failures" : 5,
+    "errors" : 1,
+    "feedback" : "testBorrow_BookNotAvailable: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:91)\n    line 91: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\n  Caused by: java.lang.IllegalArgumentException: Socio non trovato: 1\n  ... 6 more\ntestBorrow_BookReserved: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:116)\n    line 116: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\ntestBorrow_BookReservedByOtherMember: AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Socio non trovato: 1  (at LoanServiceLlmTest.java:130)\n    line 130: assertDoesNotThrow(() -> loanService.borrow(memberId, bookId, today));\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:52)\n    line 52: assertNotNull(loan);\ntestBorrow_BookNotFound: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testBorrow_BookNotFound, LoanServiceLlmTest.java:76\n    line 76: when(books.findById(bookId)).thenReturn(Optional.empty());\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBorrow_LimitReached: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:102)\n    line 102: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3191,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3191" ],
+    "evalTokens" : 919,
+    "tokensPerSecond" : 4.37,
+    "llmSeconds" : 312.8,
+    "promptTokens" : 2600,
+    "importsAdded" : [ "static org.junit.jupiter.api.Assertions.assertEquals", "static org.junit.jupiter.api.Assertions.assertNotNull", "static org.junit.jupiter.api.Assertions.assertThrows", "static org.junit.jupiter.api.Assertions.assertDoesNotThrow" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.6,
+    "testsRun" : 7,
+    "failures" : 5,
+    "errors" : 1,
+    "feedback" : "testBorrow_BookNotAvailable: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:94)\n    line 94: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\n  Caused by: java.lang.IllegalArgumentException: Socio non trovato: 1\n  ... 6 more\ntestBorrow_BookReserved: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:119)\n    line 119: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\ntestBorrow_BookReservedByOtherMember: AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Socio non trovato: 1  (at LoanServiceLlmTest.java:133)\n    line 133: assertDoesNotThrow(() -> loanService.borrow(memberId, bookId, today));\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:55)\n    line 55: assertNotNull(loan);\ntestBorrow_BookNotFound: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testBorrow_BookNotFound, LoanServiceLlmTest.java:79\n    line 79: when(books.findById(bookId)).thenReturn(Optional.empty());\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBorrow_LimitReached: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:105)\n    line 105: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 990,
+  "evaluation" : {
+    "testsGenerated" : 7,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testBorrow_BookNotAvailable",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>"
+      }, {
+        "test" : "testBorrow_BookReserved",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>"
+      }, {
+        "test" : "testBorrow_BookReservedByOtherMember",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Socio non trovato: 1"
+      }, {
+        "test" : "testBorrow_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: not <null>"
+      }, {
+        "test" : "testBorrow_BookNotFound",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testBorrow_LimitReached",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 1
+    },
+    "testsRun" : 7,
+    "testsPassed" : 1,
+    "testsFailing" : 6,
+    "passRate" : 14.3,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 43,
+          "pct" : 34.9
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 16,
+          "pct" : 18.8
+        },
+        "instruction" : {
+          "covered" : 75,
+          "total" : 251,
+          "pct" : 29.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 11,
+          "pct" : 81.8
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 54,
+          "total" : 68,
+          "pct" : 79.4
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 43,
+          "pct" : 18.6
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 16,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 27,
+          "total" : 251,
+          "pct" : 10.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 1,
+          "total" : 11,
+          "pct" : 9.1
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 6,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 6,
+          "total" : 68,
+          "pct" : 8.8
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 1
+  },
+  "evaluationSeconds" : 13,
+  "workspaceKept" : false
+}

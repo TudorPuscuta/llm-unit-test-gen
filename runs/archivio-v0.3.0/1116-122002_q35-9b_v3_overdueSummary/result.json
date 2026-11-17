@@ -1,0 +1,172 @@
+{
+  "model" : "qwen3.5:9b",
+  "class" : "ReportService",
+  "method" : "overdueSummary",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 930,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=930" ],
+    "evalTokens" : 1795,
+    "tokensPerSecond" : 6.13,
+    "llmSeconds" : 320.4,
+    "promptTokens" : 825,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 10,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "overdueSummary_handlesMultipleMembersWithMixedStatus: AssertionFailedError: expected: <0> but was: <1>  (at ReportServiceLlmTest.java:176)\n    line 176: assertEquals(0, result.get(memberC));\noverdueSummary_returnsCorrectCountsForOverdueLoans: AssertionFailedError: expected: <0> but was: <null>  (at ReportServiceLlmTest.java:63)\n    line 63: assertEquals(0, result.get(memberId2)); // Not overdue"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2790,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2790" ],
+    "evalTokens" : 1789,
+    "tokensPerSecond" : 5.42,
+    "llmSeconds" : 417.4,
+    "promptTokens" : 2611,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 5.9,
+    "testsRun" : 10,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "overdueSummary_handlesMultipleMembersWithMixedStatus: AssertionFailedError: expected: <0> but was: <1>  (at ReportServiceLlmTest.java:175)\n    line 175: assertEquals(0, result.get(memberC));\noverdueSummary_returnsCorrectCountsForOverdueLoans: AssertionFailedError: expected: <0> but was: <null>  (at ReportServiceLlmTest.java:62)\n    line 62: assertEquals(0, result.get(memberId2)); // Not overdue"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 2782,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2782" ],
+    "evalTokens" : 1789,
+    "tokensPerSecond" : 5.67,
+    "llmSeconds" : 406.7,
+    "promptTokens" : 2605,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.3,
+    "testsRun" : 10,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "overdueSummary_handlesMultipleMembersWithMixedStatus: AssertionFailedError: expected: <0> but was: <1>  (at ReportServiceLlmTest.java:175)\n    line 175: assertEquals(0, result.get(memberC));\noverdueSummary_returnsCorrectCountsForOverdueLoans: AssertionFailedError: expected: <0> but was: <null>  (at ReportServiceLlmTest.java:62)\n    line 62: assertEquals(0, result.get(memberId2)); // Not overdue"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1163,
+  "evaluation" : {
+    "testsGenerated" : 10,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "overdueSummary_handlesMultipleMembersWithMixedStatus",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <0> but was: <1>"
+      }, {
+        "test" : "overdueSummary_returnsCorrectCountsForOverdueLoans",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <0> but was: <null>"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 8
+    },
+    "testsRun" : 10,
+    "testsPassed" : 8,
+    "testsFailing" : 2,
+    "passRate" : 80.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 9,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 39,
+          "total" : 39,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 33,
+          "total" : 33,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 9,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 39,
+          "total" : 39,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 33,
+          "total" : 33,
+          "pct" : 100.0
+        }
+      }
+    }
+  },
+  "evaluationSeconds" : 11,
+  "workspaceKept" : false
+}

@@ -1,0 +1,175 @@
+{
+  "prototypeVersion" : "0.4.0",
+  "model" : "qwen3.5:9b",
+  "class" : "ReminderService",
+  "method" : "sendReminders",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1086,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1086" ],
+    "evalTokens" : 1164,
+    "tokensPerSecond" : 6.16,
+    "llmSeconds" : 221.2,
+    "promptTokens" : 953,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.9,
+    "testsRun" : 6,
+    "failures" : 1,
+    "errors" : 1,
+    "feedback" : "sendReminders_multipleLoansMixedCases: InvalidUseOfMatchersException:  (at ReminderServiceLlmTest.java:131)\n    line 131: verify(notifier, times(0)).notifyMember(memberId3, anyString());\n  Invalid use of argument matchers!\n  2 matchers expected, 1 recorded:\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.sendReminders_multipleLoansMixedCases(ReminderServiceLlmTest.java:131)\n  This exception may occur if matchers are combined with raw values:\n  //incorrect:\n  someMethod(any(), \"raw String\");\n  When using matchers, all arguments have to be provided by matchers.\n  For example:\n  //correct:\n  someMethod(any(), eq(\"String by matcher\"));\n  For more info see javadoc for Matchers class.\nsendReminders_nullToday: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at ReminderServiceLlmTest.java:140)\n    line 140: assertThrows(IllegalArgumentException.class, () -> reminderService.sendReminders(null));"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2461,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2461" ],
+    "evalTokens" : 1163,
+    "tokensPerSecond" : 5.88,
+    "llmSeconds" : 274.8,
+    "promptTokens" : 2246,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.7,
+    "testsRun" : 6,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "sendReminders_multipleLoansMixedCases: NeverWantedButInvoked:  (at ReminderServiceLlmTest.java:131)\n    line 131: verify(notifier, times(0)).notifyMember(anyLong(), anyString());\n  notifier.notifyMember(\n  <any long>,\n  <any string>\n  );\n  Never wanted here:\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.sendReminders_multipleLoansMixedCases(ReminderServiceLlmTest.java:131)\n  But invoked here:\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:26) with arguments: [100, Il prestito 1 scade tra 2 giorni]\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30) with arguments: [101, Il prestito 2 e' scaduto da 3 giorni]\nsendReminders_nullToday: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at ReminderServiceLlmTest.java:140)\n    line 140: assertThrows(IllegalArgumentException.class, () -> reminderService.sendReminders(null));"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 2458,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2458" ],
+    "evalTokens" : 1163,
+    "tokensPerSecond" : 5.89,
+    "llmSeconds" : 274.5,
+    "promptTokens" : 2263,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.5,
+    "testsRun" : 6,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "sendReminders_multipleLoansMixedCases: NeverWantedButInvoked:  (at ReminderServiceLlmTest.java:131)\n    line 131: verify(notifier, times(0)).notifyMember(anyLong(), anyString());\n  notifier.notifyMember(\n  <any long>,\n  <any string>\n  );\n  Never wanted here:\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.sendReminders_multipleLoansMixedCases(ReminderServiceLlmTest.java:131)\n  But invoked here:\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:26) with arguments: [100, Il prestito 1 scade tra 2 giorni]\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30) with arguments: [101, Il prestito 2 e' scaduto da 3 giorni]\nsendReminders_nullToday: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at ReminderServiceLlmTest.java:140)\n    line 140: assertThrows(IllegalArgumentException.class, () -> reminderService.sendReminders(null));"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 790,
+  "evaluation" : {
+    "testsGenerated" : 6,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "sendReminders_multipleLoansMixedCases",
+        "round" : 1,
+        "reason" : "NeverWantedButInvoked: notifier.notifyMember("
+      }, {
+        "test" : "sendReminders_nullToday",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 4
+    },
+    "testsRun" : 6,
+    "testsPassed" : 4,
+    "testsFailing" : 2,
+    "passRate" : 66.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 59,
+          "total" : 59,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 50,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 59,
+          "total" : 59,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 50,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 4
+  },
+  "evaluationSeconds" : 12,
+  "workspaceKept" : false
+}

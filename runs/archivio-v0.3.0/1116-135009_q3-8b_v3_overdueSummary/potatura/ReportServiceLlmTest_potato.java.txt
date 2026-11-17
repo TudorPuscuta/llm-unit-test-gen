@@ -1,0 +1,51 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @Test
+    public void testOverdueSummary_EmptyLoans() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        when(loans.findActive()).thenReturn(Collections.emptyList());
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        LocalDate today = LocalDate.of(2024, 10, 15);
+        Loan loan = new Loan(1, 101, 1001, LocalDate.of(2024, 10, 1), LocalDate.of(2024, 10, 31));
+        when(loans.findActive()).thenReturn(Collections.singletonList(loan));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_NullLoans() {
+        when(loans.findActive()).thenReturn(null);
+
+        assertThrows(NullPointerException.class, () -> reportService.overdueSummary(LocalDate.now()));
+    }
+}

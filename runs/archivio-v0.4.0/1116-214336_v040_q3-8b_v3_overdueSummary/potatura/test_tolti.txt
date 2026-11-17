@@ -1,0 +1,7 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testOverdueSummary_MultipleMembers (giro 1): ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+- testOverdueSummary_OverdueWithSameMemberId (giro 1): ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+- testOverdueSummary_NormalCase (giro 1): ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+- testOverdueSummary_NullToday (giro 1): AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.
+- testOverdueSummary_NullLoanDueDate (giro 1): NullPointerException: Cannot invoke "java.time.LocalDate.isBefore(java.time.chrono.ChronoLocalDate)" because the return value of "it.unife.biblioteca.Loan.getDueDate()" is null

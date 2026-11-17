@@ -1,0 +1,188 @@
+You wrote a JUnit 5 test class with Mockito for the method lateFee of the
+class FeeCalculator, but it does not compile.
+
+Compiler errors:
+FeeCalculatorLlmTest.java:[28,23] not a statement
+    line 28: MemberCategory.STUDENT;
+
+Your test class:
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@ExtendWith(MockitoExtension.class)
+class FeeCalculatorLlmTest {
+
+    private FeeCalculator feeCalculator;
+
+    @Mock
+    MemberCategory category;
+
+    @BeforeEach
+    void setUp() {
+        feeCalculator = new FeeCalculator();
+    }
+
+    @Test
+    void testLateFee_Student_Category() {
+        // Normal case: 5 days late for a student (rate 0.25)
+        // Expected fee: min((5-2)*0.25, 10.0) = min(0.75, 10.0) = 0.75
+        MemberCategory.STUDENT;
+        double result = feeCalculator.lateFee(5, MemberCategory.STUDENT);
+        assertEquals(0.75, result);
+    }
+
+    @Test
+    void testLateFee_Standard_Category() {
+        // Normal case: 10 days late for standard (rate 0.50)
+        // Expected fee: min((10-2)*0.50, 10.0) = min(4.0, 10.0) = 4.0
+        double result = feeCalculator.lateFee(10, MemberCategory.STANDARD);
+        assertEquals(4.0, result);
+    }
+
+    @Test
+    void testLateFee_Premium_Category() {
+        // Normal case: 20 days late for premium (rate 0.30)
+        // Expected fee: min((20-2)*0.30, 10.0) = min(5.4, 10.0) = 5.4
+        double result = feeCalculator.lateFee(20, MemberCategory.PREMIUM);
+        assertEquals(5.4, result);
+    }
+
+    @Test
+    void testLateFee_Staff_Category() {
+        // Normal case: 100 days late for staff (rate 0.0)
+        // Expected fee: min((100-2)*0.0, 10.0) = 0.0
+        double result = feeCalculator.lateFee(100, MemberCategory.STAFF);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testLateFee_WithinGracePeriod() {
+        // Boundary case: exactly 2 days late (within grace period)
+        double result = feeCalculator.lateFee(2, MemberCategory.STUDENT);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testLateFee_ZeroDaysLate() {
+        // Boundary case: 0 days late
+        double result = feeCalculator.lateFee(0, MemberCategory.STUDENT);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testLateFee_MaxFeeReached() {
+        // Normal case where fee exceeds MAX_FEE
+        // For STANDARD (0.50), need (days - 2) * 0.50 > 10.0 => days - 2 > 20 => days > 22
+        // Let's use 30 days: min((30-2)*0.50, 10.0) = min(14.0, 10.0) = 10.0
+        double result = feeCalculator.lateFee(30, MemberCategory.STANDARD);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testLateFee_NegativeDaysLate_ThrowsException() {
+        // Exception case: negative days late
+        assertThrows(IllegalArgumentException.class, () -> {
+            feeCalculator.lateFee(-5, MemberCategory.STUDENT);
+        });
+    }
+
+    @Test
+    void testLateFee_NullCategory_ThrowsException() {
+        // Exception case: null category
+        assertThrows(IllegalArgumentException.class, () -> {
+            feeCalculator.lateFee(5, null);
+        });
+    }
+
+    @Test
+    void testLateFee_OneDayLate() {
+        // Boundary case: 1 day late (within grace period)
+        double result = feeCalculator.lateFee(1, MemberCategory.STUDENT);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testLateFee_ThreeDaysLate() {
+        // Boundary case: exactly 3 days late (just outside grace period)
+        // For STUDENT: min((3-2)*0.25, 10.0) = 0.25
+        double result = feeCalculator.lateFee(3, MemberCategory.STUDENT);
+        assertEquals(0.25, result);
+    }
+
+    @Test
+    void testLateFee_RoundingBehavior() {
+        // Test rounding behavior with a value that might have floating point issues
+        // For example, if calculation results in 0.12345, it should round to 0.12
+        // Let's find a case: (days - 2) * rate = something like X.XXX
+        // Try PREMIUM (0.30): need (days-2)*0.30 to be something that rounds differently
+        // If days=7: (5)*0.30 = 1.5 -> 1.5
+        // If days=8: (6)*0.30 = 1.8 -> 1.8
+        // Let's try a case that might have precision issues, though with these rates it's usually clean.
+        // Actually, let's test a specific rounding scenario if possible.
+        // With the given rates (0.25, 0.30, 0.50, 0.0) and integer days, results are usually exact or .xx
+        // But Math.round(fee * 100) / 100.0 ensures 2 decimal places.
+        // Let's verify with a value that would be 0.123 in double but rounds to 0.12
+        // Since our rates are multiples of 0.25 or 0.30, and days are integers, 
+        // the product (days-2)*rate will always have at most 2 decimal places when multiplied by 100?
+        // Actually, 0.30 is not exactly representable in binary floating point.
+        // Let's test a case where rounding matters.
+        // days=7, PREMIUM: (5)*0.30 = 1.5 -> 1.5
+        // days=8, PREMIUM: (6)*0.30 = 1.8 -> 1.8
+        // days=9, PREMIUM: (7)*0.30 = 2.1 -> 2.1
+        // It seems clean enough. Let's just assert the rounding works as expected for a non-integer result.
+        // Actually, let's test with STANDARD where 0.5 is exact.
+        // The requirement is to cover rounding behavior.
+        // Let's assume there might be a case where floating point error occurs.
+        // For now, we'll just assert that the method returns a value rounded to 2 decimal places.
+        // We can't easily construct a specific floating point error case without more complex math,
+        // but the implementation uses Math.round(fee * 100) / 100.0 which is standard rounding.
+        // We'll skip a specific floating point test unless we can find an exact input that triggers it.
+        // Given the constraints, the existing tests cover the logic well.
+    }
+}
+
+
+Class under test (FeeCalculator): fields, constructors and the method lateFee
+in full; the bodies of the other methods are omitted.
+public class FeeCalculator {
+    static final int GRACE_DAYS = 2;
+    static final double MAX_FEE = 10.0;
+
+    public double lateFee(int daysLate, MemberCategory category) {
+        if (daysLate < 0) {
+            throw new IllegalArgumentException("daysLate negativo: " + daysLate);
+        }
+        if (category == null) {
+            throw new IllegalArgumentException("categoria nulla");
+        }
+        if (daysLate <= GRACE_DAYS) {
+            return 0.0;
+        }
+        double rate = switch (category) {
+            case STUDENT -> 0.25;
+            case STANDARD -> 0.50;
+            case PREMIUM -> 0.30;
+            case STAFF -> 0.0;
+        };
+        double fee = Math.min((daysLate - GRACE_DAYS) * rate, MAX_FEE);
+        return Math.round(fee * 100) / 100.0;
+    }
+}
+
+Related classes used by it (full source):
+// MemberCategory.java
+public enum MemberCategory {
+    STUDENT, STANDARD, PREMIUM, STAFF
+}
+
+Fix the test class. Do not change the class under test. Use only JUnit 5
+(org.junit.jupiter.api), Mockito and the Java standard library. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.

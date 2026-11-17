@@ -1,0 +1,368 @@
+===== [16/11/2026 20:39:29] v040  qwen2.5-coder:7b  prompt v3  FeeCalculator.lateFee =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-203930_v040_q25c-7b_v3_lateFee
+      contesto livello 1, stima 576 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+Errore: Ollama non raggiungibile su http://localhost:11434 (e' avviato? prova 'ollama list')
+===== [16/11/2026 20:39:31] v040  qwen2.5-coder:7b  prompt v3  IsbnValidator.isValid =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-203932_v040_q25c-7b_v3_isValid
+      contesto livello 1, stima 473 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+Errore: Ollama non raggiungibile su http://localhost:11434 (e' avviato? prova 'ollama list')
+===== [16/11/2026 20:39:33] v040  qwen2.5-coder:7b  prompt v3  LoanService.borrow =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-203934_v040_q25c-7b_v3_borrow
+      contesto livello 1, stima 1684 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+Errore: Ollama non raggiungibile su http://localhost:11434 (e' avviato? prova 'ollama list')
+===== [16/11/2026 20:39:35] v040  qwen2.5-coder:7b  prompt v3  ReminderService.sendReminders =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-203936_v040_q25c-7b_v3_sendReminders
+      contesto livello 1, stima 1086 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+Errore: Ollama non raggiungibile su http://localhost:11434 (e' avviato? prova 'ollama list')
+===== [16/11/2026 20:39:38] v040  qwen2.5-coder:7b  prompt v3  ReportService.overdueSummary =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-203938_v040_q25c-7b_v3_overdueSummary
+      contesto livello 1, stima 930 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+Errore: Ollama non raggiungibile su http://localhost:11434 (e' avviato? prova 'ollama list')
+===== [16/11/2026 20:40:21] v040  qwen3:8b  prompt v3  FeeCalculator.lateFee =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-204022_v040_q3-8b_v3_lateFee
+      contesto livello 1, stima 576 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3:8b ...
+      712 token, 5,46 tok/s, 160 s
+      lancio Maven su FeeCalculatorLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 1302 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3:8b ...
+      718 token, 4,64 tok/s, 207 s
+      lancio Maven su FeeCalculatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 2, errori 0)
+      contesto livello 1, stima 1300 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3:8b ...
+      718 token, 4,70 tok/s, 207 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su FeeCalculatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 2, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 10 test su 12 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: tolti 2 test, ne restano 10; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 10; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|598|12|10|PRUNED_PASS|10|100.0%|100.0%|10|-
+===== [16/11/2026 20:50:40] v040  qwen3:8b  prompt v3  IsbnValidator.isValid =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-205041_v040_q3-8b_v3_isValid
+      contesto livello 1, stima 473 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3:8b ...
+      683 token, 5,68 tok/s, 137 s
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 1164 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3:8b ...
+      723 token, 4,97 tok/s, 193 s
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 14, falliti 2, errori 0)
+      contesto livello 1, stima 1189 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3:8b ...
+      723 token, 5,66 tok/s, 163 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 14, falliti 2, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 12 test su 14 passano; copertura del metodo: righe 0.0%, branch 0.0%
+      potatura, giro 1: tolti 2 test, ne restano 12; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 12; copertura del metodo dopo: righe 0.0%, branch 0.0%
+      ATTENZIONE, test sospetti: [MOCK_CLASSE_TESTATA, METODO_NON_ESEGUITO] -> i 12 test tenuti NON contano come validi
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|523|14|12|PRUNED_PASS|12|0.0%|0.0%|0|MOCK_CLASSE_TESTATA,METODO_NON_ESEGUITO
+===== [16/11/2026 20:59:39] v040  qwen3:8b  prompt v3  LoanService.borrow =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-205939_v040_q3-8b_v3_borrow
+      contesto livello 1, stima 1684 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3:8b ...
+      2048 token, 4,61 tok/s, 492 s
+      risposta arrivata al limite di token (2048): la scarto e riparto dal prompt iniziale
+      contesto livello 1, stima 1718 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3:8b ...
+      910 token, 5,35 tok/s, 173 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.any, static org.mockito.ArgumentMatchers.anyInt]
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 5, errori 1)
+      contesto livello 1, stima 3191 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3:8b ...
+      919 token, 4,37 tok/s, 313 s
+      import aggiunti automaticamente: [static org.junit.jupiter.api.Assertions.assertEquals, static org.junit.jupiter.api.Assertions.assertNotNull, static org.junit.jupiter.api.Assertions.assertThrows, static org.junit.jupiter.api.Assertions.assertDoesNotThrow]
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 5, errori 1)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 1 test su 7 passano; copertura del metodo: righe 81.8%, branch 50.0%
+      potatura, giro 1: tolti 6 test, ne restano 1; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 1; copertura del metodo dopo: righe 9.1%, branch 0.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|990|7|1|PRUNED_PASS|1|9.1%|0.0%|1|-
+===== [16/11/2026 21:16:25] v040  qwen3:8b  prompt v3  ReminderService.sendReminders =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-211626_v040_q3-8b_v3_sendReminders
+      contesto livello 1, stima 1086 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3:8b ...
+      1865 token, 5,18 tok/s, 392 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.anyString, static org.mockito.ArgumentMatchers.anyLong]
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 7, errori 0)
+      contesto livello 1, stima 3207 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3:8b ...
+      1883 token, 3,52 tok/s, 661 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 7, errori 0)
+      contesto livello 1, stima 3242 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3:8b ...
+      1883 token, 3,52 tok/s, 541 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 7, errori 0)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 5 test su 12 passano; copertura del metodo: righe 80.0%, branch 83.3%
+      potatura, giro 1: tolti 7 test, ne restano 5; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 5; copertura del metodo dopo: righe 80.0%, branch 66.7%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|1615|12|5|PRUNED_PASS|5|80.0%|66.7%|5|-
+===== [16/11/2026 21:43:35] v040  qwen3:8b  prompt v3  ReportService.overdueSummary =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-214336_v040_q3-8b_v3_overdueSummary
+      contesto livello 1, stima 930 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3:8b ...
+      1206 token, 5,71 tok/s, 238 s
+      lancio Maven su ReportServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 4)
+      contesto livello 1, stima 2349 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3:8b ...
+      1206 token, 4,52 tok/s, 347 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ReportServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 4)
+      contesto livello 1, stima 2383 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3:8b ...
+      1206 token, 4,45 tok/s, 274 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ReportServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 4)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 3 test su 8 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: tolti 5 test, ne restano 3; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 3; copertura del metodo dopo: righe 83.3%, branch 75.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|879|8|3|PRUNED_PASS|3|83.3%|75.0%|3|-
+===== [16/11/2026 21:58:29] v040  qwen3.5:9b  prompt v3  FeeCalculator.lateFee =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-215830_v040_q35-9b_v3_lateFee
+      contesto livello 1, stima 576 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      1737 token, 6,11 tok/s, 312 s
+      lancio Maven su FeeCalculatorLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 2095 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1452 token, 5,85 tok/s, 321 s
+      lancio Maven su FeeCalculatorLlmTest ...
+      esito: PASS (test eseguiti 12, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 12 test su 12 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 12; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 2 tentativo/i
+RIEPILOGO|PASS|2|644|12|12|NOT_NEEDED|12|100.0%|100.0%|12|-
+===== [16/11/2026 22:09:22] v040  qwen3.5:9b  prompt v3  IsbnValidator.isValid =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-220923_v040_q35-9b_v3_isValid
+      contesto livello 1, stima 473 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      2048 token, 6,14 tok/s, 349 s
+      risposta arrivata al limite di token (2048): la scarto e riparto dal prompt iniziale
+      contesto livello 1, stima 506 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      712 token, 6,27 tok/s, 129 s
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 1118 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      717 token, 6,16 tok/s, 156 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      valutazione: il test non compila, 0 test su 12 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|641|12|0|NOT_APPLICABLE|0|-|-|0|-
+===== [16/11/2026 22:20:06] v040  qwen3.5:9b  prompt v3  LoanService.borrow =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-222006_v040_q35-9b_v3_borrow
+      contesto livello 1, stima 1684 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      1872 token, 5,74 tok/s, 377 s
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 0)
+      contesto livello 1, stima 3736 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1892 token, 5,38 tok/s, 467 s
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 0)
+      contesto livello 1, stima 3752 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1892 token, 5,40 tok/s, 464 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 7 test su 8 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: tolti 1 test, ne restano 7; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 7; copertura del metodo dopo: righe 100.0%, branch 83.3%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|1329|8|7|PRUNED_PASS|7|100.0%|83.3%|7|-
+===== [16/11/2026 22:42:30] v040  qwen3.5:9b  prompt v3  ReminderService.sendReminders =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-224231_v040_q35-9b_v3_sendReminders
+      contesto livello 1, stima 1086 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      1164 token, 6,16 tok/s, 221 s
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 6, falliti 1, errori 1)
+      contesto livello 1, stima 2461 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1163 token, 5,88 tok/s, 275 s
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 6, falliti 2, errori 0)
+      contesto livello 1, stima 2458 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1163 token, 5,89 tok/s, 275 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 6, falliti 2, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 4 test su 6 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: tolti 2 test, ne restano 4; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 4; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|790|6|4|PRUNED_PASS|4|100.0%|100.0%|4|-
+===== [16/11/2026 22:55:56] v040  qwen3.5:9b  prompt v3  ReportService.overdueSummary =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-225556_v040_q35-9b_v3_overdueSummary
+      contesto livello 1, stima 930 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      1795 token, 5,97 tok/s, 328 s
+      lancio Maven su ReportServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 10, falliti 2, errori 0)
+      contesto livello 1, stima 2790 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1789 token, 5,58 tok/s, 412 s
+      lancio Maven su ReportServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 10, falliti 2, errori 0)
+      contesto livello 1, stima 2782 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1789 token, 5,61 tok/s, 418 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ReportServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 10, falliti 2, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 8 test su 10 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: tolti 2 test, ne restano 8; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 8; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|1177|10|8|PRUNED_PASS|8|100.0%|100.0%|8|-
+===== [16/11/2026 23:26:41] v040  qwen2.5-coder:7b  prompt v3  FeeCalculator.lateFee =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-232642_v040_q25c-7b_v3_lateFee
+      contesto livello 1, stima 576 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      383 token, 6,54 tok/s, 89 s
+      lancio Maven su FeeCalculatorLlmTest ...
+      esito: PASS (test eseguiti 6, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 6 test su 6 passano; copertura del metodo: righe 76.9%, branch 70.0%
+      potatura: NOT_NEEDED, test tenuti 6; copertura del metodo dopo: righe 76.9%, branch 70.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|101|6|6|NOT_NEEDED|6|76.9%|70.0%|6|-
+===== [16/11/2026 23:28:34] v040  qwen2.5-coder:7b  prompt v3  IsbnValidator.isValid =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-232834_v040_q25c-7b_v3_isValid
+      contesto livello 1, stima 473 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      405 token, 6,42 tok/s, 78 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 0)
+      contesto livello 1, stima 830 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      407 token, 6,68 tok/s, 100 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 0)
+      contesto livello 1, stima 865 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      407 token, 7,38 tok/s, 57 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su IsbnValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 1, errori 0)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 7 test su 8 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: tolti 1 test, ne restano 7; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 7; copertura del metodo dopo: righe 100.0%, branch 100.0%
+      ATTENZIONE, test sospetti: [MOCK_CLASSE_TESTATA]
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|258|8|7|PRUNED_PASS|7|100.0%|100.0%|7|MOCK_CLASSE_TESTATA
+===== [16/11/2026 23:33:07] v040  qwen2.5-coder:7b  prompt v3  LoanService.borrow =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-233307_v040_q25c-7b_v3_borrow
+      contesto livello 1, stima 1684 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      839 token, 6,43 tok/s, 178 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.any, static org.mockito.ArgumentMatchers.anyLong]
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 1, errori 3)
+      contesto livello 1, stima 2870 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      856 token, 5,52 tok/s, 238 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 1, errori 3)
+      contesto livello 1, stima 2904 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      856 token, 5,70 tok/s, 152 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su LoanServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 1, errori 3)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 0 test su 4 passano; copertura del metodo: righe 100.0%, branch 83.3%
+      potatura: NOTHING_LEFT, test tenuti 0; copertura del metodo dopo: righe -, branch -
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|588|4|0|NOTHING_LEFT|0|-|-|0|-
+===== [16/11/2026 23:43:03] v040  qwen2.5-coder:7b  prompt v3  ReminderService.sendReminders =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-234303_v040_q25c-7b_v3_sendReminders
+      contesto livello 1, stima 1086 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      535 token, 6,97 tok/s, 104 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.anyString, static org.mockito.ArgumentMatchers.anyLong]
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 3, errori 0)
+      contesto livello 1, stima 1978 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      553 token, 6,59 tok/s, 139 s
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 3, errori 0)
+      contesto livello 1, stima 1990 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      553 token, 6,56 tok/s, 128 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ReminderServiceLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 3, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 1 test su 4 passano; copertura del metodo: righe 80.0%, branch 83.3%
+      potatura, giro 1: tolti 3 test, ne restano 1; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 1; copertura del metodo dopo: righe 20.0%, branch 16.7%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|390|4|1|PRUNED_PASS|1|20.0%|16.7%|1|-
+===== [16/11/2026 23:49:48] v040  qwen2.5-coder:7b  prompt v3  ReportService.overdueSummary =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-234948_v040_q25c-7b_v3_overdueSummary
+      contesto livello 1, stima 930 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      621 token, 7,37 tok/s, 107 s
+      lancio Maven su ReportServiceLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 1553 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      621 token, 6,76 tok/s, 134 s
+      lancio Maven su ReportServiceLlmTest ...
+      esito: PASS (test eseguiti 4, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 4 test su 4 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 4; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 2 tentativo/i
+RIEPILOGO|PASS|2|251|4|4|NOT_NEEDED|4|100.0%|100.0%|4|-

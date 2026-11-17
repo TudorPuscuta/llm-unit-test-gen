@@ -1,0 +1,135 @@
+package it.unife.biblioteca;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator;
+
+    @InjectMocks
+    private LoanService loanService;
+
+    @Test
+    public void testBorrow_NormalCase() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        Member member = new Member(1L, "Mario", "mario@example.com", MemberCategory.STUDENT);
+        Book book = new Book(1L, "ISBN123", "Title", "Author", true);
+
+        when(members.findById(memberId)).thenReturn(Optional.of(member));
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(memberId)).thenReturn(2);
+        when(feeCalculator.lateFee(anyInt(), any(MemberCategory.class))).thenReturn(0.0);
+
+        Loan loan = loanService.borrow(memberId, bookId, today);
+
+        assertNotNull(loan);
+        assertEquals(memberId, loan.getMemberId());
+        assertEquals(bookId, loan.getBookId());
+        assertEquals(today, loan.getLoanDate());
+        assertEquals(today.plusDays(14), loan.getDueDate());
+    }
+
+    @Test
+    public void testBorrow_MemberNotFound() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(members.findById(memberId)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookNotFound() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(books.findById(bookId)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookNotAvailable() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        Book book = new Book(1L, "ISBN123", "Title", "Author", false);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_LimitReached() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        when(loans.countActiveByMember(memberId)).thenReturn(3);
+
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookReserved() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        Book book = new Book(1L, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(true);
+
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookReservedByOtherMember() {
+        long memberId = 1L;
+        long bookId = 1L;
+        LocalDate today = LocalDate.now();
+
+        Book book = new Book(1L, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(false);
+
+        assertDoesNotThrow(() -> loanService.borrow(memberId, bookId, today));
+    }
+}

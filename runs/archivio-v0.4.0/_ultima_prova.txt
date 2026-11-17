@@ -1,0 +1,16 @@
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-234948_v040_q25c-7b_v3_overdueSummary
+      contesto livello 1, stima 930 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      621 token, 7,37 tok/s, 107 s
+      lancio Maven su ReportServiceLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 1553 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      621 token, 6,76 tok/s, 134 s
+      lancio Maven su ReportServiceLlmTest ...
+      esito: PASS (test eseguiti 4, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 4 test su 4 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 4; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 2 tentativo/i
+RIEPILOGO|PASS|2|251|4|4|NOT_NEEDED|4|100.0%|100.0%|4|-

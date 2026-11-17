@@ -1,0 +1,175 @@
+{
+  "prototypeVersion" : "0.4.0",
+  "model" : "qwen3:8b",
+  "class" : "FeeCalculator",
+  "method" : "lateFee",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v3",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 576,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=576" ],
+    "evalTokens" : 712,
+    "tokensPerSecond" : 5.46,
+    "llmSeconds" : 160.5,
+    "promptTokens" : 503,
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 5.7,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "FeeCalculatorLlmTest.java:[43,47] cannot find symbol\n    line 43: double result = feeCalculator.lateFee(GRACE_DAYS, MemberCategory.STUDENT);\nsymbol:   variable GRACE_DAYS\nlocation: class it.unife.biblioteca.FeeCalculatorLlmTest\nFeeCalculatorLlmTest.java:[49,47] cannot find symbol\n    line 49: double result = feeCalculator.lateFee(GRACE_DAYS + 1, MemberCategory.STUDENT);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1302,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1302" ],
+    "evalTokens" : 718,
+    "tokensPerSecond" : 4.64,
+    "llmSeconds" : 207.4,
+    "promptTokens" : 1198,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 8.5,
+    "testsRun" : 12,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testLateFee_NormalCase_Premium: AssertionFailedError: expected: <0.6> but was: <0.9>  (at FeeCalculatorLlmTest.java:32)\n    line 32: assertEquals(0.60, result, 0.001);\ntestLateFee_NormalCase_Standard: AssertionFailedError: expected: <2.5> but was: <1.5>  (at FeeCalculatorLlmTest.java:26)\n    line 26: assertEquals(2.50, result, 0.001);"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1300,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1300" ],
+    "evalTokens" : 718,
+    "tokensPerSecond" : 4.7,
+    "llmSeconds" : 206.7,
+    "promptTokens" : 1221,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 9.4,
+    "testsRun" : 12,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testLateFee_NormalCase_Premium: AssertionFailedError: expected: <0.6> but was: <0.9>  (at FeeCalculatorLlmTest.java:32)\n    line 32: assertEquals(0.60, result, 0.001);\ntestLateFee_NormalCase_Standard: AssertionFailedError: expected: <2.5> but was: <1.5>  (at FeeCalculatorLlmTest.java:26)\n    line 26: assertEquals(2.50, result, 0.001);"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 598,
+  "evaluation" : {
+    "testsGenerated" : 12,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testLateFee_NormalCase_Premium",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <0.6> but was: <0.9>"
+      }, {
+        "test" : "testLateFee_NormalCase_Standard",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <2.5> but was: <1.5>"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 10
+    },
+    "testsRun" : 12,
+    "testsPassed" : 10,
+    "testsFailing" : 2,
+    "passRate" : 83.3,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 53,
+          "total" : 53,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 13,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 50,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 53,
+          "total" : 53,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 13,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 50,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 10
+  },
+  "evaluationSeconds" : 18,
+  "workspaceKept" : false
+}

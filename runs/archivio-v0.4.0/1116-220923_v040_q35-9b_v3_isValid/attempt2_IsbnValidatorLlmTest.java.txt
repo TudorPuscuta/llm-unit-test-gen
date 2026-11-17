@@ -1,0 +1,92 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class IsbnValidatorLlmTest {
+
+    @Mock
+    private IsbnValidator.Isbn13Checker isbn13Checker;
+
+    @Mock
+    private IsbnValidator.Isbn10Checker isbn10Checker;
+
+    @InjectMocks
+    private IsbnValidator validator;
+
+    @Test
+    void testNullInput() {
+        assertFalse(validator.isValid(null));
+    }
+
+    @Test
+    void testEmptyString() {
+        assertFalse(validator.isValid(""));
+    }
+
+    @Test
+    void testShortString() {
+        assertFalse(validator.isValid("123"));
+    }
+
+    @Test
+    void testLongString() {
+        assertFalse(validator.isValid("123456789012345"));
+    }
+
+    @Test
+    void testValidIsbn13WithHyphens() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("978-0-306-40615-7"));
+    }
+
+    @Test
+    void testValidIsbn13WithoutHyphens() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("9780306406157"));
+    }
+
+    @Test
+    void testValidIsbn10WithHyphens() {
+        when(isbn10Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("0-306-40615-7"));
+    }
+
+    @Test
+    void testValidIsbn10WithoutHyphens() {
+        when(isbn10Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("0306406157"));
+    }
+
+    @Test
+    void testInvalidIsbn13() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(false);
+        assertFalse(validator.isValid("9780306406158"));
+    }
+
+    @Test
+    void testInvalidIsbn10() {
+        when(isbn10Checker.isValid(anyString())).thenReturn(false);
+        assertFalse(validator.isValid("0306406158"));
+    }
+
+    @Test
+    void testWhitespaceHandling() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("978 0 306 40615 7"));
+    }
+
+    @Test
+    void testMixedHyphensAndSpaces() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("978-0 306-40615 7"));
+    }
+}

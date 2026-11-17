@@ -1,0 +1,77 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize mocks and setup if needed
+    }
+
+    @Test
+    public void testOverdueSummary_NormalCase() {
+        LocalDate today = LocalDate.of(2023, 10, 1);
+        Loan loan1 = new Loan(1, 101, 1001, LocalDate.of(2023, 9, 1), LocalDate.of(2023, 9, 30));
+        Loan loan2 = new Loan(2, 102, 1002, LocalDate.of(2023, 9, 1), LocalDate.of(2023, 9, 30));
+        when(loans.findActive()).thenReturn(List.of(loan1, loan2));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(2, result.size());
+        assertEquals(1, result.get(101.intValue()));
+        assertEquals(1, result.get(102.intValue()));
+    }
+
+    @Test
+    public void testOverdueSummary_EmptyCollection() {
+        LocalDate today = LocalDate.of(2023, 10, 1);
+        when(loans.findActive()).thenReturn(Collections.emptyList());
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        LocalDate today = LocalDate.of(2023, 10, 1);
+        Loan loan1 = new Loan(1, 101, 1001, LocalDate.of(2023, 10, 1), LocalDate.of(2023, 10, 31));
+        when(loans.findActive()).thenReturn(List.of(loan1));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_ExceptionInFindActive() {
+        LocalDate today = LocalDate.of(2023, 10, 1);
+        when(loans.findActive()).thenThrow(new RuntimeException("Mocked exception"));
+
+        assertThrows(RuntimeException.class, () -> reportService.overdueSummary(today));
+    }
+}
+```

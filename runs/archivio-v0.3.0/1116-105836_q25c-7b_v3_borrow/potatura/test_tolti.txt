@@ -1,0 +1,6 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testBorrow_BookNotAvailable (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.
+- testBorrow_MemberNotFound (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.
+- testBorrow_NormalCase (giro 1): AssertionFailedError: expected: not <null>
+- testBorrow_LimitReached (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.

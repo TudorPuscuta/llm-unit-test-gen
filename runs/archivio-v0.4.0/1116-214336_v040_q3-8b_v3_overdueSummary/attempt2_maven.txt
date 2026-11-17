@@ -1,0 +1,113 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< it.unife.biblioteca:biblioteca-dev >-----------------
+[INFO] Building biblioteca-dev 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24506 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ biblioteca-dev ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\archivio-v0.4.0\\1116-214336_v040_q3-8b_v3_overdueSummary\\workspace\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-214336_v040_q3-8b_v3_overdueSummary\workspace\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ biblioteca-dev ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-214336_v040_q3-8b_v3_overdueSummary\workspace\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ biblioteca-dev ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.5:test (default-test) @ biblioteca-dev ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running it.unife.biblioteca.ReportServiceLlmTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[ERROR] Tests run: 8, Failures: 1, Errors: 4, Skipped: 0, Time elapsed: 1.059 s <<< FAILURE! -- in it.unife.biblioteca.ReportServiceLlmTest
+[ERROR] it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_MultipleMembers -- Time elapsed: 0.996 s <<< ERROR!
+java.lang.ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at java.base/java.lang.Integer.compareTo(Integer.java:77)
+	at java.base/java.util.TreeMap.getEntry(TreeMap.java:386)
+	at java.base/java.util.TreeMap.get(TreeMap.java:291)
+	at it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_MultipleMembers(ReportServiceLlmTest.java:108)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_OverdueWithSameMemberId -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at java.base/java.lang.Integer.compareTo(Integer.java:77)
+	at java.base/java.util.TreeMap.getEntry(TreeMap.java:386)
+	at java.base/java.util.TreeMap.get(TreeMap.java:291)
+	at it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_OverdueWithSameMemberId(ReportServiceLlmTest.java:94)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_NormalCase -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at java.base/java.lang.Integer.compareTo(Integer.java:77)
+	at java.base/java.util.TreeMap.getEntry(TreeMap.java:386)
+	at java.base/java.util.TreeMap.get(TreeMap.java:291)
+	at it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_NormalCase(ReportServiceLlmTest.java:36)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_NullToday -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_NullToday(ReportServiceLlmTest.java:63)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_NullLoanDueDate -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "java.time.LocalDate.isBefore(java.time.chrono.ChronoLocalDate)" because the return value of "it.unife.biblioteca.Loan.getDueDate()" is null
+	at it.unife.biblioteca.ReportService.overdueSummary(ReportService.java:23)
+	at it.unife.biblioteca.ReportServiceLlmTest.testOverdueSummary_NullLoanDueDate(ReportServiceLlmTest.java:79)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ReportServiceLlmTest.testOverdueSummary_NullToday:63 Expected java.lang.NullPointerException to be thrown, but nothing was thrown.
+[ERROR] Errors: 
+[ERROR]   ReportServiceLlmTest.testOverdueSummary_MultipleMembers:108 � ClassCast class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+[ERROR]   ReportServiceLlmTest.testOverdueSummary_NormalCase:36 � ClassCast class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+[ERROR]   ReportServiceLlmTest.testOverdueSummary_NullLoanDueDate:79 � NullPointer Cannot invoke "java.time.LocalDate.isBefore(java.time.chrono.ChronoLocalDate)" because the return value of "it.unife.biblioteca.Loan.getDueDate()" is null
+[ERROR]   ReportServiceLlmTest.testOverdueSummary_OverdueWithSameMemberId:94 � ClassCast class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')
+[INFO] 
+[ERROR] Tests run: 8, Failures: 1, Errors: 4, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.695 s
+[INFO] Finished at: 2026-11-16T21:53:35+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project biblioteca-dev: There are test failures.
+[ERROR] 
+[ERROR] See C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-214336_v040_q3-8b_v3_overdueSummary\workspace\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

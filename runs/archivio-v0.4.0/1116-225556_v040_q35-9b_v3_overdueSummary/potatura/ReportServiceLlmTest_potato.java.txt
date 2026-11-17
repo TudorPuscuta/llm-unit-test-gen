@@ -1,0 +1,134 @@
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @BeforeEach
+    void setUp() {
+        // Ensure the mock is fresh for each test
+    }
+
+    @Test
+    void overdueSummary_returnsEmptyMapWhenNoActiveLoans() {
+        when(loans.findActive()).thenReturn(List.of());
+
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.now());
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_handlesExactDueDateAsNotOverdue() {
+        LocalDate today = LocalDate.of(2023, 12, 1);
+        long memberId = 10L;
+
+        Loan loan = new Loan(1L, memberId, 1L, LocalDate.now().minusDays(10), today);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_handlesFutureDueDateAsNotOverdue() {
+        LocalDate today = LocalDate.of(2023, 12, 1);
+        long memberId = 10L;
+
+        Loan loan = new Loan(1L, memberId, 1L, LocalDate.now().minusDays(10), today.plusDays(5));
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_handlesNullReturnDateCorrectly() {
+        LocalDate today = LocalDate.of(2023, 12, 1);
+        long memberId = 10L;
+
+        Loan loan = new Loan(1L, memberId, 1L, LocalDate.now().minusDays(10), today.minusDays(5));
+        // returnDate is null by default in constructor, which means not returned
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(1, result.get(memberId));
+    }
+
+    @Test
+    void overdueSummary_handlesReturnedLoanCorrectly() {
+        LocalDate today = LocalDate.of(2023, 12, 1);
+        long memberId = 10L;
+
+        Loan loan = new Loan(1L, memberId, 1L, LocalDate.now().minusDays(10), today.minusDays(5));
+        loan.setReturnDate(today.minusDays(1)); // Returned before today
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(1, result.get(memberId));
+    }
+
+    @Test
+    void overdueSummary_handlesEmptyListFromRepository() {
+        when(loans.findActive()).thenReturn(List.of());
+
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.now());
+
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_handlesLargeNumberOfOverdueLoansForSameMember() {
+        LocalDate today = LocalDate.of(2023, 12, 1);
+        long memberId = 10L;
+        int numberOfLoans = 100;
+
+        List<Loan> activeLoans = java.util.stream.Stream.generate(() -> 
+            new Loan(System.nanoTime(), memberId, System.nanoTime(), LocalDate.now().minusDays(10), today.minusDays(5))
+        ).limit(numberOfLoans).toList();
+
+        when(loans.findActive()).thenReturn(activeLoans);
+
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        assertEquals(1, result.size());
+        assertEquals(numberOfLoans, result.get(memberId));
+    }
+
+    @Test
+    void overdueSummary_handlesExceptionInLoanRepository() {
+        // Simulating an exception from findActive (though unlikely in real scenario without custom logic)
+        when(loans.findActive()).thenThrow(new RuntimeException("Database error"));
+
+        assertThrows(RuntimeException.class, () -> reportService.overdueSummary(LocalDate.now()));
+    }
+}

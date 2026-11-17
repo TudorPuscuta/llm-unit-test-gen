@@ -1,0 +1,177 @@
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator;
+
+    @InjectMocks
+    private LoanService loanService;
+
+    private static final long MEMBER_ID = 1L;
+    private static final long BOOK_ID = 10L;
+    private static final LocalDate TODAY = LocalDate.now();
+    private static final int LOAN_DAYS = 14;
+
+    @BeforeEach
+    void setUp() {
+        // Reset mocks before each test to avoid state leakage
+        reset(members, books, loans);
+    }
+
+    @Test
+    void borrow_success_normalCase() {
+        Member member = new Member(MEMBER_ID, "Mario Rossi", "mario@example.com", MemberCategory.STANDARD);
+        Book book = new Book(BOOK_ID, "978-3-16-148410-0", "Il Nome della Rosa", "Umberto Eco", true);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(0); // Under limit
+        when(books.save(any(Book.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(loans.save(any(Loan.class))).thenAnswer(invocation -> {
+            Loan loan = (Loan) invocation.getArgument(0);
+            loan.setId(1L); // Simulate DB assigning an ID
+            return loan;
+        });
+
+        Loan result = loanService.borrow(MEMBER_ID, BOOK_ID, TODAY);
+
+        assertNotNull(result);
+        assertEquals(MEMBER_ID, result.getMemberId());
+        assertEquals(BOOK_ID, result.getBookId());
+        assertEquals(TODAY.plusDays(LOAN_DAYS), result.getDueDate());
+        
+        verify(members).findById(MEMBER_ID);
+        verify(books).findById(BOOK_ID);
+        verify(loans).countActiveByMember(MEMBER_ID);
+        verify(books).save(any(Book.class));
+        verify(loans).save(any(Loan.class));
+    }
+
+    @Test
+    void borrow_failure_memberNotFound() {
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.empty());
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, TODAY);
+        });
+
+        assertTrue(exception.getMessage().contains("Socio non trovato"));
+        verify(members).findById(MEMBER_ID);
+        verify(books, never()).findById(anyLong());
+    }
+
+    @Test
+    void borrow_failure_bookNotFound() {
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STANDARD)));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.empty());
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, TODAY);
+        });
+
+        assertTrue(exception.getMessage().contains("Libro non trovato"));
+    }
+
+    @Test
+    void borrow_failure_bookNotAvailable() {
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STANDARD);
+        Book book = new Book(BOOK_ID, "978-3-16-148410-0", "Il Nome della Rosa", "Umberto Eco", false);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, TODAY);
+        });
+
+        assertTrue(exception.getMessage().contains("Libro non disponibile"));
+    }
+
+    @Test
+    void borrow_failure_memberLoanLimitReached() {
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STANDARD);
+        Book book = new Book(BOOK_ID, "978-3-16-148410-0", "Il Nome della Rosa", "Umberto Eco", true);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        // Standard member limit is 3. If count >= 3, it fails.
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(3);
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, TODAY);
+        });
+
+        assertTrue(exception.getMessage().contains("Limite di prestiti raggiunto"));
+    }
+
+    @Test
+    void borrow_success_boundaryZeroValues() {
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STANDARD);
+        Book book = new Book(BOOK_ID, "978-3-16-148410-0", "Il Nome della Rosa", "Umberto Eco", true);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(0);
+        when(books.save(any(Book.class))).thenAnswer(i -> i.getArgument(0));
+        when(loans.save(any(Loan.class))).thenAnswer(i -> {
+            Loan loan = (Loan) i.getArgument(0);
+            loan.setId(1L);
+            return loan;
+        });
+
+        // Test with LocalDate.MIN as a boundary value for date handling, though logic doesn't depend on it directly.
+        LocalDate minDate = LocalDate.of(1970, 1, 1);
+        Loan result = loanService.borrow(MEMBER_ID, BOOK_ID, minDate);
+
+        assertNotNull(result);
+        assertEquals(minDate.plusDays(LOAN_DAYS), result.getDueDate());
+    }
+
+    @Test
+    void borrow_success_boundaryMaxValues() {
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STANDARD);
+        Book book = new Book(BOOK_ID, "978-3-16-148410-0", "Il Nome della Rosa", "Umberto Eco", true);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(2); // Just under limit
+        when(books.save(any(Book.class))).thenAnswer(i -> i.getArgument(0));
+        when(loans.save(any(Loan.class))).thenAnswer(i -> {
+            Loan loan = (Loan) i.getArgument(0);
+            loan.setId(Long.MAX_VALUE);
+            return loan;
+        });
+
+        LocalDate maxDate = LocalDate.of(9999, 12, 31);
+        Loan result = loanService.borrow(MEMBER_ID, BOOK_ID, maxDate);
+
+        assertNotNull(result);
+    }
+}

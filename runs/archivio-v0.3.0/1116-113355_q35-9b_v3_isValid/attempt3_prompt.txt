@@ -1,0 +1,137 @@
+You wrote a JUnit 5 test class with Mockito for the method isValid of the
+class IsbnValidator, but it does not compile.
+
+Compiler errors:
+IsbnValidatorLlmTest.java:[17,26] cannot find symbol
+    line 17: private IsbnValidator.Isbn13Checker isbn13Checker;
+symbol:   class Isbn13Checker
+location: class it.unife.biblioteca.IsbnValidator
+IsbnValidatorLlmTest.java:[20,26] cannot find symbol
+    line 20: private IsbnValidator.Isbn10Checker isbn10Checker;
+symbol:   class Isbn10Checker
+
+Your test class:
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class IsbnValidatorLlmTest {
+
+    @Mock
+    private IsbnValidator.Isbn13Checker isbn13Checker;
+
+    @Mock
+    private IsbnValidator.Isbn10Checker isbn10Checker;
+
+    @InjectMocks
+    private IsbnValidator validator;
+
+    @Test
+    void testNullInput() {
+        assertFalse(validator.isValid(null));
+    }
+
+    @Test
+    void testEmptyString() {
+        assertFalse(validator.isValid(""));
+    }
+
+    @Test
+    void testShortString() {
+        assertFalse(validator.isValid("123"));
+    }
+
+    @Test
+    void testLongString() {
+        assertFalse(validator.isValid("123456789012345"));
+    }
+
+    @Test
+    void testValidIsbn13WithHyphens() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("978-0-306-40615-7"));
+    }
+
+    @Test
+    void testValidIsbn13WithoutHyphens() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("9780306406157"));
+    }
+
+    @Test
+    void testValidIsbn10WithHyphens() {
+        when(isbn10Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("0-306-40615-7"));
+    }
+
+    @Test
+    void testValidIsbn10WithoutHyphens() {
+        when(isbn10Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("0306406157"));
+    }
+
+    @Test
+    void testInvalidIsbn13() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(false);
+        assertFalse(validator.isValid("9780306406158"));
+    }
+
+    @Test
+    void testInvalidIsbn10() {
+        when(isbn10Checker.isValid(anyString())).thenReturn(false);
+        assertFalse(validator.isValid("0306406158"));
+    }
+
+    @Test
+    void testWhitespaceHandling() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("978 0 306 40615 7"));
+    }
+
+    @Test
+    void testMixedHyphensAndSpaces() {
+        when(isbn13Checker.isValid(anyString())).thenReturn(true);
+        assertTrue(validator.isValid("978-0 306-40615 7"));
+    }
+}
+
+
+Class under test (IsbnValidator): fields, constructors and the method isValid
+in full; the bodies of the other methods are omitted.
+public class IsbnValidator {
+
+    public boolean isValid(String isbn) {
+        if (isbn == null) {
+            return false;
+        }
+        String s = isbn.replace("-", "").replace(" ", "");
+        if (s.length() == 13) {
+            return isValidIsbn13(s);
+        }
+        if (s.length() == 10) {
+            return isValidIsbn10(s);
+        }
+        return false;
+    }
+
+    // other members (bodies omitted):
+    private boolean isValidIsbn13(String s);
+    private boolean isValidIsbn10(String s);
+}
+
+Related classes used by it (full source):
+(none)
+
+Fix the test class. Do not change the class under test. Use only JUnit 5
+(org.junit.jupiter.api), Mockito and the Java standard library. Check every expected
+value against the code of the method. Output only the complete fixed Java
+file in a single code block, with no explanations.

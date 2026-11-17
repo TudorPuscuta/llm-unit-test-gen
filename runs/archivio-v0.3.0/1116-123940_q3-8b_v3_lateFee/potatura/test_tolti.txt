@@ -1,0 +1,4 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testLateFee_NormalCase_Premium (giro 1): AssertionFailedError: expected: <0.6> but was: <0.9>
+- testLateFee_NormalCase_Standard (giro 1): AssertionFailedError: expected: <2.5> but was: <1.5>
