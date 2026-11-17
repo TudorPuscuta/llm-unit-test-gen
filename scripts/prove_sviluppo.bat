@@ -1,13 +1,15 @@
 @echo off
 setlocal EnableDelayedExpansion
-rem Prove di sviluppo con il prototipo v0.4.0 (16/11/2026): 5 metodi di biblioteca-dev, 3 modelli, potatura e JaCoCo.
+rem Prove di sviluppo con il prototipo v0.5.0 (17/11/2026): 5 metodi di biblioteca-dev, 3 modelli, potatura e JaCoCo,
+rem   valutazione del miglior tentativo, limite di generazione 3072 token (num_ctx 7168: il budget del prompt resta 4032).
 rem Uso, dalla cartella C:\dev\llm-unit-test-gen:
 rem   scripts\prove_sviluppo.bat <gruppo> <prompt>
 rem     gruppo: tutto, 7b, 8b o 9b      prompt: v3 o v4 (default v4)
 rem   es.  scripts\prove_sviluppo.bat tutto v3      (le 15 prove con il prompt v3, circa 3 ore)
 rem        scripts\prove_sviluppo.bat tutto v4      (le 15 prove con il prompt v4)
-rem Le cartelle delle prove si chiamano <data-ora>_v040_<modello>_<prompt>_<metodo>: versione del programma e del prompt sono nel nome.
-rem Versioni precedenti: runs\archivio-v0.2.1 (15/11, senza potatura), runs\archivio-v0.3.0 (16/11, potatura, prompt v3).
+rem Le cartelle delle prove si chiamano <data-ora>_v050_<modello>_<prompt>_<metodo>: versione del programma e del prompt sono nel nome.
+rem Versioni precedenti: runs\archivio-v0.2.1 (15/11, senza potatura), runs\archivio-v0.3.0 (16/11, potatura, prompt v3),
+rem   runs\archivio-v0.4.0 (16-17/11, prompt v3 e v4, limite 2048 token).
 rem Ripresa: le prove che hanno gia' un result.json nella cartella vengono saltate, quindi rilanciando
 rem   lo stesso comando si riparte da dove ci si era fermati.
 rem Interrompere: Ctrl+C, poi S. La prova in corso resta senza result.json: verra' rifatta al prossimo lancio.
@@ -17,11 +19,11 @@ rem Prima di lanciare: Ollama avviato (app dal menu Start) e  mvn -q -DskipTests
 set JAR=target\llm-unit-test-gen.jar
 set PROJECT=C:\dev\progetti-input\biblioteca-dev
 set SRC=src/main/java/it/unife/biblioteca
-set VER=v040
-set OUT=C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0
+set VER=v050
+set OUT=C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0
 set LOG=%OUT%\log_prove.txt
 set RIEP=%OUT%\riepilogo.txt
-set COMMON=--project %PROJECT% --num-ctx 6144 --out %OUT%
+set COMMON=--project %PROJECT% --num-ctx 7168 --num-predict 3072 --out %OUT%
 
 if not exist "%JAR%" (
   echo Manca %JAR%: lancia prima  mvn -q -DskipTests package  dalla cartella del prototipo.

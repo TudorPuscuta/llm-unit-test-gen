@@ -60,6 +60,10 @@ public class GenerationRun {
         String previousCode = null; // F2: per riconoscere quando il modello restituisce lo stesso codice
         int repeats = 0;
         Outcome outcome = Outcome.NO_CODE;
+        // v0.5.0: si ricorda il tentativo migliore (piu' test che passano tra quelli che compilano)
+        int bestN = 0, bestPassing = -1, lastPassing = -1;
+        String bestCode = null;
+        Outcome bestOutcome = null;
         long t0 = System.currentTimeMillis();
 
         for (int n = 1; n <= cfg.maxAttempts(); n++) {
@@ -146,6 +150,11 @@ public class GenerationRun {
             att.put("failures", res.failures());
             att.put("errors", res.errors());
             System.out.printf("      esito: %s (test eseguiti %d, falliti %d, errori %d)%n", outcome, res.testsRun(), res.failures(), res.errors());
+            lastPassing = (outcome == Outcome.PASS || outcome == Outcome.TEST_FAILURE)
+                    ? res.testsRun() - res.failures() - res.errors() : -1;
+            if (lastPassing >= 0 && lastPassing >= bestPassing) { // a parita' vince il tentativo piu' recente
+                bestN = n; bestPassing = lastPassing; bestCode = code; bestOutcome = outcome;
+            }
             if (outcome == Outcome.PASS) break;
             if (outcome == Outcome.BUILD_ERROR) {
                 System.out.println("      Maven non ha dato un esito riconoscibile: controlla attempt" + n + "_maven.txt. Mi fermo.");
@@ -164,6 +173,21 @@ public class GenerationRun {
             built = pb.repair(target, cfg.method(), code, outcome, feedback, note);
         }
 
+        // v0.5.0: se un tentativo precedente era migliore dell'ultimo, si valuta quello (l'ultimo resta registrato)
+        Outcome lastOutcome = outcome;
+        int lastScore = (outcome == Outcome.PASS || outcome == Outcome.TEST_FAILURE) ? lastPassing : -1;
+        int evaluatedAttempt = attempts.size();
+        if (bestCode != null && bestPassing > lastScore) {
+            if (lastTestFile != null) Files.deleteIfExists(lastTestFile);
+            lastTestFile = testDir.resolve(CodeExtractor.className(bestCode) + ".java");
+            Files.writeString(lastTestFile, bestCode);
+            outcome = bestOutcome;
+            evaluatedAttempt = bestN;
+            System.out.printf("      l'ultimo tentativo (%s) e' peggiore del tentativo %d (%d test passano): valuto il tentativo %d%n",
+                    lastOutcome, bestN, bestPassing, bestN);
+        }
+        summary.put("lastAttemptOutcome", lastOutcome.name());
+        summary.put("evaluatedAttempt", evaluatedAttempt);
         summary.put("finalOutcome", outcome.name());
         summary.put("attemptsUsed", attempts.size());
         summary.put("totalSeconds", (System.currentTimeMillis() - t0) / 1000);
@@ -178,7 +202,8 @@ public class GenerationRun {
             if (!removed) System.out.println("      non sono riuscito a cancellare tutta la cartella workspace (file in uso?): cancellala a mano");
         } else summary.put("workspaceKept", true);
         json.writeValue(runDir.resolve("result.json").toFile(), summary);
-        System.out.println("ESITO FINALE: " + outcome + " dopo " + attempts.size() + " tentativo/i");
+        System.out.println("ESITO FINALE: " + outcome + " dopo " + attempts.size() + " tentativo/i"
+                + (evaluatedAttempt != attempts.size() ? " (valutato il tentativo " + evaluatedAttempt + ")" : ""));
         // riga per lo script delle prove: esito|tentativi|secondi|generati|passano|potatura|tenuti|righe%|branch%|validi|sospetti
         System.out.println("RIEPILOGO|" + outcome + "|" + attempts.size() + "|" + summary.path("totalSeconds").asLong() + "|" + line);
         return outcome;

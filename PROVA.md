@@ -656,3 +656,80 @@ Il problema "Ollama non raggiungibile" si presenta sempre dopo un riavvio del PC
 se "ollama list" non risponde, avvia "ollama serve" in una finestra a parte ridotta a icona (titolo "Ollama", da lasciare
 aperta durante le prove) e riprova fino a 15 volte ogni ~2 secondi (ping -n 3 127.0.0.1 come attesa); si ferma solo se
 Ollama non parte nemmeno cosi'. Il controllo per gruppo (modello installato) resta uguale.
+
+## Git: le prove restano nel repository (17/11/2026, 13:05)
+Scelta: la cartella runs SI tiene su Git (circa 7,6 MB per 5 archivi): chi legge la relazione trova i risultati veri
+(prompt, risposte, output di Maven, result.json). Si escludono solo le copie del progetto di input (runs/**/workspace/,
+rigenerabili, restano solo con --keep-workspace).
+.gitignore corretto: l'ultima riga era "*.localruns/" (due righe attaccate, non escludeva niente) -> "*.local" e "runs/**/workspace/".
+Dopo ogni serie di prove (a prove finite, non mentre lo script gira):
+  git ls-files runs | findstr workspace        (se stampa qualcosa: workspace committati in passato, vanno tolti da Git)
+  git rm -r --cached --ignore-unmatch -- ":(glob)runs/**/workspace/**"    (li toglie da Git, NON dal disco)
+  git add .gitignore runs
+  git commit -m "Prove v0.4.0 (prompt v3 e v4) e .gitignore"
+  git push
+
+## Decisioni prese in autonomia (17/11/2026) - il professore non ha ancora risposto alla mail
+Ogni scelta e' motivata e scritta, cosi' il professore deve solo confermarla o correggerla.
+1. Tempi: per ora il piano NON cambia (obiettivo 9/12 nel registro ore). OPZIONE da attivare se entro lunedi' 23/11 il
+   professore non risponde: entro il 9/12 tutto tranne la relazione (circa 125 h su 150; oggi servirebbero ~4,2 h al giorno),
+   poi dal 10 al 31/12 solo relazione o poco altro, con margine (come consiglia anche il sito Unife). Solo allora si
+   aggiungono al registro le righe "traguardo del 9/12" (gia' preparate: B23 =B6-B21, B24 ore al giorno sulle fasi 18-20).
+2. PC di casa: si usa (le prove funzionano; condizioni annotate: corrente collegata, modalita' Bilanciato, sospensione disattivata).
+3. Randoop (solo JUnit 4): si usa con il vintage engine di JUnit 5 e si dichiara il limite nella relazione.
+4. Test che falliscono: la POTATURA resta il metodo principale (non presuppone che il codice sia corretto); adattare i valori
+   attesi al comportamento reale, se fatto, e' una misura a parte riportata separatamente, altrimenti sviluppo futuro.
+5. Ore di supervisione delle prove: EXTRA al 50%, in righe separate "da togliere se non serve".
+6. Relazione: scritta gia' con la struttura della tesi Unife (frontespizio, sommario, indice, capitoli, conclusioni,
+   bibliografia), cosi' va bene sia come relazione sia come tesi.
+Contatto col professore: niente telefono; ricevimento (orari sulla pagina Unife) o sollecito breve via mail dopo circa una
+settimana con le sole domande ancora aperte; se capita, chiedere a voce a lezione o in dipartimento.
+
+## v0.4.0 + prompt v4 (17/11/2026, 13:06-15:56, runs\archivio-v0.4.0) e confronto con la v3
+Avvio automatico di Ollama non necessario (Ollama gia' acceso). Durata della serie 2 h 50 (v3: circa 3 h).
+Copertura del METODO dopo la potatura (righe / branch), tra parentesi i test tenuti; CE = non compila, TR = troncata:
+| metodo | 7B v3 | 7B v4 | 8B v3 | 8B v4 | 9B v3 | 9B v4 |
+|---|---|---|---|---|---|---|
+| lateFee | 76,9/70 (6) | 76,9/70 (6) | 100/100 (10) | 92,3/90 (8) PASS | 100/100 (12) PASS | 100/100 (13) PASS |
+| isValid | 100/100 (7) | 100/100 (7) | 0/0 (12 finti) | 100/100 (12) PASS | CE | 100/100 (17) PASS |
+| borrow | nessuno | nessuno | 9,1/0 (1) | 9,1/0 (1) | 100/83,3 (7) | TR (3 risposte troncate) |
+| sendReminders | 20/16,7 (1) | 100/83,3 (3) | 80/66,7 (5) | CE | 100/100 (4) | 100/100 (7) PASS |
+| overdueSummary | 100/100 (4) PASS | 100/100 (3) | 83,3/75 (3) | 100/100 (7) PASS | 100/100 (8) | 16,7/0 (1) |
+| media righe | 59,4% | 75,4% | 54,5% | 60,3% | 80,0% | 63,3% |
+Totali: classi che passano senza potatura 3/15 (v3) -> 7/15 (v4); test VALIDI 68 -> 85 (7B 18->19, 8B 19->28, 9B 31->38);
+prove con test sospetti 2 -> 0; test che passano su quelli generati: 7B 69%->68%, 8B 58%->85%, 9B 65%->83%.
+- Il prompt v4 risolve il problema per cui era nato: 8B isValid da 12 test finti (copertura 0%) a 12 test veri al 100%;
+  9B isValid da "non compila" (classi interne inventate) a 17 test che passano al 100%; nessuna etichetta MOCK_CLASSE_TESTATA.
+- NUOVO PROBLEMA, risposte troncate: con la v4 i modelli scrivono di piu' (commenti con il calcolo passo per passo).
+  Primo tentativo arrivato al limite di 2048 token: 8/15 prove (v3: 2/15); il 9B in 5 prove su 5. Ogni troncamento costa
+  circa 6 minuti e un tentativo; 9B borrow perde tutti e 3 i tentativi (esito TRUNCATED, prima era 100%).
+- Regressione 8B sendReminders: al 2o tentativo 12 test, 6 passavano (con la potatura sarebbero rimasti 6 test); il 3o
+  tentativo e' codice incompleto ("reached end of file while parsing") e il programma valuta solo l'ULTIMO tentativo.
+- Regressione 9B overdueSummary: 8 test su 9 falliscono per UNA sola riga ripetuta in ogni test,
+  assertEquals(Map.class, result.getClass()) (il metodo restituisce una TreeMap); il resto dei test era probabilmente giusto,
+  ma la potatura toglie i test interi -> resta 1 test, copertura 16,7%. La riparazione non corregge la riga nonostante
+  il messaggio "expected: <java.util.Map> but was: <java.util.TreeMap>" ripetuto 8 volte.
+Possibili interventi (da decidere, nessuno applicato):
+ A. --num-predict 3072 (opzione gia' esistente, nessuna modifica al codice): meno troncamenti; il budget del prompt scende
+    da 4032 a 3008 token con num_ctx 6144 (oppure num_ctx 8192: budget 5056, piu' RAM).
+ B. valutare il MIGLIOR tentativo (piu' test che passano) invece dell'ultimo.
+ C. potatura per asserzione (togliere solo l'asserzione che fallisce): piu' complessa -> sviluppi futuri.
+
+## v0.5.0 (17/11/2026): valutazione del miglior tentativo, limite di generazione 3072 token
+Motivo: nella serie v0.4.0+v4, 8/15 primi tentativi troncati a 2048 token e 8B sendReminders peggiorato all'ultimo tentativo.
+1. GenerationRun: durante i tentativi si ricorda quello con piu' test che passano (tra quelli che compilano; a parita' il piu'
+   recente). Se l'ultimo tentativo e' peggiore (non compila, troncato o meno test che passano), si rimette nel workspace il
+   codice del tentativo migliore e copertura e potatura si misurano su quello. Log: "l'ultimo tentativo (X) e' peggiore del
+   tentativo N (k test passano): valuto il tentativo N". result.json: "lastAttemptOutcome" (esito vero dell'ultimo tentativo),
+   "evaluatedAttempt" (tentativo valutato), "finalOutcome" = esito del tentativo valutato.
+2. Main.VERSION = 0.5.0 (cartelle ..._v050_...).
+3. Script: VER=v050, OUT=runs\archivio-v0.5.0, --num-ctx 7168 --num-predict 3072. num_ctx alzato insieme a num_predict
+   cosi' il budget del prompt resta 4032 token (7168 - 3072 - 64) come nella v0.4.0: cambia solo quanto puo' scrivere il modello.
+Provato qui con Ollama e Maven finti (tentativo 1: 2 test su 3 passano; tentativo 2: codice troncato che non compila ->
+valutato il tentativo 1, potatura a 2 test, budget 4032).
+Confronto previsto: v0.4.0+v4 (17/11 pomeriggio) -> v0.5.0+v4 (17/11 sera). Poi il programma si CONGELA e si passa ai progetti open source.
+Prima di lanciare (dalla cartella C:\dev\llm-unit-test-gen):
+  mvn -q -DskipTests package
+  git add src scripts PROVA.md
+  git commit -m "v0.5.0: valutazione del miglior tentativo, limite di generazione 3072 token"
+  scripts\prove_sviluppo.bat tutto v4
