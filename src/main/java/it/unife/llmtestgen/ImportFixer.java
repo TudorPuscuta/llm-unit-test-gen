@@ -30,17 +30,52 @@ public class ImportFixer {
     private static final Map<String, String> STATIC = new LinkedHashMap<>();
     static {
         for (String s : new String[]{"assertEquals", "assertNotEquals", "assertTrue", "assertFalse", "assertNull",
-                "assertNotNull", "assertThrows", "assertSame", "assertNotSame", "assertAll", "assertArrayEquals", "fail"})
+                "assertNotNull", "assertThrows", "assertSame", "assertNotSame", "assertAll", "assertArrayEquals", "fail",
+                "assertDoesNotThrow", "assertInstanceOf", "assertIterableEquals", "assertTimeout"})
             STATIC.put(s, "org.junit.jupiter.api.Assertions." + s);
         for (String s : new String[]{"when", "verify", "times", "never", "any", "anyInt", "anyString", "anyLong",
-                "anyList", "eq", "doReturn", "doThrow", "doNothing", "mock", "atLeastOnce", "verifyNoMoreInteractions", "verifyNoInteractions"})
+                "anyList", "eq", "doReturn", "doThrow", "doNothing", "mock", "atLeastOnce", "verifyNoMoreInteractions", "verifyNoInteractions",
+                "lenient", "spy", "atLeast", "atMost", "argThat", "anyDouble", "anyBoolean", "isNull", "notNull"})
             STATIC.put(s, "org.mockito.Mockito." + s);
-        for (String s : new String[]{"any", "anyInt", "anyString", "anyLong", "anyList", "eq"})
+        for (String s : new String[]{"any", "anyInt", "anyString", "anyLong", "anyList", "eq", "argThat", "anyDouble", "anyBoolean", "isNull", "notNull"})
             STATIC.put(s, "org.mockito.ArgumentMatchers." + s);
     }
 
-    /** @return codice con gli import mancanti aggiunti; i nomi aggiunti vanno in {@code added} */
+    /** v0.4.0: import scritti dal modello nel package sbagliato -> import giusto. */
+    private static final Map<String, String> WRONG = new LinkedHashMap<>();
+    static {
+        WRONG.put("org.mockito.MockitoExtension", "org.mockito.junit.jupiter.MockitoExtension");
+        WRONG.put("org.junit.jupiter.api.extension.MockitoExtension", "org.mockito.junit.jupiter.MockitoExtension");
+        WRONG.put("org.mockito.junit.MockitoExtension", "org.mockito.junit.jupiter.MockitoExtension");
+        WRONG.put("org.junit.jupiter.api.InjectMocks", "org.mockito.InjectMocks");
+        WRONG.put("org.junit.jupiter.api.Mock", "org.mockito.Mock");
+    }
+
+    /**
+     * @return codice con gli import sbagliati corretti e quelli mancanti aggiunti; le modifiche vanno in {@code added}
+     *         (le correzioni come "vecchio -> nuovo")
+     */
     public static String fix(String code, List<String> added) {
+        for (var w : WRONG.entrySet()) {
+            var m = Pattern.compile("(?m)^(\\s*import\\s+)" + Pattern.quote(w.getKey()) + "(\\s*;)").matcher(code);
+            if (m.find()) {
+                code = m.replaceAll("$1" + w.getValue() + "$2");
+                added.add(w.getKey() + " -> " + w.getValue());
+            }
+        }
+        // se dopo la correzione lo stesso import compare due volte, si tiene solo il primo
+        StringBuilder dedup = new StringBuilder();
+        Set<String> seenImports = new HashSet<>();
+        for (String line : code.split("\n", -1)) {
+            String t = line.strip();
+            if (t.startsWith("import ") && !seenImports.add(t)) continue;
+            dedup.append(line).append('\n');
+        }
+        code = dedup.substring(0, dedup.length() - 1);
+        return addMissing(code, added);
+    }
+
+    private static String addMissing(String code, List<String> added) {
         Set<String> have = new HashSet<>();
         var im = Pattern.compile("(?m)^import\\s+(static\\s+)?([\\w.*]+)\\s*;").matcher(code);
         while (im.find()) have.add((im.group(1) != null ? "static " : "") + im.group(2));

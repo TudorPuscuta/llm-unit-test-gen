@@ -448,3 +448,211 @@ Conta anche la qualita' del codice e la chiarezza della documentazione.
 Conseguenza per la potatura (decisa il 15/11): due misure separate in result.json.
 - PRIMA della potatura: test generati, % che compilano, % che passano -> sono le metriche del professore (dopo la potatura sarebbero gonfiate).
 - DOPO la potatura: test tenuti e tolti (con il motivo) e copertura JaCoCo della suite che passa -> e' la suite consegnata.
+
+## Ripetibilita' delle prove (regola del corso di laurea: risultati ripetibili; 15/11/2026)
+Gia' salvato per ogni prova: prompt, risposte, test generati, output di Maven, result.json (modello, parametri, tempi, esiti),
+piu' riepilogo.txt e log_prove.txt dello script.
+Da fare:
+1. In result.json anche: versione di Ollama, digest del modello (ollama show / ollama list), versione di Java e di Maven,
+   commit Git del progetto testato (proposta da descrivere insieme alla potatura, applicare solo dopo ok).
+2. Backup: runs\ e' escluso da Git -> a fine giornata uno zip della cartella della versione (es. runs\archivio-v0.2.1) su disco esterno o cloud.
+   Esempio da PowerShell:  Compress-Archive -Path runs\archivio-v0.2.1 -DestinationPath <destinazione>\archivio-v0.2.1_2026-11-15.zip
+3. Mai cancellare le prove usate nella relazione: si spostano in archivio.
+
+## v0.3.0 (16/11/2026): potatura, copertura JaCoCo, versioni per la ripetibilita'
+Nuovi file: Pruner.java (toglie i metodi di test indicati, lavorando sul testo originale: graffe contate ignorando commenti,
+stringhe e text block), SurefireReport.java (esito di ogni test da target/surefire-reports/TEST-*.xml), JacocoReport.java
+(copertura di righe/branch/istruzioni della classe e del metodo da target/site/jacoco/jacoco.xml; DTD non scaricato),
+EnvInfo.java (versioni). Modificati: GenerationRun, MavenRunner, OllamaClient, Config, scripts\prove_sviluppo.bat.
+Dopo il ciclo normale (che non cambia):
+1. "prima" (metriche del professore): test generati (@Test nel file), compila si'/no, test che passano e percentuale,
+   copertura con TUTTI i test (Maven con -Dmaven.test.failure.ignore=true, cosi' JaCoCo scrive il report anche se dei test falliscono).
+2. potatura se qualche test fallisce: si tolgono i metodi che falliscono, si rilancia Maven (massimo 2 giri).
+   Esiti: NOT_NEEDED (passavano gia'), PRUNED_PASS, NOTHING_LEFT (falliscono tutti), PRUNE_FAILED (si torna al file originale),
+   NOT_APPLICABLE (non compila), DISABLED (--no-prune).
+3. "dopo": copertura della suite potata (quella consegnata).
+JaCoCo: se il pom del progetto ha gia' jacoco-maven-plugin si aggiunge solo il goal report; altrimenti prepare-agent + report
+(org.jacoco:jacoco-maven-plugin:0.8.16) da riga di comando, senza toccare il pom. Limite: se il pom imposta argLine di Surefire
+senza @{argLine}, l'agente non si collega e la copertura risulta vuota.
+File nuovi in ogni prova: copertura_prima_jacoco.xml, copertura_prima_maven.txt e la sottocartella potatura\ con
+<Classe>LlmTest_potato.java.txt, test_tolti.txt (test tolti con il motivo, da controllare), copertura_dopo_jacoco.xml, giroN_maven.txt.
+result.json: "environment" (versione Ollama, digest del modello, Java, Maven, sistema, commit Git del progetto testato)
+e "evaluation" (testsGenerated, compiles, testsPassed, passRate, coverageBefore, pruning, coverageAfter).
+Riga finale per lo script: RIEPILOGO|esito|tentativi|secondi|generati|passano|potatura|tenuti|righe%|branch% (copertura del METODO dopo).
+Script: risultati in runs\archivio-v0.3.0, ora di INIZIO prova, riepilogo con le nuove colonne; si rifanno le 15 prove v3
+(5 metodi x 3 modelli, anche borrow col 7B) per avere prima/dopo su tutto. La v2 non si rifa': il confronto v2/v3 e' gia' stato fatto
+il 15/11 (stesso esito su 5 metodi) e la prossima versione del prompt sara' la v4.
+Provato qui con un Ollama e un Maven finti (stessi formati dei file veri) su 4 casi: 2 test su 4 falliscono -> PRUNED_PASS con 2 test;
+tutti falliscono -> NOTHING_LEFT; tutti passano -> NOT_NEEDED; --no-prune -> DISABLED. Lettura dei report Surefire VERI della
+prova del 14/11. NON ancora provato con Maven e JaCoCo veri: va verificato alla prima prova sul PC.
+
+## Prima prova reale della v0.3.0 (16/11/2026, 10:49): FeeCalculator.lateFee, qwen2.5-coder:7b, prompt v3, num_ctx 6144
+Cartella: runs\prova-v030\1116-104859_q25c-7b_v3_lateFee
+- Maven e JaCoCo veri funzionano: PASS al 1o tentativo, 6 test su 6 passano, potatura NOT_NEEDED.
+- Copertura del metodo lateFee: righe 76,9%, branch 70,0% (uguale prima e dopo, perche' non c'era niente da togliere).
+- Osservazione per la relazione: tutti i test passano ma non coprono tutto il metodo -> "passa" non vuol dire "completo";
+  per questo il professore chiede anche la copertura di righe e branch.
+- La potatura vera non e' ancora stata provata (qui non serviva): si vedra' nel gruppo del 7B (isValid e sendReminders ieri fallivano).
+- Prima di lanciare le prove Ollama deve essere avviato (app Ollama dal menu Start, oppure "ollama serve" in un terminale lasciato aperto);
+  altrimenti il prototipo si ferma con "Ollama non raggiungibile".
+
+## Gruppo 7B con la v0.3.0 (16/11/2026, 10:53-11:19, runs\archivio-v0.3.0) - prima prova reale della potatura
+Copertura del METODO testato (righe/branch), "prima" = con tutti i test, "dopo" = solo i test tenuti:
+| metodo | test generati | passano | potatura | tenuti | copertura prima | copertura dopo |
+|---|---|---|---|---|---|---|
+| lateFee | 6 | 6 | NOT_NEEDED | 6 | 76,9 / 70,0 | 76,9 / 70,0 |
+| isValid | 8 | 7 | PRUNED_PASS (tolto testIsValid_InvalidIsbn10) | 7 | 100 / 100 | 100 / 100 |
+| borrow | 4 | 0 | NOTHING_LEFT | 0 | 100 / 83,3 | - |
+| sendReminders | 4 | 1 | PRUNED_PASS (tolti 3) | 1 | 80,0 / 83,3 | 20,0 / 16,7 |
+| overdueSummary | 4 | 4 | NOT_NEEDED | 4 | 100 / 100 | 100 / 100 |
+- La potatura funziona sul PC vero (Maven 3.10.0, Java 25.0.3, Ollama 0.40.15; digest del modello e commit di biblioteca-dev
+  salvati in result.json). Esiti uguali a quelli del 15/11 (temperatura 0): conferma della ripetibilita'.
+- Metriche del professore sul 7B: 26 test generati, 26 compilano (100%), 18 passano (69%).
+- ATTENZIONE, scoperta importante: la copertura "prima" conta anche i test che FALLISCONO, perche' eseguono comunque il codice.
+  borrow ha 100% di righe "prima" con 0 test che passano: quel numero non vale niente. La copertura da riportare e' quella
+  "dopo" (solo test che passano); quella "prima" serve solo a mostrare quanto si perde con la potatura.
+- sendReminders: la potatura lascia 1 test solo e la copertura scende da 80% a 20% di righe -> la suite che resta e' debole;
+  i test tolti (giorni di ritardo contati male) erano quelli che coprivano il metodo. Argomento per il prompt v4.
+- isValid: tolto solo il test con l'ISBN sbagliato e la copertura resta al 100%: caso in cui la potatura funziona benissimo.
+
+## Gruppi 9B e 8B con la v0.3.0 (16/11/2026, 11:23-14:05) e confronto dei 3 modelli
+Copertura del METODO dopo la potatura (righe / branch), tra parentesi i test tenuti; CE = non compila:
+| metodo | qwen2.5-coder:7b | qwen3.5:9b | qwen3:8b |
+|---|---|---|---|
+| lateFee | 76,9 / 70 (6) | 100 / 100 (12) | 100 / 100 (10) |
+| isValid | 100 / 100 (7) | CE | 0 / 0 (12, test FINTI) |
+| borrow | nessun test resta | 100 / 83,3 (7) | CE |
+| sendReminders | 20 / 16,7 (1) | 100 / 100 (4) | 80 / 66,7 (5) |
+| overdueSummary | 100 / 100 (4) | 100 / 100 (8) | 83,3 / 75 (3) |
+| media righe sui 5 metodi | 59,4% | 80,0% | 52,7% |
+Metriche del professore (prima della potatura): 7B 26 test, compilano 100%, passano 69%; 9B 48 test, compilano 75%,
+passano 65%; 8B 53 test, compilano 87%, passano 57% (ma 12 dei 30 che passano sono finti, vedi sotto).
+Tempi: gruppo 9B 76 min, gruppo 8B 85 min. Esiti del ciclo uguali a quelli del 15/11 (ripetibilita').
+- SCOPERTA: 8B isValid ha 12 test che PASSANO ma coprono lo 0% del metodo. Il test mette @Mock sulla classe da testare
+  (private IsbnValidator isbn13Validator) e chiama isValid sul mock, che restituisce sempre false: assertFalse passa senza
+  eseguire il codice vero. Test che passano ma non testano niente. Solo la copertura lo rivela -> conferma che il criterio
+  del professore "asserzioni significative" va misurato, e che la percentuale di test che passano da sola inganna.
+- Con la potatura il 9B diventa il migliore (4 metodi su 5 con 100% di righe); senza potatura passava 1 classe su 5.
+- Idee per la v4 (prompt) e per il programma:
+  1. prompt: non mettere mai @Mock/@InjectMocks sulla classe da testare, creare l'oggetto vero; Mockito solo per le dipendenze;
+     date fisse; niente eccezioni non presenti nel codice;
+  2. programma: segnalare in automatico i casi sospetti, es. test che passano con copertura del metodo 0%
+     ("test che non eseguono il metodo"), da contare a parte nelle metriche.
+
+## v0.4.0 (16/11/2026 sera): prompt v4, correzione degli import, test sospetti, versione nel nome delle prove
+Versioni: v0.x = PROGRAMMA (Main.VERSION, in result.json "prototypeVersion" e nel nome delle cartelle, es. 1116-2045_v040_q25c-7b_v4_lateFee);
+v1-v4 = PROMPT (--prompt). Una nuova versione del programma vale per tutti i prompt.
+1. Prompt v4 (generate_v4.txt, repair_v4.txt; contesto adattivo come la v3) con in piu':
+   - mai @Mock/@Spy/mock()/spy() sulla classe da testare (oggetto vero);
+   - regola su Mockito DECISA DAL PROGRAMMA (ContextBuilder.hasDependencies: campi non statici o costruttori con parametri):
+     con dipendenze "@Mock per ogni dipendenza e @InjectMocks per la classe", senza dipendenze "niente Mockito, new Classe()"
+     (IsbnValidator e FeeCalculator non hanno dipendenze);
+   - solo eccezioni che il metodo lancia davvero; valori attesi calcolati seguendo il codice, con un breve commento;
+   - date fisse, mai LocalDate.now().
+   I prompt v1-v3 non cambiano (verificato: prompt v3 identici carattere per carattere a quelli della v0.3.0).
+2. ImportFixer: corregge gli import nel package sbagliato (org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension,
+   e pochi altri casi noti), toglie gli import doppi, aggiunge altri statici (assertDoesNotThrow, assertInstanceOf, lenient, argThat, ...).
+   Vale per tutti i prompt: e' il motivo per cui la v3 si rifa' con la v0.4.0 (confronto pulito v3/v4).
+   Nota onesta: il problema era noto dal 15/11 e poteva gia' entrare nella v0.3.0.
+3. Test sospetti (non cambiano gli esiti, aggiungono un'etichetta): MOCK_CLASSE_TESTATA (il test mocka la classe da testare),
+   METODO_NON_ESEGUITO (restano test che passano ma la copertura del metodo e' 0 righe: allora testsValid = 0).
+   result.json: "suspicious", "testsValid". RIEPILOGO|...|validi|sospetti.
+4. Script: scripts\prove_sviluppo.bat <gruppo> <prompt>, es. "scripts\prove_sviluppo.bat tutto v3" (stasera, ~3 h) e
+   "scripts\prove_sviluppo.bat tutto v4" (domani). Risultati in runs\archivio-v0.4.0; il riepilogo ha le colonne versione,
+   test-validi e sospetti; la ripresa riconosce le prove dalla versione nel nome.
+Confronti previsti: v0.3.0+v3 (16/11) -> v0.4.0+v3 = effetto della correzione degli import;
+                    v0.4.0+v3 -> v0.4.0+v4 = effetto del solo prompt v4.
+Provato qui: correzione degli import e import doppi; rilevazione dei test sospetti sul test vero dell'8B (isValid: entrambe le etichette)
+e su un test corretto del 7B (nessuna etichetta); prompt v4 a secco sui 5 metodi (regola Mockito giusta per ognuno);
+una prova completa con Ollama e Maven finti (cartella ..._v040_..._v4_isValid, riga RIEPILOGO con le nuove colonne).
+- Condizioni delle prove (16/11): PC collegato alla corrente, modalita' di alimentazione "Bilanciato" (come nelle prove precedenti),
+  sospensione disattivata con l'alimentazione collegata. Tenere sempre le stesse condizioni: la modalita' "Miglior efficienza
+  energetica" rallenta la CPU e renderebbe i tempi non confrontabili (gli esiti, con temperatura 0, non cambiano).
+
+## v0.4.0 + prompt v3 (16/11/2026, 20:39-23:15, runs\archivio-v0.4.0): effetto della correzione degli import
+Comando: scripts\prove_sviluppo.bat tutto v3. Gruppo 7B FALLITO all'avvio (Ollama non avviato dopo il riavvio del PC:
+"Ollama non raggiungibile", 5 prove da 2 s, riga "nessun-riepilogo-vedi-log"): da rifare. 8B e 9B completi.
+Copertura del METODO dopo la potatura (righe / branch), tra parentesi i test tenuti; confronto con la v0.3.0:
+| metodo | 8B v0.3.0 | 8B v0.4.0 | 9B v0.3.0 | 9B v0.4.0 |
+|---|---|---|---|---|
+| lateFee | 100 / 100 (10) | 100 / 100 (10) | 100 / 100 (12) | 100 / 100 (12) |
+| isValid | 0 / 0 (12 finti) | 0 / 0 (12 finti, ora segnalati) | CE | CE |
+| borrow | CE | 9,1 / 0 (1) | 100 / 83,3 (7) | 100 / 83,3 (7) |
+| sendReminders | 80 / 66,7 (5) | 80 / 66,7 (5) | 100 / 100 (4) | 100 / 100 (4) |
+| overdueSummary | 83,3 / 75 (3) | 83,3 / 75 (3) | 100 / 100 (8) | 100 / 100 (8) |
+Metriche del professore: 8B 53 test, compilano 100% (prima 87%), passano 31 (58%), VALIDI 19 (i 12 di isValid non contano);
+9B 48 test, compilano 75%, passano 31 (65%): identico alla v0.3.0.
+- La correzione degli import cambia UNA sola prova su 10: 8B borrow passa da "non compila" a "compila" (al 3o tentativo
+  il programma aggiunge gli import statici di Assertions, tra cui assertDoesNotThrow, nuovo nella v0.4.0). Ma resta 1 test
+  su 7 che passa e la copertura e' 9,1%: compilare non basta, gli errori veri sono nei valori attesi.
+- Tutte le altre 9 prove hanno esito, test e copertura IDENTICI alla v0.3.0 (temperatura 0): ripetibilita' confermata anche
+  cambiando versione del programma, e la differenza v3 -> v4 di domani sara' dovuta solo al prompt.
+- I test sospetti funzionano sul caso vero: 8B isValid etichettato MOCK_CLASSE_TESTATA + METODO_NON_ESEGUITO, validi = 0.
+- 9B isValid non compila per un motivo che la correzione degli import non puo' risolvere: il test fa @Mock di
+  IsbnValidator.Isbn13Checker e IsbnValidator.Isbn10Checker, classi interne INVENTATE ("cannot find symbol"), su una classe
+  che non ha dipendenze. E' proprio il caso della regola Mockito del prompt v4 ("niente Mockito, new IsbnValidator()").
+- 8B: in 4 prove su 5 il modello restituisce lo stesso codice in riparazione (avviso F2): la riparazione non aiuta l'8B.
+- Tempi: gruppo 8B 78 min, gruppo 9B 77 min (v0.3.0: 85 e 76 min).
+
+## Script: controllo di Ollama e dei modelli (16/11/2026, 23:20)
+Dopo il gruppo 7B fallito: scripts\prove_sviluppo.bat ora
+1. all'avvio esegue "ollama list": se Ollama non risponde si ferma con il messaggio "Ollama non risponde: avvia l'app Ollama
+   dal menu Start (oppure "ollama serve" in un altro terminale)" invece di far fallire tutte le prove in 2 secondi;
+2. all'inizio di ogni gruppo controlla che il modello sia installato (ollama list | findstr): se manca salta il gruppo.
+Regola: NON modificare un .bat mentre e' in esecuzione (Windows lo legge riga per riga mentre gira).
+Per rifare le 5 prove del 7B: cancellare le cartelle vuote e rilanciare (la ripresa salta le prove 8B/9B gia' fatte):
+  for /d %d in (runs\archivio-v0.4.0\1116-2039*_v040_q25c-7b_*) do rmdir /s /q "%d"
+  scripts\prove_sviluppo.bat tutto v3
+
+## v0.4.0 + prompt v3, gruppo 7B rifatto (16/11/2026, 23:26-23:54)
+Rilanciato "scripts\prove_sviluppo.bat tutto v3" dopo aver cancellato le 5 cartelle vuote: controllo di Ollama superato,
+le 10 prove 8B/9B saltate dalla ripresa (funziona). Gruppo 7B: 28 minuti.
+| metodo | 7B v0.3.0 | 7B v0.4.0 |
+|---|---|---|
+| lateFee | 76,9 / 70 (6) | 76,9 / 70 (6) |
+| isValid | 100 / 100 (7) | 100 / 100 (7), etichetta MOCK_CLASSE_TESTATA |
+| borrow | nessun test resta | nessun test resta |
+| sendReminders | 20 / 16,7 (1) | 20 / 16,7 (1) |
+| overdueSummary | 100 / 100 (4) | 100 / 100 (4) |
+- Esiti IDENTICI alla v0.3.0 anche per il 7B: in tutta la serie v0.4.0+v3 cambia solo 8B borrow (vedi sopra).
+- La correzione degli import interviene (isValid: org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension)
+  ma non cambia l'esito finale.
+- isValid: etichetta MOCK_CLASSE_TESTATA ma copertura 100% -> c'e' un @Mock della classe testata, pero' i test usano anche
+  l'oggetto vero; i 7 test restano validi (l'etichetta da sola e' un avviso, conta METODO_NON_ESEGUITO). Da controllare
+  nella relazione: l'etichetta puo' segnalare casi innocui.
+- 7B: riparazione con lo stesso codice in 3 prove su 5 (anche qui la riparazione non aiuta sui test che falliscono).
+Totale serie v0.4.0+v3 (15 prove): 7B 26 test, compilano 100%, passano 18 (69%), validi 18; 8B 53 test, 100%, 31 (58%),
+validi 19; 9B 48 test, 75%, 31 (65%), validi 31. Media copertura righe dopo la potatura: 7B 59,4%, 8B 54,5%, 9B 80,0%.
+
+## Difficolta' e limiti emersi finora (16/11/2026 sera) - da usare nel capitolo "Limiti" della relazione
+Risolti (o ridotti) dal programma:
+- errori di compilazione per import mancanti o nel package sbagliato -> ImportFixer (v0.4.0); unico effetto visto: 8B borrow ora compila;
+- una classe di test con pochi test sbagliati veniva scartata tutta -> potatura (v0.3.0);
+- test che passano senza testare niente (@Mock sulla classe testata) -> etichette MOCK_CLASSE_TESTATA / METODO_NON_ESEGUITO (v0.4.0);
+- copertura "prima" ingannevole (conta anche i test che falliscono) -> si riporta quella "dopo la potatura".
+Ancora aperti:
+1. PROBLEMA DELL'ORACOLO: quasi tutti i test che falliscono hanno il VALORE ATTESO sbagliato (multa, giorni di ritardo
+   calcolati male). E' il limite principale anche in letteratura (ChatUniTest, TestPilot, con modelli molto piu' grandi);
+   con modelli da 7-9B su CPU si puo' ridurre, non eliminare. Prova prevista: prompt v4 (valori calcolati passo per passo).
+2. La RIPARAZIONE serve solo per gli errori di compilazione: sui test che falliscono l'8B restituisce lo stesso codice
+   (4 prove su 5 il 16/11). Possibile soluzione: adattare l'asserzione al valore vero ("expected X but was Y") invece di
+   potare il test; ma cosi' il test diventa un test di regressione (presuppone il codice corretto). Domanda fatta al
+   professore nella mail: aspettare la risposta prima di farlo.
+3. CLASSI E METODI INVENTATI (es. 9B isValid: IsbnValidator.Isbn13Checker, che non esiste): nessuna correzione automatica
+   possibile; il prompt v4 prova a evitarli vietando Mockito sulle classi senza dipendenze.
+4. La POTATURA puo' lasciare una suite debole: tiene solo i test che passano, ma la copertura puo' crollare
+   (7B sendReminders 80% -> 20%; 8B borrow 1 test su 7, 9,1%). Va sempre riportata la copertura dopo la potatura.
+5. HARDWARE: 16 GB di RAM, nessuna GPU -> solo modelli da 7-9B quantizzati (Q4_K_M), 4-6 token/s, 9-27 minuti per
+   metodo; modelli piu' grandi non provabili. Serie di 15 prove = circa 3-4 ore. Ollama va avviato a mano dopo un riavvio.
+6. Temperatura 0 e seed fisso: risultati ripetibili (verificato tra 15/11, 16/11 e tra v0.3.0 e v0.4.0), ma il modello
+   tende a ripetere lo stesso codice in riparazione.
+7. Progetto di sviluppo piccolo (biblioteca-dev, 5 metodi): i risultati vanno confermati sui 30-50 metodi dei progetti
+   open source. Rischio di ottimizzare troppo su questi 5 metodi.
+Decisione proposta: dopo la serie v4 (17/11) CONGELARE il programma e passare ai progetti open source; quello che
+resta aperto diventa il capitolo "Limiti".
+
+## Script: avvio automatico di Ollama (17/11/2026, 12:56)
+Il problema "Ollama non raggiungibile" si presenta sempre dopo un riavvio del PC. Ora scripts\prove_sviluppo.bat:
+se "ollama list" non risponde, avvia "ollama serve" in una finestra a parte ridotta a icona (titolo "Ollama", da lasciare
+aperta durante le prove) e riprova fino a 15 volte ogni ~2 secondi (ping -n 3 127.0.0.1 come attesa); si ferma solo se
+Ollama non parte nemmeno cosi'. Il controllo per gruppo (modello installato) resta uguale.

@@ -29,7 +29,7 @@ public class PromptBuilder {
         this.budget = budget;
     }
 
-    public boolean adaptive() { return version.equals("v3"); }
+    public boolean adaptive() { return version.equals("v3") || version.equals("v4"); }
 
     public int budget() { return budget; }
 
@@ -64,6 +64,7 @@ public class PromptBuilder {
         v.put("CLASS_CONTEXT", ctx.classContext(level));
         v.put("CONTEXT", ctx.dependencies(level));
         v.put("DEPS_NOTE", ContextBuilder.dependenciesNote(level));
+        v.put("MOCKITO_RULE", mockitoRule(t.className(), ctx.hasDependencies()));
         return v;
     }
 
@@ -74,7 +75,7 @@ public class PromptBuilder {
             String text = fill(template("generate_" + version + ".txt"), base(t, method)) + suffix;
             return new Built(text, 0, ContextBuilder.estimate(text), false, List.of());
         }
-        String tpl = template("generate_v3.txt");
+        String tpl = template("generate_" + version + ".txt");
         List<String> tried = new ArrayList<>();
         String text = null;
         int est = 0;
@@ -97,7 +98,7 @@ public class PromptBuilder {
             String text = fill(template("repair_" + version + ".txt"), v) + suffix;
             return new Built(text, 0, ContextBuilder.estimate(text), false, List.of());
         }
-        String tpl = template("repair_v3.txt");
+        String tpl = template("repair_" + version + ".txt");
         List<String> tried = new ArrayList<>();
         String text = null;
         int est = 0;
@@ -120,6 +121,13 @@ public class PromptBuilder {
             }
         }
         return new Built(text, ContextBuilder.MAX_LEVEL, est, true, tried);
+    }
+
+    /** v4: la regola su Mockito la decide il programma, guardando se la classe ha dipendenze (campi non statici). */
+    static String mockitoRule(String cls, boolean hasDependencies) {
+        return hasDependencies
+                ? "Use Mockito to isolate the dependencies of " + cls + ": @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the " + cls + " object."
+                : cls + " has no dependencies: do not use Mockito at all, create the object with new " + cls + "().";
     }
 
     private static void putRepairVars(Map<String, String> v, String testCode, Outcome outcome, String feedback) {

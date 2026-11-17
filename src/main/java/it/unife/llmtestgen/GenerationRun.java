@@ -31,7 +31,7 @@ public class GenerationRun {
         SourceReader.Target target = new SourceReader().read(cfg.project(), cfg.sourceFile(), cfg.method());
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMdd-HHmmss"));
         // nome corto: data-ora, modello abbreviato, versione dei prompt, metodo (classe e dettagli sono in result.json)
-        String runName = stamp + "_" + shortModel(cfg.model()) + "_" + cfg.promptVersion() + "_" + cfg.method();
+        String runName = stamp + "_" + versionTag() + "_" + shortModel(cfg.model()) + "_" + cfg.promptVersion() + "_" + cfg.method();
         Path runDir = cfg.outDir().resolve(runName);
         Path ws = runDir.resolve("workspace");
         Files.createDirectories(ws);
@@ -39,6 +39,7 @@ public class GenerationRun {
         System.out.println("Cartella della prova: " + runDir);
 
         ObjectNode summary = json.createObjectNode();
+        summary.put("prototypeVersion", Main.VERSION);
         summary.put("model", cfg.model());
         summary.put("class", target.className());
         summary.put("method", cfg.method());
@@ -48,6 +49,7 @@ public class GenerationRun {
         summary.put("maxAttempts", cfg.maxAttempts());
         summary.put("promptVersion", cfg.promptVersion());
         if (cfg.think() != null) summary.put("think", cfg.think());
+        EnvInfo.writeTo(summary.putObject("environment"), cfg, llm);
         ArrayNode attempts = summary.putArray("attempts");
 
         PromptBuilder pb = new PromptBuilder(cfg.promptVersion(), ContextBuilder.budget(cfg));
@@ -167,6 +169,9 @@ public class GenerationRun {
         summary.put("totalSeconds", (System.currentTimeMillis() - t0) / 1000);
         if (outcome == Outcome.PASS && lastTestFile != null)
             Files.copy(lastTestFile, runDir.resolve("FINAL_" + lastTestFile.getFileName() + ".txt"), StandardCopyOption.REPLACE_EXISTING);
+        long e0 = System.currentTimeMillis();
+        String line = evaluate(summary.putObject("evaluation"), outcome, lastTestFile, ws, runDir, target);
+        summary.put("evaluationSeconds", (System.currentTimeMillis() - e0) / 1000);
         if (!cfg.keepWorkspace()) {
             boolean removed = deleteTree(ws);
             summary.put("workspaceKept", !removed);
@@ -174,7 +179,168 @@ public class GenerationRun {
         } else summary.put("workspaceKept", true);
         json.writeValue(runDir.resolve("result.json").toFile(), summary);
         System.out.println("ESITO FINALE: " + outcome + " dopo " + attempts.size() + " tentativo/i");
+        // riga per lo script delle prove: esito|tentativi|secondi|generati|passano|potatura|tenuti|righe%|branch%|validi|sospetti
+        System.out.println("RIEPILOGO|" + outcome + "|" + attempts.size() + "|" + summary.path("totalSeconds").asLong() + "|" + line);
         return outcome;
+    }
+
+    /**
+     * v0.3.0: misure "prima" (metriche del professore, con tutti i test) e potatura con misure "dopo".
+     * @return la parte della riga RIEPILOGO dopo i secondi
+     */
+    private String evaluate(ObjectNode eval, Outcome outcome, Path testFile, Path ws, Path runDir,
+                            SourceReader.Target target) throws IOException, InterruptedException {
+        String code = testFile == null ? null : Files.readString(testFile);
+        List<String> tests = code == null ? List.of() : Pruner.testMethodNames(code);
+        boolean compiles = outcome == Outcome.PASS || outcome == Outcome.TEST_FAILURE;
+        eval.put("testsGenerated", tests.size());
+        eval.put("compiles", compiles);
+        String testClass = testFile == null ? null : testFile.getFileName().toString().replace(".java", "");
+        String internal = (target.packageName().isEmpty() ? "" : target.packageName().replace('.', '/') + "/") + target.className();
+        boolean pomHasJacoco = Files.readString(ws.resolve("pom.xml")).contains("jacoco-maven-plugin");
+        ObjectNode pruning = eval.putObject("pruning");
+        if (!compiles) {
+            eval.put("testsPassed", 0);
+            pruning.put("outcome", "NOT_APPLICABLE");
+            System.out.println("      valutazione: il test non compila, 0 test su " + tests.size() + " utilizzabili");
+            eval.put("testsValid", 0);
+            eval.putArray("suspicious");
+            return tests.size() + "|0|NOT_APPLICABLE|0|-|-|0|-";
+        }
+        System.out.println("      misuro la copertura (JaCoCo) con tutti i test ...");
+        Measure before = measure(ws, testClass, pomHasJacoco, internal, runDir.resolve("copertura_prima_jacoco.xml"),
+                runDir.resolve("copertura_prima_maven.txt"));
+        long passed = before.cases.stream().filter(c -> c.status() == SurefireReport.Status.PASSED).count();
+        List<SurefireReport.TestCase> failing = before.cases.stream().filter(SurefireReport.TestCase::failing).toList();
+        eval.put("testsRun", before.cases.size());
+        eval.put("testsPassed", passed);
+        eval.put("testsFailing", failing.size());
+        if (!tests.isEmpty()) eval.put("passRate", Math.round(1000.0 * passed / tests.size()) / 10.0);
+        if (before.coverage != null) before.coverage.writeTo(eval.putObject("coverageBefore"));
+        else eval.putNull("coverageBefore");
+        System.out.printf("      prima: %d test su %d passano; copertura del metodo: righe %s, branch %s%n",
+                passed, tests.size(), pct(before.coverage, true), pct(before.coverage, false));
+
+        String pruneOutcome;
+        JacocoReport.Coverage after = null;
+        int kept = 0;
+        if (failing.isEmpty()) {
+            pruneOutcome = "NOT_NEEDED";
+            after = before.coverage;
+            kept = (int) passed;
+        } else if (cfg.noPrune()) {
+            pruneOutcome = "DISABLED";
+        } else {
+            Path pd = runDir.resolve("potatura");
+            Files.createDirectories(pd);
+            ArrayNode removed = pruning.putArray("removed");
+            StringBuilder report = new StringBuilder("Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)\n\n");
+            String current = code;
+            pruneOutcome = "PRUNE_FAILED";
+            for (int round = 1; round <= 2; round++) {
+                List<String> names = failing.stream().map(SurefireReport.TestCase::name).distinct().toList();
+                Pruner.Result pr = Pruner.prune(current, names);
+                for (SurefireReport.TestCase f : failing) {
+                    if (!pr.removed().contains(f.name())) continue;
+                    ObjectNode r = removed.addObject();
+                    r.put("test", f.name()); r.put("round", round); r.put("reason", f.message());
+                    report.append("- ").append(f.name()).append(" (giro ").append(round).append("): ").append(f.message()).append('\n');
+                }
+                if (!pr.notFound().isEmpty()) {
+                    ArrayNode nf = pruning.putArray("notFound");
+                    pr.notFound().forEach(nf::add);
+                }
+                if (pr.removed().isEmpty()) break; // test che falliscono ma non trovati come metodi: non si puo' potare
+                current = pr.code();
+                kept = Pruner.testMethodNames(current).size();
+                if (kept == 0) { pruneOutcome = "NOTHING_LEFT"; break; }
+                Files.writeString(testFile, current);
+                System.out.println("      potatura, giro " + round + ": tolti " + pr.removed().size() + " test, ne restano " + kept + "; rilancio Maven ...");
+                Measure m = measure(ws, testClass, pomHasJacoco, internal, pd.resolve("copertura_dopo_jacoco.xml"),
+                        pd.resolve("giro" + round + "_maven.txt"));
+                if (!m.compiled) break;
+                failing = m.cases.stream().filter(SurefireReport.TestCase::failing).toList();
+                if (failing.isEmpty() && !m.cases.isEmpty()) {
+                    pruneOutcome = "PRUNED_PASS";
+                    after = m.coverage;
+                    kept = (int) m.cases.stream().filter(c -> c.status() == SurefireReport.Status.PASSED).count();
+                    break;
+                }
+            }
+            pruning.put("rounds", removed.size() == 0 ? 0 : removed.get(removed.size() - 1).path("round").asInt());
+            Files.writeString(pd.resolve("test_tolti.txt"), report.toString());
+            if (pruneOutcome.equals("PRUNED_PASS"))
+                Files.writeString(pd.resolve(testClass + "_potato.java.txt"), current);
+            else {
+                Files.writeString(testFile, code); // si torna al test originale
+                kept = 0;
+            }
+        }
+        pruning.put("outcome", pruneOutcome);
+        pruning.put("testsKept", kept);
+        if (after != null) after.writeTo(eval.putObject("coverageAfter"));
+        else eval.putNull("coverageAfter");
+        System.out.printf("      potatura: %s, test tenuti %d; copertura del metodo dopo: righe %s, branch %s%n",
+                pruneOutcome, kept, pct(after, true), pct(after, false));
+        // v0.4.0: test sospetti (passano ma non verificano il codice vero)
+        List<String> flags = suspicious(code, target.className(), kept, after);
+        ArrayNode fl = eval.putArray("suspicious");
+        flags.forEach(fl::add);
+        int valid = flags.contains("METODO_NON_ESEGUITO") ? 0 : kept;
+        eval.put("testsValid", valid);
+        if (!flags.isEmpty())
+            System.out.println("      ATTENZIONE, test sospetti: " + flags + (valid == 0 && kept > 0 ? " -> i " + kept + " test tenuti NON contano come validi" : ""));
+        return tests.size() + "|" + passed + "|" + pruneOutcome + "|" + kept + "|" + pct(after, true) + "|" + pct(after, false)
+                + "|" + valid + "|" + (flags.isEmpty() ? "-" : String.join(",", flags));
+    }
+
+    /**
+     * v0.4.0: MOCK_CLASSE_TESTATA = il test usa @Mock/@Spy/mock()/spy() sulla classe da testare;
+     * METODO_NON_ESEGUITO = restano test che passano ma la copertura del metodo e' 0 righe.
+     */
+    static List<String> suspicious(String code, String cls, int kept, JacocoReport.Coverage after) {
+        List<String> out = new ArrayList<>();
+        if (code != null) {
+            String c = Pruner.maskCommentsAndLiterals(code);
+            String q = java.util.regex.Pattern.quote(cls);
+            boolean annotated = java.util.regex.Pattern.compile("@(Mock|Spy)\\b[^;{]*?\\b" + q + "\\s+\\w+\\s*[;=]").matcher(c).find();
+            boolean call = java.util.regex.Pattern.compile("\\b(mock|spy)\\s*\\(\\s*" + q + "\\.class").matcher(c).find();
+            if (annotated || call) out.add("MOCK_CLASSE_TESTATA");
+        }
+        if (kept > 0 && after != null && after.methodLine().total() > 0 && after.methodLine().covered() == 0)
+            out.add("METODO_NON_ESEGUITO");
+        return out;
+    }
+
+    /** "v040" per la versione 0.4.0: entra nel nome delle cartelle. */
+    static String versionTag() {
+        return "v" + Main.VERSION.replace(".", "");
+    }
+
+    private record Measure(boolean compiled, List<SurefireReport.TestCase> cases, JacocoReport.Coverage coverage) {}
+
+    /** Esegue i test con JaCoCo e legge esiti (Surefire) e copertura; salva report e output di Maven. */
+    private Measure measure(Path ws, String testClass, boolean pomHasJacoco, String classInternalName,
+                            Path jacocoCopy, Path mavenLog) throws IOException, InterruptedException {
+        Path target = ws.resolve("target");
+        deleteTree(target.resolve("surefire-reports"));
+        deleteTree(target.resolve("site").resolve("jacoco"));
+        Files.deleteIfExists(target.resolve("jacoco.exec"));
+        MavenRunner.Run r = mvn.testWithCoverage(ws, testClass, pomHasJacoco);
+        Files.writeString(mavenLog, r.output());
+        if (r.timedOut() || r.output().contains("COMPILATION ERROR")) return new Measure(false, List.of(), null);
+        List<SurefireReport.TestCase> cases = SurefireReport.read(target.resolve("surefire-reports"), testClass);
+        Path xml = target.resolve("site").resolve("jacoco").resolve("jacoco.xml");
+        JacocoReport.Coverage cov = JacocoReport.read(xml, classInternalName, cfg.method());
+        if (Files.exists(xml)) Files.copy(xml, jacocoCopy, StandardCopyOption.REPLACE_EXISTING);
+        return new Measure(true, cases, cov);
+    }
+
+    /** Percentuale di righe (line=true) o branch del metodo testato, "-" se non disponibile. */
+    private static String pct(JacocoReport.Coverage c, boolean line) {
+        if (c == null) return "-";
+        Double p = (line ? c.methodLine() : c.methodBranch()).pct();
+        return p == null ? "n/a" : p + "%";
     }
 
     /** Nome breve del modello per le cartelle: qwen2.5-coder:7b -> q25c-7b, qwen3:8b -> q3-8b, qwen3.5:9b -> q35-9b. */
@@ -202,7 +368,7 @@ public class GenerationRun {
     public void dryRun() throws IOException {
         SourceReader.Target target = new SourceReader().read(cfg.project(), cfg.sourceFile(), cfg.method());
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMdd-HHmmss"));
-        Path dir = cfg.outDir().resolve(stamp + "_dryrun_" + cfg.promptVersion() + "_" + cfg.method());
+        Path dir = cfg.outDir().resolve(stamp + "_" + versionTag() + "_dryrun_" + cfg.promptVersion() + "_" + cfg.method());
         Files.createDirectories(dir);
         PromptBuilder pb = new PromptBuilder(cfg.promptVersion(), ContextBuilder.budget(cfg));
         PromptBuilder.Built b = pb.generate(target, cfg.method(), null);

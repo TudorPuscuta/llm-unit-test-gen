@@ -1,0 +1,29 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+{{METHOD}} of the class {{CLASS}} shown below.
+
+Requirements:
+- {{PACKAGE_RULE}}, class name {{CLASS}}LlmTest.
+- {{MOCKITO_RULE}}
+- Never use @Mock, @Spy, mock() or spy() on {{CLASS}} itself: the tests must
+  call the real method {{METHOD}} of a real {{CLASS}} object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of {{METHOD}} actually throws.
+- Compute every expected value by following the code of {{METHOD}} step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test ({{CLASS}}): fields, constructors and the method {{METHOD}}
+in full; the bodies of the other methods are omitted.
+{{CLASS_CONTEXT}}
+
+Related classes used by it ({{DEPS_NOTE}}):
+{{CONTEXT}}

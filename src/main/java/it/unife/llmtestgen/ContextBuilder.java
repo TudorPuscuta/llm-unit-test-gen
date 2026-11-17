@@ -90,6 +90,15 @@ public final class ContextBuilder {
 
     public Set<String> usedByMethod() { return usedByMethod; }
 
+    /** v4: la classe ha dipendenze se ha campi non statici o costruttori con parametri. */
+    public boolean hasDependencies() {
+        for (var f : cls.of(JavaOutline.Kind.FIELD))
+            if (!f.text().matches("(?s).*\\bstatic\\b.*")) return true;
+        for (var c : cls.of(JavaOutline.Kind.CONSTRUCTOR))
+            if (!c.signature().matches(".*\\(\\s*\\).*")) return true;
+        return false;
+    }
+
     /** Tipi nominati nel metodo, piu' i tipi dei campi che il metodo usa (es. il repository chiamato nel corpo). */
     private Set<String> namesUsedByMethod() {
         Set<String> names = new LinkedHashSet<>(typeNames(focal.text()));

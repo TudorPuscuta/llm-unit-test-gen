@@ -25,6 +25,32 @@ public class OllamaClient {
 
     public OllamaClient(Config cfg) { this.cfg = cfg; }
 
+    /** Versione di Ollama (GET /api/version), null se non disponibile. */
+    public String version() {
+        try {
+            return mapper.readTree(get("/api/version")).path("version").asText(null);
+        } catch (Exception e) { return null; }
+    }
+
+    /** Impronta (digest) del modello installato, da GET /api/tags; null se non trovato. */
+    public String modelDigest(String model) {
+        try {
+            String m = model.contains(":") ? model : model + ":latest";
+            for (JsonNode n : mapper.readTree(get("/api/tags")).path("models")) {
+                String name = n.path("name").asText("");
+                if (name.equals(m) || n.path("model").asText("").equals(m)) return n.path("digest").asText(null);
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    private String get(String path) throws IOException, InterruptedException {
+        HttpRequest req = HttpRequest.newBuilder(URI.create(cfg.ollamaUrl() + path)).timeout(Duration.ofSeconds(10)).GET().build();
+        HttpResponse<String> r = http.send(req, HttpResponse.BodyHandlers.ofString());
+        if (r.statusCode() != 200) throw new IOException("HTTP " + r.statusCode());
+        return r.body();
+    }
+
     public Reply chat(String prompt) throws IOException, InterruptedException {
         ObjectNode body = mapper.createObjectNode();
         body.put("model", cfg.model());
