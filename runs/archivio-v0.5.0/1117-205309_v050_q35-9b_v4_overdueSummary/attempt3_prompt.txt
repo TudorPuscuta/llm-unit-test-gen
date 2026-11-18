@@ -1,0 +1,326 @@
+You wrote a JUnit 5 test class for the method overdueSummary of the class
+ReportService, but some of its tests fail.
+
+Failing tests:
+overdueSummary_aggregatesLoansForDifferentMembers: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:103)
+    line 103: assertEquals(Map.class, result.getClass());
+overdueSummary_returnsEmptyMapWhenNoActiveLoans: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:38)
+    line 38: assertEquals(Map.class, result.getClass());
+
+Your test class:
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @BeforeEach
+    void setUp() {
+        // Reset mocks if necessary, though Mockito handles this automatically between tests.
+    }
+
+    @Test
+    void overdueSummary_returnsEmptyMapWhenNoActiveLoans() {
+        // Arrange: No active loans exist.
+        when(loans.findActive()).thenReturn(List.of());
+
+        // Act & Assert: The method should return an empty map.
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.of(2026, 1, 15));
+        assertEquals(Map.class, result.getClass());
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_returnsEmptyMapWhenNoLoansAreOverdue() {
+        // Arrange: One active loan exists but is not overdue (due date is in the future).
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate futureDueDate = LocalDate.of(2026, 1, 20);
+        Loan activeLoan = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), futureDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(activeLoan));
+
+        // Act & Assert: Since the loan is not overdue, the result map should be empty.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_countsSingleOverdueLoan() {
+        // Arrange: One active loan exists and is overdue (due date is in the past).
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 10);
+        Loan overdueLoan = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(overdueLoan));
+
+        // Act & Assert: The map should contain one entry for member 100 with count 1.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(1, result.size());
+        assertEquals(100L, result.keySet().iterator().next());
+        assertEquals(1, result.get(100L));
+    }
+
+    @Test
+    void overdueSummary_aggregatesMultipleLoansForSameMember() {
+        // Arrange: Two active loans for the same member, both overdue.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 10);
+
+        Loan loan1 = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+        Loan loan2 = new Loan(2L, 100L, 2L, LocalDate.of(2025, 1, 1), pastDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan1, loan2));
+
+        // Act & Assert: The map should contain one entry for member 100 with count 2.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(1, result.size());
+        assertEquals(100L, result.keySet().iterator().next());
+        assertEquals(2, result.get(100L));
+    }
+
+    @Test
+    void overdueSummary_aggregatesLoansForDifferentMembers() {
+        // Arrange: Two active loans for different members, both overdue.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 10);
+
+        Loan loan1 = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+        Loan loan2 = new Loan(2L, 200L, 2L, LocalDate.of(2025, 1, 1), pastDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan1, loan2));
+
+        // Act & Assert: The map should contain two entries, one for each member with count 1.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(Map.class, result.getClass());
+        
+        // Verify specific values exist in the map
+        assertEquals(1, result.get(100L));
+        assertEquals(1, result.get(200L));
+    }
+
+    @Test
+    void overdueSummary_handlesMixedOverdueAndNotOverdueLoans() {
+        // Arrange: Three active loans. Two are overdue for member 100, one is not overdue for member 200.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 10);
+        LocalDate futureDueDate = LocalDate.of(2026, 1, 20);
+
+        Loan overdueLoan1 = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+        Loan overdueLoan2 = new Loan(2L, 100L, 2L, LocalDate.of(2025, 1, 1), pastDueDate);
+        Loan notOverdueLoan = new Loan(3L, 200L, 3L, LocalDate.of(2025, 1, 1), futureDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(overdueLoan1, overdueLoan2, notOverdueLoan));
+
+        // Act & Assert: The map should contain one entry for member 100 with count 2.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(1, result.size());
+        assertEquals(100L, result.keySet().iterator().next());
+        assertEquals(2, result.get(100L));
+    }
+
+    @Test
+    void overdueSummary_returnsEmptyMapWhenTodayIsBeforeAllDueDates() {
+        // Arrange: All loans are due in the future relative to 'today'.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate futureDueDate = LocalDate.of(2026, 1, 20);
+
+        Loan loan1 = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), futureDueDate);
+        Loan loan2 = new Loan(2L, 200L, 2L, LocalDate.of(2025, 1, 1), futureDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan1, loan2));
+
+        // Act & Assert: No loans are overdue, so the result map should be empty.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_returnsEmptyMapWhenTodayIsAfterAllDueDates() {
+        // Arrange: All loans are already overdue relative to 'today'.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 10);
+
+        Loan loan1 = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+        Loan loan2 = new Loan(2L, 200L, 2L, LocalDate.of(2025, 1, 1), pastDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan1, loan2));
+
+        // Act & Assert: All loans are overdue.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(2, result.size());
+        assertEquals(1, result.get(100L));
+        assertEquals(1, result.get(200L));
+    }
+
+    @Test
+    void overdueSummary_handlesExactDueDateAsNotOverdue() {
+        // Arrange: Loan due date is exactly 'today'. According to isBefore logic, it is not overdue.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate exactDueDate = LocalDate.of(2026, 1, 15);
+
+        Loan loan = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), exactDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Act & Assert: Since dueDate is not before today, the loan is not counted as overdue.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(0, result.size());
+    }
+
+    @Test
+    void overdueSummary_handlesExactDueDateAsOverdueWhenTodayIsNextDay() {
+        // Arrange: Loan due date is yesterday relative to 'today'.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 14);
+
+        Loan loan = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Act & Assert: Since dueDate is before today, the loan is counted as overdue.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(1, result.size());
+        assertEquals(100L, result.keySet().iterator().next());
+        assertEquals(1, result.get(100L));
+    }
+
+    @Test
+    void overdueSummary_handlesNullReturnDateImplicitly() {
+        // Arrange: Loan is active (not returned). The returnDate field exists but is null by default in constructor.
+        // We assume the Loan object passed to findActive() represents an active loan.
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 10);
+
+        Loan loan = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+        // Ensure returnDate is null (default) to simulate an active loan.
+        // The constructor sets returnDate to null initially.
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Act & Assert: Active loan with overdue date should be counted.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(1, result.size());
+        assertEquals(100L, result.keySet().iterator().next());
+        assertEquals(1, result.get(100L));
+    }
+
+    @Test
+    void overdueSummary_handlesReturnedLoanAsInactive() {
+        // Arrange: Loan is returned (returnDate is set), so it should not be in findActive().
+        // However, the requirement states we mock findActive(). We assume findActive() returns only active loans.
+        // If the implementation of findActive() filters out returned loans, then we just test with an empty list or a list of non-returned loans.
+        // Let's assume findActive() returns a list where all items are potentially overdue if their dueDate is in the past.
+        // To test the boundary where a loan is returned and thus not active:
+        
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        LocalDate pastDueDate = LocalDate.of(2026, 1, 10);
+
+        Loan returnedLoan = new Loan(1L, 100L, 1L, LocalDate.of(2025, 1, 1), pastDueDate);
+        returnedLoan.setReturnDate(LocalDate.of(2026, 1, 1)); // Mark as returned
+
+        when(loans.findActive()).thenReturn(List.of()); // Returned loans are not active.
+
+        // Act & Assert: No active loans, so result is empty.
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+        assertEquals(0, result.size());
+    }
+}
+
+
+Class under test (ReportService): fields, constructors and the method overdueSummary
+in full; the bodies of the other methods are omitted.
+import java.time.LocalDate;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class ReportService {
+    private final LoanRepository loans;
+
+    public ReportService(LoanRepository loans) {
+        this.loans = loans;
+    }
+
+    public Map<Long, Integer> overdueSummary(LocalDate today) {
+        Map<Long, Integer> result = new TreeMap<>();
+        for (Loan loan : loans.findActive()) {
+            if (loan.getDueDate().isBefore(today)) {
+                result.merge(loan.getMemberId(), 1, Integer::sum);
+            }
+        }
+        return result;
+    }
+}
+
+Related classes used by it (full source):
+// LoanRepository.java
+public interface LoanRepository {
+    Optional<Loan> findById(long id);
+    Loan save(Loan loan);
+    int countActiveByMember(long memberId);
+    List<Loan> findActive();
+}
+
+// Loan.java
+public class Loan {
+
+    private long id;
+    private final long memberId;
+    private final long bookId;
+    private final LocalDate loanDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
+    private int renewals;
+    private double fee;
+
+    public Loan(long id, long memberId, long bookId, LocalDate loanDate, LocalDate dueDate) {
+        this.id = id;
+        this.memberId = memberId;
+        this.bookId = bookId;
+        this.loanDate = loanDate;
+        this.dueDate = dueDate;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    public long getMemberId() { return memberId; }
+    public long getBookId() { return bookId; }
+    public LocalDate getLoanDate() { return loanDate; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
+    public int getRenewals() { return renewals; }
+    public void setRenewals(int renewals) { this.renewals = renewals; }
+    public double getFee() { return fee; }
+    public void setFee(double fee) { this.fee = fee; }
+
+    public boolean isReturned() {
+        return returnDate != null;
+    }
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of ReportService: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the ReportService object.
+Never use @Mock, @Spy, mock() or spy() on ReportService itself. Recompute every
+expected value by following the code of overdueSummary step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

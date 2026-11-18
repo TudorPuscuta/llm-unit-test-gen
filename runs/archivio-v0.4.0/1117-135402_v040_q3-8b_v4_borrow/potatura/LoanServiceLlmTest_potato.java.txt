@@ -1,0 +1,45 @@
+package it.unife.biblioteca;
+
+import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+@ExtendWith(MockitoExtension.class)
+public class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator;
+
+    @InjectMocks
+    private LoanService loanService;
+
+    @Test
+    public void testBorrow_MemberNotFound() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        when(members.findById(memberId)).thenReturn(Optional.empty());
+
+        // When & Then
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+}

@@ -1,0 +1,8 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- borrow_success_memberStaffMax3 (giro 1): AssertionFailedError: expected: not <null>
+- borrow_success_boundaryZeroActiveLoans (giro 1): AssertionFailedError: expected: not <null>
+- borrow_success_normalCase (giro 1): AssertionFailedError: expected: <false> but was: <true>
+- borrow_success_boundaryMaxLoansMinusOne (giro 1): AssertionFailedError: expected: not <null>
+- borrow_success_memberStandardMax3 (giro 1): AssertionFailedError: expected: not <null>
+- borrow_success_memberPremiumMax5 (giro 1): AssertionFailedError: expected: not <null>

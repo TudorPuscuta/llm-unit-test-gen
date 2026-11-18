@@ -1,0 +1,177 @@
+{
+  "prototypeVersion" : "0.5.0",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "ReminderService",
+  "method" : "sendReminders",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1212,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1212" ],
+    "evalTokens" : 975,
+    "tokensPerSecond" : 6.99,
+    "llmSeconds" : 171.4,
+    "promptTokens" : 1000,
+    "importsAdded" : [ "static org.mockito.ArgumentMatchers.anyString", "static org.mockito.ArgumentMatchers.anyLong" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 5,
+    "failures" : 1,
+    "errors" : 1,
+    "feedback" : "testSendReminders_NormalCase: Argument(s) are different! Wanted:  (at ReminderServiceLlmTest.java:51)\n    line 51: verify(notifier).notifyMember(102, \"Il prestito 2 scade tra 2 giorni\");\n  notifier.notifyMember(\n  102L,\n  \"Il prestito 2 scade tra 2 giorni\"\n  );\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_NormalCase(ReminderServiceLlmTest.java:51)\n  Actual invocations have different arguments at position [1]:\n  101L,\n  \"Il prestito 1 scade tra 2 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:26)\n  \"Il prestito 2 e' scaduto da 1 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30)\ntestSendReminders_NoDueDate: NullPointerException: Cannot invoke \"java.time.LocalDate.equals(Object)\" because the return value of \"it.unife.biblioteca.Loan.getDueDate()\" is null  (at ReminderServiceLlmTest.java:91)\n    line 91: reminderService.sendReminders(today);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2306,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2306" ],
+    "evalTokens" : 988,
+    "tokensPerSecond" : 6.08,
+    "llmSeconds" : 229.5,
+    "promptTokens" : 2126,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.1,
+    "testsRun" : 5,
+    "failures" : 1,
+    "errors" : 1,
+    "feedback" : "testSendReminders_NormalCase: Argument(s) are different! Wanted:  (at ReminderServiceLlmTest.java:50)\n    line 50: verify(notifier).notifyMember(102, \"Il prestito 2 scade tra 2 giorni\");\n  notifier.notifyMember(\n  102L,\n  \"Il prestito 2 scade tra 2 giorni\"\n  );\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_NormalCase(ReminderServiceLlmTest.java:50)\n  Actual invocations have different arguments at position [1]:\n  101L,\n  \"Il prestito 1 scade tra 2 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:26)\n  \"Il prestito 2 e' scaduto da 1 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30)\ntestSendReminders_NoDueDate: NullPointerException: Cannot invoke \"java.time.LocalDate.equals(Object)\" because the return value of \"it.unife.biblioteca.Loan.getDueDate()\" is null  (at ReminderServiceLlmTest.java:90)\n    line 90: reminderService.sendReminders(today);"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 2298,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2298" ],
+    "evalTokens" : 988,
+    "tokensPerSecond" : 6.07,
+    "llmSeconds" : 227.4,
+    "promptTokens" : 2121,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 5,
+    "failures" : 1,
+    "errors" : 1,
+    "feedback" : "testSendReminders_NormalCase: Argument(s) are different! Wanted:  (at ReminderServiceLlmTest.java:50)\n    line 50: verify(notifier).notifyMember(102, \"Il prestito 2 scade tra 2 giorni\");\n  notifier.notifyMember(\n  102L,\n  \"Il prestito 2 scade tra 2 giorni\"\n  );\n  -> at it.unife.biblioteca.ReminderServiceLlmTest.testSendReminders_NormalCase(ReminderServiceLlmTest.java:50)\n  Actual invocations have different arguments at position [1]:\n  101L,\n  \"Il prestito 1 scade tra 2 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:26)\n  \"Il prestito 2 e' scaduto da 1 giorni\"\n  -> at it.unife.biblioteca.ReminderService.sendReminders(ReminderService.java:30)\ntestSendReminders_NoDueDate: NullPointerException: Cannot invoke \"java.time.LocalDate.equals(Object)\" because the return value of \"it.unife.biblioteca.Loan.getDueDate()\" is null  (at ReminderServiceLlmTest.java:90)\n    line 90: reminderService.sendReminders(today);"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 647,
+  "evaluation" : {
+    "testsGenerated" : 5,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testSendReminders_NormalCase",
+        "round" : 1,
+        "reason" : "Argument(s) are different! Wanted: Argument(s) are different! Wanted:"
+      }, {
+        "test" : "testSendReminders_NoDueDate",
+        "round" : 1,
+        "reason" : "NullPointerException: Cannot invoke \"java.time.LocalDate.equals(Object)\" because the return value of \"it.unife.biblioteca.Loan.getDueDate()\" is null"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 3
+    },
+    "testsRun" : 5,
+    "testsPassed" : 3,
+    "testsFailing" : 2,
+    "passRate" : 60.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 59,
+          "total" : 59,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 50,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 57,
+          "total" : 59,
+          "pct" : 96.6
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 48,
+          "total" : 50,
+          "pct" : 96.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 3
+  },
+  "evaluationSeconds" : 12,
+  "workspaceKept" : false
+}

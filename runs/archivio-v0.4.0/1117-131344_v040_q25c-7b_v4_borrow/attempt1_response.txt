@@ -1,0 +1,82 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator;
+
+    @InjectMocks
+    private LoanService loanService;
+
+    @BeforeEach
+    public void setUp() {
+        when(members.findById(1L)).thenReturn(Optional.of(new Member(1L, "John Doe", "john.doe@example.com", MemberCategory.STUDENT)));
+        when(books.findById(101L)).thenReturn(Optional.of(new Book(101L, "1234567890", "Java Programming", "John Smith", true)));
+        when(books.findById(102L)).thenReturn(Optional.of(new Book(102L, "0987654321", "Python Programming", "Jane Doe", false)));
+        when(loans.countActiveByMember(1L)).thenReturn(2);
+        when(loans.countActiveByMember(2L)).thenReturn(0);
+        when(feeCalculator.lateFee(anyInt(), any())).thenReturn(0.0);
+    }
+
+    @Test
+    public void testBorrow_NormalCase() {
+        Loan loan = loanService.borrow(1L, 101L, LocalDate.of(2026, 1, 15));
+        assertEquals(1L, loan.getId());
+        assertEquals(1L, loan.getMemberId());
+        assertEquals(101L, loan.getBookId());
+        assertEquals(LocalDate.of(2026, 1, 15), loan.getLoanDate());
+        assertEquals(LocalDate.of(2026, 1, 29), loan.getDueDate());
+        assertFalse(loan.isReturned());
+        assertEquals(0, loan.getRenewals());
+        assertEquals(0.0, loan.getFee());
+    }
+
+    @Test
+    public void testBorrow_BookNotAvailable() {
+        when(books.findById(102L)).thenReturn(Optional.of(new Book(102L, "0987654321", "Python Programming", "Jane Doe", false)));
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(1L, 102L, LocalDate.of(2026, 1, 15)));
+    }
+
+    @Test
+    public void testBorrow_MemberLimitReached() {
+        when(loans.countActiveByMember(1L)).thenReturn(3);
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(1L, 101L, LocalDate.of(2026, 1, 15)));
+    }
+
+    @Test
+    public void testBorrow_MemberNotFound() {
+        when(members.findById(2L)).thenReturn(Optional.empty());
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(2L, 101L, LocalDate.of(2026, 1, 15)));
+    }
+
+    @Test
+    public void testBorrow_BookNotFound() {
+        when(books.findById(201L)).thenReturn(Optional.empty());
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(1L, 201L, LocalDate.of(2026, 1, 15)));
+    }
+}
+```

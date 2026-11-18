@@ -1,0 +1,7 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testBorrow_BookNotAvailable (giro 1): AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+- testBorrow_BookIsReservedByOthers (giro 1): AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+- testBorrow_MemberLoanLimitReached (giro 1): AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+- testBorrow_NormalCase (giro 1): AssertionFailedError: expected: not <null>
+- testBorrow_BookNotFound (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.

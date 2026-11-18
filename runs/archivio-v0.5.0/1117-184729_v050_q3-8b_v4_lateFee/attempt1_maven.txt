@@ -1,0 +1,49 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< it.unife.biblioteca:biblioteca-dev >-----------------
+[INFO] Building biblioteca-dev 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24524 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ biblioteca-dev ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\archivio-v0.5.0\\1117-184729_v050_q3-8b_v4_lateFee\\workspace\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-184729_v050_q3-8b_v4_lateFee\workspace\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ biblioteca-dev ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug release 25] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-184729_v050_q3-8b_v4_lateFee\workspace\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ biblioteca-dev ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.5:test (default-test) @ biblioteca-dev ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running it.unife.biblioteca.FeeCalculatorLlmTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in it.unife.biblioteca.FeeCalculatorLlmTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ biblioteca-dev ---
+[INFO] Loading execution data file C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-184729_v050_q3-8b_v4_lateFee\workspace\target\jacoco.exec
+[INFO] Analyzed bundle 'biblioteca-dev' with 12 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.059 s
+[INFO] Finished at: 2026-11-17T18:50:41+01:00
+[INFO] ------------------------------------------------------------------------

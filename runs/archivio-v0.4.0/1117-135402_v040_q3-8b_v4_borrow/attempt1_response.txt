@@ -1,0 +1,260 @@
+```java
+package it.unife.biblioteca;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator;
+
+    @InjectMocks
+    private LoanService loanService;
+
+    @Test
+    public void testBorrow_NormalCase() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Member member = new Member(1, "Mario", "mario@example.com", MemberCategory.STUDENT);
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(members.findById(memberId)).thenReturn(Optional.of(member));
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(memberId)).thenReturn(2);
+        when(feeCalculator.lateFee(anyInt(), any(MemberCategory.class))).thenReturn(0.0);
+
+        // When
+        Loan loan = loanService.borrow(memberId, bookId, today);
+
+        // Then
+        // book is marked as unavailable
+        // loan is saved with dueDate = today + 14 days
+        // loan has no fee
+        assertNotNull(loan);
+        assertEquals(memberId, loan.getMemberId());
+        assertEquals(bookId, loan.getBookId());
+        assertEquals(today, loan.getLoanDate());
+        assertEquals(today.plusDays(14), loan.getDueDate());
+        assertEquals(0, loan.getFee());
+    }
+
+    @Test
+    public void testBorrow_MemberNotFound() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        when(members.findById(memberId)).thenReturn(Optional.empty());
+
+        // When & Then
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookNotFound() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        when(books.findById(bookId)).thenReturn(Optional.empty());
+
+        // When & Then
+        assertThrows(IllegalArgumentException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookNotAvailable() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", false);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+
+        // When & Then
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_MemberExceedsLoanLimit() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Member member = new Member(1, "Mario", "mario@example.com", MemberCategory.STUDENT);
+
+        when(members.findById(memberId)).thenReturn(Optional.of(member));
+        when(loans.countActiveByMember(memberId)).thenReturn(5);
+
+        // When & Then
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthers() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(true);
+
+        // When & Then
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedBySelf() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(false);
+
+        // When
+        loanService.borrow(memberId, bookId, today);
+
+        // Then
+        // book is marked as unavailable
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthersAndNotAvailable() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", false);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(true);
+
+        // When & Then
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthersAndAvailable() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(true);
+
+        // When & Then
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthersAndAvailableButNotReservedBySelf() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(true);
+
+        // When & Then
+        assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthersAndAvailableButNotReservedBySelfAndNotReservedByOthers() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(false);
+
+        // When
+        loanService.borrow(memberId, bookId, today);
+
+        // Then
+        // book is marked as unavailable
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthersAndAvailableButNotReservedBySelfAndNotReservedByOthersAndNotReservedByOthers() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(false);
+
+        // When
+        loanService.borrow(memberId, bookId, today);
+
+        // Then
+        // book is marked as unavailable
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthersAndAvailableButNotReservedBySelfAndNotReservedByOthersAndNotReservedByOthersAndNotReservedByOthers() {
+        // Given
+        long memberId = 1;
+        long bookId = 1;
+        LocalDate today = LocalDate.of(2026, 1, 15);
+
+        Book book = new Book(1, "ISBN123", "Title", "Author", true);
+
+        when(books.findById(bookId)).thenReturn(Optional.of(book));
+        when(books.isReservedByOthers(bookId, memberId)).thenReturn(false);
+
+        // When
+        loanService.borrow(memberId, bookId, today);
+
+        // Then
+        // book is marked as unavailable
+    }
+
+    @Test
+    public void testBorrow_BookIsReservedByOthersAndAvailableButNotReservedBySelfAndNotReservedByOthersAnd

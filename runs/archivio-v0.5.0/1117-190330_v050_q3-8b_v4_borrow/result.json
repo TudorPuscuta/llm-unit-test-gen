@@ -1,0 +1,184 @@
+{
+  "prototypeVersion" : "0.5.0",
+  "model" : "qwen3:8b",
+  "class" : "LoanService",
+  "method" : "borrow",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1800,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1800" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 4.29,
+    "llmSeconds" : 767.3,
+    "promptTokens" : 1456,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1834,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1834" ],
+    "evalTokens" : 969,
+    "tokensPerSecond" : 5.18,
+    "llmSeconds" : 189.6,
+    "promptTokens" : 1481,
+    "importsAdded" : [ "static org.mockito.Mockito.when", "static org.mockito.ArgumentMatchers.any", "static org.mockito.ArgumentMatchers.anyInt" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.8,
+    "testsRun" : 6,
+    "failures" : 4,
+    "errors" : 1,
+    "feedback" : "testBorrow_BookNotAvailable: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:96)\n    line 96: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\n  Caused by: java.lang.IllegalArgumentException: Socio non trovato: 1\n  ... 6 more\ntestBorrow_BookIsReservedByOthers: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:124)\n    line 124: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\ntestBorrow_MemberLoanLimitReached: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:110)\n    line 110: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\n  Caused by: java.lang.IllegalArgumentException: Libro non trovato: 1\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:55)\n    line 55: assertNotNull(loan);\ntestBorrow_BookNotFound: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testBorrow_BookNotFound, LoanServiceLlmTest.java:80\n    line 80: when(books.findById(bookId)).thenReturn(Optional.empty());\n  Please remove unnecessary stubbings or use 'lenient' strictness."
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3245,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3245" ],
+    "evalTokens" : 969,
+    "tokensPerSecond" : 4.25,
+    "llmSeconds" : 328.0,
+    "promptTokens" : 2688,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 6,
+    "failures" : 4,
+    "errors" : 1,
+    "feedback" : "testBorrow_BookNotAvailable: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:93)\n    line 93: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\n  Caused by: java.lang.IllegalArgumentException: Socio non trovato: 1\n  ... 6 more\ntestBorrow_BookIsReservedByOthers: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:121)\n    line 121: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\ntestBorrow_MemberLoanLimitReached: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>  (at LoanServiceLlmTest.java:107)\n    line 107: assertThrows(IllegalStateException.class, () -> loanService.borrow(memberId, bookId, today));\n  Caused by: java.lang.IllegalArgumentException: Libro non trovato: 1\ntestBorrow_NormalCase: AssertionFailedError: expected: not <null>  (at LoanServiceLlmTest.java:52)\n    line 52: assertNotNull(loan);\ntestBorrow_BookNotFound: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testBorrow_BookNotFound, LoanServiceLlmTest.java:77\n    line 77: when(books.findById(bookId)).thenReturn(Optional.empty());\n  Please remove unnecessary stubbings or use 'lenient' strictness."
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1298,
+  "evaluation" : {
+    "testsGenerated" : 6,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testBorrow_BookNotAvailable",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>"
+      }, {
+        "test" : "testBorrow_BookIsReservedByOthers",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>"
+      }, {
+        "test" : "testBorrow_MemberLoanLimitReached",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>"
+      }, {
+        "test" : "testBorrow_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: not <null>"
+      }, {
+        "test" : "testBorrow_BookNotFound",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 1
+    },
+    "testsRun" : 6,
+    "testsPassed" : 1,
+    "testsFailing" : 5,
+    "passRate" : 16.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 43,
+          "pct" : 34.9
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 16,
+          "pct" : 18.8
+        },
+        "instruction" : {
+          "covered" : 81,
+          "total" : 251,
+          "pct" : 32.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 11,
+          "pct" : 81.8
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 54,
+          "total" : 68,
+          "pct" : 79.4
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 43,
+          "pct" : 18.6
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 16,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 27,
+          "total" : 251,
+          "pct" : 10.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 1,
+          "total" : 11,
+          "pct" : 9.1
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 6,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 6,
+          "total" : 68,
+          "pct" : 8.8
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 1
+  },
+  "evaluationSeconds" : 12,
+  "workspaceKept" : false
+}

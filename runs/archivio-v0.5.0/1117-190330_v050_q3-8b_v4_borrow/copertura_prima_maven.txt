@@ -1,0 +1,150 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24524 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------< it.unife.biblioteca:biblioteca-dev >-----------------
+[INFO] Building biblioteca-dev 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ biblioteca-dev ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\archivio-v0.5.0\\1117-190330_v050_q3-8b_v4_borrow\\workspace\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-190330_v050_q3-8b_v4_borrow\workspace\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ biblioteca-dev ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ biblioteca-dev ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-190330_v050_q3-8b_v4_borrow\workspace\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ biblioteca-dev ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.5:test (default-test) @ biblioteca-dev ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running it.unife.biblioteca.LoanServiceLlmTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[ERROR] Tests run: 6, Failures: 4, Errors: 1, Skipped: 0, Time elapsed: 1.454 s <<< FAILURE! -- in it.unife.biblioteca.LoanServiceLlmTest
+[ERROR] it.unife.biblioteca.LoanServiceLlmTest.testBorrow_BookNotAvailable -- Time elapsed: 1.319 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at it.unife.biblioteca.LoanServiceLlmTest.testBorrow_BookNotAvailable(LoanServiceLlmTest.java:93)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.IllegalArgumentException: Socio non trovato: 1
+	at it.unife.biblioteca.LoanService.lambda$borrow$0(LoanService.java:32)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at it.unife.biblioteca.LoanService.borrow(LoanService.java:32)
+	at it.unife.biblioteca.LoanServiceLlmTest.lambda$testBorrow_BookNotAvailable$0(LoanServiceLlmTest.java:93)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] it.unife.biblioteca.LoanServiceLlmTest.testBorrow_BookIsReservedByOthers -- Time elapsed: 0.011 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at it.unife.biblioteca.LoanServiceLlmTest.testBorrow_BookIsReservedByOthers(LoanServiceLlmTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.IllegalArgumentException: Socio non trovato: 1
+	at it.unife.biblioteca.LoanService.lambda$borrow$0(LoanService.java:32)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at it.unife.biblioteca.LoanService.borrow(LoanService.java:32)
+	at it.unife.biblioteca.LoanServiceLlmTest.lambda$testBorrow_BookIsReservedByOthers$0(LoanServiceLlmTest.java:121)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] it.unife.biblioteca.LoanServiceLlmTest.testBorrow_MemberLoanLimitReached -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at it.unife.biblioteca.LoanServiceLlmTest.testBorrow_MemberLoanLimitReached(LoanServiceLlmTest.java:107)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.IllegalArgumentException: Libro non trovato: 1
+	at it.unife.biblioteca.LoanService.lambda$borrow$1(LoanService.java:34)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at it.unife.biblioteca.LoanService.borrow(LoanService.java:34)
+	at it.unife.biblioteca.LoanServiceLlmTest.lambda$testBorrow_MemberLoanLimitReached$0(LoanServiceLlmTest.java:107)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] it.unife.biblioteca.LoanServiceLlmTest.testBorrow_NormalCase -- Time elapsed: 0.016 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: not <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
+	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
+	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:30)
+	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:304)
+	at it.unife.biblioteca.LoanServiceLlmTest.testBorrow_NormalCase(LoanServiceLlmTest.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] it.unife.biblioteca.LoanServiceLlmTest.testBorrow_BookNotFound -- Time elapsed: 0.029 s <<< ERROR!
+org.mockito.exceptions.misusing.UnnecessaryStubbingException: 
+
+Unnecessary stubbings detected.
+Clean & maintainable test code requires zero unnecessary code.
+Following stubbings are unnecessary (click to navigate to relevant line of code):
+  1. -> at it.unife.biblioteca.LoanServiceLlmTest.testBorrow_BookNotFound(LoanServiceLlmTest.java:77)
+Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+	at org.mockito.junit.jupiter.MockitoExtension.lambda$afterEach$2(MockitoExtension.java:200)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.mockito.junit.jupiter.MockitoExtension.afterEach(MockitoExtension.java:198)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   LoanServiceLlmTest.testBorrow_BookIsReservedByOthers:121 Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+[ERROR]   LoanServiceLlmTest.testBorrow_BookNotAvailable:93 Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+[ERROR]   LoanServiceLlmTest.testBorrow_MemberLoanLimitReached:107 Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.IllegalArgumentException>
+[ERROR]   LoanServiceLlmTest.testBorrow_NormalCase:52 expected: not <null>
+[ERROR] Errors: 
+[ERROR]   LoanServiceLlmTest.testBorrow_BookNotFound � UnnecessaryStubbing 
+Unnecessary stubbings detected.
+Clean & maintainable test code requires zero unnecessary code.
+Following stubbings are unnecessary (click to navigate to relevant line of code):
+  1. -> at it.unife.biblioteca.LoanServiceLlmTest.testBorrow_BookNotFound(LoanServiceLlmTest.java:77)
+Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+[INFO] 
+[ERROR] Tests run: 6, Failures: 4, Errors: 1, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+See C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-190330_v050_q3-8b_v4_borrow\workspace\target\surefire-reports for the individual test results.
+See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ biblioteca-dev ---
+[INFO] Loading execution data file C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-190330_v050_q3-8b_v4_borrow\workspace\target\jacoco.exec
+[INFO] Analyzed bundle 'biblioteca-dev' with 12 classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ biblioteca-dev ---
+[INFO] Loading execution data file C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0\1117-190330_v050_q3-8b_v4_borrow\workspace\target\jacoco.exec
+[INFO] Analyzed bundle 'biblioteca-dev' with 12 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.729 s
+[INFO] Finished at: 2026-11-17T19:25:16+01:00
+[INFO] ------------------------------------------------------------------------

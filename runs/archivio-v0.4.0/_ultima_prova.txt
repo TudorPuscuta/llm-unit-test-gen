@@ -1,16 +1,21 @@
-Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1116-234948_v040_q25c-7b_v3_overdueSummary
-      contesto livello 1, stima 930 token (budget 4032)
-[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
-      621 token, 7,37 tok/s, 107 s
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\archivio-v0.4.0\1117-153734_v040_q35-9b_v4_overdueSummary
+      contesto livello 1, stima 1055 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      2048 token, 5,99 tok/s, 373 s
+      risposta arrivata al limite di token (2048): la scarto e riparto dal prompt iniziale
+      contesto livello 1, stima 1088 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1746 token, 6,02 tok/s, 323 s
       lancio Maven su ReportServiceLlmTest ...
-      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
-      contesto livello 1, stima 1553 token (budget 4032)
-[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
-      621 token, 6,76 tok/s, 134 s
+      esito: TEST_FAILURE (test eseguiti 9, falliti 8, errori 0)
+      contesto livello 1, stima 3068 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1763 token, 5,49 tok/s, 424 s
       lancio Maven su ReportServiceLlmTest ...
-      esito: PASS (test eseguiti 4, falliti 0, errori 0)
+      esito: TEST_FAILURE (test eseguiti 9, falliti 8, errori 0)
       misuro la copertura (JaCoCo) con tutti i test ...
-      prima: 4 test su 4 passano; copertura del metodo: righe 100.0%, branch 100.0%
-      potatura: NOT_NEEDED, test tenuti 4; copertura del metodo dopo: righe 100.0%, branch 100.0%
-ESITO FINALE: PASS dopo 2 tentativo/i
-RIEPILOGO|PASS|2|251|4|4|NOT_NEEDED|4|100.0%|100.0%|4|-
+      prima: 1 test su 9 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: tolti 8 test, ne restano 1; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 1; copertura del metodo dopo: righe 16.7%, branch 0.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|1132|9|1|PRUNED_PASS|1|16.7%|0.0%|1|-

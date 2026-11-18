@@ -1,0 +1,107 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReminderServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private Notifier notifier;
+
+    @InjectMocks
+    private ReminderService reminderService;
+
+    @BeforeEach
+    public void setUp() {
+        reminderService = new ReminderService(loans, notifier);
+    }
+
+    @Test
+    public void testSendReminders_NormalCase() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 13), LocalDate.of(2026, 1, 17));
+        Loan loan2 = new Loan(2, 102, 202, LocalDate.of(2026, 1, 10), LocalDate.of(2026, 1, 14));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2));
+
+        // Act
+        reminderService.sendReminders(today);
+
+        // Assert
+        verify(notifier).notifyMember(101, "Il prestito 1 scade tra 2 giorni");
+        verify(notifier).notifyMember(102, "Il prestito 2 scade tra 2 giorni");
+    }
+
+    @Test
+    public void testSendReminders_EmptyCollection() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        when(loans.findActive()).thenReturn(Arrays.asList());
+
+        // Act
+        reminderService.sendReminders(today);
+
+        // Assert
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_PastDue() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 13), LocalDate.of(2026, 1, 12));
+        Loan loan2 = new Loan(2, 102, 202, LocalDate.of(2026, 1, 10), LocalDate.of(2026, 1, 9));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2));
+
+        // Act
+        reminderService.sendReminders(today);
+
+        // Assert
+        verify(notifier).notifyMember(101, "Il prestito 1 e' scaduto da 3 giorni");
+        verify(notifier).notifyMember(102, "Il prestito 2 e' scaduto da 6 giorni");
+    }
+
+    @Test
+    public void testSendReminders_NoDueDate() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 13), null);
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1));
+
+        // Act
+        reminderService.sendReminders(today);
+
+        // Assert
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_ExceptionInNotifier() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 13), LocalDate.of(2026, 1, 17));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1));
+        doThrow(new RuntimeException("Mocked exception")).when(notifier).notifyMember(anyLong(), anyString());
+
+        // Act & Assert
+        assertThrows(RuntimeException.class, () -> reminderService.sendReminders(today));
+    }
+}
+```

@@ -1,0 +1,193 @@
+{
+  "prototypeVersion" : "0.4.0",
+  "model" : "qwen3.5:9b",
+  "class" : "ReportService",
+  "method" : "overdueSummary",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 6144,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1055,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1055" ],
+    "evalTokens" : 2048,
+    "tokensPerSecond" : 5.99,
+    "llmSeconds" : 373.1,
+    "promptTokens" : 924,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1088,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1088" ],
+    "evalTokens" : 1746,
+    "tokensPerSecond" : 6.02,
+    "llmSeconds" : 323.1,
+    "promptTokens" : 950,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.7,
+    "testsRun" : 9,
+    "failures" : 8,
+    "errors" : 0,
+    "feedback" : "overdue_summary_multipleOverdueLoansSameMember_returnsCorrectCount: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:72)\n    line 72: assertEquals(Map.class, result.getClass());\noverdueSummary_emptyLoans_returnsEmptyMap: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:36)\n    line 36: assertEquals(Map.class, result.getClass());\noverdue_summary_multipleOverdueLoansDifferentMembers_returnsCorrectCounts: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:86)\n    line 86: assertEquals(Map.class, result.getClass());\noverdue_summary_mixedOverdueAndNonOverdueLoans_returnsOnlyOverdueCounts: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:102)\n    line 102: assertEquals(Map.class, result.getClass());\noverdue_summary_boundaryTodayDate_equalsDueDate_notOverdue: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:115)\n    line 115: assertEquals(Map.class, result.getClass());\noverdue_summary_singleOverdueLoan_returnsCorrectCount: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:58)\n    line 58: assertEquals(Map.class, result.getClass());\noverdue_summary_boundaryTodayDate_beforeDueDate_overdue: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:126)\n    line 126: assertEquals(Map.class, result.getClass());\noverdue_summary_noOverdueLoans_returnsEmptyMap: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:47)\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3068,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3068" ],
+    "evalTokens" : 1763,
+    "tokensPerSecond" : 5.49,
+    "llmSeconds" : 423.5,
+    "promptTokens" : 3000,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 9,
+    "failures" : 8,
+    "errors" : 0,
+    "feedback" : "overdue_summary_multipleOverdueLoansSameMember_returnsCorrectCount: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:72)\n    line 72: assertEquals(Map.class, result.getClass());\noverdueSummary_emptyLoans_returnsEmptyMap: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:36)\n    line 36: assertEquals(Map.class, result.getClass());\noverdue_summary_multipleOverdueLoansDifferentMembers_returnsCorrectCounts: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:86)\n    line 86: assertEquals(Map.class, result.getClass());\noverdue_summary_mixedOverdueAndNonOverdueLoans_returnsOnlyOverdueCounts: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:102)\n    line 102: assertEquals(Map.class, result.getClass());\noverdueSummary_noOverdueLoans_returnsEmptyMap: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:47)\n    line 47: assertEquals(Map.class, result.getClass());\noverdue_summary_boundaryTodayDate_equalsDueDate_notOverdue: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:115)\n    line 115: assertEquals(Map.class, result.getClass());\noverdue_summary_singleOverdueLoan_returnsCorrectCount: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:58)\n    line 58: assertEquals(Map.class, result.getClass());\noverdue_summary_boundaryTodayDate_beforeDueDate_overdue: AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>  (at ReportServiceLlmTest.java:126)\n... (truncated)"
+  } ],
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1132,
+  "evaluation" : {
+    "testsGenerated" : 9,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "overdue_summary_multipleOverdueLoansSameMember_returnsCorrectCount",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      }, {
+        "test" : "overdueSummary_emptyLoans_returnsEmptyMap",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      }, {
+        "test" : "overdue_summary_multipleOverdueLoansDifferentMembers_returnsCorrectCounts",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      }, {
+        "test" : "overdue_summary_mixedOverdueAndNonOverdueLoans_returnsOnlyOverdueCounts",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      }, {
+        "test" : "overdueSummary_noOverdueLoans_returnsEmptyMap",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      }, {
+        "test" : "overdue_summary_boundaryTodayDate_equalsDueDate_notOverdue",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      }, {
+        "test" : "overdue_summary_singleOverdueLoan_returnsCorrectCount",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      }, {
+        "test" : "overdue_summary_boundaryTodayDate_beforeDueDate_overdue",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 1
+    },
+    "testsRun" : 9,
+    "testsPassed" : 1,
+    "testsFailing" : 8,
+    "passRate" : 11.1,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 9,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 39,
+          "total" : 39,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 33,
+          "total" : 33,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 4,
+          "total" : 9,
+          "pct" : 44.4
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 39,
+          "pct" : 25.6
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 1,
+          "total" : 6,
+          "pct" : 16.7
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 4,
+          "total" : 33,
+          "pct" : 12.1
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 1
+  },
+  "evaluationSeconds" : 12,
+  "workspaceKept" : false
+}

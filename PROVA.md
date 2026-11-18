@@ -733,3 +733,78 @@ Prima di lanciare (dalla cartella C:\dev\llm-unit-test-gen):
   git add src scripts PROVA.md
   git commit -m "v0.5.0: valutazione del miglior tentativo, limite di generazione 3072 token"
   scripts\prove_sviluppo.bat tutto v4
+
+## v0.5.0 + prompt v4 (17/11/2026, 18:13-21:27, runs\archivio-v0.5.0) e confronto con v0.4.0 + v4
+Durata 3 h 14 (v0.4.0+v4: 2 h 50). Copertura del METODO dopo la potatura (righe / branch), test tenuti:
+| metodo | 7B v0.4.0 | 7B v0.5.0 | 8B v0.4.0 | 8B v0.5.0 | 9B v0.4.0 | 9B v0.5.0 |
+|---|---|---|---|---|---|---|
+| lateFee | 76,9/70 (6) | uguale | 92,3/90 (8) | uguale | 100/100 (13) | uguale |
+| isValid | 100/100 (7) | uguale | 100/100 (12) | uguale | 100/100 (17) | uguale |
+| borrow | nessuno | uguale | 9,1/0 (1) | uguale | TRONCATA | 81,8/66,7 (5) |
+| sendReminders | 100/83,3 (3) | uguale | NON COMPILA | 100/83,3 (6) | 100/100 (7) | uguale |
+| overdueSummary | 100/100 (3) | uguale | 100/100 (7) | uguale | 16,7/0 (1) | 100/100 (11) |
+| media righe | 75,4% | 75,4% | 60,3% | 80,3% | 63,3% | 96,4% |
+Test VALIDI: v3 68 -> v0.4.0+v4 85 -> v0.5.0+v4 106 (7B 19, 8B 34, 9B 53). Test che passano su quelli generati:
+7B 68%, 8B 76%, 9B 88%. Classi che passano senza potatura: 7/15 (come v0.4.0+v4). Tutte le 15 prove hanno test utilizzabili.
+- 7B identico: non arriva mai al limite di token, quindi la v0.5.0 non lo tocca (conferma: stessi risultati con le stesse condizioni).
+- MIGLIOR TENTATIVO usato 2 volte: 8B sendReminders (3o tentativo non compila -> valutato il 2o: 6 test, 100% righe) e
+  9B borrow (riparazione saltata perche' il prompt non stava nel budget -> valutato il 1o: 5 test, 81,8%).
+- LIMITE 3072: salva 9B borrow (risposta di 2258 token) e 9B overdueSummary (3023 token: 11 test su 12 passano, prima 1).
+- I troncamenti PERO' restano: primo tentativo al limite in 6 prove su 15 (prima 8), ora a 3072 token. Guardando le risposte
+  (9B lateFee, 8B isValid) NON sono ripetizioni senza senso: il modello continua a scrivere test quasi uguali
+  (38 @Test per lateFee, 31 per isValid, es. "GraceDaysBoundaryWithStandard", "...WithPremium") e non si ferma. Alzare il
+  limite non basta: ogni troncamento ora costa 9-13 minuti invece di 6 (serie piu' lunga di 24 minuti).
+- NUOVO caso: 9B borrow, la riparazione non parte perche' test generato (2258 token) + errori non stanno nel budget di 4032
+  token nemmeno al livello 4 (SKIPPED_CONTEXT). Limite del contesto con classi di test lunghe.
+Soluzioni possibili per i troncamenti (non applicate):
+ D. RECUPERO della risposta troncata: invece di scartarla, tenere i metodi @Test completi e chiudere la classe (il Pruner
+    sa gia' trovare i metodi). Nessun costo in tempo: si usa quello che il modello ha gia' scritto.
+ E. prompt: "al massimo 10-12 test" -> sarebbe un prompt v5, da confrontare di nuovo con v4.
+
+## Risposte del professore (mail del 18/11/2026)
+1. Data di fine: "31/12 o 15/01", con margine; "quando finiscono le 150 ore finisce il tirocinio". Data di inizio 09/11
+   accettata dal modulo. -> Modulo di internato ricompilato il 18/11: 09/11/2026 - 15/01/2027, 3 CFU internato + 3 CFU
+   prova finale = 150 ore (comprendono la stesura dell'elaborato), obiettivo = titolo del progetto "Generazione automatica
+   di Test di Unita' guidata da Modelli Generativi (LLM-based Unit Testing)". Registro ore: data obiettivo 15/01/2027.
+   (Corregge il punto 1 delle "Decisioni prese in autonomia" del 17/11.)
+2. PC di casa: "va bene da casa".
+3. Randoop con il vintage engine: "lo userei cosi'".
+4. Test che falliscono su codice corretto: "li terrei tracciati come test falliti"; poi alla domanda su @Disabled:
+   "meglio @Disabled" -> v0.6.0 (sezione sotto).
+5. Tempo delle prove: "il tempo di elaborazione non e' tempo di tirocinio" -> tolte dal registro le 6 righe EXTRA (7,6 h);
+   le durate delle serie restano come dati nel foglio "Durata prove" (7 serie, 80 prove, 15,67 h), non come ore.
+   Totale ore al 18/11: 25,38.
+6. Relazione e tesi: "la relazione diventera' la tesi. Ci sara' da aggiungere un po' di contesto e gli elementi tipici di
+   una tesi" -> un solo documento (scheletro con la struttura della tesi Unife).
+
+## v0.6.0 (18/11/2026): i test che falliscono si disattivano con @Disabled invece di toglierli
+Motivo: indicazione del professore (punto 4 sopra). Cambia solo la potatura:
+- Pruner.disable: sopra l'annotazione @Test del test che fallisce aggiunge, con la stessa indentazione,
+  @Disabled("Fallisce sul codice attuale: <tipo errore: prima riga del messaggio>") (motivo da Surefire, una riga, virgolette
+  e barre protette, al massimo 160 caratteri) e l'import org.junit.jupiter.api.Disabled se manca; i test gia' disattivati
+  non si toccano; i test attivi si contano con Pruner.activeTestMethodNames.
+- GenerationRun: stessi giri (al massimo 2) e stesse misure; log "potatura, giro N: disattivati con @Disabled X test, ne
+  restano attivi Y". In potatura\: test_disattivati.txt (prima test_tolti.txt) e <Classe>_con_disabled.java.txt (prima
+  <Classe>_potato.java.txt, ora salvato sempre come traccia). result.json: evaluation.pruning.disabled[] (test, giro,
+  motivo) e testsDisabled (prima "removed"). Esiti (PRUNED_PASS, NOTHING_LEFT, ...) e colonne del riepilogo invariati.
+- Main.VERSION = 0.6.0 (cartelle ..._v060_...).
+Le METRICHE NON CAMBIANO: i test disattivati non vengono eseguiti, quindi copertura "dopo", test tenuti e test validi sono
+uguali alla potatura della v0.5.0. Le prove su biblioteca-dev (v0.3.0-v0.5.0) restano valide: non si rifanno.
+Provato qui: disable su un file con commento che contiene @Test, due annotazioni sulla stessa riga, stringa con "}" e
+messaggio con virgolette e barre (il risultato compila); prova completa con Ollama e Maven finti: 1 test disattivato,
+2 attivi, PRUNED_PASS.
+La v0.6.0 e' la versione CONGELATA per le prove finali (script prove_finali.bat, da applicare).
+Controllo veloce sul PC (circa 5 minuti), dalla cartella C:\dev\llm-unit-test-gen:
+  mvn -q -DskipTests package
+  java -jar target\llm-unit-test-gen.jar --project C:\dev\progetti-input\biblioteca-dev --source src/main/java/it/unife/biblioteca/IsbnValidator.java --method isValid --model qwen2.5-coder:7b --prompt v4 --num-ctx 7168 --num-predict 3072 --out runs\prova-v060
+  -> il 7B su isValid ha 1 test che fallisce: in runs\prova-v060\...\potatura\ controllare IsbnValidatorLlmTest_con_disabled.java.txt
+  git add src PROVA.md runs
+  git commit -m "v0.6.0: test che falliscono disattivati con @Disabled (indicazione del professore)"
+  git push
+Controllo fatto sul PC (18/11/2026, 13:03, runs\prova-v060\1118-130312_v060_q25c-7b_v4_isValid): stesso esito della
+v0.5.0 (8 test, 7 passano, righe e branch 100%, 7 tenuti, 303 s). In potatura\IsbnValidatorLlmTest_con_disabled.java.txt
+il test che falliva e' rimasto, con @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <false> but
+was: <true>") sopra @Test e l'import aggiunto: v0.6.0 funziona.
+Esempio utile per la relazione (problema dell'oracolo): il test disattivato, testIsValidInvalidIsbn10, si aspetta che
+"123456789X" NON sia un ISBN-10 valido, ma lo e': somma pesata 1*10+2*9+...+9*2+10*1 = 220, divisibile per 11. Sbaglia il
+valore atteso del modello, non il codice: e' il caso tipico di test disattivato su codice corretto.

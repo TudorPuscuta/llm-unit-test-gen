@@ -1,0 +1,176 @@
+```java
+package it.unife.biblioteca;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator;
+
+    @InjectMocks
+    private LoanService loanService;
+
+    private static final long MEMBER_ID = 1L;
+    private static final long BOOK_ID = 2L;
+    private static final LocalDate FIXED_DATE = LocalDate.of(2026, 1, 15);
+    private static final int LOAN_DAYS = LoanService.LOAN_DAYS;
+
+    @BeforeEach
+    void setUp() {
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT)));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", true)));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(0);
+    }
+
+    @Test
+    void borrow_success_normalCase() {
+        // Arrange: member is student (max 3 loans), book available, no active loans.
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT);
+        Book book = new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", true);
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(0);
+
+        // Act: call borrow.
+        Loan result = loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+
+        // Assert: verify return value and side effects.
+        assertEquals(BOOK_ID, result.getBookId());
+        assertEquals(FIXED_DATE.plusDays(LOAN_DAYS), result.getDueDate());
+        verify(members).findById(MEMBER_ID);
+        verify(books).findById(BOOK_ID);
+        verify(books).save(any(Book.class)); // book availability should be updated
+        verify(loans).save(any(Loan.class));
+    }
+
+    @Test
+    void borrow_failure_memberNotFound() {
+        // Arrange: member does not exist.
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.empty());
+
+        // Act & Assert: expect IllegalArgumentException.
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE));
+        assertEquals("Socio non trovato: " + MEMBER_ID, exception.getMessage());
+    }
+
+    @Test
+    void borrow_failure_bookNotFound() {
+        // Arrange: book does not exist.
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT)));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.empty());
+
+        // Act & Assert: expect IllegalArgumentException.
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE));
+        assertEquals("Libro non trovato: " + BOOK_ID, exception.getMessage());
+    }
+
+    @Test
+    void borrow_failure_bookNotAvailable() {
+        // Arrange: book exists but is not available.
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT);
+        Book book = new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", false);
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+
+        // Act & Assert: expect IllegalStateException.
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE));
+        assertEquals("Libro non disponibile: " + BOOK_ID, exception.getMessage());
+    }
+
+    @Test
+    void borrow_failure_memberLoanLimitReached() {
+        // Arrange: member is student (max 3 loans), but already has 3 active loans.
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT);
+        Book book = new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", true);
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(3);
+
+        // Act & Assert: expect IllegalStateException.
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE));
+        assertEquals("Limite di prestiti raggiunto: 3", exception.getMessage());
+    }
+
+    @Test
+    void borrow_success_memberPremiumMaxLoans5() {
+        // Arrange: member is premium (max 5 loans), currently has 4 active loans.
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.PREMIUM);
+        Book book = new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", true);
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(4);
+
+        // Act: call borrow.
+        Loan result = loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+
+        // Assert: verify success and that the 5th loan is created.
+        assertEquals(BOOK_ID, result.getBookId());
+        assertEquals(FIXED_DATE.plusDays(LOAN_DAYS), result.getDueDate());
+    }
+
+    @Test
+    void borrow_success_memberStandardMaxLoans3() {
+        // Arrange: member is standard (max 3 loans), currently has 2 active loans.
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STANDARD);
+        Book book = new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", true);
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(2);
+
+        // Act: call borrow.
+        Loan result = loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+
+        // Assert: verify success and that the 3rd loan is created.
+        assertEquals(BOOK_ID, result.getBookId());
+        assertEquals(FIXED_DATE.plusDays(LOAN_DAYS), result.getDueDate());
+    }
+
+    @Test
+    void borrow_success_memberStaffMaxLoans5() {
+        // Arrange: member is staff (max 5 loans), currently has 4 active loans.
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STAFF);
+        Book book = new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", true);
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(4);
+
+        // Act: call borrow.
+        Loan result = loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+
+        // Assert: verify success and that the 5th loan is created.
+        assertEquals(BOOK_ID, result.getBookId());
+        assertEquals(FIXED_DATE.plusDays(LOAN_DAYS), result.getDueDate());
+    }
+
+    @Test
+    void borrow_success_memberStudentMaxLoans3Boundary() {
+        // Arrange: member is student (max 3 loans), currently has exactly 2 active loans.
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT);
+        Book book = new Book(BOOK_ID, "978-0-123456-78-9", "Test Title", "Test Author", true);
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when

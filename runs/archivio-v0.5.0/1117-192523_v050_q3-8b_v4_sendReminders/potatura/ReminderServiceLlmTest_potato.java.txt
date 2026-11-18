@@ -1,0 +1,114 @@
+package it.unife.biblioteca;
+
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyLong;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReminderServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private Notifier notifier;
+
+    @InjectMocks
+    private ReminderService reminderService;
+
+    @Test
+    public void sendReminders_EmptyLoans() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        when(loans.findActive()).thenReturn(Collections.emptyList());
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void sendReminders_DueDateIsBeforeToday() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 10));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        verify(notifier, times(1)).notifyMember(101, "Il prestito 1 e' scaduto da 5 giorni");
+    }
+
+    @Test
+    public void sendReminders_DueDateIsExactlyReminderDays() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 17));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        verify(notifier, times(1)).notifyMember(101, "Il prestito 1 scade tra 2 giorni");
+    }
+
+    @Test
+    public void sendReminders_DueDateIsExactlyOneDayBeforeToday() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 14));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        verify(notifier, times(1)).notifyMember(101, "Il prestito 1 e' scaduto da 1 giorni");
+    }
+
+    @Test
+    public void sendReminders_DueDateIsExactlyTwoDaysAfterToday() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 17));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        verify(notifier, times(1)).notifyMember(101, "Il prestito 1 scade tra 2 giorni");
+    }
+
+    @Test
+    public void sendReminders_DueDateIsExactlyTwoDaysBeforeToday() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 13));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        verify(notifier, times(1)).notifyMember(101, "Il prestito 1 e' scaduto da 2 giorni");
+    }
+}

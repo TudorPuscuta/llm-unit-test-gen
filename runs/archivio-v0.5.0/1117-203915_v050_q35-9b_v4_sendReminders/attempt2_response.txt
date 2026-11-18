@@ -1,0 +1,149 @@
+```java
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class ReminderServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private Notifier notifier;
+
+    @InjectMocks
+    private ReminderService reminderService;
+
+    private static final LocalDate FIXED_TODAY = LocalDate.of(2026, 1, 15);
+    private static final int REMINDER_DAYS = ReminderService.REMINDER_DAYS;
+
+    @BeforeEach
+    void setUp() {
+        // Reset mocks if necessary, though Mockito handles this automatically per test method.
+    }
+
+    @Test
+    void sendReminders_reminderCase() {
+        // Setup: Loan due in 2 days (2026-01-17)
+        LocalDate dueDate = FIXED_TODAY.plusDays(REMINDER_DAYS);
+        Loan loan = new Loan(1L, 100L, 5L, null, dueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: Notifier called with correct message for upcoming deadline
+        verify(notifier).notifyMember(eq(100L), eq("Il prestito 1 scade tra " + REMINDER_DAYS + " giorni"));
+    }
+
+    @Test
+    void sendReminders_overdueCase() {
+        // Setup: Loan overdue by 3 days (due date was 2026-01-12)
+        LocalDate dueDate = FIXED_TODAY.minusDays(3);
+        Loan loan = new Loan(2L, 200L, 6L, null, dueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: Notifier called with correct message for overdue loan
+        verify(notifier).notifyMember(eq(200L), eq("Il prestito 2 e' scaduto da " + 3 + " giorni"));
+    }
+
+    @Test
+    void sendReminders_noActiveLoans() {
+        // Setup: No active loans
+        when(loans.findActive()).thenReturn(List.of());
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: Notifier never called
+        verify(notifier, times(0)).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    void sendReminders_noMatchingLoans() {
+        // Setup: Active loans exist but none match the conditions (e.g., due date is 1 day away)
+        LocalDate dueDate = FIXED_TODAY.plusDays(1);
+        Loan loan = new Loan(3L, 300L, 7L, null, dueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: Notifier never called because no loan matches the specific conditions
+        verify(notifier, times(0)).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    void sendReminders_multipleLoansMixedCases() {
+        // Setup: Multiple loans with different statuses
+        LocalDate dueDateUpcoming = FIXED_TODAY.plusDays(REMINDER_DAYS);
+        LocalDate dueDateOverdue = FIXED_TODAY.minusDays(5);
+        Loan upcomingLoan = new Loan(10L, 100L, 10L, null, dueDateUpcoming);
+        Loan overdueLoan = new Loan(20L, 200L, 20L, null, dueDateOverdue);
+        Loan irrelevantLoan = new Loan(30L, 300L, 30L, null, FIXED_TODAY.plusDays(10));
+
+        when(loans.findActive()).thenReturn(List.of(upcomingLoan, overdueLoan, irrelevantLoan));
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: Notifier called exactly twice for the two matching loans
+        verify(notifier).notifyMember(eq(100L), eq("Il prestito 10 scade tra " + REMINDER_DAYS + " giorni"));
+        verify(notifier).notifyMember(eq(200L), eq("Il prestito 20 e' scaduto da " + 5 + " giorni"));
+    }
+
+    @Test
+    void sendReminders_emptyLoanId() {
+        // Setup: Loan with ID 0 (edge case for string concatenation)
+        LocalDate dueDate = FIXED_TODAY.plusDays(REMINDER_DAYS);
+        Loan loan = new Loan(0L, 100L, 5L, null, dueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: Message contains "0" correctly
+        verify(notifier).notifyMember(eq(100L), eq("Il prestito 0 scade tra " + REMINDER_DAYS + " giorni"));
+    }
+
+    @Test
+    void sendReminders_emptyMemberId() {
+        // Setup: Loan with memberId 0 (edge case)
+        LocalDate dueDate = FIXED_TODAY.plusDays(REMINDER_DAYS);
+        Loan loan = new Loan(1L, 0L, 5L, null, dueDate);
+
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: Notification sent to member ID 0
+        verify(notifier).notifyMember(eq(0L), anyString());
+    }
+}
+```

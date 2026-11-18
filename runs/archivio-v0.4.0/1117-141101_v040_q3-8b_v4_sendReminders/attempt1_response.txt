@@ -1,0 +1,189 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReminderServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private Notifier notifier;
+
+    @InjectMocks
+    private ReminderService reminderService;
+
+    @Test
+    public void testSendReminders_NormalCase() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 27));
+        Loan loan2 = new Loan(2, 102, 202, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 15));
+        Loan loan3 = new Loan(3, 103, 203, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 10));
+
+        when(loans.findActive()).thenReturn(List.of(loan1, loan2, loan3));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan1 dueDate is 2026-01-27, today is 2026-01-15, REMINDER_DAYS is 2, so dueDate is 2 days after today
+        verify(notifier).notifyMember(101, "Il prestito 1 scade tra 2 giorni");
+        // loan2 dueDate is 2026-01-15, which is today, so it's not sent
+        // loan3 dueDate is 2026-01-10, which is before today, so days = 5
+        verify(notifier).notifyMember(103, "Il prestito 3 e' scaduto da 5 giorni");
+    }
+
+    @Test
+    public void testSendReminders_EmptyLoans() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        when(loans.findActive()).thenReturn(Collections.emptyList());
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // No loans, so no notifications
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueToday() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 15));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is today, so it's not sent
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueYesterday() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 14));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is 2026-01-14, which is before today, days = 1
+        verify(notifier).notifyMember(101, "Il prestito 1 e' scaduto da 1 giorni");
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueTomorrow() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 16));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is 2026-01-16, which is 1 day after today, so REMINDER_DAYS is 2, so not sent
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueInMoreThanTwoDays() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 17));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is 2026-01-17, which is 2 days after today, so REMINDER_DAYS is 2, so not sent
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueInExactlyTwoDays() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 17));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is 2026-01-17, which is exactly 2 days after today, so sent
+        verify(notifier).notifyMember(101, "Il prestito 1 scade tra 2 giorni");
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueInMoreThanTwoDaysButNotSent() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 18));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is 2026-01-18, which is 3 days after today, so not sent
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueInMoreThanTwoDaysButNotSent2() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 19));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is 2026-01-19, which is 4 days after today, so not sent
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueInMoreThanTwoDaysButNotSent3() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 20));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // When
+        reminderService.sendReminders(today);
+
+        // Then
+        // loan dueDate is 2026-01-20, which is 5 days after today, so not sent
+        verify(notifier, never()).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    public void testSendReminders_OneLoanDueInMoreThanTwoDaysButNotSent4() {
+        // Given
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan = new Loan(1, 101, 201, LocalDate.of(2026

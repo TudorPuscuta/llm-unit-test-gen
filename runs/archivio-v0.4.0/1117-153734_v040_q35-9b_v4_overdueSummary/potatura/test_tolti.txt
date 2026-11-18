@@ -1,0 +1,10 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- overdue_summary_multipleOverdueLoansSameMember_returnsCorrectCount (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>
+- overdueSummary_emptyLoans_returnsEmptyMap (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>
+- overdue_summary_multipleOverdueLoansDifferentMembers_returnsCorrectCounts (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>
+- overdue_summary_mixedOverdueAndNonOverdueLoans_returnsOnlyOverdueCounts (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>
+- overdueSummary_noOverdueLoans_returnsEmptyMap (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>
+- overdue_summary_boundaryTodayDate_equalsDueDate_notOverdue (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>
+- overdue_summary_singleOverdueLoan_returnsCorrectCount (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>
+- overdue_summary_boundaryTodayDate_beforeDueDate_overdue (giro 1): AssertionFailedError: expected: <java.util.Map> but was: <java.util.TreeMap>

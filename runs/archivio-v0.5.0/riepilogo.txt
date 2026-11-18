@@ -1,0 +1,16 @@
+inizio  versione  modello  prompt  metodo  esito  tentativi  durata  test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella
+17/11/2026 18:13:29  v050  q25c-7b  v4  lateFee  PASS  1  99 s  6  6  NOT_NEEDED  6  76.9%  70.0%  6  -  1117-181330_v050_q25c-7b_v4_lateFee
+17/11/2026 18:15:16  v050  q25c-7b  v4  isValid  TEST_FAILURE  3  226 s  8  7  PRUNED_PASS  7  100.0%  100.0%  7  -  1117-181517_v050_q25c-7b_v4_isValid
+17/11/2026 18:19:14  v050  q25c-7b  v4  borrow  TEST_FAILURE  3  578 s  5  0  NOTHING_LEFT  0  -  -  0  -  1117-181915_v050_q25c-7b_v4_borrow
+17/11/2026 18:29:01  v050  q25c-7b  v4  sendReminders  TEST_FAILURE  3  647 s  5  3  PRUNED_PASS  3  100.0%  83.3%  3  -  1117-182901_v050_q25c-7b_v4_sendReminders
+17/11/2026 18:40:02  v050  q25c-7b  v4  overdueSummary  TEST_FAILURE  3  431 s  4  3  PRUNED_PASS  3  100.0%  100.0%  3  -  1117-184003_v050_q25c-7b_v4_overdueSummary
+17/11/2026 18:47:28  v050  q3-8b  v4  lateFee  PASS  1  190 s  8  8  NOT_NEEDED  8  92.3%  90.0%  8  -  1117-184729_v050_q3-8b_v4_lateFee
+17/11/2026 18:50:46  v050  q3-8b  v4  isValid  PASS  2  757 s  12  12  NOT_NEEDED  12  100.0%  100.0%  12  -  1117-185046_v050_q3-8b_v4_isValid
+17/11/2026 19:03:30  v050  q3-8b  v4  borrow  TEST_FAILURE  3  1298 s  6  1  PRUNED_PASS  1  9.1%  0.0%  1  -  1117-190330_v050_q3-8b_v4_borrow
+17/11/2026 19:25:23  v050  q3-8b  v4  sendReminders  TEST_FAILURE  3  1706 s  12  6  PRUNED_PASS  6  100.0%  83.3%  6  -  1117-192523_v050_q3-8b_v4_sendReminders
+17/11/2026 19:54:04  v050  q3-8b  v4  overdueSummary  PASS  2  756 s  7  7  NOT_NEEDED  7  100.0%  100.0%  7  -  1117-195405_v050_q3-8b_v4_overdueSummary
+17/11/2026 20:06:49  v050  q35-9b  v4  lateFee  PASS  2  756 s  13  13  NOT_NEEDED  13  100.0%  100.0%  13  -  1117-200649_v050_q35-9b_v4_lateFee
+17/11/2026 20:19:33  v050  q35-9b  v4  isValid  PASS  2  720 s  17  17  NOT_NEEDED  17  100.0%  100.0%  17  -  1117-201933_v050_q35-9b_v4_isValid
+17/11/2026 20:31:39  v050  q35-9b  v4  borrow  TEST_FAILURE  2  440 s  11  5  PRUNED_PASS  5  81.8%  66.7%  5  -  1117-203140_v050_q35-9b_v4_borrow
+17/11/2026 20:39:14  v050  q35-9b  v4  sendReminders  PASS  2  826 s  7  7  NOT_NEEDED  7  100.0%  100.0%  7  -  1117-203915_v050_q35-9b_v4_sendReminders
+17/11/2026 20:53:09  v050  q35-9b  v4  overdueSummary  TEST_FAILURE  3  2031 s  12  11  PRUNED_PASS  11  100.0%  100.0%  11  -  1117-205309_v050_q35-9b_v4_overdueSummary

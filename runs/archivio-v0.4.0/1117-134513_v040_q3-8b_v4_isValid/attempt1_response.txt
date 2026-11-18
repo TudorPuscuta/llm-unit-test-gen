@@ -1,0 +1,254 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class IsbnValidatorLlmTest {
+
+    private final IsbnValidator validator = new IsbnValidator();
+
+    @Test
+    public void testIsValid_WhenIsbnIsNull_ReturnsFalse() {
+        // Given an ISBN that is null
+        String isbn = null;
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbnIsEmpty_ReturnsFalse() {
+        // Given an empty ISBN string
+        String isbn = "";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbnIsInvalidFormat_ReturnsFalse() {
+        // Given an ISBN with invalid format (e.g., contains invalid characters)
+        String isbn = "123456789012X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @SuppressWarnings("unused")
+    @Test
+    public void testIsValid_WhenIsbn13IsInvalid_ReturnsFalse() {
+        // Given an ISBN13 with invalid checksum
+        String isbn = "9780306406152";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn13IsValid_ReturnsTrue() {
+        // Given a valid ISBN13 (e.g., 9780306406157)
+        String isbn = "9780306406157";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be true
+        Assertions.assertTrue(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10IsInvalid_ReturnsFalse() {
+        // Given an ISBN10 with invalid checksum (e.g., 0123456789)
+        String isbn = "0123456789";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10IsValid_ReturnsTrue() {
+        // Given a valid ISBN10 (e.g., 048665088X)
+        String isbn = "048665088X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be true
+        Assertions.assertTrue(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidCheckDigit_ReturnsFalse() {
+        // Given an ISBN10 with invalid check digit (e.g., 012345678X)
+        String isbn = "012345678X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidLength_ReturnsFalse() {
+        // Given an ISBN10 with length not equal to 10 (e.g., 012345678)
+        String isbn = "012345678";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn13HasInvalidLength_ReturnsFalse() {
+        // Given an ISBN13 with length not equal to 13 (e.g., 978030640615)
+        String isbn = "978030640615";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn13HasInvalidCheckDigit_ReturnsFalse() {
+        // Given an ISBN13 with invalid check digit (e.g., 9780306406152)
+        String isbn = "9780306406152";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn13HasInvalidFormat_ReturnsFalse() {
+        // Given an ISBN13 with invalid format (e.g., contains non-digit characters)
+        String isbn = "978030640615X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidCharacter_ReturnsFalse() {
+        // Given an ISBN10 with invalid character (e.g., 012345678X)
+        String isbn = "012345678X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidCheckDigit_ReturnsFalse() {
+        // Given an ISBN10 with invalid check digit (e.g., 012345678X)
+        String isbn = "012345678X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidLength_ReturnsFalse() {
+        // Given an ISBN10 with length not equal to 10 (e.g., 012345678)
+        String isbn = "012345678";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn13HasInvalidCheckDigit_ReturnsFalse() {
+        // Given an ISBN13 with invalid check digit (e.g., 9780306406152)
+        String isbn = "9780306406152";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn13HasInvalidFormat_ReturnsFalse() {
+        // Given an ISBN13 with invalid format (e.g., contains non-digit characters)
+        String isbn = "978030640615X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn13HasInvalidLength_ReturnsFalse() {
+        // Given an ISBN13 with length not equal to 13 (e.g., 978030640615)
+        String isbn = "978030640615";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidCheckDigit_ReturnsFalse() {
+        // Given an ISBN10 with invalid check digit (e.g., 012345678X)
+        String isbn = "012345678X";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidLength_ReturnsFalse() {
+        // Given an ISBN10 with length not equal to 10 (e.g., 012345678)
+        String isbn = "012345678";
+
+        // When checking if the ISBN is valid
+        boolean result = validator.isValid(isbn);
+
+        // Then the result should be false
+        Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void testIsValid_WhenIsbn10HasInvalidCharacter_ReturnsFalse() {
+        // Given an ISBN10 with invalid character (e.g., 012

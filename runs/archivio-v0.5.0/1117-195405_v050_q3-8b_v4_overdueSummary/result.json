@@ -1,0 +1,148 @@
+{
+  "prototypeVersion" : "0.5.0",
+  "model" : "qwen3:8b",
+  "class" : "ReportService",
+  "method" : "overdueSummary",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1055,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1055" ],
+    "evalTokens" : 1646,
+    "tokensPerSecond" : 5.47,
+    "llmSeconds" : 331.1,
+    "promptTokens" : 859,
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 3.9,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "ReportServiceLlmTest.java:[48,22] incompatible types: int cannot be converted to java.lang.Long\n    line 48: expected.put(101, 1);\nReportServiceLlmTest.java:[106,22] incompatible types: int cannot be converted to java.lang.Long\n    line 106: expected.put(101, 1);\nReportServiceLlmTest.java:[128,22] incompatible types: int cannot be converted to java.lang.Long\n    line 128: expected.put(101, 1);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2540,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2540" ],
+    "evalTokens" : 1375,
+    "tokensPerSecond" : 4.26,
+    "llmSeconds" : 414.7,
+    "promptTokens" : 2478,
+    "outcome" : "PASS",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 7,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "lastAttemptOutcome" : "PASS",
+  "evaluatedAttempt" : 2,
+  "finalOutcome" : "PASS",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 756,
+  "evaluation" : {
+    "testsGenerated" : 7,
+    "compiles" : true,
+    "pruning" : {
+      "outcome" : "NOT_NEEDED",
+      "testsKept" : 7
+    },
+    "testsRun" : 7,
+    "testsPassed" : 7,
+    "testsFailing" : 0,
+    "passRate" : 100.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 9,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 39,
+          "total" : 39,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 33,
+          "total" : 33,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 9,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 39,
+          "total" : 39,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 33,
+          "total" : 33,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 7
+  },
+  "evaluationSeconds" : 6,
+  "workspaceKept" : false
+}

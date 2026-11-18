@@ -1,0 +1,48 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+isValid of the class IsbnValidator shown below.
+
+Requirements:
+- Use the package declaration "package it.unife.biblioteca;", class name IsbnValidatorLlmTest.
+- IsbnValidator has no dependencies: do not use Mockito at all, create the object with new IsbnValidator().
+- Never use @Mock, @Spy, mock() or spy() on IsbnValidator itself: the tests must
+  call the real method isValid of a real IsbnValidator object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of isValid actually throws.
+- Compute every expected value by following the code of isValid step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (IsbnValidator): fields, constructors and the method isValid
+in full; the bodies of the other methods are omitted.
+public class IsbnValidator {
+
+    public boolean isValid(String isbn) {
+        if (isbn == null) {
+            return false;
+        }
+        String s = isbn.replace("-", "").replace(" ", "");
+        if (s.length() == 13) {
+            return isValidIsbn13(s);
+        }
+        if (s.length() == 10) {
+            return isValidIsbn10(s);
+        }
+        return false;
+    }
+
+    // other members (bodies omitted):
+    private boolean isValidIsbn13(String s);
+    private boolean isValidIsbn10(String s);
+}
+
+Related classes used by it (full source):
+(none)

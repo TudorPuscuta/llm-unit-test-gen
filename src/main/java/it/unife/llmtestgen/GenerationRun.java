@@ -10,7 +10,9 @@ import java.nio.file.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Ciclo genera -> compila/esegui -> riparazione, con salvataggio di tutto cio' che succede. */
 public class GenerationRun {
@@ -211,6 +213,9 @@ public class GenerationRun {
 
     /**
      * v0.3.0: misure "prima" (metriche del professore, con tutti i test) e potatura con misure "dopo".
+     * v0.6.0: la potatura non toglie piu' i test che falliscono, li disattiva con @Disabled e il motivo
+     * (indicazione del professore: i test falliti restano tracciati). La copertura "dopo" non cambia: i test
+     * disattivati non vengono eseguiti.
      * @return la parte della riga RIEPILOGO dopo i secondi
      */
     private String evaluate(ObjectNode eval, Outcome outcome, Path testFile, Path ws, Path runDir,
@@ -258,15 +263,18 @@ public class GenerationRun {
         } else {
             Path pd = runDir.resolve("potatura");
             Files.createDirectories(pd);
-            ArrayNode removed = pruning.putArray("removed");
-            StringBuilder report = new StringBuilder("Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)\n\n");
+            ArrayNode removed = pruning.putArray("disabled");
+            StringBuilder report = new StringBuilder("Test disattivati con @Disabled perche' falliscono sul codice attuale\n"
+                    + "(restano nella classe di test; da controllare: su codice con un bug potrebbero essere quelli giusti)\n\n");
             String current = code;
             pruneOutcome = "PRUNE_FAILED";
             for (int round = 1; round <= 2; round++) {
                 List<String> names = failing.stream().map(SurefireReport.TestCase::name).distinct().toList();
-                Pruner.Result pr = Pruner.prune(current, names);
+                Map<String, String> reasons = new HashMap<>();
+                for (SurefireReport.TestCase f : failing) reasons.putIfAbsent(f.name(), f.message());
+                Pruner.DisableResult pr = Pruner.disable(current, names, reasons);
                 for (SurefireReport.TestCase f : failing) {
-                    if (!pr.removed().contains(f.name())) continue;
+                    if (!pr.disabled().contains(f.name())) continue;
                     ObjectNode r = removed.addObject();
                     r.put("test", f.name()); r.put("round", round); r.put("reason", f.message());
                     report.append("- ").append(f.name()).append(" (giro ").append(round).append("): ").append(f.message()).append('\n');
@@ -275,12 +283,13 @@ public class GenerationRun {
                     ArrayNode nf = pruning.putArray("notFound");
                     pr.notFound().forEach(nf::add);
                 }
-                if (pr.removed().isEmpty()) break; // test che falliscono ma non trovati come metodi: non si puo' potare
+                if (pr.disabled().isEmpty()) break; // test che falliscono ma non trovati come metodi: non si puo' potare
                 current = pr.code();
-                kept = Pruner.testMethodNames(current).size();
+                kept = Pruner.activeTestMethodNames(current).size();
                 if (kept == 0) { pruneOutcome = "NOTHING_LEFT"; break; }
                 Files.writeString(testFile, current);
-                System.out.println("      potatura, giro " + round + ": tolti " + pr.removed().size() + " test, ne restano " + kept + "; rilancio Maven ...");
+                System.out.println("      potatura, giro " + round + ": disattivati con @Disabled " + pr.disabled().size()
+                        + " test, ne restano attivi " + kept + "; rilancio Maven ...");
                 Measure m = measure(ws, testClass, pomHasJacoco, internal, pd.resolve("copertura_dopo_jacoco.xml"),
                         pd.resolve("giro" + round + "_maven.txt"));
                 if (!m.compiled) break;
@@ -293,10 +302,11 @@ public class GenerationRun {
                 }
             }
             pruning.put("rounds", removed.size() == 0 ? 0 : removed.get(removed.size() - 1).path("round").asInt());
-            Files.writeString(pd.resolve("test_tolti.txt"), report.toString());
-            if (pruneOutcome.equals("PRUNED_PASS"))
-                Files.writeString(pd.resolve(testClass + "_potato.java.txt"), current);
-            else {
+            pruning.put("testsDisabled", removed.size());
+            Files.writeString(pd.resolve("test_disattivati.txt"), report.toString());
+            // la classe con i test disattivati si salva sempre: e' la traccia dei test falliti
+            Files.writeString(pd.resolve(testClass + "_con_disabled.java.txt"), current);
+            if (!pruneOutcome.equals("PRUNED_PASS")) {
                 Files.writeString(testFile, code); // si torna al test originale
                 kept = 0;
             }

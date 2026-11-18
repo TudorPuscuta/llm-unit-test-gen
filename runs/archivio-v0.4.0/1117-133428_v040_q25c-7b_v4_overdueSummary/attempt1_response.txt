@@ -1,0 +1,77 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @BeforeEach
+    public void setUp() {
+        when(loans.findActive()).thenReturn(Arrays.asList(
+                new Loan(1, 101, 201, LocalDate.of(2025, 12, 15), LocalDate.of(2026, 1, 14)),
+                new Loan(2, 102, 202, LocalDate.of(2026, 1, 15), LocalDate.of(2026, 2, 15)),
+                new Loan(3, 101, 203, LocalDate.of(2026, 1, 16), LocalDate.of(2026, 2, 16))
+        ));
+    }
+
+    @Test
+    public void testOverdueSummary_NormalCase() {
+        // Expected result: {101=2, 102=1}
+        // Explanation: Member 101 has two overdue loans, member 102 has one overdue loan.
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.of(2026, 1, 15));
+        assertEquals(2, result.size());
+        assertEquals(2, result.get(101).intValue());
+        assertEquals(1, result.get(102).intValue());
+    }
+
+    @Test
+    public void testOverdueSummary_EmptyCollection() {
+        // Expected result: {}
+        // Explanation: No active loans, so the result should be an empty map.
+        when(loans.findActive()).thenReturn(Arrays.asList());
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.of(2026, 1, 15));
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        // Expected result: {}
+        // Explanation: All loans are due on or before the current date, so there are no overdue loans.
+        when(loans.findActive()).thenReturn(Arrays.asList(
+                new Loan(1, 101, 201, LocalDate.of(2026, 1, 15), LocalDate.of(2026, 2, 15)),
+                new Loan(2, 102, 202, LocalDate.of(2026, 1, 16), LocalDate.of(2026, 2, 16))
+        ));
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.of(2026, 1, 15));
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_Exception() {
+        // Expected result: Exception thrown
+        // Explanation: The method does not throw any exceptions, so this test is not applicable.
+        // However, if the method were to throw an exception, it would be caught here.
+        assertDoesNotThrow(() -> reportService.overdueSummary(LocalDate.of(2026, 1, 15)));
+    }
+}
+```

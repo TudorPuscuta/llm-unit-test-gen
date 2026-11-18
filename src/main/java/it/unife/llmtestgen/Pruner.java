@@ -5,13 +5,17 @@ import java.util.regex.*;
 
 /**
  * Potatura (v0.3.0): toglie da una classe di test i metodi indicati (quelli che falliscono), lasciando il resto
- * del file com'e'. Come JavaOutline, conta le graffe ignorando commenti, stringhe, caratteri e text block;
+ * del file com'e'. Dalla v0.6.0 (indicazione del professore) i test che falliscono non si tolgono piu': si disattivano
+ * con @Disabled e il motivo del fallimento (metodo disable), cosi' restano nel file e sono tracciati. Come JavaOutline, conta le graffe ignorando commenti, stringhe, caratteri e text block;
  * lavora sul testo originale, quindi gli altri metodi, i commenti e la formattazione non cambiano.
  */
 public final class Pruner {
 
-    /** Un metodo della classe di test: nome, posizione nel testo [start, end) e se ha l'annotazione @Test. */
-    public record MethodRange(String name, int start, int end, boolean isTest) {}
+    /** Un metodo della classe di test: nome, posizione nel testo [start, end), se ha @Test e se ha gia' @Disabled. */
+    public record MethodRange(String name, int start, int end, boolean isTest, boolean disabled) {}
+
+    /** Esito di disable: codice con i test disattivati, test disattivati, nomi chiesti ma non trovati. */
+    public record DisableResult(String code, List<String> disabled, List<String> notFound) {}
 
     /** Esito: codice potato, test tolti, nomi chiesti ma non trovati come metodi della classe. */
     public record Result(String code, List<String> removed, List<String> notFound) {}
@@ -20,8 +24,75 @@ public final class Pruner {
     private static final Pattern LEADING_ANNOTATIONS = Pattern.compile("^(?:\\s*@[\\w.]+(?:\\s*\\([^)]*\\))?)+");
     private static final Pattern NAME_BEFORE_PAREN = Pattern.compile("([A-Za-z_$][\\w$]*)\\s*$");
     private static final Pattern TEST_ANNOTATION = Pattern.compile("@(?:org\\.junit\\.jupiter\\.api\\.)?(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\\b");
+    private static final Pattern DISABLED_ANNOTATION = Pattern.compile("@(?:org\\.junit\\.jupiter\\.api\\.)?Disabled\\b");
+    private static final String DISABLED_IMPORT = "import org.junit.jupiter.api.Disabled;";
+    /** Lunghezza massima del motivo scritto in @Disabled. */
+    static final int MAX_REASON = 160;
 
     private Pruner() {}
+
+    /** Nomi dei test ancora attivi (senza @Disabled), in ordine. */
+    public static List<String> activeTestMethodNames(String code) {
+        List<String> out = new ArrayList<>();
+        for (MethodRange m : methods(code)) if (m.isTest() && !m.disabled()) out.add(m.name());
+        return out;
+    }
+
+    /**
+     * v0.6.0: disattiva i test indicati aggiungendo, sopra la loro annotazione @Test, la riga
+     * {@code @Disabled("Fallisce sul codice attuale: <motivo>")} con la stessa indentazione; aggiunge l'import se manca.
+     * I test gia' disattivati non si toccano. reasons: nome del test -> motivo (puo' mancare).
+     */
+    public static DisableResult disable(String code, Collection<String> names, Map<String, String> reasons) {
+        Set<String> wanted = new LinkedHashSet<>(names);
+        String masked = maskCommentsAndLiterals(code);
+        List<MethodRange> hit = new ArrayList<>();
+        Set<String> found = new HashSet<>();
+        for (MethodRange m : methods(code))
+            if (m.isTest() && wanted.contains(m.name())) { found.add(m.name()); if (!m.disabled()) hit.add(m); }
+        List<String> notFound = new ArrayList<>();
+        for (String w : wanted) if (!found.contains(w)) notFound.add(w);
+        StringBuilder sb = new StringBuilder(code);
+        String nl = code.contains("\r\n") ? "\r\n" : "\n";
+        hit.sort(Comparator.comparingInt(MethodRange::start).reversed());
+        List<String> disabled = new ArrayList<>();
+        for (MethodRange m : hit) {
+            Matcher ta = TEST_ANNOTATION.matcher(masked);
+            if (!ta.find(m.start()) || ta.start() >= m.end()) continue;
+            int at = ta.start();
+            int lineStart = code.lastIndexOf('\n', at - 1) + 1;
+            String indent = code.substring(lineStart, at).isBlank() ? code.substring(lineStart, at) : "";
+            String line = indent + "@Disabled(\"" + reasonLiteral(reasons.get(m.name())) + "\")" + (indent.isEmpty() && lineStart != at ? " " : nl);
+            if (indent.isEmpty() && lineStart != at) sb.insert(at, line); else sb.insert(lineStart, line);
+            disabled.add(0, m.name());
+        }
+        String out = disabled.isEmpty() ? code : addDisabledImport(sb.toString());
+        return new DisableResult(out, disabled, notFound);
+    }
+
+    /** Testo del motivo dentro le virgolette di @Disabled: una riga, virgolette e barre protette, lunghezza limitata. */
+    static String reasonLiteral(String reason) {
+        String r = "Fallisce sul codice attuale" + (reason == null || reason.isBlank() ? "" : ": " + reason.strip());
+        r = r.replaceAll("\\s+", " ");
+        if (r.length() > MAX_REASON) r = r.substring(0, MAX_REASON - 3).stripTrailing() + "...";
+        return r.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
+    /** Aggiunge import org.junit.jupiter.api.Disabled se manca (dopo l'ultimo import, o dopo il package). */
+    static String addDisabledImport(String code) {
+        String masked = maskCommentsAndLiterals(code);
+        if (masked.contains(DISABLED_IMPORT) || masked.matches("(?s).*import\\s+org\\.junit\\.jupiter\\.api\\.\\*\\s*;.*")) return code;
+        Matcher im = Pattern.compile("(?m)^\\s*import\\s+[^;]+;[ \\t]*\\r?\\n?").matcher(masked);
+        int pos = -1;
+        while (im.find()) pos = im.end();
+        if (pos < 0) {
+            Matcher pk = Pattern.compile("(?m)^\\s*package\\s+[^;]+;[ \\t]*\\r?\\n?").matcher(masked);
+            pos = pk.find() ? pk.end() : 0;
+        }
+        String nl = code.contains("\r\n") ? "\r\n" : "\n";
+        String prefix = pos > 0 && code.charAt(pos - 1) != '\n' ? nl : "";
+        return code.substring(0, pos) + prefix + DISABLED_IMPORT + nl + code.substring(pos);
+    }
 
     /** Nomi dei metodi di test (@Test, @ParameterizedTest, ...) del primo tipo del file, in ordine. */
     public static List<String> testMethodNames(String code) {
@@ -109,8 +180,10 @@ public final class Pruner {
         int stop = end;
         while (stop < code.length() && (code.charAt(stop) == ' ' || code.charAt(stop) == '\t' || code.charAt(stop) == '\r')) stop++;
         if (stop < code.length() && code.charAt(stop) == '\n') stop++;
-        boolean isTest = TEST_ANNOTATION.matcher(code.substring(start, brace)).find();
-        out.add(new MethodRange(nm.group(1), cut, stop, isTest));
+        String head = masked.substring(start, brace);
+        boolean isTest = TEST_ANNOTATION.matcher(head).find();
+        boolean disabled = DISABLED_ANNOTATION.matcher(head).find();
+        out.add(new MethodRange(nm.group(1), cut, stop, isTest, disabled));
     }
 
     /** Stessa lunghezza dell'input: commenti, stringhe, caratteri e text block diventano spazi (gli a capo restano). */

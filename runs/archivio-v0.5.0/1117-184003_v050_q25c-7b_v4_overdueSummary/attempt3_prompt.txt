@@ -1,0 +1,153 @@
+You wrote a JUnit 5 test class for the method overdueSummary of the class
+ReportService, but some of its tests fail.
+
+Failing tests:
+testOverdueSummary_NormalCase: AssertionFailedError: expected: <2> but was: <1>  (at ReportServiceLlmTest.java:39)
+    line 39: assertEquals(2, result.size());
+
+Your test class:
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @BeforeEach
+    public void setUp() {
+        when(loans.findActive()).thenReturn(Arrays.asList(
+                new Loan(1, 101, 201, LocalDate.of(2025, 12, 15), LocalDate.of(2026, 1, 14)),
+                new Loan(2, 102, 202, LocalDate.of(2026, 1, 15), LocalDate.of(2026, 2, 15)),
+                new Loan(3, 101, 203, LocalDate.of(2026, 1, 16), LocalDate.of(2026, 2, 16))
+        ));
+    }
+
+    @Test
+    public void testOverdueSummary_NormalCase() {
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.of(2026, 1, 15));
+        assertEquals(2, result.size());
+        assertEquals(2, result.get(101).intValue());
+        assertEquals(1, result.get(102).intValue());
+    }
+
+    @Test
+    public void testOverdueSummary_EmptyCollection() {
+        when(loans.findActive()).thenReturn(Arrays.asList());
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.of(2026, 1, 15));
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        when(loans.findActive()).thenReturn(Arrays.asList(
+                new Loan(1, 101, 201, LocalDate.of(2026, 1, 15), LocalDate.of(2026, 2, 15)),
+                new Loan(2, 102, 202, LocalDate.of(2026, 1, 16), LocalDate.of(2026, 2, 16))
+        ));
+        Map<Long, Integer> result = reportService.overdueSummary(LocalDate.of(2026, 1, 15));
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testOverdueSummary_Exception() {
+        assertDoesNotThrow(() -> reportService.overdueSummary(LocalDate.of(2026, 1, 15)));
+    }
+}
+
+
+Class under test (ReportService): fields, constructors and the method overdueSummary
+in full; the bodies of the other methods are omitted.
+import java.time.LocalDate;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class ReportService {
+    private final LoanRepository loans;
+
+    public ReportService(LoanRepository loans) {
+        this.loans = loans;
+    }
+
+    public Map<Long, Integer> overdueSummary(LocalDate today) {
+        Map<Long, Integer> result = new TreeMap<>();
+        for (Loan loan : loans.findActive()) {
+            if (loan.getDueDate().isBefore(today)) {
+                result.merge(loan.getMemberId(), 1, Integer::sum);
+            }
+        }
+        return result;
+    }
+}
+
+Related classes used by it (full source):
+// LoanRepository.java
+public interface LoanRepository {
+    Optional<Loan> findById(long id);
+    Loan save(Loan loan);
+    int countActiveByMember(long memberId);
+    List<Loan> findActive();
+}
+
+// Loan.java
+public class Loan {
+
+    private long id;
+    private final long memberId;
+    private final long bookId;
+    private final LocalDate loanDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
+    private int renewals;
+    private double fee;
+
+    public Loan(long id, long memberId, long bookId, LocalDate loanDate, LocalDate dueDate) {
+        this.id = id;
+        this.memberId = memberId;
+        this.bookId = bookId;
+        this.loanDate = loanDate;
+        this.dueDate = dueDate;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    public long getMemberId() { return memberId; }
+    public long getBookId() { return bookId; }
+    public LocalDate getLoanDate() { return loanDate; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
+    public int getRenewals() { return renewals; }
+    public void setRenewals(int renewals) { this.renewals = renewals; }
+    public double getFee() { return fee; }
+    public void setFee(double fee) { this.fee = fee; }
+
+    public boolean isReturned() {
+        return returnDate != null;
+    }
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of ReportService: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the ReportService object.
+Never use @Mock, @Spy, mock() or spy() on ReportService itself. Recompute every
+expected value by following the code of overdueSummary step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

@@ -1,0 +1,124 @@
+package it.unife.biblioteca;
+
+import static org.mockito.ArgumentMatchers.any;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class LoanServiceLlmTest {
+
+    @Mock
+    private MemberRepository members;
+
+    @Mock
+    private BookRepository books;
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private FeeCalculator feeCalculator; // Not used in borrow, but required by constructor injection pattern if we were using it. Here it's just part of the class structure.
+
+    @InjectMocks
+    private LoanService loanService;
+
+    private static final long MEMBER_ID = 1L;
+    private static final long BOOK_ID = 100L;
+    private static final LocalDate FIXED_DATE = LocalDate.of(2026, 1, 15);
+    private static final int LOAN_DAYS = LoanService.LOAN_DAYS;
+
+    @BeforeEach
+    void setUp() {
+        // Reset mocks if necessary, though Mockito handles this automatically per test method.
+    }
+
+    @Test
+    void borrow_failure_memberNotFound() {
+        // Arrange
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+        });
+        assertTrue(exception.getMessage().contains("Socio non trovato"));
+    }
+
+    @Test
+    void borrow_failure_bookNotFound() {
+        // Arrange
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT)));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+        });
+        assertTrue(exception.getMessage().contains("Libro non trovato"));
+    }
+
+    @Test
+    void borrow_failure_bookNotAvailable() {
+        // Arrange
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT);
+        Book book = new Book(BOOK_ID, "ISBN", "Title", "Author", false);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+
+        // Act & Assert
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+        });
+        assertTrue(exception.getMessage().contains("Libro non disponibile"));
+    }
+
+    @Test
+    void borrow_failure_memberLimitReached() {
+        // Arrange
+        Member member = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT);
+        Book book = new Book(BOOK_ID, "ISBN", "Title", "Author", true);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(member));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        // Student max is 3. Let's set count to 3.
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(3);
+
+        // Act & Assert
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+        });
+        assertTrue(exception.getMessage().contains("Limite di prestiti raggiunto"));
+    }
+
+    @Test
+    void borrow_success_boundaryMaxLoansExactly() {
+        // Arrange
+        Member studentMember = new Member(MEMBER_ID, "Mario", "mario@test.com", MemberCategory.STUDENT);
+        Book book = new Book(BOOK_ID, "ISBN", "Title", "Author", true);
+
+        when(members.findById(MEMBER_ID)).thenReturn(Optional.of(studentMember));
+        when(books.findById(BOOK_ID)).thenReturn(Optional.of(book));
+        // Student max is 3. Count is exactly 3, should fail.
+        when(loans.countActiveByMember(MEMBER_ID)).thenReturn(3);
+
+        // Act & Assert
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            loanService.borrow(MEMBER_ID, BOOK_ID, FIXED_DATE);
+        });
+        assertTrue(exception.getMessage().contains("Limite di prestiti raggiunto"));
+    }
+}

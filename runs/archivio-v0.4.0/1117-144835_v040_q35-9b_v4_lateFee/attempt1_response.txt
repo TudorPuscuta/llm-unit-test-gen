@@ -1,0 +1,180 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class FeeCalculatorLlmTest {
+
+    private final FeeCalculator calculator = new FeeCalculator();
+
+    @Test
+    void testNormalCaseStudent() {
+        // daysLate=5, grace=2 -> 3 days * 0.25 = 0.75. Rounded to 0.75.
+        double result = calculator.lateFee(5, MemberCategory.STUDENT);
+        assertEquals(0.75, result);
+    }
+
+    @Test
+    void testNormalCaseStandard() {
+        // daysLate=5, grace=2 -> 3 days * 0.50 = 1.50. Rounded to 1.50.
+        double result = calculator.lateFee(5, MemberCategory.STANDARD);
+        assertEquals(1.50, result);
+    }
+
+    @Test
+    void testNormalCasePremium() {
+        // daysLate=5, grace=2 -> 3 days * 0.30 = 0.90. Rounded to 0.90.
+        double result = calculator.lateFee(5, MemberCategory.PREMIUM);
+        assertEquals(0.90, result);
+    }
+
+    @Test
+    void testNormalCaseStaff() {
+        // daysLate=5, grace=2 -> 3 days * 0.0 = 0.0. Rounded to 0.0.
+        double result = calculator.lateFee(5, MemberCategory.STAFF);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testBoundaryExactlyGraceDays() {
+        // daysLate=2 equals GRACE_DAYS -> fee is 0.0.
+        double result = calculator.lateFee(2, MemberCategory.STUDENT);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testBoundaryOneDayAfterGrace() {
+        // daysLate=3, grace=2 -> 1 day * 0.25 = 0.25. Rounded to 0.25.
+        double result = calculator.lateFee(3, MemberCategory.STUDENT);
+        assertEquals(0.25, result);
+    }
+
+    @Test
+    void testBoundaryMaxFeeReached() {
+        // daysLate=42, grace=2 -> 40 * 0.25 = 10.0. MAX_FEE is 10.0.
+        double result = calculator.lateFee(42, MemberCategory.STUDENT);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testBoundaryMaxFeeReachedStandard() {
+        // daysLate=22, grace=2 -> 20 * 0.50 = 10.0. MAX_FEE is 10.0.
+        double result = calculator.lateFee(22, MemberCategory.STANDARD);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testBoundaryMaxFeeReachedPremium() {
+        // daysLate=34, grace=2 -> 32 * 0.30 = 9.6. Not yet max.
+        // Try higher: daysLate=35 -> 33 * 0.30 = 9.9.
+        // Try daysLate=36 -> 34 * 0.30 = 10.2 -> capped at 10.0.
+        double result = calculator.lateFee(36, MemberCategory.PREMIUM);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testNegativeDaysLateThrowsException() {
+        // daysLate < 0 throws IllegalArgumentException with message containing "negativo".
+        assertThrows(IllegalArgumentException.class, () -> calculator.lateFee(-1, MemberCategory.STUDENT));
+    }
+
+    @Test
+    void testNullCategoryThrowsException() {
+        // category == null throws IllegalArgumentException with message "categoria nulla".
+        assertThrows(IllegalArgumentException.class, () -> calculator.lateFee(5, null));
+    }
+
+    @Test
+    void testZeroDaysLateReturnsZero() {
+        // daysLate=0 <= GRACE_DAYS -> returns 0.0.
+        double result = calculator.lateFee(0, MemberCategory.STUDENT);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testOneDayLateReturnsZero() {
+        // daysLate=1 <= GRACE_DAYS -> returns 0.0.
+        double result = calculator.lateFee(1, MemberCategory.STUDENT);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testRoundingBehaviorNearBoundary() {
+        // daysLate=41, grace=2 -> 39 * 0.25 = 9.75. Rounded to 9.75.
+        double result = calculator.lateFee(41, MemberCategory.STUDENT);
+        assertEquals(9.75, result);
+    }
+
+    @Test
+    void testRoundingBehaviorNearMaxFeeStudent() {
+        // daysLate=43, grace=2 -> 41 * 0.25 = 10.25 -> capped at 10.0.
+        double result = calculator.lateFee(43, MemberCategory.STUDENT);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testRoundingBehaviorNearMaxFeeStandard() {
+        // daysLate=23, grace=2 -> 21 * 0.50 = 10.5 -> capped at 10.0.
+        double result = calculator.lateFee(23, MemberCategory.STANDARD);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testRoundingBehaviorNearMaxFeePremium() {
+        // daysLate=37, grace=2 -> 35 * 0.30 = 10.5 -> capped at 10.0.
+        double result = calculator.lateFee(37, MemberCategory.PREMIUM);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testRoundingBehaviorNearMaxFeeStaff() {
+        // daysLate=any positive, rate=0.0 -> fee=0.0.
+        double result = calculator.lateFee(100, MemberCategory.STAFF);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testLargeDaysLateStudent() {
+        // daysLate=1000, grace=2 -> 998 * 0.25 = 249.5 -> capped at 10.0.
+        double result = calculator.lateFee(1000, MemberCategory.STUDENT);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testLargeDaysLateStandard() {
+        // daysLate=1000, grace=2 -> 998 * 0.50 = 499.0 -> capped at 10.0.
+        double result = calculator.lateFee(1000, MemberCategory.STANDARD);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testLargeDaysLatePremium() {
+        // daysLate=1000, grace=2 -> 998 * 0.30 = 299.4 -> capped at 10.0.
+        double result = calculator.lateFee(1000, MemberCategory.PREMIUM);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testLargeDaysLateStaff() {
+        // daysLate=1000, rate=0.0 -> fee=0.0.
+        double result = calculator.lateFee(1000, MemberCategory.STAFF);
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void testExactMaxFeeCalculationStudent() {
+        // Solve (daysLate - 2) * 0.25 = 10.0 -> daysLate - 2 = 40 -> daysLate = 42.
+        double result = calculator.lateFee(42, MemberCategory.STUDENT);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testExactMaxFeeCalculationStandard() {
+        // Solve (daysLate - 2) * 0.50 = 10.0 -> daysLate - 2 = 20 -> daysLate = 22.
+        double result = calculator.lateFee(22, MemberCategory.STANDARD);
+        assertEquals(10.0, result);
+    }
+
+    @Test
+    void testExactMaxFeeCalculationPremium() {
+        // Solve (daysLate - 2) * 0.30 = 10.0 -> daysLate - 2 = 33.333... -> daysLate ≈ 35

@@ -1,0 +1,8 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- sendReminders_NormalCase (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- sendReminders_DueDateIsAfterToday (giro 1): Wanted but not invoked: Wanted but not invoked:
+- sendReminders_NoDueDate (giro 1): NullPointerException: Cannot invoke "java.time.LocalDate.equals(Object)" because the return value of "it.unife.biblioteca.Loan.getDueDate()" is null
+- sendReminders_DueDateIsExactlyOneDayAfterToday (giro 1): Wanted but not invoked: Wanted but not invoked:
+- sendReminders_DueDateIsToday (giro 1): Wanted but not invoked: Wanted but not invoked:
+- sendReminders_DueDateIsExactlyToday (giro 1): Wanted but not invoked: Wanted but not invoked:

@@ -1,0 +1,57 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class FeeCalculatorLlmTest {
+
+    @Test
+    public void testLateFee_NormalCase() {
+        FeeCalculator calculator = new FeeCalculator();
+        double fee = calculator.lateFee(5, MemberCategory.STUDENT);
+        // (5 - 2) * 0.25 = 0.75
+        assertEquals(0.75, fee);
+    }
+
+    @Test
+    public void testLateFee_BoundaryCase_GraceDays() {
+        FeeCalculator calculator = new FeeCalculator();
+        double fee = calculator.lateFee(2, MemberCategory.STUDENT);
+        // 2 <= GRACE_DAYS, so fee should be 0.0
+        assertEquals(0.0, fee);
+    }
+
+    @Test
+    public void testLateFee_BoundaryCase_OneDayLate() {
+        FeeCalculator calculator = new FeeCalculator();
+        double fee = calculator.lateFee(1, MemberCategory.STUDENT);
+        // 1 <= GRACE_DAYS, so fee should be 0.0
+        assertEquals(0.0, fee);
+    }
+
+    @Test
+    public void testLateFee_MaxFee() {
+        FeeCalculator calculator = new FeeCalculator();
+        double fee = calculator.lateFee(100, MemberCategory.STUDENT);
+        // (100 - 2) * 0.25 = 24.5, but max fee is 10.0
+        assertEquals(10.0, fee);
+    }
+
+    @Test
+    public void testLateFee_NegativeDaysLate() {
+        FeeCalculator calculator = new FeeCalculator();
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.lateFee(-1, MemberCategory.STUDENT);
+        });
+    }
+
+    @Test
+    public void testLateFee_NullCategory() {
+        FeeCalculator calculator = new FeeCalculator();
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.lateFee(5, null);
+        });
+    }
+}
+```

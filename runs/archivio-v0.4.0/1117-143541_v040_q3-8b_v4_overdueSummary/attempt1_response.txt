@@ -1,0 +1,155 @@
+```java
+package it.unife.biblioteca;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.*;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import it.unife.biblioteca.LoanRepository;
+import it.unife.biblioteca.Loan;
+
+@ExtendWith(MockitoExtension.class)
+public class ReportServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @InjectMocks
+    private ReportService reportService;
+
+    @Test
+    public void testOverdueSummary_NormalCase() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 10));
+        Loan loan2 = new Loan(2, 102, 202, LocalDate.of(2026, 1, 5), LocalDate.of(2026, 1, 15));
+        Loan loan3 = new Loan(3, 101, 203, LocalDate.of(2026, 1, 12), LocalDate.of(2026, 1, 20));
+        Loan loan4 = new Loan(4, 103, 204, LocalDate.of(2026, 1, 10), LocalDate.of(2026, 1, 25));
+
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2, loan3, loan4));
+
+        // Act
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        // Compute expected result
+        // loan1 dueDate is 2026-01-10 < today (2026-01-15) → overdue
+        // loan2 dueDate is 2026-01-15 == today → not overdue
+        // loan3 dueDate is 2026-01-20 > today → not overdue
+        // loan4 dueDate is 2026-01-25 > today → not overdue
+        // So only loan1 is overdue → memberId 101 has 1 overdue
+        Map<Long, Integer> expected = new TreeMap<>();
+        expected.put(101, 1);
+
+        // Assert
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testOverdueSummary_EmptyLoans() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        when(loans.findActive()).thenReturn(Collections.emptyList());
+
+        // Act
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        // Compute expected result
+        // No loans → no overdue entries
+        Map<Long, Integer> expected = new TreeMap<>();
+
+        // Assert
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testOverdueSummary_NoOverdueLoans() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 20));
+        Loan loan2 = new Loan(2, 102, 202, LocalDate.of(2026, 1, 5), LocalDate.of(2026, 1, 25));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2));
+
+        // Act
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        // Compute expected result
+        // All loans have dueDate > today → no overdue
+        Map<Long, Integer> expected = new TreeMap<>();
+
+        // Assert
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testOverdueSummary_MultipleOverdueLoansSameMember() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 10));
+        Loan loan2 = new Loan(2, 101, 202, LocalDate.of(2026, 1, 5), LocalDate.of(2026, 1, 15));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2));
+
+        // Act
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        // Compute expected result
+        // loan1 dueDate is 2026-01-10 < today → overdue
+        // loan2 dueDate is 2026-01-15 == today → not overdue
+        // So only loan1 is overdue → memberId 101 has 1 overdue
+        Map<Long, Integer> expected = new TreeMap<>();
+        expected.put(101, 1);
+
+        // Assert
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testOverdueSummary_MultipleOverdueLoansDifferentMembers() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        Loan loan1 = new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 10));
+        Loan loan2 = new Loan(2, 102, 202, LocalDate.of(2026, 1, 5), LocalDate.of(2026, 1, 15));
+        when(loans.findActive()).thenReturn(Arrays.asList(loan1, loan2));
+
+        // Act
+        Map<Long, Integer> result = reportService.overdueSummary(today);
+
+        // Compute expected result
+        // loan1 dueDate is 2026-01-10 < today → overdue
+        // loan2 dueDate is 2026-01-15 == today → not overdue
+        // So only loan1 is overdue → memberId 101 has 1 overdue
+        Map<Long, Integer> expected = new TreeMap<>();
+        expected.put(101, 1);
+
+        // Assert
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void testOverdueSummary_NullToday() {
+        // Arrange
+        LocalDate today = null;
+        when(loans.findActive()).thenReturn(Arrays.asList(new Loan(1, 101, 201, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 10))));
+
+        // Act & Assert
+        assertThrows(NullPointerException.class, () -> reportService.overdueSummary(today));
+    }
+
+    @Test
+    public void testOverdueSummary_NullLoans() {
+        // Arrange
+        LocalDate today = LocalDate.of(2026, 1, 15);
+        when(loans.findActive()).thenReturn(null);
+
+        // Act & Assert
+        assertThrows(NullPointerException.class, () -> reportService.overdueSummary(today));
+    }
+}
+```

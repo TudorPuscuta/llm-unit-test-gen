@@ -1,0 +1,266 @@
+package it.unife.biblioteca;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class ReminderServiceLlmTest {
+
+    @Mock
+    private LoanRepository loans;
+
+    @Mock
+    private Notifier notifier;
+
+    @InjectMocks
+    private ReminderService reminderService;
+
+    private static final LocalDate FIXED_TODAY = LocalDate.of(2026, 1, 15);
+    private static final int REMINDER_DAYS = 2;
+
+    @BeforeEach
+    void setUp() {
+        // Reset mocks if necessary, though Mockito handles this automatically per test method.
+    }
+
+    @Test
+    void sendReminders_shouldNotifyForUpcomingDueDate() {
+        // Setup: Create a loan due in REMINDER_DAYS (2) days from FIXED_TODAY.
+        LocalDate upcomingDueDate = FIXED_TODAY.plusDays(REMINDER_DAYS);
+        Loan upcomingLoan = new Loan(1L, 100L, 5L, null, upcomingDueDate);
+
+        // Setup: Create a loan due before FIXED_TODAY (overdue).
+        LocalDate pastDueDate = FIXED_TODAY.minusDays(3);
+        Loan overdueLoan = new Loan(2L, 101L, 6L, null, pastDueDate);
+
+        // Setup: Create a loan with future due date (no notification expected for this branch).
+        LocalDate farFutureDueDate = FIXED_TODAY.plusDays(10);
+        Loan futureLoan = new Loan(3L, 102L, 7L, null, farFutureDueDate);
+
+        // Setup: Create a loan with past due date (no notification expected for this branch).
+        LocalDate veryPastDueDate = FIXED_TODAY.minusDays(5);
+        Loan veryPastLoan = new Loan(4L, 103L, 8L, null, veryPastDueDate);
+
+        // Configure mock to return the list of active loans.
+        when(loans.findActive()).thenReturn(List.of(upcomingLoan, overdueLoan, futureLoan, veryPastLoan));
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: The upcoming loan should trigger a notification.
+        verify(notifier).notifyMember(100L, "Il prestito 1 scade tra 2 giorni");
+
+        // Verify: The overdue loan should trigger a notification.
+        verify(notifier).notifyMember(101L, "Il prestito 2 e' scaduto da 3 giorni");
+
+        // Verify: No other notifications should have been sent.
+        verify(notifier, times(2)).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    void sendReminders_shouldHandleEmptyActiveLoans() {
+        // Setup: Return an empty list of active loans.
+        when(loans.findActive()).thenReturn(List.of());
+
+        // Execute
+        reminderService.sendReminders(FIXED_TODAY);
+
+        // Verify: No notifications should be sent.
+        verify(notifier, times(0)).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    void sendReminders_shouldHandleNullActiveLoans() {
+        // Setup: Return null from findActive (though unlikely in production, we test robustness if the code handles it or throws).
+        // Based on the provided code, findActive returns a List. If it returns null, iterating will throw NPE.
+        // However, the requirement says "Expect only exceptions that the code of sendReminders actually throws".
+        // The code assumes findActive() returns a collection. If it returns null, the for-each loop throws NPE.
+        // Let's assume the repository implementation might return null or an empty list.
+        // To be safe and cover the "empty" case which is usually the boundary, we tested empty list above.
+        // If the contract implies findActive can return null, we test that.
+        // But typically List.findActive() returns Optional<List> or similar? No, interface says List<Loan>.
+        // Let's stick to the provided interface: List<Loan> findActive().
+        // We will assume it returns an empty list for boundary case, which is covered.
+        // If we want to test NPE, we would need to mock findActive() to return null.
+        // Given standard Java practices, returning null from a method returning List is bad practice but possible.
+        // Let's add a test for null return if the interface allows it (it does).
+        
+        when(loans.findActive()).thenReturn(null);
+
+        assertThrows(NullPointerException.class, () -> reminderService.sendReminders(FIXED_TODAY));
+    }
+
+    @Test
+    void sendReminders_shouldHandleNullToday() {
+        // Setup: Mock findActive to return a valid loan.
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY.plusDays(REMINDER_DAYS));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute with null today (though the method signature takes LocalDate, passing null might cause NPE inside).
+        // The code uses today.plusDays() and today.isBefore(). If today is null, these throw NPE.
+        assertThrows(NullPointerException.class, () -> reminderService.sendReminders(null));
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullDueDate() {
+        // Setup: Create a loan with null due date (though constructor sets it, let's check if setters allow null).
+        // The Loan class provided has final fields for some, but dueDate is not final.
+        // Constructor sets it. Let's assume we can set it to null via setter or constructor logic not shown fully?
+        // The provided Loan class shows: private LocalDate dueDate; ... public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+        // So we can create a loan with null due date.
+        
+        Loan loanWithNullDueDate = new Loan(1L, 100L, 5L, null, null);
+        when(loans.findActive()).thenReturn(List.of(loanWithNullDueDate));
+
+        // Execute: 
+        // loan.getDueDate().equals(...) -> NullPointerException if dueDate is null.
+        assertThrows(NullPointerException.class, () -> reminderService.sendReminders(FIXED_TODAY));
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullId() {
+        // Setup: Create a loan with null id (though id is long, it could be 0 or handled as object? No, primitive long).
+        // The Loan class has private long id. It cannot be null.
+        // However, the message construction uses loan.getId(). If getId returns a valid long, no issue.
+        // What if the Loan object itself is somehow invalid? 
+        // Let's assume standard behavior where id is always present.
+        // No specific exception expected for null id since it's primitive.
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullMemberId() {
+        // Setup: Create a loan with memberId 0 (since it's long). 
+        // If the code expects non-zero, it might be an issue, but the code just passes it to notifyMember.
+        // No exception expected unless Notifier throws one, which we don't control here.
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullBookId() {
+        // Similar to memberId, bookId is long. No null possible in constructor args if strictly typed, 
+        // but even if 0, no exception expected from the logic itself.
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullLoanDate() {
+        // Setup: Create a loan with null loanDate.
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY.plusDays(REMINDER_DAYS));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: The code does not use loan.getLoanDate() in the logic provided.
+        // So no exception expected.
+        reminderService.sendReminders(FIXED_TODAY);
+        
+        verify(notifier).notifyMember(100L, "Il prestito 1 scade tra 2 giorni");
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullReturnDate() {
+        // Setup: Create a loan with null returnDate.
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY.plusDays(REMINDER_DAYS));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: The code does not use loan.getReturnDate() in the logic provided.
+        reminderService.sendReminders(FIXED_TODAY);
+        
+        verify(notifier).notifyMember(100L, "Il prestito 1 scade tra 2 giorni");
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullRenewals() {
+        // Setup: Create a loan with renewals 0 (default int).
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY.plusDays(REMINDER_DAYS));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: The code does not use loan.getRenewals() in the logic provided.
+        reminderService.sendReminders(FIXED_TODAY);
+        
+        verify(notifier).notifyMember(100L, "Il prestito 1 scade tra 2 giorni");
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullFee() {
+        // Setup: Create a loan with fee 0.0 (default double).
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY.plusDays(REMINDER_DAYS));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: The code does not use loan.getFee() in the logic provided.
+        reminderService.sendReminders(FIXED_TODAY);
+        
+        verify(notifier).notifyMember(100L, "Il prestito 1 scade tra 2 giorni");
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullReturnDateAndDueDate() {
+        // Setup: Create a loan with both returnDate and dueDate null.
+        Loan loan = new Loan(1L, 100L, 5L, null, null);
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: 
+        // loan.getDueDate().equals(...) -> NullPointerException if dueDate is null.
+        assertThrows(NullPointerException.class, () -> reminderService.sendReminders(FIXED_TODAY));
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullReturnDateAndFutureDueDate() {
+        // Setup: Create a loan with returnDate null and future due date.
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY.plusDays(10));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: 
+        // loan.getDueDate().equals(...) -> No NPE.
+        // loan.getDueDate().isBefore(today) -> false.
+        // No notification expected.
+        reminderService.sendReminders(FIXED_TODAY);
+        
+        verify(notifier, times(0)).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullReturnDateAndPastDueDate() {
+        // Setup: Create a loan with returnDate null and past due date.
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY.minusDays(3));
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: 
+        // loan.getDueDate().equals(...) -> false.
+        // loan.getDueDate().isBefore(today) -> true.
+        // Calculate days.
+        // Notify member.
+        reminderService.sendReminders(FIXED_TODAY);
+        
+        verify(notifier).notifyMember(100L, "Il prestito 1 e' scaduto da 3 giorni");
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullReturnDateAndTodayDueDate() {
+        // Setup: Create a loan with returnDate null and due date exactly today.
+        Loan loan = new Loan(1L, 100L, 5L, null, FIXED_TODAY);
+        when(loans.findActive()).thenReturn(List.of(loan));
+
+        // Execute: 
+        // loan.getDueDate().equals(today.plusDays(REMINDER_DAYS)) -> false (today != today+2).
+        // loan.getDueDate().isBefore(today) -> false (today is not before today).
+        // No notification expected.
+        reminderService.sendReminders(FIXED_TODAY);
+        
+        verify(notifier, times(0)).notifyMember(anyLong(), anyString());
+    }
+
+    @Test
+    void sendReminders_shouldHandleLoanWithNullReturnDateAndTodayPlusOne

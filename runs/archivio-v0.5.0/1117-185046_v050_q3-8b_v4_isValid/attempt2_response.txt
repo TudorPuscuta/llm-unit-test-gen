@@ -1,0 +1,84 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class IsbnValidatorLlmTest {
+
+    private final IsbnValidator validator = new IsbnValidator();
+
+    @Test
+    void testValidIsbn10() {
+        // Compute expected value: "0-306-40615-2" becomes "0306406152", length 10, valid ISBN-10
+        assertTrue(validator.isValid("0-306-40615-2"));
+    }
+
+    @Test
+    void testValidIsbn13() {
+        // Compute expected value: "978-3-16-148410-0" becomes "9783161484100", length 13, valid ISBN-13
+        assertTrue(validator.isValid("978-3-16-148410-0"));
+    }
+
+    @Test
+    void testInvalidIsbn10() {
+        // Compute expected value: "0306406153" is length 10 but checksum fails
+        assertFalse(validator.isValid("0306406153"));
+    }
+
+    @Test
+    void testInvalidIsbn13() {
+        // Compute expected value: "9783161484101" is length 13 but checksum fails
+        assertFalse(validator.isValid("97383161484101"));
+    }
+
+    @Test
+    void testNullIsbn() {
+        // Compute expected value: null returns false
+        assertFalse(validator.isValid(null));
+    }
+
+    @Test
+    void testEmptyString() {
+        // Compute expected value: empty string returns false
+        assertFalse(validator.isValid(""));
+    }
+
+    @Test
+    void testInvalidLength() {
+        // Compute expected value: length 11 is invalid for both ISBN-10 and ISBN-13
+        assertFalse(validator.isValid("12345678901"));
+    }
+
+    @Test
+    void testInvalidCharacters() {
+        // Compute expected value: contains invalid characters, returns false
+        assertFalse(validator.isValid("1234567890a"));
+    }
+
+    @Test
+    void testInvalidIsbn10WithExtraDash() {
+        // Compute expected value: "0-306-40615-2" becomes "0306406152", valid ISBN-10
+        assertTrue(validator.isValid("0-306-40615-2"));
+    }
+
+    @Test
+    void testInvalidIsbn13WithExtraDash() {
+        // Compute expected value: "978-3-16-148410-0" becomes "9783161484100", valid ISBN-13
+        assertTrue(validator.isValid("978-3-16-148410-0"));
+    }
+
+    @Test
+    void testInvalidIsbn10WithExtraSpace() {
+        // Compute expected value: "0 306 40615 2" becomes "0306406152", valid ISBN-10
+        assertTrue(validator.isValid("0 306 40615 2"));
+    }
+
+    @Test
+    void testInvalidIsbn13WithExtraSpace() {
+        // Compute expected value: "978 3 16 148410 0" becomes "9783161484100", valid ISBN-13
+        assertTrue(validator.isValid("978 3 16 148410 0"));
+    }
+}
+```

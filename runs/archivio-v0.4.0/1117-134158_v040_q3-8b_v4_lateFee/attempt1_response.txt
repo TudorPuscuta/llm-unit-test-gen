@@ -1,0 +1,92 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class FeeCalculatorLlmTest {
+
+    @Test
+    void testLateFeeNormalCase() {
+        // daysLate = 5, category = STUDENT
+        // GRACE_DAYS = 2, daysLate - GRACE_DAYS = 3
+        // rate = 0.25, fee = 3 * 0.25 = 0.75, which is less than MAX_FEE (10.0)
+        // rounded to 2 decimal places: 0.75
+        FeeCalculator calculator = new FeeCalculator();
+        double result = calculator.lateFee(5, MemberCategory.STUDENT);
+        assertEquals(0.75, result, "Expected 0.75 for 5 days late, STUDENT");
+    }
+
+    @Test
+    void testLateFeeBoundaryCaseDaysLateExactlyGraceDays() {
+        // daysLate = 2, category = STANDARD
+        // daysLate <= GRACE_DAYS, return 0.0
+        FeeCalculator calculator = new FeeCalculator();
+        double result = calculator.lateFee(2, MemberCategory.STANDARD);
+        assertEquals(0.0, result, "Expected 0.0 when daysLate is exactly GRACE_DAYS");
+    }
+
+    @Test
+    void testLateFeeBoundaryCaseDaysLateZero() {
+        // daysLate = 0, category = PREMIUM
+        // daysLate < GRACE_DAYS, return 0.0
+        FeeCalculator calculator = new FeeCalculator();
+        double result = calculator.lateFee(0, MemberCategory.PREMIUM);
+        assertEquals(0.0, result, "Expected 0.0 when daysLate is zero");
+    }
+
+    @Test
+    void testLateFeeBoundaryCaseDaysLateNegative() {
+        // daysLate = -1, category = STAFF
+        // daysLate < 0, throw IllegalArgumentException
+        FeeCalculator calculator = new FeeCalculator();
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            calculator.lateFee(-1, MemberCategory.STAFF);
+        });
+        assertEquals("daysLate negativo: -1", exception.getMessage(), "Expected exception message for negative daysLate");
+    }
+
+    @Test
+    void testLateFeeBoundaryCaseCategoryNull() {
+        // daysLate = 3, category = null
+        // category == null, throw IllegalArgumentException
+        FeeCalculator calculator = new FeeCalculator();
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            calculator.lateFee(3, null);
+        });
+        assertEquals("categoria nulla", exception.getMessage(), "Expected exception message for null category");
+    }
+
+    @Test
+    void testLateFeeMaxFeeCase() {
+        // daysLate = 40, category = STANDARD
+        // rate = 0.50, daysLate - GRACE_DAYS = 38
+        // fee = 38 * 0.50 = 19.0, which is more than MAX_FEE (10.0)
+        // so fee is capped at 10.0
+        FeeCalculator calculator = new FeeCalculator();
+        double result = calculator.lateFee(40, MemberCategory.STANDARD);
+        assertEquals(10.0, result, "Expected 10.0 when fee exceeds MAX_FEE");
+    }
+
+    @Test
+    void testLateFeeStaffCategory() {
+        // daysLate = 10, category = STAFF
+        // rate = 0.0, fee = 0.0
+        FeeCalculator calculator = new FeeCalculator();
+        double result = calculator.lateFee(10, MemberCategory.STAFF);
+        assertEquals(0.0, result, "Expected 0.0 for STAFF category");
+    }
+
+    @Test
+    void testLateFeeRoundedValue() {
+        // daysLate = 7, category = STANDARD
+        // rate = 0.50, daysLate - GRACE_DAYS = 5
+        // fee = 5 * 0.50 = 2.5, rounded to 2 decimal places: 2.5
+        FeeCalculator calculator = new FeeCalculator();
+        double result = calculator.lateFee(7, MemberCategory.STANDARD);
+        assertEquals(2.5, result, "Expected 2.5 for 7 days late, STANDARD");
+    }
+}
+```

@@ -1,0 +1,181 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class IsbnValidatorLlmTest {
+
+    private final IsbnValidator validator = new IsbnValidator();
+
+    @Test
+    void testNullInput() {
+        // null input should return false immediately
+        assertFalse(validator.isValid(null));
+    }
+
+    @Test
+    void testEmptyString() {
+        // empty string has length 0, not 10 or 13, returns false
+        assertFalse(validator.isValid(""));
+    }
+
+    @Test
+    void testShortString() {
+        // string too short returns false
+        assertFalse(validator.isValid("123"));
+    }
+
+    @Test
+    void testLongString() {
+        // string too long returns false
+        assertFalse(validator.isValid("12345678901234567890"));
+    }
+
+    @Test
+    void testValidIsbn10WithHyphens() {
+        // "0-306-40615-2" -> remove hyphens -> "0306406152" (length 10) -> valid ISBN-10
+        assertTrue(validator.isValid("0-306-40615-2"));
+    }
+
+    @Test
+    void testValidIsbn10WithoutHyphens() {
+        // "0306406152" (length 10) -> valid ISBN-10
+        assertTrue(validator.isValid("0306406152"));
+    }
+
+    @Test
+    void testValidIsbn10WithSpaces() {
+        // "0 306 40615 2" -> remove spaces -> "0306406152" (length 10) -> valid ISBN-10
+        assertTrue(validator.isValid("0 306 40615 2"));
+    }
+
+    @Test
+    void testValidIsbn13WithHyphens() {
+        // "978-0-306-40615-7" -> remove hyphens -> "9780306406157" (length 13) -> valid ISBN-13
+        assertTrue(validator.isValid("978-0-306-40615-7"));
+    }
+
+    @Test
+    void testValidIsbn13WithoutHyphens() {
+        // "9780306406157" (length 13) -> valid ISBN-13
+        assertTrue(validator.isValid("9780306406157"));
+    }
+
+    @Test
+    void testValidIsbn13WithSpaces() {
+        // "978 0 306 40615 7" -> remove spaces -> "9780306406157" (length 13) -> valid ISBN-13
+        assertTrue(validator.isValid("978 0 306 40615 7"));
+    }
+
+    @Test
+    void testInvalidIsbn10() {
+        // "1234567890" is not a valid ISBN-10 checksum
+        assertFalse(validator.isValid("1234567890"));
+    }
+
+    @Test
+    void testInvalidIsbn13() {
+        // "9780306406158" is not a valid ISBN-13 checksum
+        assertFalse(validator.isValid("9780306406158"));
+    }
+
+    @Test
+    void testMixedHyphensAndSpaces() {
+        // "0- 306 -40615 -2" -> remove hyphens and spaces -> "0306406152" (length 10) -> valid ISBN-10
+        assertTrue(validator.isValid("0- 306 -40615 -2"));
+    }
+
+    @Test
+    void testSingleDigit() {
+        // length 1, returns false
+        assertFalse(validator.isValid("1"));
+    }
+
+    @Test
+    void testTwelveDigits() {
+        // length 12 after cleaning, returns false
+        assertFalse(validator.isValid("123456789012"));
+    }
+
+    @Test
+    void testFourteenDigits() {
+        // length 14 after cleaning, returns false
+        assertFalse(validator.isValid("12345678901234"));
+    }
+
+    @Test
+    void testOnlyHyphens() {
+        // "-----" -> "" (length 0), returns false
+        assertFalse(validator.isValid("-----"));
+    }
+
+    @Test
+    void testOnlySpaces() {
+        // "     " -> "" (length 0), returns false
+        assertFalse(validator.isValid("     "));
+    }
+
+    @Test
+    void testMixedHyphensAndSpacesResultingIn13Chars() {
+        // "978-0-306-40615-7" -> "9780306406157" (length 13) -> valid ISBN-13
+        assertTrue(validator.isValid("978-0-306-40615-7"));
+    }
+
+    @Test
+    void testMixedHyphensAndSpacesResultingIn10Chars() {
+        // "0-306-40615-2" -> "0306406152" (length 10) -> valid ISBN-10
+        assertTrue(validator.isValid("0-306-40615-2"));
+    }
+
+    @Test
+    void testStringWithSpecialCharacters() {
+        // "0-306@40615-2" -> "@" remains, length 11, returns false
+        assertFalse(validator.isValid("0-306@40615-2"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn13() {
+        // "978-0-306@40615-7" -> "@" remains, length 14, returns false
+        assertFalse(validator.isValid("978-0-306@40615-7"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn10() {
+        // "0-306@40615-2" -> "@" remains, length 11, returns false
+        assertFalse(validator.isValid("0-306@40615-2"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn13ValidChecksum() {
+        // "9780306406157" is valid ISBN-13. Adding a special char makes it invalid length or checksum.
+        assertFalse(validator.isValid("978030640615@"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn10ValidChecksum() {
+        // "0306406152" is valid ISBN-10. Adding a special char makes it invalid length or checksum.
+        assertFalse(validator.isValid("030640615@"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn13ValidChecksumHyphens() {
+        // "978-0-306-40615-7" is valid ISBN-13. Adding a special char makes it invalid length or checksum.
+        assertFalse(validator.isValid("978-0-306-4061@-7"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn10ValidChecksumHyphens() {
+        // "0-306-40615-2" is valid ISBN-10. Adding a special char makes it invalid length or checksum.
+        assertFalse(validator.isValid("0-306-4061@-2"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn13ValidChecksumSpaces() {
+        // "978 0 306 40615 7" is valid ISBN-13. Adding a special char makes it invalid length or checksum.
+        assertFalse(validator.isValid("978 0 306 4061@ 7"));
+    }
+
+    @Test
+    void testStringWithSpecialCharactersIsbn10ValidChecksumSpaces() {
+        // "0 306 40615 2" is valid ISBN-10. Adding a special char makes it invalid length or checksum.
+        assertFalse(validator.isValid("0 3

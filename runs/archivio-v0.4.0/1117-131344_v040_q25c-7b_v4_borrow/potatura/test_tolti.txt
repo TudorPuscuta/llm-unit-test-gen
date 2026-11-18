@@ -1,0 +1,7 @@
+Test tolti dalla potatura (da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testBorrow_BookNotAvailable (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.
+- testBorrow_MemberLimitReached (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.
+- testBorrow_MemberNotFound (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.
+- testBorrow_NormalCase (giro 1): NullPointerException: Cannot invoke "it.unife.biblioteca.Loan.getId()" because "loan" is null
+- testBorrow_BookNotFound (giro 1): UnnecessaryStubbingException: Unnecessary stubbings detected.

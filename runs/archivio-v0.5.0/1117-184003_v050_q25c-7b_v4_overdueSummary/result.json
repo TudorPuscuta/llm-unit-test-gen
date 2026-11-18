@@ -1,0 +1,172 @@
+{
+  "prototypeVersion" : "0.5.0",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "ReportService",
+  "method" : "overdueSummary",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "82cff612e27df3324c34fb5ba575493a0b1aca49",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1055,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1055" ],
+    "evalTokens" : 783,
+    "tokensPerSecond" : 7.23,
+    "llmSeconds" : 134.6,
+    "promptTokens" : 872,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.4,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testOverdueSummary_NormalCase: AssertionFailedError: expected: <2> but was: <1>  (at ReportServiceLlmTest.java:42)\n    line 42: assertEquals(2, result.size());"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1727,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1727" ],
+    "evalTokens" : 638,
+    "tokensPerSecond" : 6.56,
+    "llmSeconds" : 144.7,
+    "promptTokens" : 1551,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.2,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testOverdueSummary_NormalCase: AssertionFailedError: expected: <2> but was: <1>  (at ReportServiceLlmTest.java:39)\n    line 39: assertEquals(2, result.size());"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1546,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1546" ],
+    "evalTokens" : 638,
+    "tokensPerSecond" : 6.89,
+    "llmSeconds" : 133.8,
+    "promptTokens" : 1406,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 6.0,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testOverdueSummary_NormalCase: AssertionFailedError: expected: <2> but was: <1>  (at ReportServiceLlmTest.java:39)\n    line 39: assertEquals(2, result.size());"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 431,
+  "evaluation" : {
+    "testsGenerated" : 4,
+    "compiles" : true,
+    "pruning" : {
+      "removed" : [ {
+        "test" : "testOverdueSummary_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <2> but was: <1>"
+      } ],
+      "rounds" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 3
+    },
+    "testsRun" : 4,
+    "testsPassed" : 3,
+    "testsFailing" : 1,
+    "passRate" : 75.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 9,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 39,
+          "total" : 39,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 33,
+          "total" : 33,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 9,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 39,
+          "total" : 39,
+          "pct" : 100.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 33,
+          "total" : 33,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 3
+  },
+  "evaluationSeconds" : 12,
+  "workspaceKept" : false
+}
