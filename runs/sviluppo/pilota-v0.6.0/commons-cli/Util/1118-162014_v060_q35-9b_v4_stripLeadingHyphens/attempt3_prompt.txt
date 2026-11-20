@@ -1,0 +1,221 @@
+You wrote a JUnit 5 test class for the method stripLeadingHyphens of the class
+Util, but it does not compile.
+
+Compiler errors:
+UtilLlmTest.java:[8,31] Util() has private access in org.apache.commons.cli.Util
+    line 8: private final Util util = new Util();
+
+Your test class:
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+final class UtilLlmTest {
+
+    private final Util util = new Util();
+
+    @Test
+    void testStripLeadingHyphensEmptyString() {
+        String input = "";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensShortOption() {
+        String input = "-a";
+        String expected = "a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensLongOption() {
+        String input = "--foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNoPrefix() {
+        String input = "hello";
+        String expected = "hello";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDash() {
+        String input = "-";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensDoubleDash() {
+        String input = "--";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefix() {
+        String input = "-foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefixLong() {
+        String input = "--foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNull() {
+        String input = null;
+        String expected = null;
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpaces() {
+        String input = " -a";
+        String expected = " -a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpacesLong() {
+        String input = " --foo";
+        String expected = " --foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicode() {
+        String input = "日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicodePrefix() {
+        String input = "-日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicodeLongPrefix() {
+        String input = "--日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleCharShort() {
+        String input = "-a";
+        String expected = "a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleCharLong() {
+        String input = "--x";
+        String expected = "x";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensEmptyAfterStripShort() {
+        String input = "-";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensEmptyAfterStripLong() {
+        String input = "--";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+}
+
+
+Class under test (Util): fields, constructors and the method stripLeadingHyphens
+in full; the bodies of the other methods are omitted.
+import org.apache.commons.cli.help.OptionFormatter;
+
+final class Util {
+    static final String[] EMPTY_STRING_ARRAY = {};
+
+    private Util() {
+    
+    }
+
+    static String stripLeadingHyphens(final String str) {
+        if (isEmpty(str)) {
+            return str;
+        }
+        if (str.startsWith(OptionFormatter.DEFAULT_LONG_OPT_PREFIX)) {
+            return str.substring(2);
+        }
+        if (str.startsWith(OptionFormatter.DEFAULT_OPT_PREFIX)) {
+            return str.substring(1);
+        }
+        return str;
+    }
+
+    // other members (bodies omitted):
+    static boolean isEmpty(final Object[] array);
+    static boolean isEmpty(final String str);
+    static String stripLeadingAndTrailingQuotes(final String str);
+}
+
+Related classes used by it (signatures only):
+// OptionFormatter.java
+public final class OptionFormatter {
+    public static final class Builder implements Supplier<OptionFormatter> { ... }
+    private static final String[] DEFAULT_OPTIONAL_DELIMITERS = { "[", "]" };
+    private static final String[] DEFAULT_ARG_NAME_DELIMITERS = { "<", ">" };
+    public static final String DEFAULT_ARG_NAME = "arg";
+    public static final Function<Option, String> SIMPLE_DEPRECATED_FORMAT = ...;
+    public static final Function<Option, String> COMPLEX_DEPRECATED_FORMAT = ...;
+    public static final Function<Option, String> NO_DEPRECATED_FORMAT = o -> Util.defaultValue(o.getDescription(), "");
+    public static final String DEFAULT_SYNTAX_PREFIX = "usage: ";
+    public static final String DEFAULT_OPT_PREFIX = "-";
+    public static final String DEFAULT_LONG_OPT_PREFIX = "--";
+    public static final String DEFAULT_OPT_SEPARATOR = ", ";
+    public static final String DEFAULT_OPT_ARG_SEPARATOR = " ";
+    public static Builder builder();
+    public static OptionFormatter from(final Option option);
+    private final String[] argNameDelimiters;
+    private final String defaultArgName;
+    private final Function<Option, String> deprecatedFormatFunction;
+    private final String longOptPrefix;
+    private final String optPrefix;
+    private final String optSeparator;
+    private final String optArgSeparator;
+    private final String[] optionalDelimiters;
+    private final BiFunction<OptionFormatter, Boolean, String> syntaxFormatFunction;
+    private final Option option;
+    private OptionFormatter(final Option option, final Builder builder);
+    public String getArgName();
+    public String getBothOpt();
+    public String getDescription();
+    public String getLongOpt();
+    public String getOpt();
+    public String getSince();
+    public boolean isRequired();
+    public String toOptional(final String text);
+    public String toSyntaxOption();
+    public String toSyntaxOption(final boolean isRequired);
+}
+
+Fix the test class. Do not change the class under test. Util has no dependencies: do not use Mockito at all, create the object with new Util().
+Never use @Mock, @Spy, mock() or spy() on Util itself. Recompute every
+expected value by following the code of stripLeadingHyphens step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

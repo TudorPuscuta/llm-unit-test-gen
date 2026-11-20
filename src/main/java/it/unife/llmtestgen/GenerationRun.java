@@ -123,6 +123,12 @@ public class GenerationRun {
             code = forcePackage(code, target.packageName());
             List<String> added = new ArrayList<>();
             code = ImportFixer.fix(code, added);
+            String escaped = escapeNonAscii(code);
+            if (!escaped.equals(code)) {
+                att.put("nonAsciiEscaped", true);
+                System.out.println("      caratteri non ASCII convertiti in \\uXXXX");
+                code = escaped;
+            }
             if (!added.isEmpty()) {
                 ArrayNode a = att.putArray("importsAdded");
                 added.forEach(a::add);
@@ -429,6 +435,18 @@ public class GenerationRun {
                 target.className(), cfg.method(), cfg.promptVersion(), b.text().length(), b.estimatedTokens(), pb.budget(),
                 pb.adaptive() ? (b.skipped() ? ", NON STA (saltato)" : ", livello " + b.level() + " " + b.levelsTried()) : "");
         System.out.println("  prompt salvato in " + dir.resolve("prompt.txt"));
+    }
+
+    /**
+     * v0.6.1: ogni carattere non ASCII diventa un escape unicode, che Java legge allo stesso modo con qualsiasi
+     * codifica dei sorgenti (Commons Lang usa ISO-8859-1, il test viene scritto in UTF-8).
+     */
+    static String escapeNonAscii(String s) {
+        StringBuilder b = new StringBuilder(s.length());
+        for (char c : s.toCharArray()) {
+            if (c < 128) b.append(c); else b.append(String.format("\\u%04x", (int) c));
+        }
+        return b.toString();
     }
 
     /** Il test deve stare nello stesso package della classe testata (accede ai metodi package-private). */

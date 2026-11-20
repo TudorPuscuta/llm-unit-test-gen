@@ -1,0 +1,173 @@
+{
+  "prototypeVersion" : "0.6.0",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "CharUtils",
+  "method" : "isAsciiAlphanumeric",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1054,
+    "contextLevel" : 3,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=70765", "L2=18505", "L3=1054" ],
+    "evalTokens" : 407,
+    "tokensPerSecond" : 7.4,
+    "llmSeconds" : 93.9,
+    "promptTokens" : 827,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 25.3,
+    "testsRun" : 3,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testIsAsciiAlphanumeric_Exceptions: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at CharUtilsLlmTest.java:30)\n    line 30: assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) 128)); // Out of ASCII range\ntestIsAsciiAlphanumeric_BoundaryCases: AssertionFailedError: expected: <true> but was: <false>  (at CharUtilsLlmTest.java:20)\n    line 20: assertTrue(charUtils.isAsciiAlphanumeric(' ')); // isAsciiAlpha(' ') is false, isAsciiNumeric(' ') is false"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1504,
+    "contextLevel" : 3,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=71216", "L2=18956", "L3=1504" ],
+    "evalTokens" : 407,
+    "tokensPerSecond" : 6.7,
+    "llmSeconds" : 97.0,
+    "promptTokens" : 1223,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 25.6,
+    "testsRun" : 3,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testIsAsciiAlphanumeric_Exceptions: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at CharUtilsLlmTest.java:30)\n    line 30: assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) 128)); // Out of ASCII range"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1435,
+    "contextLevel" : 3,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=71146", "L2=18887", "L3=1435" ],
+    "evalTokens" : 407,
+    "tokensPerSecond" : 6.78,
+    "llmSeconds" : 94.0,
+    "promptTokens" : 1153,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 25.5,
+    "testsRun" : 3,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testIsAsciiAlphanumeric_Exceptions: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at CharUtilsLlmTest.java:30)\n    line 30: assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) 128)); // Out of ASCII range"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 361,
+  "evaluation" : {
+    "testsGenerated" : 3,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testIsAsciiAlphanumeric_Exceptions",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 2
+    },
+    "testsRun" : 3,
+    "testsPassed" : 2,
+    "testsFailing" : 1,
+    "passRate" : 66.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 37,
+          "pct" : 24.3
+        },
+        "branch" : {
+          "covered" : 20,
+          "total" : 80,
+          "pct" : 25.0
+        },
+        "instruction" : {
+          "covered" : 131,
+          "total" : 382,
+          "pct" : 34.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 1,
+          "total" : 1,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 37,
+          "pct" : 24.3
+        },
+        "branch" : {
+          "covered" : 18,
+          "total" : 80,
+          "pct" : 22.5
+        },
+        "instruction" : {
+          "covered" : 131,
+          "total" : 382,
+          "pct" : 34.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 1,
+          "total" : 1,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 2
+  },
+  "evaluationSeconds" : 39,
+  "workspaceKept" : false
+}

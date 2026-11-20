@@ -1,5 +1,9 @@
 # Prima prova (smoke test)
 
+> **Nota (18/11/2026):** le cartelle `ollama-eval`, `_esperimenti` e `_revisione-v030/v040` sono state spostate in `C:\dev\_archivio\`. I comandi delle prime sezioni che usano `C:\dev\ollama-eval` vanno letti come `C:\dev\_archivio\ollama-eval`. I progetti di prova sono tutti in `C:\dev\progetti-input\`.
+
+> **Nota (18/11/2026):** le prove fatte durante lo sviluppo (archivio-v0.2.0 ... v0.5.0, prova-v030, prova-v060, prova-script-finali, pilota-v0.6.0) sono in `runs\sviluppo\`; le prove finali della tesi sono in `runs\finali\v0.6.0\`. I percorsi `runs\archivio-...` e `runs\prova-...` scritti nelle sezioni precedenti vanno letti con `sviluppo\` davanti; il comando `move runs\finali-v0.6.0 runs\prova-script-finali` qui sotto e' gia' stato eseguito.
+
 Prerequisiti: Ollama avviato, modello scaricato, `mvn` nel PATH, JDK 21+ (verifica con `java -version`).
 
 ## 1. Compilare il prototipo
@@ -808,3 +812,148 @@ was: <true>") sopra @Test e l'import aggiunto: v0.6.0 funziona.
 Esempio utile per la relazione (problema dell'oracolo): il test disattivato, testIsValidInvalidIsbn10, si aspetta che
 "123456789X" NON sia un ISBN-10 valido, ma lo e': somma pesata 1*10+2*9+...+9*2+10*1 = 220, divisibile per 11. Sbaglia il
 valore atteso del modello, non il codice: e' il caso tipico di test disattivato su codice corretto.
+
+## Prove finali: script prove_finali.bat e sessioni (18/11/2026)
+Modelli: qwen3.5:9b (principale) e qwen2.5-coder:7b (confronto). qwen3:8b escluso: nella serie v0.5.0+v4 sta in mezzo
+su tutte le misure (copertura media 80,3% contro 96,4% del 9B e 75,4% del 7B; test validi 34 contro 53 e 19), costa quanto
+il 9B (circa 16 min per metodo, 3 troncamenti su 5) e su 30 metodi farebbe circa 8 ore di elaborazione in piu'.
+scripts\prove_finali.bat: programma v0.6.0 congelato, prompt v4, --num-ctx 7168 --num-predict 3072, prima tutti i metodi
+della sessione con il 7B poi con il 9B (un solo caricamento per modello), avvio automatico di Ollama, controllo dei modelli,
+ripresa automatica (salta le prove con result.json), risultati in runs\finali-v0.6.0\<progetto>\<classe>\<prova>
+(la classe nel percorso distingue metodi con lo stesso nome in classi diverse), un solo riepilogo.txt e log_prove.txt in
+runs\finali-v0.6.0 con le colonne in piu' sessione, progetto, classe.
+File della sessione (cartella sessioni\): una riga per metodo, progetto|percorso della classe nel progetto|metodo,
+righe con # = commenti; circa 10 metodi per sessione (20 prove, 3-3,5 ore). Non scegliere metodi sovraccaricati (stesso
+nome con parametri diversi nella stessa classe): il programma non li distingue.
+Uso, dalla cartella C:\dev\llm-unit-test-gen:
+  scripts\prove_finali.bat sessioni\esempio.txt          (prova dello script: lateFee e isValid, 4 prove, circa 35 min)
+  scripts\prove_finali.bat sessioni\sessione1.txt        (7B e 9B)
+  scripts\prove_finali.bat sessioni\sessione1.txt 9b     (un solo modello)
+Interrompere: Ctrl+C poi S; rilanciando lo stesso comando si riprende. Il PC puo' essere usato per altro durante le prove
+(i tempi misurati crescono un po', i risultati no): annotarlo nelle condizioni delle prove.
+Prova dello script (18/11/2026, 13:19-13:53, scripts\prove_finali.bat sessioni\esempio.txt): 4 prove in 34 minuti, tutto
+come previsto: sessione e versione v060 nel riepilogo, colonne progetto e classe, cartelle runs\finali-v0.6.0\biblioteca-dev\
+FeeCalculator\ e ...\IsbnValidator\, prima il 7B poi il 9B. Esiti identici alla v0.5.0 (7B lateFee 6 test 76,9%, isValid 7
+tenuti + 1 @Disabled al 100%; 9B lateFee 13 test e isValid 17 test al 100%). Il 9B tronca il primo tentativo anche qui
+(3072 token) ma passa al secondo.
+Le prove di esempio NON vanno mescolate con quelle finali: prima della prima sessione vera spostarle con
+  move runs\finali-v0.6.0 runs\prova-script-finali
+
+
+## Riordino delle cartelle e prove pilota (18/11/2026)
+
+Cartelle in C:\dev: llm-unit-test-gen (prototipo), progetti-input (biblioteca-dev, commons-lang, commons-cli),
+letteratura, _archivio (ollama-eval, _esperimenti con Randoop, _revisione-v030, _revisione-v040).
+Cartelle in runs: sviluppo\ (tutte le prove fatte durante lo sviluppo) e finali\v0.6.0\ (solo prove della tesi).
+prove_finali.bat scrive ora in runs\finali\v0.6.0; prove_sviluppo.bat in runs\sviluppo\archivio-v0.5.0.
+
+Progetti finali (clone fermo sulla release, "detached HEAD" e "is not a commit" sono avvisi normali dei tag annotati):
+    cd C:\dev\progetti-input
+    git clone --depth 1 --branch rel/commons-lang-3.22.0 https://github.com/apache/commons-lang.git
+    git clone --depth 1 --branch rel/commons-cli-1.11.0 https://github.com/apache/commons-cli.git
+Dal pom: entrambi Java 1.8, JUnit 5 e Mockito; Lang ha i sorgenti in ISO-8859-1, CLI in UTF-8. JaCoCo arriva dal pom
+padre di Apache (file src/site/resources/profile.jacoco), non dal pom del progetto: il prototipo non lo vede e aggiunge
+il suo prepare-agent. Da controllare con la prova pilota che la copertura venga misurata.
+
+Prova pilota (solo 7B, un metodo per progetto, sessione sessioni\pilota.txt):
+    cd C:\dev\llm-unit-test-gen
+    scripts\prove_finali.bat sessioni\pilota.txt 7b
+Dopo il controllo, spostare i risultati fuori dalle prove finali:
+    move runs\finali\v0.6.0 runs\sviluppo\pilota-v0.6.0
+Al commit usare git add -A runs (registra gli spostamenti delle cartelle gia' committate).
+
+Prova pilota, 1o giro (18/11/2026, 15:01-15:06, solo 7B): BUILD_ERROR su entrambi i metodi, 1 tentativo ciascuno.
+Causa: Apache RAT (apache-rat-plugin:check, fase validate) controlla che ogni sorgente abbia l'intestazione della
+licenza Apache; il test generato (CharUtilsLlmTest.java, UtilLlmTest.java) non ce l'ha -> "Unapproved: 1" e la build
+si ferma prima di compilare. BUILD_ERROR non e' un errore di compilazione, quindi niente riparazione. Non e' un limite
+dei modelli ma dell'ambiente dei progetti Apache.
+Il resto ha funzionato: per CLI il contesto entra tutto (livello 1, 3151 token stimati); per Lang CharUtils e' troppo
+grande (livello 1 = 70.765 token, livello 2 = 18.505) e il programma scende da solo al livello 3 (1054 token).
+Generazione 3 e 5 test in circa 2 minuti (6 token/s). Ambiente: Java 25.0.3, Maven 3.10.0, Ollama 0.40.15.
+Correzione (solo script, programma invariato v0.6.0): in prove_finali.bat
+    set COMMON=--num-ctx 7168 --num-predict 3072 --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true"
+L'opzione --mvn esisteva gia'; le tre proprieta' saltano solo controlli di licenza/stile/compatibilita', non la
+compilazione, i test o JaCoCo. Rilancio della pilota (i risultati del 1o giro contengono solo l'errore di RAT):
+    rmdir /s /q runs\finali\v0.6.0
+    scripts\prove_finali.bat sessioni\pilota.txt 7b
+
+Prova pilota, 2o giro (18/11/2026, 15:17-15:30, solo 7B, con --mvn che salta RAT):
+- commons-lang CharUtils.isAsciiAlphanumeric: TEST_FAILURE dopo 3 tentativi (3o identico al 2o), 2 test su 3 passano,
+  1 disattivato con @Disabled, copertura del metodo righe 100%, branch 100%, 356 s.
+- commons-cli Util.stripLeadingHyphens: PASS al 2o tentativo (1o COMPILE_ERROR), 5 test su 5, 328 s; MA la misura con
+  JaCoCo e' fallita: "0 test su 5 passano, copertura -" e' un dato FALSO.
+Causa (doppio agente JaCoCo): il programma aggiunge il suo prepare-agent (0.8.16) perche' nel pom di CLI non c'e' la
+scritta jacoco-maven-plugin; ma il pom padre Apache (commons-parent 91) accende il profilo "jacoco" quando trova
+src/site/resources/profile.jacoco e aggiunge un secondo agente 0.8.14. Con due agenti di versioni diverse la JVM dei test
+non parte: "LinkageError: duplicate class definition for java.lang.$JaCoCo" (copertura_prima_maven.txt).
+Su Lang non si e' visto solo perche' il suo pom padre usa la stessa versione 0.8.16: la copertura 100% e' vera.
+Correzione (solo script, programma invariato v0.6.0): aggiunto -P-jacoco a --mvn in prove_finali.bat, che spegne il
+profilo del pom padre; resta solo il JaCoCo 0.8.16 del programma, uguale per tutti i progetti. Si scrive -P-jacoco e non
+-P!jacoco perche' nello script e' attiva l'espansione ritardata e il ! verrebbe cancellato.
+Limite da annotare: quando la misura di copertura fallisce, il programma lo riporta come "0 test passano" invece che come
+errore della misura; con la correzione non succede, ma va controllato nei log (copertura_prima_maven.txt).
+Altri controlli: compilazione di Lang la prima volta ~27 s (264 classi + 373 test), poi 8-13 s; CLI 10-13 s;
+surefire eseguito una sola volta; nessun problema di codifica con l'ISO-8859-1 di Lang (la v0.6.1 non serve per ora).
+
+Esempio per la tesi (eccezione inventata, 7B su CharUtils.isAsciiAlphanumeric, attempt3_CharUtilsLlmTest.java.txt):
+    assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) 128)); // Out of ASCII range
+    assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) -1)); // Negative value
+Il metodo non lancia eccezioni: per i caratteri fuori dall'ASCII restituisce semplicemente false. Il modello non ha
+rispettato la regola del prompt v4 "solo eccezioni che il codice lancia davvero" e non l'ha corretta nemmeno con il
+messaggio di errore (2 riparazioni, la 3a identica alla 2a). Il test e' stato disattivato correttamente con @Disabled e
+gli altri 2 test (casi normali e casi limite) tengono il 100% di copertura. Nota di stile: il modello crea un oggetto con
+new CharUtils() (costruttore deprecato) per chiamare un metodo statico.
+Rilancio della pilota:
+    rmdir /s /q runs\finali\v0.6.0
+    scripts\prove_finali.bat sessioni\pilota.txt 7b
+
+Prova pilota, 3o giro (18/11/2026, 15:43-15:56 il 7B, 16:03-16:36 il 9B, con -P-jacoco): un solo agente JaCoCo
+(0.8.16) in tutti i log, nessun avviso sul profilo.
+    7B Lang CharUtils.isAsciiAlphanumeric  TEST_FAILURE 3 tent.  2 test validi (1 @Disabled)  100%/100%  361 s
+    7B CLI  Util.stripLeadingHyphens       PASS 2 tent.          5 test validi                100%/100%  323 s
+    9B Lang CharUtils.isAsciiAlphanumeric  PASS 3 tent.          6 test validi                100%/100%  993 s
+    9B CLI  Util.stripLeadingHyphens       COMPILE_ERROR 3 tent. 0 test (18 generati)         -          923 s
+Il 7B su Lang ha dato gli stessi test e la stessa copertura del 2o giro (temperatura 0, seed 42: prove ripetibili).
+Il 9B su Lang: 1o tentativo troncato a 3072 token dopo 646 s, 2o con errore di compilazione (int -> char), 3o PASS.
+Esempio per la tesi (riparazione riuscita, 7B su CLI): al 1o tentativo "new Util()" -> "Util() has private access";
+con il messaggio di errore il modello chiama direttamente Util.stripLeadingHyphens(...) e i 5 test passano.
+
+DIFETTO DEL PROTOTIPO trovato dal 9B su CLI: il prompt v4 chiudeva con la regola costruita dal programma
+    Util has no dependencies: do not use Mockito at all, create the object with new Util().
+cioe' chiedeva proprio cio' che l'errore del compilatore vietava (Util() has private access). Il 9B ha obbedito alla
+regola in tutti e 3 i tentativi (il 3o identico al 2o); il 7B l'ha ignorata e per questo si e' corretto. La regola
+guardava solo se la classe ha dipendenze e non se il metodo e' statico: nei progetti finali e' un caso frequente
+(StringUtils, CharUtils, Util: solo metodi statici, spesso costruttore privato). Errore del prompt costruito dal
+programma, non del modello.
+Nel test del 9B c'erano anche stringhe non ASCII ("日本語" scritte come caratteri veri): su CLI (UTF-8)
+va bene, su Lang (sorgenti ISO-8859-1) si rovinerebbero in compilazione.
+
+## v0.6.1 (18/11/2026)
+
+1. PromptBuilder: se il metodo e' statico (parola static nell'intestazione, commenti esclusi) la regola diventa
+   "<metodo> is static: call it directly as <Classe>.<metodo>(...). Do not create a <Classe> object (its constructor
+   may be private) and do not use Mockito." Per i metodi d'istanza la regola resta identica alla v4.
+2. GenerationRun: dopo l'aggiunta automatica degli import ogni carattere non ASCII del test diventa \uXXXX (Java lo
+   legge uguale con qualsiasi codifica); log "caratteri non ASCII convertiti in \uXXXX", result.json nonAsciiEscaped.
+3. Main.VERSION 0.6.1; prove_finali.bat: VER=v061, risultati in runs\finali\v0.6.1.
+Metriche, potatura con @Disabled e riepilogo invariati. Le prove finali partono tutte dalla v0.6.1.
+Controllo (Claude, 18/11): compilazione, 13 casi di prova su isStaticMethod/mockitoRule/escapeNonAscii, dry-run su una
+classe Util con costruttore privato (la regola nuova compare nel prompt), test con escape compilato in ISO-8859-1.
+
+Comandi:
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    move runs\finali\v0.6.0 runs\sviluppo\pilota-v0.6.0
+    scripts\prove_finali.bat sessioni\pilota.txt 9b
+Dopo il controllo:
+    move runs\finali\v0.6.1 runs\sviluppo\pilota-v0.6.1
+
+Verifica della v0.6.1 (20/11/2026, 8:53-9:17, solo 9B, sessione pilota): correzione riuscita.
+    9B Lang CharUtils.isAsciiAlphanumeric  PASS 1 tent.  13 test validi  100%/100%  231 s  (v0.6.0: 3 tent., 993 s)
+    9B CLI  Util.stripLeadingHyphens       PASS 3 tent.   8 test validi  100%/100%  1157 s (v0.6.0: COMPILE_ERROR)
+Su Lang il log mostra "caratteri non ASCII convertiti in \uXXXX": la conversione e' servita gia' alla prima prova.
+Su CLI: 1o tentativo troncato a 3072 token (736 s), 2o con 2 valori attesi sbagliati, 3o PASS.
+Il troncamento del 9B resta un limite aperto (2 casi su 4 nella pilota).
+Risultati in runs\finali\v0.6.1; da spostare prima delle prove finali:
+    move runs\finali\v0.6.1 runs\sviluppo\pilota-v0.6.1
+

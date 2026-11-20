@@ -1,0 +1,87 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class FeeCalculatorLlmTest {
+
+    private final FeeCalculator calculator = new FeeCalculator();
+
+    @Test
+    void testNormalCaseStudent() {
+        // daysLate=5, grace=2 -> 3 days * 0.25 = 0.75; min(0.75, 10) = 0.75; round to 2 decimals = 0.75
+        assertEquals(0.75, calculator.lateFee(5, MemberCategory.STUDENT));
+    }
+
+    @Test
+    void testNormalCaseStandard() {
+        // daysLate=5, grace=2 -> 3 days * 0.50 = 1.5; min(1.5, 10) = 1.5; round to 2 decimals = 1.5
+        assertEquals(1.5, calculator.lateFee(5, MemberCategory.STANDARD));
+    }
+
+    @Test
+    void testNormalCasePremium() {
+        // daysLate=5, grace=2 -> 3 days * 0.30 = 0.9; min(0.9, 10) = 0.9; round to 2 decimals = 0.9
+        assertEquals(0.9, calculator.lateFee(5, MemberCategory.PREMIUM));
+    }
+
+    @Test
+    void testNormalCaseStaff() {
+        // daysLate=5, grace=2 -> 3 days * 0.0 = 0.0; min(0.0, 10) = 0.0; round to 2 decimals = 0.0
+        assertEquals(0.0, calculator.lateFee(5, MemberCategory.STAFF));
+    }
+
+    @Test
+    void testBoundaryGraceDaysStudent() {
+        // daysLate=2 (equal to grace), fee should be 0
+        assertEquals(0.0, calculator.lateFee(2, MemberCategory.STUDENT));
+    }
+
+    @Test
+    void testBoundaryOneDayLateStudent() {
+        // daysLate=1 (< grace), fee should be 0
+        assertEquals(0.0, calculator.lateFee(1, MemberCategory.STUDENT));
+    }
+
+    @Test
+    void testBoundaryZeroDaysLate() {
+        // daysLate=0, fee should be 0
+        assertEquals(0.0, calculator.lateFee(0, MemberCategory.STUDENT));
+    }
+
+    @Test
+    void testMaxFeeReachedStandard() {
+        // daysLate=21, grace=2 -> 19 days * 0.50 = 9.5; min(9.5, 10) = 9.5; round to 2 decimals = 9.5
+        assertEquals(9.5, calculator.lateFee(21, MemberCategory.STANDARD));
+    }
+
+    @Test
+    void testMaxFeeReachedStandardHigherDays() {
+        // daysLate=42, grace=2 -> 40 days * 0.50 = 20.0; min(20.0, 10) = 10.0; round to 2 decimals = 10.0
+        assertEquals(10.0, calculator.lateFee(42, MemberCategory.STANDARD));
+    }
+
+    @Test
+    void testMaxFeeReachedPremium() {
+        // daysLate=34, grace=2 -> 32 days * 0.30 = 9.6; min(9.6, 10) = 9.6; round to 2 decimals = 9.6
+        assertEquals(9.6, calculator.lateFee(34, MemberCategory.PREMIUM));
+    }
+
+    @Test
+    void testMaxFeeReachedPremiumHigherDays() {
+        // daysLate=70, grace=2 -> 68 days * 0.30 = 20.4; min(20.4, 10) = 10.0; round to 2 decimals = 10.0
+        assertEquals(10.0, calculator.lateFee(70, MemberCategory.PREMIUM));
+    }
+
+    @Test
+    void testNegativeDaysLateThrowsException() {
+        // daysLate=-1 is invalid and should throw IllegalArgumentException
+        assertThrows(IllegalArgumentException.class, () -> calculator.lateFee(-1, MemberCategory.STUDENT));
+    }
+
+    @Test
+    void testNullCategoryThrowsException() {
+        // category=null is invalid and should throw IllegalArgumentException
+        assertThrows(IllegalArgumentException.class, () -> calculator.lateFee(5, null));
+    }
+}

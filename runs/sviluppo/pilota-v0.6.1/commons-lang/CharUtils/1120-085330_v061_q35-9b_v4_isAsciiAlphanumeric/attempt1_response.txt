@@ -1,0 +1,89 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CharUtilsLlmTest {
+
+    @Test
+    void testIsAsciiAlphanumericLowerCase() {
+        // 'a' is ASCII alpha, so result should be true.
+        assertTrue(CharUtils.isAsciiAlphanumeric('a'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericUpperCase() {
+        // 'Z' is ASCII alpha, so result should be true.
+        assertTrue(CharUtils.isAsciiAlphanumeric('Z'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericDigit() {
+        // '5' is ASCII numeric, so result should be true.
+        assertTrue(CharUtils.isAsciiAlphanumeric('5'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericSpace() {
+        // ' ' (space) is neither alpha nor numeric, so result should be false.
+        assertFalse(CharUtils.isAsciiAlphanumeric(' '));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericSymbol() {
+        // '@' is a symbol, not alphanumeric, so result should be false.
+        assertFalse(CharUtils.isAsciiAlphanumeric('@'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericControlChar() {
+        // '\n' (LF) is a control character, not alphanumeric, so result should be false.
+        assertFalse(CharUtils.isAsciiAlphanumeric('\n'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericNullChar() {
+        // '\0' is NUL, not alphanumeric, so result should be false.
+        assertFalse(CharUtils.isAsciiAlphanumeric('\0'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericHighSurrogate() {
+        // High surrogate (e.g., 0xD800) is outside ASCII range and not alphanumeric.
+        assertFalse(CharUtils.isAsciiAlphanumeric((char) 0xD800));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericLowSurrogate() {
+        // Low surrogate (e.g., 0xDC00) is outside ASCII range and not alphanumeric.
+        assertFalse(CharUtils.isAsciiAlphanumeric((char) 0xDC00));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericExtendedASCII() {
+        // Character with code > 127 (e.g., '€') is not considered ASCII alphanumeric.
+        assertFalse(CharUtils.isAsciiAlphanumeric('€'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericWithCharacterObject() {
+        // Passing a Character object should be handled correctly by the method logic if it accepts int/char internally.
+        // The method signature in the provided class is (final char ch), but there is also an overload for int.
+        // We test with a char literal which is the primary use case.
+        assertTrue(CharUtils.isAsciiAlphanumeric('m'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericBoundaryZero() {
+        // Character 0 (NUL) is not alphanumeric.
+        assertFalse(CharUtils.isAsciiAlphanumeric((char) 0));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericBoundaryMaxChar() {
+        // Maximum char value is not ASCII alphanumeric.
+        assertFalse(CharUtils.isAsciiAlphanumeric(Character.MAX_VALUE));
+    }
+}

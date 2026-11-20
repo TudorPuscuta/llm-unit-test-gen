@@ -1,0 +1,137 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+final class UtilLlmTest {
+
+    private final Util util = new Util();
+
+    @Test
+    void testStripLeadingHyphensEmptyString() {
+        String input = "";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensShortOption() {
+        String input = "-a";
+        String expected = "a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensLongOption() {
+        String input = "--foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNoPrefix() {
+        String input = "hello";
+        String expected = "hello";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDash() {
+        String input = "-";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensDoubleDash() {
+        String input = "--";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefix() {
+        String input = "-foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefixLong() {
+        String input = "--foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNull() {
+        String input = null;
+        String expected = null;
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpaces() {
+        String input = " -a";
+        String expected = " -a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpacesLong() {
+        String input = " --foo";
+        String expected = " --foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicode() {
+        String input = "日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicodePrefix() {
+        String input = "-日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicodeLongPrefix() {
+        String input = "--日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleCharShort() {
+        String input = "-a";
+        String expected = "a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleCharLong() {
+        String input = "--x";
+        String expected = "x";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensEmptyAfterStripShort() {
+        String input = "-";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensEmptyAfterStripLong() {
+        String input = "--";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+}
+```

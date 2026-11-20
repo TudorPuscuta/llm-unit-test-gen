@@ -1,0 +1,3 @@
+inizio  sessione  versione  modello  prompt  progetto  classe  metodo  esito  tentativi  durata  test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella
+20/11/2026  8:53:29  pilota  v061  q35-9b  v4  commons-lang  CharUtils  isAsciiAlphanumeric  PASS  1  231 s  13  13  NOT_NEEDED  13  100.0%  100.0%  13  -  1120-085330_v061_q35-9b_v4_isAsciiAlphanumeric
+20/11/2026  8:57:38  pilota  v061  q35-9b  v4  commons-cli  Util  stripLeadingHyphens  PASS  3  1157 s  8  8  NOT_NEEDED  8  100.0%  100.0%  8  -  1120-085738_v061_q35-9b_v4_stripLeadingHyphens

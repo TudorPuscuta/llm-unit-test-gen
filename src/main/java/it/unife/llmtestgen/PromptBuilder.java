@@ -64,7 +64,8 @@ public class PromptBuilder {
         v.put("CLASS_CONTEXT", ctx.classContext(level));
         v.put("CONTEXT", ctx.dependencies(level));
         v.put("DEPS_NOTE", ContextBuilder.dependenciesNote(level));
-        v.put("MOCKITO_RULE", mockitoRule(t.className(), ctx.hasDependencies()));
+        v.put("MOCKITO_RULE", mockitoRule(t.className(), method, isStaticMethod(t.methodSource(), method),
+                ctx.hasDependencies()));
         return v;
     }
 
@@ -123,11 +124,26 @@ public class PromptBuilder {
         return new Built(text, ContextBuilder.MAX_LEVEL, est, true, tried);
     }
 
-    /** v4: la regola su Mockito la decide il programma, guardando se la classe ha dipendenze (campi non statici). */
-    static String mockitoRule(String cls, boolean hasDependencies) {
+    /**
+     * v4: la regola su Mockito la decide il programma, guardando se la classe ha dipendenze (campi non statici).
+     * v0.6.1: se il metodo e' statico si chiede di chiamarlo direttamente, senza creare l'oggetto (prova pilota
+     * del 18/11: "new Util()" con costruttore privato, il 9B obbediva alla regola e non compilava mai).
+     */
+    static String mockitoRule(String cls, String method, boolean isStatic, boolean hasDependencies) {
+        if (isStatic)
+            return method + " is static: call it directly as " + cls + "." + method + "(...). Do not create a "
+                    + cls + " object (its constructor may be private) and do not use Mockito.";
         return hasDependencies
                 ? "Use Mockito to isolate the dependencies of " + cls + ": @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the " + cls + " object."
                 : cls + " has no dependencies: do not use Mockito at all, create the object with new " + cls + "().";
+    }
+
+    /** v0.6.1: vero se nell'intestazione del metodo (prima del nome, commenti esclusi) c'e' la parola static. */
+    static boolean isStaticMethod(String methodSource, String method) {
+        if (methodSource == null) return false;
+        String s = methodSource.replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", "");
+        int i = s.indexOf(method + "(");
+        return i > 0 && s.substring(0, i).matches("(?s).*\\bstatic\\b.*");
     }
 
     private static void putRepairVars(Map<String, String> v, String testCode, Outcome outcome, String feedback) {

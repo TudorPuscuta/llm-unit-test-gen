@@ -1,0 +1,20 @@
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.0\commons-cli\Util\1118-162014_v060_q35-9b_v4_stripLeadingHyphens
+      contesto livello 1, stima 3151 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      1700 token, 5,45 tok/s, 397 s
+      lancio Maven su UtilLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3062 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      941 token, 5,52 tok/s, 271 s
+      lancio Maven su UtilLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 2152 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      941 token, 5,74 tok/s, 228 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su UtilLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      valutazione: il test non compila, 0 test su 18 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|923|18|0|NOT_APPLICABLE|0|-|-|0|-

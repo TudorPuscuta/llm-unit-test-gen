@@ -1,0 +1,69 @@
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class UtilLlmTest {
+
+    @Test
+    void testStripLeadingHyphensEmptyString() {
+        String result = Util.stripLeadingHyphens("");
+        Assertions.assertEquals("", result); // Empty string is returned as-is.
+    }
+
+    @Test
+    void testStripLeadingHyphensShortOption() {
+        String result = Util.stripLeadingHyphens("-x");
+        Assertions.assertEquals("x", result); // Starts with single '-', substring(1) removes it.
+    }
+
+    @Test
+    void testStripLeadingHyphensLongOption() {
+        String result = Util.stripLeadingHyphens("--foo");
+        Assertions.assertEquals("foo", result); // Starts with double '--', substring(2) removes them.
+    }
+
+    @Test
+    void testStripLeadingHyphensNoPrefix() {
+        String result = Util.stripLeadingHyphens("hello");
+        Assertions.assertEquals("hello", result); // No prefix, string returned unchanged.
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDashNotOption() {
+        String result = Util.stripLeadingHyphens("-");
+        // Logic trace:
+        // 1. isEmpty("-") -> false.
+        // 2. startsWith("--") -> false.
+        // 3. startsWith("-") -> true. Returns substring(1) which is "".
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testStripLeadingHyphensDoubleDashNotOption() {
+        String result = Util.stripLeadingHyphens("--");
+        // Logic trace:
+        // 1. isEmpty("--") -> false.
+        // 2. startsWith("--") -> true. Returns substring(2) which is "".
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefix() {
+        String result = Util.stripLeadingHyphens("--x-y");
+        // Logic trace:
+        // 1. isEmpty("--x-y") -> false.
+        // 2. startsWith("--") -> true. Returns substring(2) which is "x-y".
+        Assertions.assertEquals("x-y", result);
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDashMixed() {
+        String result = Util.stripLeadingHyphens("-x-y");
+        // Logic trace:
+        // 1. isEmpty("-x-y") -> false.
+        // 2. startsWith("--") -> false.
+        // 3. startsWith("-") -> true. Returns substring(1) which is "x-y".
+        Assertions.assertEquals("x-y", result);
+    }
+}

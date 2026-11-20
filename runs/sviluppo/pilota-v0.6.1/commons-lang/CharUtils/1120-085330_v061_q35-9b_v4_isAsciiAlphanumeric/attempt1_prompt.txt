@@ -1,0 +1,75 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+isAsciiAlphanumeric of the class CharUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name CharUtilsLlmTest.
+- isAsciiAlphanumeric is static: call it directly as CharUtils.isAsciiAlphanumeric(...). Do not create a CharUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on CharUtils itself: the tests must
+  call the real method isAsciiAlphanumeric of a real CharUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of isAsciiAlphanumeric actually throws.
+- Compute every expected value by following the code of isAsciiAlphanumeric step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (CharUtils): fields, constructors and the method isAsciiAlphanumeric
+in full; the bodies of the other methods are omitted.
+import java.util.Objects;
+
+public class CharUtils {
+    private static final String[] CHAR_STRING_ARRAY = ArrayUtils.setAll(new String[128], i -> String.valueOf((char) i));
+    private static final char[] HEX_DIGITS = ...;
+    public static final char LF = '\n';
+    public static final char CR = '\r';
+    public static final char NUL = '\0';
+
+    @Deprecated
+    public CharUtils() {
+    
+    }
+
+    public static boolean isAsciiAlphanumeric(final char ch) {
+        return isAsciiAlpha(ch) || isAsciiNumeric(ch);
+    }
+
+    // other members (bodies omitted):
+    public static int compare(final char x, final char y);
+    public static boolean isAscii(final char ch);
+    public static boolean isAsciiAlpha(final char ch);
+    public static boolean isAsciiAlphaLower(final char ch);
+    public static boolean isAsciiAlphaUpper(final char ch);
+    public static boolean isAsciiControl(final char ch);
+    public static boolean isAsciiNumeric(final char ch);
+    public static boolean isAsciiNumeric(final int ch);
+    public static boolean isAsciiPrintable(final char ch);
+    public static boolean isHex(final char ch);
+    public static boolean isHex(final int ch);
+    public static boolean isOctal(final byte ch);
+    public static boolean isOctal(final char ch);
+    public static char toChar(final Character ch);
+    public static char toChar(final Character ch, final char defaultValue);
+    public static char toChar(final String str);
+    public static char toChar(final String str, final char defaultValue);
+    public static Character toCharacterObject(final char c);
+    public static Character toCharacterObject(final String str);
+    public static int toIntValue(final char ch);
+    public static int toIntValue(final char ch, final int defaultValue);
+    public static int toIntValue(final Character ch);
+    public static int toIntValue(final Character ch, final int defaultValue);
+    public static String toString(final char ch);
+    public static String toString(final Character ch);
+    public static String unicodeEscaped(final char ch);
+    public static String unicodeEscaped(final Character ch);
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)

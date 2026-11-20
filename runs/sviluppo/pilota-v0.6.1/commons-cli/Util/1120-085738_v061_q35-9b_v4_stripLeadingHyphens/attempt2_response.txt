@@ -1,0 +1,68 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class UtilLlmTest {
+
+    @Test
+    void testStripLeadingHyphensEmptyString() {
+        String result = Util.stripLeadingHyphens("");
+        Assertions.assertEquals("", result); // Empty string is returned as-is.
+    }
+
+    @Test
+    void testStripLeadingHyphensShortOption() {
+        String result = Util.stripLeadingHyphens("-x");
+        Assertions.assertEquals("x", result); // Starts with single '-', substring(1) removes it.
+    }
+
+    @Test
+    void testStripLeadingHyphensLongOption() {
+        String result = Util.stripLeadingHyphens("--foo");
+        Assertions.assertEquals("foo", result); // Starts with double '--', substring(2) removes them.
+    }
+
+    @Test
+    void testStripLeadingHyphensNoPrefix() {
+        String result = Util.stripLeadingHyphens("hello");
+        Assertions.assertEquals("hello", result); // No prefix, string returned unchanged.
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDashNotOption() {
+        String result = Util.stripLeadingHyphens("-");
+        Assertions.assertEquals("-", result); // Single dash does not match "--" first check? 
+        // Wait: logic is if startsWith("--") then substring(2). If startsWith("-") then substring(1).
+        // "-" starts with "-", so it enters the second block. substring(1) of "-" is "".
+        // Let's re-evaluate logic order.
+        // 1. isEmpty -> return str.
+        // 2. startsWith("--") -> return substring(2).
+        // 3. startsWith("-") -> return substring(1).
+        // Input "-": 
+        //   - not empty.
+        //   - does not start with "--".
+        //   - starts with "-". Returns substring(1) which is "".
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testStripLeadingHyphensDoubleDashNotOption() {
+        String result = Util.stripLeadingHyphens("--");
+        Assertions.assertEquals("", result); // Starts with "--", substring(2) of "--" is "".
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefix() {
+        String result = Util.stripLeadingHyphens("--x-y");
+        Assertions.assertEquals("-x-y", result); // Starts with "--", removes first two chars.
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDashMixed() {
+        String result = Util.stripLeadingHyphens("-x-y");
+        Assertions.assertEquals("x-y", result); // Starts with "-", removes first char.
+    }
+}
+```
