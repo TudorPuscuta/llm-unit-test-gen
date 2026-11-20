@@ -1,0 +1,3 @@
+# Prove pilota (18/11/2026): controllo di JaCoCo, tempi di compilazione e codifica sui due progetti finali
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/CharUtils.java|isAsciiAlphanumeric
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/Util.java|stripLeadingHyphens

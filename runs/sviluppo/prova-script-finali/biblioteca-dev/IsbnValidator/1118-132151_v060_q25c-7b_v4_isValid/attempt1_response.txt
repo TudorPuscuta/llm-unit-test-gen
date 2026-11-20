@@ -1,0 +1,57 @@
+```java
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class IsbnValidatorLlmTest {
+
+    @Test
+    public void testIsValidNull() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid(null)); // isbn is null
+    }
+
+    @Test
+    public void testIsValidEmpty() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("")); // isbn is empty
+    }
+
+    @Test
+    public void testIsValidInvalidLength12() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("123456789012")); // isbn length is 12
+    }
+
+    @Test
+    public void testIsValidInvalidLength14() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("12345678901234")); // isbn length is 14
+    }
+
+    @Test
+    public void testIsValidInvalidIsbn10() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("123456789X")); // isbn10 is invalid
+    }
+
+    @Test
+    public void testIsValidInvalidIsbn13() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("9781234567890")); // isbn13 is invalid
+    }
+
+    @Test
+    public void testIsValidValidIsbn10() {
+        IsbnValidator validator = new IsbnValidator();
+        assertTrue(validator.isValid("0306406152")); // isbn10 is valid
+    }
+
+    @Test
+    public void testIsValidValidIsbn13() {
+        IsbnValidator validator = new IsbnValidator();
+        assertTrue(validator.isValid("9780306406157")); // isbn13 is valid
+    }
+}
+```

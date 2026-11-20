@@ -1,0 +1,102 @@
+You wrote a JUnit 5 test class for the method isAsciiAlphanumeric of the class
+CharUtils, but some of its tests fail.
+
+Failing tests:
+testIsAsciiAlphanumeric_Exceptions: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at CharUtilsLlmTest.java:30)
+    line 30: assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) 128)); // Out of ASCII range
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CharUtilsLlmTest {
+
+    @Test
+    public void testIsAsciiAlphanumeric_NormalCase() {
+        CharUtils charUtils = new CharUtils();
+        assertTrue(charUtils.isAsciiAlphanumeric('A')); // isAsciiAlpha('A') is true
+        assertTrue(charUtils.isAsciiAlphanumeric('5')); // isAsciiNumeric('5') is true
+        assertTrue(charUtils.isAsciiAlphanumeric('a')); // isAsciiAlpha('a') is true
+        assertTrue(charUtils.isAsciiAlphanumeric('0')); // isAsciiNumeric('0') is true
+    }
+
+    @Test
+    public void testIsAsciiAlphanumeric_BoundaryCases() {
+        CharUtils charUtils = new CharUtils();
+        assertFalse(charUtils.isAsciiAlphanumeric(' ')); // isAsciiAlpha(' ') is false, isAsciiNumeric(' ') is false
+        assertFalse(charUtils.isAsciiAlphanumeric('\t')); // isAsciiAlpha('\t') is false, isAsciiNumeric('\t') is false
+        assertFalse(charUtils.isAsciiAlphanumeric('\n')); // isAsciiAlpha('\n') is false, isAsciiNumeric('\n') is false
+        assertFalse(charUtils.isAsciiAlphanumeric('\r')); // isAsciiAlpha('\r') is false, isAsciiNumeric('\r') is false
+        assertFalse(charUtils.isAsciiAlphanumeric('\0')); // isAsciiAlpha('\0') is false, isAsciiNumeric('\0') is false
+    }
+
+    @Test
+    public void testIsAsciiAlphanumeric_Exceptions() {
+        CharUtils charUtils = new CharUtils();
+        assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) 128)); // Out of ASCII range
+        assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) -1)); // Negative value
+    }
+}
+
+
+Class under test (CharUtils): fields, constructors and the method isAsciiAlphanumeric
+in full; the bodies of the other methods are omitted.
+import java.util.Objects;
+
+public class CharUtils {
+    private static final String[] CHAR_STRING_ARRAY = ArrayUtils.setAll(new String[128], i -> String.valueOf((char) i));
+    private static final char[] HEX_DIGITS = ...;
+    public static final char LF = '\n';
+    public static final char CR = '\r';
+    public static final char NUL = '\0';
+
+    @Deprecated
+    public CharUtils() {
+    
+    }
+
+    public static boolean isAsciiAlphanumeric(final char ch) {
+        return isAsciiAlpha(ch) || isAsciiNumeric(ch);
+    }
+
+    // other members (bodies omitted):
+    public static int compare(final char x, final char y);
+    public static boolean isAscii(final char ch);
+    public static boolean isAsciiAlpha(final char ch);
+    public static boolean isAsciiAlphaLower(final char ch);
+    public static boolean isAsciiAlphaUpper(final char ch);
+    public static boolean isAsciiControl(final char ch);
+    public static boolean isAsciiNumeric(final char ch);
+    public static boolean isAsciiNumeric(final int ch);
+    public static boolean isAsciiPrintable(final char ch);
+    public static boolean isHex(final char ch);
+    public static boolean isHex(final int ch);
+    public static boolean isOctal(final byte ch);
+    public static boolean isOctal(final char ch);
+    public static char toChar(final Character ch);
+    public static char toChar(final Character ch, final char defaultValue);
+    public static char toChar(final String str);
+    public static char toChar(final String str, final char defaultValue);
+    public static Character toCharacterObject(final char c);
+    public static Character toCharacterObject(final String str);
+    public static int toIntValue(final char ch);
+    public static int toIntValue(final char ch, final int defaultValue);
+    public static int toIntValue(final Character ch);
+    public static int toIntValue(final Character ch, final int defaultValue);
+    public static String toString(final char ch);
+    public static String toString(final Character ch);
+    public static String unicodeEscaped(final char ch);
+    public static String unicodeEscaped(final Character ch);
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. CharUtils has no dependencies: do not use Mockito at all, create the object with new CharUtils().
+Never use @Mock, @Spy, mock() or spy() on CharUtils itself. Recompute every
+expected value by following the code of isAsciiAlphanumeric step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

@@ -1,0 +1,111 @@
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class IsbnValidatorLlmTest {
+
+    private final IsbnValidator validator = new IsbnValidator();
+
+    @Test
+    void testNullInput() {
+        // null input should return false immediately
+        assertFalse(validator.isValid(null));
+    }
+
+    @Test
+    void testEmptyString() {
+        // empty string has length 0, not 10 or 13, returns false
+        assertFalse(validator.isValid(""));
+    }
+
+    @Test
+    void testShortString() {
+        // string too short returns false
+        assertFalse(validator.isValid("123"));
+    }
+
+    @Test
+    void testLongString() {
+        // string too long returns false
+        assertFalse(validator.isValid("123456789012345"));
+    }
+
+    @Test
+    void testValidIsbn10WithHyphens() {
+        // "0-306-40615-2" becomes "0306406152" (length 10), should be valid if internal logic accepts it
+        assertTrue(validator.isValid("0-306-40615-2"));
+    }
+
+    @Test
+    void testValidIsbn10WithoutHyphens() {
+        // "0306406152" is length 10, should be valid if internal logic accepts it
+        assertTrue(validator.isValid("0306406152"));
+    }
+
+    @Test
+    void testValidIsbn13WithHyphens() {
+        // "978-0-306-40615-7" becomes "9780306406157" (length 13), should be valid if internal logic accepts it
+        assertTrue(validator.isValid("978-0-306-40615-7"));
+    }
+
+    @Test
+    void testValidIsbn13WithoutHyphens() {
+        // "9780306406157" is length 13, should be valid if internal logic accepts it
+        assertTrue(validator.isValid("9780306406157"));
+    }
+
+    @Test
+    void testMixedSpacesAndHyphens() {
+        // "0 - 306 - 40615 - 2" becomes "0306406152", same as valid Isbn-10
+        assertTrue(validator.isValid("0 - 306 - 40615 - 2"));
+    }
+
+    @Test
+    void testInvalidIsbn10Checksum() {
+        // "0306406159" is length 10 but likely invalid checksum; assuming internal logic rejects it
+        assertFalse(validator.isValid("0306406159"));
+    }
+
+    @Test
+    void testInvalidIsbn13Checksum() {
+        // "9780306406158" is length 13 but likely invalid checksum; assuming internal logic rejects it
+        assertFalse(validator.isValid("9780306406158"));
+    }
+
+    @Test
+    void testWhitespaceOnly() {
+        // "   " becomes "" after replace, length 0 -> false
+        assertFalse(validator.isValid("   "));
+    }
+
+    @Test
+    void testSingleDigit() {
+        // length 1 -> false
+        assertFalse(validator.isValid("5"));
+    }
+
+    @Test
+    void testNineDigits() {
+        // length 9 -> false
+        assertFalse(validator.isValid("123456789"));
+    }
+
+    @Test
+    void testElevenDigits() {
+        // length 11 -> false
+        assertFalse(validator.isValid("12345678901"));
+    }
+
+    @Test
+    void testTwelveDigits() {
+        // length 12 -> false
+        assertFalse(validator.isValid("123456789012"));
+    }
+
+    @Test
+    void testFourteenDigits() {
+        // length 14 -> false
+        assertFalse(validator.isValid("12345678901234"));
+    }
+}

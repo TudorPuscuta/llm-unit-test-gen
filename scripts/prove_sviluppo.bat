@@ -8,7 +8,7 @@ rem     gruppo: tutto, 7b, 8b o 9b      prompt: v3 o v4 (default v4)
 rem   es.  scripts\prove_sviluppo.bat tutto v3      (le 15 prove con il prompt v3, circa 3 ore)
 rem        scripts\prove_sviluppo.bat tutto v4      (le 15 prove con il prompt v4)
 rem Le cartelle delle prove si chiamano <data-ora>_v050_<modello>_<prompt>_<metodo>: versione del programma e del prompt sono nel nome.
-rem Versioni precedenti: runs\archivio-v0.2.1 (15/11, senza potatura), runs\archivio-v0.3.0 (16/11, potatura, prompt v3),
+rem Versioni precedenti (dal 18/11 tutte in runs\sviluppo\): runs\archivio-v0.2.1 (15/11, senza potatura), runs\archivio-v0.3.0 (16/11, potatura, prompt v3),
 rem   runs\archivio-v0.4.0 (16-17/11, prompt v3 e v4, limite 2048 token).
 rem Ripresa: le prove che hanno gia' un result.json nella cartella vengono saltate, quindi rilanciando
 rem   lo stesso comando si riparte da dove ci si era fermati.
@@ -20,7 +20,7 @@ set JAR=target\llm-unit-test-gen.jar
 set PROJECT=C:\dev\progetti-input\biblioteca-dev
 set SRC=src/main/java/it/unife/biblioteca
 set VER=v050
-set OUT=C:\dev\llm-unit-test-gen\runs\archivio-v0.5.0
+set OUT=C:\dev\llm-unit-test-gen\runs\sviluppo\archivio-v0.5.0
 set LOG=%OUT%\log_prove.txt
 set RIEP=%OUT%\riepilogo.txt
 set COMMON=--project %PROJECT% --num-ctx 7168 --num-predict 3072 --out %OUT%

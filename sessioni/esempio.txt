@@ -1,0 +1,4 @@
+# Sessione di esempio: una riga per metodo,  progetto|percorso della classe nel progetto|metodo
+# (le righe con # sono commenti). Prova del nuovo script sui 2 metodi piu' veloci di biblioteca-dev.
+C:\dev\progetti-input\biblioteca-dev|src/main/java/it/unife/biblioteca/FeeCalculator.java|lateFee
+C:\dev\progetti-input\biblioteca-dev|src/main/java/it/unife/biblioteca/IsbnValidator.java|isValid

@@ -1,0 +1,362 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+final class UtilLlmTest {
+
+    @Test
+    void testStripLeadingHyphensNormalCaseLongOpt() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--verbose";
+        String expected = "verbose";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNormalCaseShortOpt() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "-v";
+        String expected = "v";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNormalCaseNoPrefix() {
+        // Code path: does not start with "--" or "-", returns str as is
+        String input = "verbose";
+        String expected = "verbose";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensEmptyString() {
+        // Code path: isEmpty(str) is true, returns str
+        String input = "";
+        String expected = "";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNullString() {
+        // Code path: isEmpty(str) handles null (assuming implementation returns true for null), returns str
+        String input = null;
+        String expected = null;
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDash() {
+        // Code path: starts with "-", returns substring(1) which is empty string
+        String input = "-";
+        String expected = "";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensDoubleDash() {
+        // Code path: starts with "--", returns substring(2) which is empty string
+        String input = "--";
+        String expected = "";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedCase() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "-abc--def";
+        String expected = "abc--def";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedCaseLong() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--abc-xyz";
+        String expected = "abc-xyz";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpaces() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "- option";
+        String expected = " option";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpacesLong() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--option value";
+        String expected = "option value";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithUnicode() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "-日本語";
+        String expected = "日本語";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithUnicodeLong() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--日本語";
+        String expected = "日本語";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpecialChars() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "-@#$%";
+        String expected = "@#$%";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpecialCharsLong() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--@#$%";
+        String expected = "@#$%";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithNewlines() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "-\nline2";
+        String expected = "\nline2";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithNewlinesLong() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--\nline2";
+        String expected = "\nline2";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithTabs() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "-\ttab2";
+        String expected = "\ttab2";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithTabsLong() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--\ttab2";
+        String expected = "\ttab2";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithCarriageReturns() {
+        // Code path: starts with "-", returns substring(1)
+        String input = "-\rline2";
+        String expected = "\rline2";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithCarriageReturnsLong() {
+        // Code path: starts with "--", returns substring(2)
+        String input = "--\rline2";
+        String expected = "\rline2";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithZeroLengthSubstring() {
+        // Code path: starts with "-", returns substring(1) which is empty string
+        String input = "-";
+        String expected = "";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithZeroLengthSubstringLong() {
+        // Code path: starts with "--", returns substring(2) which is empty string
+        String input = "--";
+        String expected = "";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithOneCharString() {
+        // Code path: starts with "-", returns substring(1) which is empty string
+        String input = "-";
+        String expected = "";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithOneCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is empty string
+        String input = "--";
+        String expected = "";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithTwoCharString() {
+        // Code path: starts with "-", returns substring(1) which is one char
+        String input = "-a";
+        String expected = "a";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithTwoCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is one char
+        String input = "--a";
+        String expected = "a";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithThreeCharString() {
+        // Code path: starts with "-", returns substring(1) which is two chars
+        String input = "-ab";
+        String expected = "ab";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithThreeCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is two chars
+        String input = "--ab";
+        String expected = "ab";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithFourCharString() {
+        // Code path: starts with "-", returns substring(1) which is three chars
+        String input = "-abc";
+        String expected = "abc";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithFourCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is three chars
+        String input = "--abc";
+        String expected = "abc";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithFiveCharString() {
+        // Code path: starts with "-", returns substring(1) which is four chars
+        String input = "-abcd";
+        String expected = "abcd";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithFiveCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is four chars
+        String input = "--abcd";
+        String expected = "abcd";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSixCharString() {
+        // Code path: starts with "-", returns substring(1) which is five chars
+        String input = "-abcde";
+        String expected = "abcde";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSixCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is five chars
+        String input = "--abcde";
+        String expected = "abcde";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSevenCharString() {
+        // Code path: starts with "-", returns substring(1) which is six chars
+        String input = "-abcdef";
+        String expected = "abcdef";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSevenCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is six chars
+        String input = "--abcdef";
+        String expected = "abcdef";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithEightCharString() {
+        // Code path: starts with "-", returns substring(1) which is seven chars
+        String input = "-abcdefg";
+        String expected = "abcdefg";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithEightCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is seven chars
+        String input = "--abcdefg";
+        String expected = "abcdefg";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithNineCharString() {
+        // Code path: starts with "-", returns substring(1) which is eight chars
+        String input = "-abcdefgh";
+        String expected = "abcdefgh";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithNineCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is eight chars
+        String input = "--abcdefgh";
+        String expected = "abcdefgh";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithTenCharString() {
+        // Code path: starts with "-", returns substring(1) which is nine chars
+        String input = "-abcdefghi";
+        String expected = "abcdefghi";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithTenCharStringLong() {
+        // Code path: starts with "--", returns substring(2) which is nine chars
+        String input = "--abcdefghi";
+        String expected = "abcdefghi";
+        assertEquals(expected, Util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithElevenCharString() {
+        // Code path: starts with "-", returns substring(1) which is ten chars
+        String input = "-abcdefghij";
+        String expected =

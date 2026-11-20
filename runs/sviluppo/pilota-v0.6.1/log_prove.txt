@@ -1,0 +1,34 @@
+===== [20/11/2026  8:53:29] pilota  v061  qwen3.5:9b  prompt v4  commons-lang  CharUtils.isAsciiAlphanumeric =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.1\commons-lang\CharUtils\1120-085330_v061_q35-9b_v4_isAsciiAlphanumeric
+      contesto livello 3, stima 1076 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      753 token, 5,00 tok/s, 207 s
+      caratteri non ASCII convertiti in \uXXXX
+      lancio Maven su CharUtilsLlmTest ...
+      esito: PASS (test eseguiti 13, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 13 test su 13 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 13; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|231|13|13|NOT_NEEDED|13|100.0%|100.0%|13|-
+===== [20/11/2026  8:57:38] pilota  v061  qwen3.5:9b  prompt v4  commons-cli  Util.stripLeadingHyphens =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.1\commons-cli\Util\1120-085738_v061_q35-9b_v4_stripLeadingHyphens
+      contesto livello 1, stima 3174 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 4,80 tok/s, 736 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 1, stima 3207 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      617 token, 5,28 tok/s, 160 s
+      lancio Maven su UtilLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 2, errori 0)
+      contesto livello 1, stima 3812 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      614 token, 5,23 tok/s, 237 s
+      lancio Maven su UtilLlmTest ...
+      esito: PASS (test eseguiti 8, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 8 test su 8 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 8; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 3 tentativo/i
+RIEPILOGO|PASS|3|1157|8|8|NOT_NEEDED|8|100.0%|100.0%|8|-

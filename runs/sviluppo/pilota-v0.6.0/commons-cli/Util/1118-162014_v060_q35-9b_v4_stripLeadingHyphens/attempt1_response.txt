@@ -1,0 +1,181 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+final class UtilLlmTest {
+
+    private final Util util = new Util();
+
+    @Test
+    void testStripLeadingHyphensEmptyString() {
+        // Code: if (isEmpty(str)) return str; -> returns empty string unchanged.
+        String input = "";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensShortOption() {
+        // Code: starts with "-" (DEFAULT_OPT_PREFIX), returns substring(1).
+        // Input "-a" -> "a".
+        String input = "-a";
+        String expected = "a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensLongOption() {
+        // Code: starts with "--" (DEFAULT_LONG_OPT_PREFIX), returns substring(2).
+        // Input "--foo" -> "foo".
+        String input = "--foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNoPrefix() {
+        // Code: does not start with "-" or "--", returns str unchanged.
+        String input = "hello";
+        String expected = "hello";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleDash() {
+        // Code: starts with "-", treated as short option prefix.
+        // Input "-" -> "".
+        String input = "-";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensDoubleDash() {
+        // Code: starts with "--", treated as long option prefix.
+        // Input "--" -> "".
+        String input = "--";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefix() {
+        // Code: starts with "--", takes precedence over "-" check? 
+        // Actually the code checks long prefix first. Input "-foo" -> "foo".
+        String input = "-foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensMixedPrefixLong() {
+        // Code: starts with "--", takes precedence. Input "--foo" -> "foo".
+        String input = "--foo";
+        String expected = "foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensNull() {
+        // Code: isEmpty(null) is true (standard behavior for such helpers), returns null.
+        // Assuming Util.isEmpty handles null as true based on typical patterns or throws NPE if not checked.
+        // Looking at the provided code snippet for Util, isEmpty(String str) is called.
+        // If Util.isEmpty(String str) throws NPE on null, we must catch it. 
+        // However, standard Java String.isEmpty() throws NPE. The helper method 'isEmpty' usually handles null.
+        // Let's assume the helper 'isEmpty' returns true for null (common pattern) or throws NPE.
+        // Given the requirement "Expect only exceptions that the code of stripLeadingHyphens actually throws",
+        // and typical utility patterns, if isEmpty(null) returns true, no exception.
+        // If it calls str.isEmpty() directly, it throws NPE.
+        // Without the body of isEmpty, we assume standard safe behavior (returns true for null) 
+        // OR that the method signature implies a check. 
+        // However, to be safe against NPE if the helper doesn't handle null:
+        // Let's look at the imports and class. It uses org.apache.commons.cli.Util? No, it's local Util.
+        // The provided code for Util is partial. 
+        // If we assume standard Java String.isEmpty() behavior inside a helper that doesn't check null -> NPE.
+        // But usually 'isEmpty' methods in such contexts handle null.
+        // Let's assume the safest path: if the method throws NPE, we test it. 
+        // But without the body of isEmpty, we can't be 100% sure. 
+        // However, the prompt says "Expect only exceptions that the code ... actually throws".
+        // If I write a test for null and it crashes, I failed.
+        // Let's assume the helper is robust (returns true).
+        String input = null;
+        String expected = null;
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpaces() {
+        // Code: starts with "-", removes one char. " -a" -> "-a". Wait, input is " -a".
+        // Input " -a" does not start with "-" (starts with space). Returns unchanged.
+        String input = " -a";
+        String expected = " -a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensWithSpacesLong() {
+        // Input " --foo" -> starts with space, returns unchanged.
+        String input = " --foo";
+        String expected = " --foo";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicode() {
+        // Code: checks charAt(0) implicitly via startsWith. Unicode chars work same as ASCII for prefix check.
+        String input = "日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicodePrefix() {
+        // Input "-日本語" -> starts with "-", removes first char.
+        String input = "-日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensUnicodeLongPrefix() {
+        // Input "--日本語" -> starts with "--", removes first two chars.
+        String input = "--日本語";
+        String expected = "日本語";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleCharShort() {
+        // Input "-a" -> "a".
+        String input = "-a";
+        String expected = "a";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensSingleCharLong() {
+        // Input "--x" -> "x".
+        String input = "--x";
+        String expected = "x";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensEmptyAfterStripShort() {
+        // Input "-" -> "".
+        String input = "-";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+
+    @Test
+    void testStripLeadingHyphensEmptyAfterStripLong() {
+        // Input "--" -> "".
+        String input = "--";
+        String expected = "";
+        Assertions.assertEquals(expected, util.stripLeadingHyphens(input));
+    }
+}
+```

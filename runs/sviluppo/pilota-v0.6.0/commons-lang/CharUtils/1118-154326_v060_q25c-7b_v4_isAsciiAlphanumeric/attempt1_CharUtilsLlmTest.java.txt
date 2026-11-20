@@ -1,0 +1,33 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CharUtilsLlmTest {
+
+    @Test
+    public void testIsAsciiAlphanumeric_NormalCase() {
+        CharUtils charUtils = new CharUtils();
+        assertTrue(charUtils.isAsciiAlphanumeric('A')); // isAsciiAlpha('A') is true
+        assertTrue(charUtils.isAsciiAlphanumeric('5')); // isAsciiNumeric('5') is true
+        assertTrue(charUtils.isAsciiAlphanumeric('a')); // isAsciiAlpha('a') is true
+        assertTrue(charUtils.isAsciiAlphanumeric('0')); // isAsciiNumeric('0') is true
+    }
+
+    @Test
+    public void testIsAsciiAlphanumeric_BoundaryCases() {
+        CharUtils charUtils = new CharUtils();
+        assertTrue(charUtils.isAsciiAlphanumeric(' ')); // isAsciiAlpha(' ') is false, isAsciiNumeric(' ') is false
+        assertTrue(charUtils.isAsciiAlphanumeric('\t')); // isAsciiAlpha('\t') is false, isAsciiNumeric('\t') is false
+        assertTrue(charUtils.isAsciiAlphanumeric('\n')); // isAsciiAlpha('\n') is false, isAsciiNumeric('\n') is false
+        assertTrue(charUtils.isAsciiAlphanumeric('\r')); // isAsciiAlpha('\r') is false, isAsciiNumeric('\r') is false
+        assertTrue(charUtils.isAsciiAlphanumeric('\0')); // isAsciiAlpha('\0') is false, isAsciiNumeric('\0') is false
+    }
+
+    @Test
+    public void testIsAsciiAlphanumeric_Exceptions() {
+        CharUtils charUtils = new CharUtils();
+        assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) 128)); // Out of ASCII range
+        assertThrows(IllegalArgumentException.class, () -> charUtils.isAsciiAlphanumeric((char) -1)); // Negative value
+    }
+}

@@ -1,0 +1,5 @@
+inizio  sessione  versione  modello  prompt  progetto  classe  metodo  esito  tentativi  durata  test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella
+18/11/2026 13:19:38  esempio  v060  q25c-7b  v4  biblioteca-dev  FeeCalculator  lateFee  PASS  1  119 s  6  6  NOT_NEEDED  6  76.9%  70.0%  6  -  1118-131939_v060_q25c-7b_v4_lateFee
+18/11/2026 13:21:50  esempio  v060  q25c-7b  v4  biblioteca-dev  IsbnValidator  isValid  TEST_FAILURE  3  307 s  8  7  PRUNED_PASS  7  100.0%  100.0%  7  -  1118-132151_v060_q25c-7b_v4_isValid
+18/11/2026 13:27:39  esempio  v060  q35-9b  v4  biblioteca-dev  FeeCalculator  lateFee  PASS  2  799 s  13  13  NOT_NEEDED  13  100.0%  100.0%  13  -  1118-132741_v060_q35-9b_v4_lateFee
+18/11/2026 13:41:09  esempio  v060  q35-9b  v4  biblioteca-dev  IsbnValidator  isValid  PASS  2  742 s  17  17  NOT_NEEDED  17  100.0%  100.0%  17  -  1118-134110_v060_q35-9b_v4_isValid

@@ -1,0 +1,136 @@
+You wrote a JUnit 5 test class for the method isAsciiAlphanumeric of the class
+CharUtils, but it does not compile.
+
+Compiler errors:
+CharUtilsLlmTest.java:[51,51] incompatible types: possible lossy conversion from int to char
+    line 51: assertFalse(CharUtils.isAsciiAlphanumeric(127));
+
+Your test class:
+package org.apache.commons.lang3;
+
+import java.time.LocalDate;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CharUtilsLlmTest {
+
+    @Test
+    void testIsAsciiAlphanumericNormalCases() {
+        // 'a' is ASCII alpha -> true
+        assertTrue(CharUtils.isAsciiAlphanumeric('a'));
+        // 'Z' is ASCII alpha -> true
+        assertTrue(CharUtils.isAsciiAlphanumeric('Z'));
+        // '0' is ASCII numeric -> true
+        assertTrue(CharUtils.isAsciiAlphanumeric('0'));
+        // '9' is ASCII numeric -> true
+        assertTrue(CharUtils.isAsciiAlphanumeric('9'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericBoundaryCases() {
+        // Empty string not applicable as method takes char, but testing null-like behavior via Character wrapper if needed.
+        // Testing control characters which are neither alpha nor numeric -> false
+        assertFalse(CharUtils.isAsciiAlphanumeric('\0'));
+        // Testing space which is printable but not alphanumeric -> false
+        assertFalse(CharUtils.isAsciiAlphanumeric(' '));
+        // Testing punctuation which is printable but not alphanumeric -> false
+        assertFalse(CharUtils.isAsciiAlphanumeric('.'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericNonAsciiCharacters() {
+        // Non-ASCII characters are not considered ASCII alphanumeric by definition in this context (based on typical implementation of such methods)
+        // Assuming isAsciiAlpha and isAsciiNumeric only return true for ASCII range.
+        assertFalse(CharUtils.isAsciiAlphanumeric('€'));
+        assertFalse(CharUtils.isAsciiAlphanumeric('中'));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericWithCharacterWrapper() {
+        // Testing with Character object to ensure wrapper handling if applicable, though method signature is char.
+        // Since the method takes char, we pass primitive char values.
+        assertTrue(CharUtils.isAsciiAlphanumeric(Character.valueOf('A').charValue()));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericEdgeOfRange() {
+        // Testing the boundary of ASCII range (127 DEL)
+        assertFalse(CharUtils.isAsciiAlphanumeric(127));
+        // Testing just below 0
+        // char is unsigned, so -1 becomes 65535 which is not ASCII.
+        assertFalse(CharUtils.isAsciiAlphanumeric((char) -1));
+    }
+
+    @Test
+    void testIsAsciiAlphanumericWithFixedDate() {
+        // This test ensures no current-time values are used, though the method itself doesn't depend on time.
+        // We use a fixed date as per requirements to demonstrate compliance.
+        java.time.LocalDate fixedDate = java.time.LocalDate.of(2026, 1, 15);
+        assertTrue(fixedDate != null);
+        // The actual test for the method remains valid regardless of the date.
+        assertFalse(CharUtils.isAsciiAlphanumeric('!'));
+    }
+
+}
+
+
+Class under test (CharUtils): fields, constructors and the method isAsciiAlphanumeric
+in full; the bodies of the other methods are omitted.
+import java.util.Objects;
+
+public class CharUtils {
+    private static final String[] CHAR_STRING_ARRAY = ArrayUtils.setAll(new String[128], i -> String.valueOf((char) i));
+    private static final char[] HEX_DIGITS = ...;
+    public static final char LF = '\n';
+    public static final char CR = '\r';
+    public static final char NUL = '\0';
+
+    @Deprecated
+    public CharUtils() {
+    
+    }
+
+    public static boolean isAsciiAlphanumeric(final char ch) {
+        return isAsciiAlpha(ch) || isAsciiNumeric(ch);
+    }
+
+    // other members (bodies omitted):
+    public static int compare(final char x, final char y);
+    public static boolean isAscii(final char ch);
+    public static boolean isAsciiAlpha(final char ch);
+    public static boolean isAsciiAlphaLower(final char ch);
+    public static boolean isAsciiAlphaUpper(final char ch);
+    public static boolean isAsciiControl(final char ch);
+    public static boolean isAsciiNumeric(final char ch);
+    public static boolean isAsciiNumeric(final int ch);
+    public static boolean isAsciiPrintable(final char ch);
+    public static boolean isHex(final char ch);
+    public static boolean isHex(final int ch);
+    public static boolean isOctal(final byte ch);
+    public static boolean isOctal(final char ch);
+    public static char toChar(final Character ch);
+    public static char toChar(final Character ch, final char defaultValue);
+    public static char toChar(final String str);
+    public static char toChar(final String str, final char defaultValue);
+    public static Character toCharacterObject(final char c);
+    public static Character toCharacterObject(final String str);
+    public static int toIntValue(final char ch);
+    public static int toIntValue(final char ch, final int defaultValue);
+    public static int toIntValue(final Character ch);
+    public static int toIntValue(final Character ch, final int defaultValue);
+    public static String toString(final char ch);
+    public static String toString(final Character ch);
+    public static String unicodeEscaped(final char ch);
+    public static String unicodeEscaped(final Character ch);
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. CharUtils has no dependencies: do not use Mockito at all, create the object with new CharUtils().
+Never use @Mock, @Spy, mock() or spy() on CharUtils itself. Recompute every
+expected value by following the code of isAsciiAlphanumeric step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

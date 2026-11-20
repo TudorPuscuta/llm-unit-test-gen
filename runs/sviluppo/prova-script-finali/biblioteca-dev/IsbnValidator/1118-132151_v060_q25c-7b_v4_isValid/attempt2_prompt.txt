@@ -1,0 +1,97 @@
+You wrote a JUnit 5 test class for the method isValid of the class
+IsbnValidator, but some of its tests fail.
+
+Failing tests:
+testIsValidInvalidIsbn10: AssertionFailedError: expected: <false> but was: <true>  (at IsbnValidatorLlmTest.java:35)
+    line 35: assertFalse(validator.isValid("123456789X")); // isbn10 is invalid
+
+Your test class:
+package it.unife.biblioteca;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class IsbnValidatorLlmTest {
+
+    @Test
+    public void testIsValidNull() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid(null)); // isbn is null
+    }
+
+    @Test
+    public void testIsValidEmpty() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("")); // isbn is empty
+    }
+
+    @Test
+    public void testIsValidInvalidLength12() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("123456789012")); // isbn length is 12
+    }
+
+    @Test
+    public void testIsValidInvalidLength14() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("12345678901234")); // isbn length is 14
+    }
+
+    @Test
+    public void testIsValidInvalidIsbn10() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("123456789X")); // isbn10 is invalid
+    }
+
+    @Test
+    public void testIsValidInvalidIsbn13() {
+        IsbnValidator validator = new IsbnValidator();
+        assertFalse(validator.isValid("9781234567890")); // isbn13 is invalid
+    }
+
+    @Test
+    public void testIsValidValidIsbn10() {
+        IsbnValidator validator = new IsbnValidator();
+        assertTrue(validator.isValid("0306406152")); // isbn10 is valid
+    }
+
+    @Test
+    public void testIsValidValidIsbn13() {
+        IsbnValidator validator = new IsbnValidator();
+        assertTrue(validator.isValid("9780306406157")); // isbn13 is valid
+    }
+}
+
+
+Class under test (IsbnValidator): fields, constructors and the method isValid
+in full; the bodies of the other methods are omitted.
+public class IsbnValidator {
+
+    public boolean isValid(String isbn) {
+        if (isbn == null) {
+            return false;
+        }
+        String s = isbn.replace("-", "").replace(" ", "");
+        if (s.length() == 13) {
+            return isValidIsbn13(s);
+        }
+        if (s.length() == 10) {
+            return isValidIsbn10(s);
+        }
+        return false;
+    }
+
+    // other members (bodies omitted):
+    private boolean isValidIsbn13(String s);
+    private boolean isValidIsbn10(String s);
+}
+
+Related classes used by it (full source):
+(none)
+
+Fix the test class. Do not change the class under test. IsbnValidator has no dependencies: do not use Mockito at all, create the object with new IsbnValidator().
+Never use @Mock, @Spy, mock() or spy() on IsbnValidator itself. Recompute every
+expected value by following the code of isValid step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

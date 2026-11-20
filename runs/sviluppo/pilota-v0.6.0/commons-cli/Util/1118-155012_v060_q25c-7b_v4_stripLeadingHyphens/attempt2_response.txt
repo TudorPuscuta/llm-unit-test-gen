@@ -1,0 +1,49 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class UtilLlmTest {
+
+    @Test
+    public void testStripLeadingHyphens_NormalCase() {
+        String input = "--option";
+        String expected = "option";
+        String result = Util.stripLeadingHyphens(input);
+        assertEquals(expected, result); // Expected: "option" because the input starts with "--"
+    }
+
+    @Test
+    public void testStripLeadingHyphens_SingleHyphen() {
+        String input = "-option";
+        String expected = "option";
+        String result = Util.stripLeadingHyphens(input);
+        assertEquals(expected, result); // Expected: "option" because the input starts with "-"
+    }
+
+    @Test
+    public void testStripLeadingHyphens_NoLeadingHyphen() {
+        String input = "option";
+        String expected = "option";
+        String result = Util.stripLeadingHyphens(input);
+        assertEquals(expected, result); // Expected: "option" because there are no leading hyphens
+    }
+
+    @Test
+    public void testStripLeadingHyphens_EmptyString() {
+        String input = "";
+        String expected = "";
+        String result = Util.stripLeadingHyphens(input);
+        assertEquals(expected, result); // Expected: "" because the input is empty
+    }
+
+    @Test
+    public void testStripLeadingHyphens_NullInput() {
+        String input = null;
+        String expected = null;
+        String result = Util.stripLeadingHyphens(input);
+        assertEquals(expected, result); // Expected: null because the input is null
+    }
+}
+```
