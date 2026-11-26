@@ -957,3 +957,232 @@ Il troncamento del 9B resta un limite aperto (2 casi su 4 nella pilota).
 Risultati in runs\finali\v0.6.1; da spostare prima delle prove finali:
     move runs\finali\v0.6.1 runs\sviluppo\pilota-v0.6.1
 
+## Prove finali: scelta dei 30 metodi e sessioni (20/11/2026)
+
+Analizzati i sorgenti di Commons Lang 3.22.0 e Commons CLI 1.11.0 (300 file, ~4200 metodi). Criteri di scelta:
+- metodo non sovraccaricato (il programma non distingue gli overload) e non deprecato;
+- nessuna dipendenza dall'ambiente (ora, sistema operativo, numeri casuali, class loader, thread);
+- niente metodi d'istanza di classi con costruttore privato (Fraction, Range, TextStyle): la regola v4 per i metodi
+  d'istanza senza dipendenze chiede "new Classe()", che non compilerebbe;
+- il programma deve trovare la dichiarazione giusta: SourceReader prende la prima riga che somiglia a una
+  dichiarazione e a volte e' una chiamata ("return getValueType(ch);"). Scartati per questo
+  PatternOptionBuilder.getValueType e DefaultParser.handleUnknownToken (limite del prototipo, per la tesi).
+Categorie: S semplice, B molti rami, E lancia eccezioni, D metodo d'istanza con dipendenze o stato (caso Mockito).
+Ogni sessione: 6 metodi di Lang e 4 di CLI, con tutte le categorie (anche 2 sessioni su 3 restano rappresentative).
+    sessione1: Lang difference S, normalizeSpace B, isMixedCase B, mode S, intToHexDigitMsb0 B+E, toMap B+E;
+               CLI stripLeadingAndTrailingQuotes S, indexOfWrap B+E, OptionGroup.setSelected D+E, getMatchingOptions D
+    sessione2: Lang getDigits S, overlay B, ObjectUtils.isEmpty B, CharSetUtils.keep S, hexToInt E, toChronoUnit E;
+               CLI OptionValidator.validate E, Option.processValue D+E, handleConcatenatedOptions D, appendList D
+    sessione3: Lang rotate S, substringsBetween B, abbreviateMiddle B, toCharArray S, createBigInteger B+E,
+               ArrayUtils.startsWith B; CLI help.Util.indexOfNonWhitespace S, addOptionGroup D,
+               checkRequiredOptions D+E, appendHeader D+E
+Tempi stimati: 7B ~6 min a metodo (1 h a sessione), 9B ~16 min a metodo (2,5-3 h a sessione).
+
+Piano: 20/11 solo 7B sulle sessioni 1 e 2 (~2 h), poi il 9B nei giorni seguenti. Risultati tutti in
+runs\finali\v0.6.1 (lo script salta le prove gia' fatte, riepilogo.txt unico con la colonna sessione).
+    cd C:\dev\llm-unit-test-gen
+    call scripts\prove_finali.bat sessioni\sessione1.txt 7b & call scripts\prove_finali.bat sessioni\sessione2.txt 7b
+Giorno dopo (9B, ~2,5-3 h per sessione):
+    scripts\prove_finali.bat sessioni\sessione1.txt 9b
+
+Prove finali 7B, sessioni 1 e 2 con la v0.6.1 (20/11/2026, 15:45-18:16, 20 metodi): PASS 5, test falliti poi
+disattivati 4, COMPILE_ERROR 9, SKIPPED_CONTEXT 2. Cause dei 9 errori di compilazione:
+- 5 metodi d'istanza di CLI: "package org.mockito.junit.jupiter does not exist". Commons CLI ha solo mockito-core,
+  la regola v4 chiede @ExtendWith(MockitoExtension.class). Problema dell'ambiente/prototipo, non del modello.
+- ObjectUtils.isEmpty: Map.of non esiste in Java 8 (Lang compila in 1.8 e il modello non lo sa). Ambiente.
+- DurationUtils.toChronoUnit: import di ChronoUnit e TimeUnit mancanti, l'ImportFixer non li conosceva. Prototipo.
+- Util.stripLeadingAndTrailingQuotes: "\v" non e' un escape Java. Modello.
+- Conversion.hexToInt: letterale troppo grande per un int. Modello.
+SKIPPED_CONTEXT (mode, keep): anche al livello 4 le firme intere di ArrayUtils/StringUtils superano il budget
+(10.599 e 6712 token). Serie conservata in runs\sviluppo\finali-7b-v0.6.1 come confronto prima/dopo.
+
+## v0.6.2 (20/11/2026)
+
+1. WorkspaceCopier.addMockitoJunitJupiter: nella copia di lavoro, se il pom ha mockito-core con versione esplicita
+   ma non mockito-junit-jupiter, la aggiunge con la stessa versione (CLI: ${commons.mockito.version}). Log
+   "aggiunta mockito-junit-jupiter ...", result.json mockitoJunitJupiterAdded. Originale intatto; Lang e
+   biblioteca-dev invariati.
+2. prove_finali.bat: --mvn con -Dmaven.compiler.testRelease=17 (solo i test in Java 17, progetto in Java 8);
+   VER=v062, risultati in runs\finali\v0.6.2.
+3. ImportFixer: aggiunti ChronoUnit, TimeUnit, Duration, HashMap, HashSet, Set, Arrays, Collections, Collection,
+   BigInteger.
+4. ContextBuilder: livello 5 = come L4, ma delle classi collegate solo i metodi chiamati dal metodo da testare.
+   ObjectUtils.mode 10.599 -> 1224 token, CharSetUtils.keep 6712 -> 602. I livelli 1-4 non cambiano (verificato su
+   difference L4 895 token e isAsciiAlphanumeric L3 1076 token, uguali alla v0.6.1).
+Prompt v4 e regola su Mockito invariati. Controllo (Claude, 20/11): compilazione, pom di CLI (blocco aggiunto una
+volta sola), pom di Lang invariato, import su codice di prova, dry-run di mode e keep. testRelease da verificare sul PC.
+
+Comandi:
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    move runs\finali\v0.6.1 runs\sviluppo\finali-7b-v0.6.1
+    call scripts\prove_finali.bat sessioni\sessione1.txt 7b & call scripts\prove_finali.bat sessioni\sessione2.txt 7b
+
+Prove finali 7B, sessioni 1 e 2 con la v0.6.2 (20/11/2026, 20:41-23:08, 2,33 h): confronto con la v0.6.1
+    misura (20 metodi)                 v0.6.1        v0.6.2
+    PASS / test falliti / COMPILE_ERROR / saltati   5/4/9/2   9/8/3/0
+    metodi con almeno un test valido   9             16
+    test validi                        75            125
+    copertura media righe / branch     36,1/33,5%    58,8/57,0%   (0% per i metodi senza test validi)
+    Commons Lang (12)                  49,1/46,8%    83,7/82,2%
+    Commons CLI (8)                    16,6/13,5%    21,4/19,3%
+Cambiati per le correzioni: mode e keep (livello 5), isEmpty (testRelease 17), toChronoUnit (ImportFixer),
+handleConcatenatedOptions, appendList, getMatchingOptions (mockito-junit-jupiter). Gli altri 12 metodi identici.
+hexToInt: prompt identico byte per byte nelle due versioni, ma risposta diversa del 7B (636 -> 587 token): con
+temperatura 0 e seed 42 Ollama e' ripetibile quasi sempre (19 su 20) ma non sempre. Limite da citare; il
+miglioramento di hexToInt NON va attribuito alla v0.6.2.
+Tempi reali: 7B in media 7 min a metodo (Lang 2-10 min, CLI 4-16 min: prompt fino a 3800 token); due sessioni
+2,3-2,5 h. Stima 9B: 3,5-4 h a sessione, da lanciare di notte (con il 9B il PC non regge anche il browser).
+Prossimi comandi:
+    scripts\prove_finali.bat sessioni\sessione1.txt 9b      (di notte)
+    scripts\prove_finali.bat sessioni\sessione3.txt 7b      (~1,2 h)
+
+Prove finali 9B, sessione 1 con la v0.6.2 (21/11/2026, 19:02-22:13, 3,2 h, ~19 min a metodo):
+    PASS 4, test falliti poi disattivati 2, TRUNCATED 3, SKIPPED_CONTEXT 1; 6 metodi con test validi, 56 test validi,
+    copertura media righe 60,0% (7B sulla stessa sessione: 68,3%, 69 test validi, 7 metodi).
+    Dove risponde il 9B arriva sempre al 100% di righe e branch (intToHexDigitMsb0 100% contro 27,8% del 7B;
+    stripLeadingAndTrailingQuotes PASS dove il 7B non compilava).
+CRITICITA' IMPORTANTE: 13 chiamate al 9B su 27 troncate a 3072 token (il modello ripete test quasi uguali);
+mode, indexOfWrap e setSelected troncati in tutti e 3 i tentativi; ~10 min persi per ogni troncamento.
+getMatchingOptions: prompt di riparazione oltre il budget anche al livello 5 (codice lungo del tentativo 2).
+
+## v0.6.3 (21/11/2026): recupero delle risposte troncate
+
+CodeExtractor.recoverTruncated: in una risposta troncata tiene la classe fino all'ultimo membro completo (conta le
+graffe ignorando stringhe, caratteri e commenti), scarta il pezzo incompleto e chiude la classe. Se non resta
+nemmeno un @Test completo si fa come prima (risposta scartata). Log "recuperati N metodi @Test completi",
+result.json truncatedRecovered. Prompt v4 invariato. Senza troncamenti la v0.6.3 si comporta come la v0.6.2,
+quindi si rifanno solo le prove con almeno un troncamento.
+Controllo (Claude, 21/11) sulle risposte troncate vere: 9B mode 24 test su 25, indexOfWrap 22/23, normalizeSpace
+18/19, setSelected 14/15; 7B getMatchingOptions 51/52; 9B getMatchingOptions nessuno (solo commenti di
+ragionamento: comportamento vecchio). Casi limite: classe gia' chiusa non toccata, nessun test completo -> null.
+Effetto collaterale: i test recuperati sono spesso quasi duplicati (gonfiano i test validi, non la copertura).
+Da chiedere al professore lunedi' 23/11: se il recupero e' un approccio corretto o se lasciare i troncamenti
+come risultato; e se Commons Lang e CLI vanno bene come progetti per la tesi.
+Risultati: runs\finali\v0.6.3. Dati finali = v0.6.2 per le prove senza troncamenti + v0.6.3 per il resto.
+Comandi:
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    call scripts\prove_finali.bat sessioni\rifare_v063_7b.txt 7b & call scripts\prove_finali.bat sessioni\sessione3.txt 7b
+    scripts\prove_finali.bat sessioni\rifare_v063_9b.txt 9b      (~2-2,5 h, quando il PC non serve)
+
+7B con la v0.6.3 (22/11/2026, 18:06-19:26): rifacimento di getMatchingOptions + sessione 3.
+    getMatchingOptions: prompt identico byte per byte alla v0.6.2, ma niente troncamento questa volta (420 token):
+    secondo caso di ripetibilita' non totale; esito uguale (TEST_FAILURE, 0 test validi).
+    sessione 3: PASS 1, test falliti poi disattivati 6, COMPILE_ERROR 3; 42 test validi; righe/branch 57,2/56,4%; 1,16 h.
+    Errori di compilazione tutti del modello: eccezione controllata senza throws (checkRequiredOptions), metodi
+    inventati (addOptionGroup: getLongOpts(), get(int) su Collection), argomenti sbagliati (createBigInteger).
+7B COMPLETO sui 30 metodi (v0.6.2 sessioni 1-2 + v0.6.3 sessione 3 e getMatchingOptions), 3,37 h:
+    PASS 10, test falliti poi disattivati 14, COMPILE_ERROR 6; metodi con test validi 23/30; test validi 167;
+    copertura media righe/branch 58,2/56,8% (Lang 18 metodi 80,5/77,8%, CLI 12 metodi 24,9/25,3%).
+Prossimo: 9B rifacimento (sessioni\rifare_v063_9b.txt 9b), poi 9B sessioni 2 e 3 dopo la risposta del professore.
+
+9B con la v0.6.3, parte 1 (22/11/2026, 20:04-21:21, sessioni\rifare_v063_9b_parte1.txt): verifica del recupero.
+    mode         v0.6.2 TRUNCATED 0 test -> v0.6.3 24 recuperati, 22 validi, 100/100%   (1640 s)
+    indexOfWrap  v0.6.2 TRUNCATED 0 test -> v0.6.3 22 recuperati, 21 validi, 84,6/71,4% (2184 s; 7B 61,5%)
+    setSelected  v0.6.2 TRUNCATED 0 test -> v0.6.3 14 recuperati ma COMPILE_ERROR (AlreadySelectedException non
+                 dichiarata, come il 7B); riparazione saltata: prompt 4696 token > budget 4032 anche al livello 5.
+Il recupero salva 2 metodi su 3 (0 -> 43 test validi). Limiti: le risposte lunghe del 9B fanno superare il budget
+anche al prompt di riparazione (gia' visto su getMatchingOptions); l'esito SKIPPED_CONTEXT in quel caso e'
+fuorviante (il tentativo 1 era COMPILE_ERROR). Il tempo dei troncamenti resta (~10-15 min a risposta).
+Restano da rifare con la v0.6.3 (9B): normalizeSpace, isMixedCase, stripLeadingAndTrailingQuotes,
+getMatchingOptions -> scripts\prove_finali.bat sessioni\rifare_v063_9b.txt 9b (salta i 3 gia' fatti).
+
+9B sessione 2 con la v0.6.3 (23/11/2026, 18:34-22:08, 3,6 h):
+    TEST_FAILURE poi disattivati 5 (overlay 16 test 90,9%, keep 30 100%, hexToInt 23 100%, toChronoUnit 7 88,9%,
+    validate 6 92,9%), COMPILE_ERROR 1 (processValue), SKIPPED_CONTEXT 4 (getDigits, isEmpty,
+    handleConcatenatedOptions, appendList). Metodi con test validi 5/10 (7B: 9/10), test validi 82 (7B: 56),
+    copertura media righe 47,3% (7B 59,2%), sui soli metodi con test validi 94,5% (7B 65,8%).
+Causa dei 4 saltati: classi di test enormi (recuperati 42, 51, 6, 40 test) con almeno un errore di compilazione ->
+tutta la classe non compila -> il prompt di riparazione con tutto il codice supera il budget anche al livello 5
+(4287-5217 token contro 4032) -> metodo saltato. Stesso effetto di setSelected e getMatchingOptions.
+overlay: prompt di riparazione stimato 4027 token ma reale 4237 (avviso "prompt + num_predict superano num_ctx").
+Correzioni possibili (da decidere dopo la risposta del professore): 1) su COMPILE_ERROR disattivare solo i test
+che non compilano (righe di javac -> metodi @Test); 2) nel prompt di riparazione solo i test con errori;
+3) prompt v5 con un massimo di 10-15 test (richiede di rifare tutto). 1 e 2 cambiano anche i COMPILE_ERROR del 7B.
+
+
+9B sessione 3 con la v0.6.3 (25/11/2026, 17:10-20:11, 3,0 h, scripts\prove_finali.bat sessioni\sessione3.txt 9b):
+    PASS 1 (startsWith 35 test 84,6%), TEST_FAILURE poi disattivati 4 (rotate 23 test 100%, abbreviateMiddle 21 80%,
+    createBigInteger 24 100%, indexOfNonWhitespace 22 100%), COMPILE_ERROR 3 (toCharArray, checkRequiredOptions,
+    appendHeader), SKIPPED_CONTEXT 2 (substringsBetween, addOptionGroup). Metodi con test validi 5/10 (7B: 7/10),
+    test validi 125 (7B: 42), copertura media righe 46,5% (7B 57,2%), sui soli riusciti 92,9% (7B 81,7%).
+    Troncamento in 7 prime generazioni su 10. createBigInteger e indexOfNonWhitespace: riparazione saltata per budget,
+    ma salvati da tentativo migliore + potatura (i test compilavano).
+Analisi degli errori di compilazione (righe di javac -> metodi @Test; quanti test resterebbero con la correzione 1):
+    substringsBetween     34 test su 39 con errori (tratta il risultato String[] come String)      -> ne restano 5
+    addOptionGroup         6 su 8 (getOptionGroups().containsKey: e' una Collection, non una Map)   -> ne restano 2
+    toCharArray            2 su 17 (char literal '𝌇': un carattere supplementare non sta in un char) -> 15
+    checkRequiredOptions   1 su 3 (assertThrows con tre argomenti, usato per "non deve lanciare")  -> 2
+    appendHeader           1 su 10 (IOException non dichiarata)                                   -> 9
+    In tutti i casi gli errori sono dentro i metodi @Test, mai nei campi o nel setup: la correzione 1 e' applicabile
+    a tutti e 5. Su toCharArray e appendHeader il modello ha ripetuto lo stesso codice nelle riparazioni.
+
+## v0.7.0 (26/11/2026): recupero dei test che compilano
+
+Problema (sessioni 2 e 3 del 9B): classi di test grandi con un errore di compilazione in pochi test -> tutta la classe
+non compila -> il prompt di riparazione supera il budget -> metodo perso (COMPILE_ERROR o SKIPPED_CONTEXT).
+Correzione (decisa il 26/11, il professore non aveva ancora risposto):
+- il ciclo generazione/riparazione NON cambia; il recupero interviene solo alla fine, se nessun tentativo compila;
+- dall'ultimo tentativo con COMPILE_ERROR si leggono le righe degli errori di javac (XxxLlmTest.java:[riga,col]),
+  si trovano i metodi @Test che le contengono, si tolgono e si ricompila (fino a 3 giri: alcuni errori, come le
+  eccezioni non dichiarate, javac li mostra solo quando gli altri sono spariti);
+- non si usa @Disabled: un metodo disattivato viene compilato lo stesso;
+- se un errore sta fuori dai test (import, campi, @BeforeEach, metodi di appoggio) non si tocca nulla;
+- poi valutazione normale (JaCoCo, @Disabled sui test che falliscono). Nel riepilogo l'esito resta COMPILE_ERROR
+  (o SKIPPED_CONTEXT), la potatura diventa RESCUED_PRUNED_PASS / RESCUED_NOT_NEEDED, test-generati resta il numero
+  scritto dal modello;
+- traccia nella cartella della prova: recupero_compilazione\test_tolti_non_compilano.txt (test e messaggio di javac),
+  giroN_maven.txt, <classe>_recuperata.java.txt; in result.json la sezione compileRescue.
+
+Rivalutazione delle prove gia' fatte (senza modello: riprende codice e output di Maven salvati del tentativo):
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    scripts\rivaluta.bat runs\finali\v0.6.3
+    scripts\rivaluta.bat runs\finali\v0.6.2
+  Risultati in runs\finali\v0.7.0-rivalutate\<progetto>\<classe>\<prova>_v070r_..., riepilogo.txt nella stessa cartella
+  (esito, tentativi e durata sono quelli della prova originale). Le prove gia' rivalutate si saltano.
+  Valido perche' il ciclo non cambia: e' il risultato che la v0.7.0 avrebbe dato con le stesse risposte del modello.
+  Nella tesi va scritto: "rivalutate con la v0.7.0 sulle risposte gia' prodotte".
+Prove nuove: scripts\prove_finali.bat come prima, ora salva in runs\finali\v0.7.0 (VER=v070).
+Verifica fatta prima di applicare: sui file della sessione 3 del 9B i test trovati con errori sono quelli
+dell'analisi a mano (restano 5, 2, 15, 2, 9 test), nessun errore fuori dai test.
+
+Rivalutazione v0.7.0 (26/11/2026, 19:51-19:58, scripts\rivaluta.bat runs\finali\v0.6.3 e v0.6.2): 18 prove rivalutate
+(tutte quelle che non compilavano), meno di 7 minuti. Risultati in runs\finali\v0.7.0-rivalutate\riepilogo.txt.
+  Recuperate con test validi (9): getDigits 9B 35 test 100%, isEmpty 9B 24 100%, stripLeadingAndTrailingQuotes 7B 15 83,3%,
+    toCharArray 9B 14 100%, createBigInteger 7B 8 80,8%, addOptionGroup 9B 2 75%, checkRequiredOptions 9B 2 66,7%,
+    checkRequiredOptions 7B 1 66,7%, appendHeader 9B 1 72,7%.
+  Compilano ma nessun test passa, RESCUED_NOTHING_LEFT (4): substringsBetween 9B, appendList 9B, addOptionGroup 7B, setSelected 7B.
+  Ogni test aveva un errore, NOTHING_LEFT (3): setSelected 9B, getMatchingOptions 9B (v0.6.2), processValue 7B.
+  Errori fuori dai test, ERRORS_OUTSIDE_TESTS (2): handleConcatenatedOptions 9B, processValue 9B.
+Confronto (prima -> v0.7.0): sessione 2 9B 5/10 -> 7/10 metodi, copertura media 47,3% -> 67,3% (7B invariato 9/10, 59,2%);
+  sessione 3 7B 7/10 -> 9/10, 57,2% -> 71,9%; 9B 5/10 -> 9/10, 46,5% -> 77,9%.
+  7B sui 30 metodi: 23 -> 26 metodi con test validi, 167 -> 191 test validi, copertura media 58,2% -> 65,9%.
+  Con il recupero il 9B e' pari o migliore del 7B nelle sessioni 2 e 3.
+Limite: il recupero salva i test che compilano, non li rende buoni (appendHeader: resta 1 test, copertura 90,9% -> 72,7%
+  dopo la potatura). Nei risultati i metodi recuperati vanno distinti.
+Prossimo: 9B, 4 metodi da rifare (normalizeSpace, isMixedCase, stripLeadingAndTrailingQuotes, getMatchingOptions) con la v0.7.0:
+  ATTENZIONE: con VER=v070 lo script non riconosce le 3 prove gia' fatte in v0.6.3 (mode, indexOfWrap, setSelected) e
+  rifarebbe tutti e 7 i metodi di rifare_v063_9b.txt: serve un file di sessione con solo i 4 metodi mancanti.
+  File creato: sessioni\rifare_9b_parte2.txt (normalizeSpace, isMixedCase, stripLeadingAndTrailingQuotes, getMatchingOptions).
+    cd C:\dev\llm-unit-test-gen
+    scripts\prove_finali.bat sessioni\rifare_9b_parte2.txt 9b      (~2-2,5 h, di giorno; salva in runs\finali\v0.7.0)
+
+9B, ultimi 4 metodi con la v0.7.0 (26/11/2026, 20:08-21:04, 0,9 h, sessioni\rifare_9b_parte2.txt):
+    normalizeSpace TEST_FAILURE poi disattivati, 10 test 100% (tentativo 1 recuperato dal troncamento; riparazione oltre budget);
+    isMixedCase 40 test 100%; stripLeadingAndTrailingQuotes PASS al primo tentativo, 39 test 100%;
+    getMatchingOptions SKIPPED_CONTEXT, recupero NOTHING_LEFT (errori in tutti i test): mai riuscito con nessuna versione
+    e nessun modello.
+RISULTATI COMPLETI SUI 30 METODI (v0.7.0, prove vecchie rivalutate; 9B sessione 1: difference, intToHexDigitMsb0, toMap
+dalla v0.6.2, mode e indexOfWrap dalla v0.6.3, gli altri dalla v0.7.0):
+                                   7B        9B
+    metodi con test validi         26/30     24/30
+    test validi                    191       440
+    copertura media righe (30)     65,9%     74,5%
+    Commons Lang (18 metodi)       85,0%     91,4%
+    Commons CLI (12 metodi)        37,4%     49,3%
+  9B per sessione: 8/10, 7/10, 9/10 metodi; copertura 78,5%, 67,3%, 77,9%.
+  Il 9B riesce su un po' meno metodi ma scrive piu' del doppio dei test e copre di piu' su entrambi i progetti.
+  CLI molto piu' difficile di Lang per tutti e due (piu' stato, eccezioni controllate). getMatchingOptions 0 per entrambi.
+Prove dei modelli COMPLETE. Prossimo: confronto con Randoop sugli stessi 30 metodi.

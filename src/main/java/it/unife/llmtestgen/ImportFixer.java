@@ -26,6 +26,17 @@ public class ImportFixer {
         KNOWN.put("\\bOptional\\b", "java.util.Optional");
         KNOWN.put("\\bBigDecimal\\b", "java.math.BigDecimal");
         KNOWN.put("\\bLocalDate\\b", "java.time.LocalDate");
+        // v0.6.2: classi JDK comuni che mancavano (prove del 20/11: ChronoUnit e TimeUnit in DurationUtils)
+        KNOWN.put("\\bChronoUnit\\b", "java.time.temporal.ChronoUnit");
+        KNOWN.put("\\bTimeUnit\\b", "java.util.concurrent.TimeUnit");
+        KNOWN.put("\\bDuration\\b", "java.time.Duration");
+        KNOWN.put("\\bHashMap\\b", "java.util.HashMap");
+        KNOWN.put("\\bHashSet\\b", "java.util.HashSet");
+        KNOWN.put("\\bSet\\b", "java.util.Set");
+        KNOWN.put("\\bArrays\\b", "java.util.Arrays");
+        KNOWN.put("\\bCollections\\b", "java.util.Collections");
+        KNOWN.put("\\bCollection\\b", "java.util.Collection");
+        KNOWN.put("\\bBigInteger\\b", "java.math.BigInteger");
     }
     private static final Map<String, String> STATIC = new LinkedHashMap<>();
     static {

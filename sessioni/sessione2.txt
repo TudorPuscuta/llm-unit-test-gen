@@ -1,0 +1,12 @@
+# Prove finali, sessione 2 di 3 (v0.6.1, scelta del 20/11/2026): 6 metodi di Commons Lang 3.22.0 e 4 di Commons CLI 1.11.0
+# Criteri: metodi non sovraccaricati, non deprecati, non dipendenti dall'ambiente; categorie S, B, E, D (vedi PROVA.md)
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/StringUtils.java|getDigits
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/StringUtils.java|overlay
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/ObjectUtils.java|isEmpty
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/CharSetUtils.java|keep
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/Conversion.java|hexToInt
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/time/DurationUtils.java|toChronoUnit
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/OptionValidator.java|validate
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/Option.java|processValue
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/DefaultParser.java|handleConcatenatedOptions
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/help/TextHelpAppendable.java|appendList

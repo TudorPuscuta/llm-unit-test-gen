@@ -1,7 +1,8 @@
 @echo off
 setlocal EnableDelayedExpansion
-rem Prove finali con il prototipo v0.6.1 (CONGELATO): metodi di progetti open source, prompt v4, modelli 7B e 9B.
+rem Prove finali con il prototipo v0.7.0: metodi di progetti open source, prompt v4, modelli 7B e 9B.
 rem I test che falliscono restano nella classe disattivati con @Disabled e il motivo (indicazione del professore).
+rem v0.7.0: se nessun tentativo compila, si tolgono i test che non compilano e si valuta il resto (potatura RESCUED_...).
 rem Uso, dalla cartella C:\dev\llm-unit-test-gen:
 rem   scripts\prove_finali.bat <file della sessione> [gruppo]
 rem     gruppo: tutto (default), 7b o 9b
@@ -10,22 +11,23 @@ rem File della sessione: una riga per metodo,  progetto|percorso della classe ne
 rem   es.  C:\dev\progetti-input\commons-text|src/main/java/org/apache/commons/text/WordUtils.java|capitalize
 rem   le righe che iniziano con # sono commenti. Circa 10 metodi per sessione (20 prove, 3-3,5 ore).
 rem Ordine: prima tutti i metodi con il 7B, poi tutti con il 9B (un solo caricamento per modello).
-rem Risultati: runs\finali\v0.6.1\<progetto>\<classe>\<cartella della prova>  (la classe nel percorso evita
-rem   confusioni tra metodi con lo stesso nome in classi diverse); riepilogo.txt e log_prove.txt in runs\finali\v0.6.1.
+rem Risultati: runs\finali\v0.7.0\<progetto>\<classe>\<cartella della prova>  (la classe nel percorso evita
+rem   confusioni tra metodi con lo stesso nome in classi diverse); riepilogo.txt e log_prove.txt in runs\finali\v0.7.0.
 rem Ripresa: le prove con result.json vengono saltate; rilanciando lo stesso comando si riparte da dove ci si era fermati.
 rem Interrompere: Ctrl+C, poi S. La prova in corso verra' rifatta al prossimo lancio.
 
 set JAR=target\llm-unit-test-gen.jar
-set VER=v061
+set VER=v070
 set P=v4
-set OUT=C:\dev\llm-unit-test-gen\runs\finali\v0.6.1
+set OUT=C:\dev\llm-unit-test-gen\runs\finali\v0.7.0
 set LOG=%OUT%\log_prove.txt
 set RIEP=%OUT%\riepilogo.txt
 rem --mvn: salta i controlli Apache (licenze RAT, checkstyle, animal-sniffer) che bloccano la build sui file generati.
 rem   Non toccano compilazione, test e JaCoCo; sui progetti senza questi plugin vengono ignorati (prova pilota 18/11).
 rem   -P-jacoco spegne il JaCoCo del pom padre Apache (versione diversa: doppio agente, la JVM dei test non parte);
 rem   resta solo il JaCoCo 0.8.16 aggiunto dal programma, uguale per tutti i progetti. Si usa il meno e non il punto esclamativo (espansione ritardata).
-set COMMON=--num-ctx 7168 --num-predict 3072 --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true -P-jacoco"
+rem   testRelease=17 (v0.6.2): solo i test si compilano in Java 17 (es. Map.of), il codice del progetto resta Java 8.
+set COMMON=--num-ctx 7168 --num-predict 3072 --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true -P-jacoco -Dmaven.compiler.testRelease=17"
 
 set SESS=%~1
 if "%SESS%"=="" (
