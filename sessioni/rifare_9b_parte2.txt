@@ -1,0 +1,5 @@
+# 9B, metodi ancora da rifare dopo la v0.6.2 (troncati), con la v0.7.0
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/StringUtils.java|normalizeSpace
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/StringUtils.java|isMixedCase
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/Util.java|stripLeadingAndTrailingQuotes
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/Options.java|getMatchingOptions

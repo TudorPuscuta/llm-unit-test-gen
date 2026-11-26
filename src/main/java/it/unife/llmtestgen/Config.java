@@ -9,7 +9,8 @@ public record Config(
         Path project, String sourceFile, String method, String model,
         int maxAttempts, Boolean think, double temperature, int seed,
         int numCtx, int numPredict, String ollamaUrl, String mvn,
-        Path outDir, int mvnTimeoutSec, int llmTimeoutSec, String promptVersion, boolean dryRun, boolean keepWorkspace, boolean noPrune) {
+        Path outDir, int mvnTimeoutSec, int llmTimeoutSec, String promptVersion, boolean dryRun, boolean keepWorkspace, boolean noPrune,
+        Path reevaluate, Path inputs) {
 
     public static final String USAGE = """
             Uso: java -jar llm-unit-test-gen.jar --project <cartella> --source <file .java> --method <nome> [opzioni]
@@ -36,6 +37,11 @@ public record Config(
               --dry-run             costruisce e salva solo il prompt con la stima dei token, senza modello e Maven
               --keep-workspace      non cancella a fine prova la copia del progetto (cartella workspace)
               --no-prune            non toglie i test che falliscono (misura solo la copertura con tutti i test)
+
+            Rivalutazione (v0.7.0): applica il recupero dei test che compilano alle prove gia' fatte, senza modello
+              java -jar llm-unit-test-gen.jar --rivaluta <cartella delle prove> --progetti <cartella dei progetti> --out <dir> [--mvn ...]
+              --rivaluta <dir>      prove da rivalutare (struttura progetto/classe/prova, es. runs\\finali\\v0.6.3)
+              --progetti <dir>      cartella con i progetti di input (es. C:\\dev\\progetti-input)
             """;
 
     public static Config parse(String[] args) {
@@ -47,13 +53,16 @@ public record Config(
             if (i + 1 >= args.length) throw new IllegalArgumentException("Manca il valore di " + a);
             m.put(a.substring(2), args[++i]);
         }
-        for (String req : new String[]{"project", "source", "method"})
-            if (!m.containsKey(req)) throw new IllegalArgumentException("Manca --" + req);
+        boolean reeval = m.containsKey("rivaluta");
+        if (reeval && !m.containsKey("progetti")) throw new IllegalArgumentException("Con --rivaluta serve anche --progetti");
+        if (!reeval)
+            for (String req : new String[]{"project", "source", "method"})
+                if (!m.containsKey(req)) throw new IllegalArgumentException("Manca --" + req);
         String prompt = m.getOrDefault("prompt", "v2");
         if (!prompt.matches("v[1234]")) throw new IllegalArgumentException("--prompt deve essere v1, v2, v3 o v4");
         Boolean think = m.containsKey("think") ? Boolean.parseBoolean(m.get("think")) : null;
         return new Config(
-                Path.of(m.get("project")).toAbsolutePath().normalize(),
+                Path.of(m.getOrDefault("project", ".")).toAbsolutePath().normalize(),
                 m.get("source"), m.get("method"),
                 m.getOrDefault("model", "qwen2.5-coder:7b"),
                 Integer.parseInt(m.getOrDefault("max-attempts", "3")),
@@ -70,6 +79,8 @@ public record Config(
                 prompt,
                 m.containsKey("dry-run"),
                 m.containsKey("keep-workspace"),
-                m.containsKey("no-prune"));
+                m.containsKey("no-prune"),
+                reeval ? Path.of(m.get("rivaluta")).toAbsolutePath().normalize() : null,
+                reeval ? Path.of(m.get("progetti")).toAbsolutePath().normalize() : null);
     }
 }

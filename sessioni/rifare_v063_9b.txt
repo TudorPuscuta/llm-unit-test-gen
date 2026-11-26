@@ -1,0 +1,9 @@
+# Rifacimento con la v0.6.3 (21/11/2026): metodi della sessione 1 in cui il 9B ha avuto almeno una risposta troncata con la v0.6.2
+# Da lanciare solo con il gruppo 9b. Gli altri 3 metodi della sessione 1 (difference, intToHexDigitMsb0, toMap) restano validi in runs\finali\v0.6.2
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/StringUtils.java|normalizeSpace
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/StringUtils.java|isMixedCase
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/ObjectUtils.java|mode
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/Util.java|stripLeadingAndTrailingQuotes
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/help/TextHelpAppendable.java|indexOfWrap
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/OptionGroup.java|setSelected
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/Options.java|getMatchingOptions

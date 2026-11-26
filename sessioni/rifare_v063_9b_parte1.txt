@@ -1,0 +1,4 @@
+# Rifacimento v0.6.3, parte 1 (22/11/2026): i 3 metodi in cui il 9B, con la v0.6.2, e' stato troncato in tutti e 3 i tentativi
+C:\dev\progetti-input\commons-lang|src/main/java/org/apache/commons/lang3/ObjectUtils.java|mode
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/help/TextHelpAppendable.java|indexOfWrap
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/OptionGroup.java|setSelected

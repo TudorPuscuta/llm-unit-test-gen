@@ -1,0 +1,3 @@
+# Rifacimento con la v0.6.3 (21/11/2026): unico metodo delle sessioni 1-2 in cui il 7B ha avuto una risposta troncata con la v0.6.2
+# Da lanciare solo con il gruppo 7b.
+C:\dev\progetti-input\commons-cli|src/main/java/org/apache/commons/cli/Options.java|getMatchingOptions

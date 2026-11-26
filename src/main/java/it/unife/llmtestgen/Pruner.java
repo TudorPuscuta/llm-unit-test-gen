@@ -120,6 +120,49 @@ public final class Pruner {
         return new Result(sb.toString(), removed, notFound);
     }
 
+    /** v0.7.0: un errore di compilazione della classe di test: riga (da 1) e messaggio di javac. */
+    public record CompileError(int line, String message) {}
+
+    /** v0.7.0: test che contengono le righe con errori; outside = righe che non stanno dentro nessun test. */
+    public record TestsAtLines(Map<String, String> tests, List<Integer> outside) {}
+
+    /**
+     * v0.7.0: errori di compilazione della classe di test letti dall'output di Maven, righe del tipo
+     * {@code [ERROR] /.../XxxLlmTest.java:[60,9] messaggio}. Maven li stampa due volte: si tengono una volta sola.
+     */
+    public static List<CompileError> compileErrors(String mavenOutput, String testClass) {
+        Pattern p = Pattern.compile("(?m)^\\[ERROR\\]\\s+\\S*?" + Pattern.quote(testClass) + "\\.java:\\[(\\d+),\\d+\\]\\s*(.*)$");
+        Map<String, CompileError> seen = new LinkedHashMap<>();
+        Matcher m = p.matcher(mavenOutput);
+        while (m.find()) {
+            CompileError e = new CompileError(Integer.parseInt(m.group(1)), m.group(2).strip());
+            seen.putIfAbsent(e.line() + "|" + e.message(), e);
+        }
+        return new ArrayList<>(seen.values());
+    }
+
+    /**
+     * v0.7.0: per ogni errore trova il metodo @Test che contiene la sua riga. tests: nome del test -> primo
+     * messaggio di errore; outside: righe fuori dai test (import, campi, @BeforeEach, metodi di appoggio).
+     */
+    public static TestsAtLines testsAtLines(String code, List<CompileError> errors) {
+        List<Integer> lineStart = new ArrayList<>();
+        lineStart.add(0);
+        for (int i = 0; i < code.length(); i++) if (code.charAt(i) == '\n') lineStart.add(i + 1);
+        List<MethodRange> ms = methods(code);
+        Map<String, String> tests = new LinkedHashMap<>();
+        List<Integer> outside = new ArrayList<>();
+        for (CompileError e : errors) {
+            if (e.line() < 1 || e.line() > lineStart.size()) { outside.add(e.line()); continue; }
+            int off = lineStart.get(e.line() - 1);
+            MethodRange hit = null;
+            for (MethodRange m : ms) if (m.isTest() && m.start() <= off && off < m.end()) { hit = m; break; }
+            if (hit == null) outside.add(e.line());
+            else tests.putIfAbsent(hit.name(), e.message());
+        }
+        return new TestsAtLines(tests, outside);
+    }
+
     /** Metodi del primo tipo del file, con la loro posizione nel testo originale. */
     static List<MethodRange> methods(String code) {
         String masked = maskCommentsAndLiterals(code);

@@ -39,9 +39,13 @@ public class GenerationRun {
         Files.createDirectories(ws);
         WorkspaceCopier.copy(cfg.project(), ws);
         System.out.println("Cartella della prova: " + runDir);
+        String mockitoJupiter = WorkspaceCopier.addMockitoJunitJupiter(ws.resolve("pom.xml"));
+        if (mockitoJupiter != null)
+            System.out.println("      aggiunta mockito-junit-jupiter " + mockitoJupiter + " al pom della copia di lavoro");
 
         ObjectNode summary = json.createObjectNode();
         summary.put("prototypeVersion", Main.VERSION);
+        if (mockitoJupiter != null) summary.put("mockitoJunitJupiterAdded", mockitoJupiter);
         summary.put("model", cfg.model());
         summary.put("class", target.className());
         summary.put("method", cfg.method());
@@ -66,6 +70,9 @@ public class GenerationRun {
         int bestN = 0, bestPassing = -1, lastPassing = -1;
         String bestCode = null;
         Outcome bestOutcome = null;
+        // v0.7.0: ultimo tentativo con COMPILE_ERROR (codice e output di Maven), per il recupero dei test che compilano
+        int ceN = 0;
+        String ceCode = null, ceOutput = null;
         long t0 = System.currentTimeMillis();
 
         for (int n = 1; n <= cfg.maxAttempts(); n++) {
@@ -103,15 +110,25 @@ public class GenerationRun {
                 System.out.printf("      ATTENZIONE: prompt (%d token) + num_predict (%d) superano num_ctx (%d): il prompt potrebbe essere stato tagliato%n",
                         reply.promptTokens(), cfg.numPredict(), cfg.numCtx());
             }
+            String code;
             if (reply.evalCount() >= cfg.numPredict()) {
-                outcome = Outcome.TRUNCATED;
-                att.put("outcome", outcome.name());
-                System.out.println("      risposta arrivata al limite di token (" + cfg.numPredict() + "): la scarto e riparto dal prompt iniziale");
-                built = pb.generate(target, cfg.method(),
-                        "Your previous answer was cut off. Be concise: write only the test class, do not repeat imports or code.");
-                continue;
+                CodeExtractor.Recovered rec = CodeExtractor.recoverTruncated(reply.content());
+                if (rec == null) {
+                    outcome = Outcome.TRUNCATED;
+                    att.put("outcome", outcome.name());
+                    System.out.println("      risposta arrivata al limite di token (" + cfg.numPredict() + "): la scarto e riparto dal prompt iniziale");
+                    built = pb.generate(target, cfg.method(),
+                            "Your previous answer was cut off. Be concise: write only the test class, do not repeat imports or code.");
+                    continue;
+                }
+                // v0.6.3: si tengono i metodi completi e si chiude la classe, invece di buttare la risposta
+                att.put("truncatedRecovered", rec.tests());
+                System.out.println("      risposta arrivata al limite di token (" + cfg.numPredict() + "): recuperati " + rec.tests()
+                        + " metodi @Test completi, scartato il pezzo incompleto");
+                code = rec.code();
+            } else {
+                code = CodeExtractor.extract(reply.content());
             }
-            String code = CodeExtractor.extract(reply.content());
             if (code == null || CodeExtractor.className(code) == null) {
                 outcome = Outcome.NO_CODE;
                 att.put("outcome", outcome.name());
@@ -160,6 +177,7 @@ public class GenerationRun {
             System.out.printf("      esito: %s (test eseguiti %d, falliti %d, errori %d)%n", outcome, res.testsRun(), res.failures(), res.errors());
             lastPassing = (outcome == Outcome.PASS || outcome == Outcome.TEST_FAILURE)
                     ? res.testsRun() - res.failures() - res.errors() : -1;
+            if (outcome == Outcome.COMPILE_ERROR) { ceN = n; ceCode = code; ceOutput = r.output(); }
             if (lastPassing >= 0 && lastPassing >= bestPassing) { // a parita' vince il tentativo piu' recente
                 bestN = n; bestPassing = lastPassing; bestCode = code; bestOutcome = outcome;
             }
@@ -194,6 +212,14 @@ public class GenerationRun {
             System.out.printf("      l'ultimo tentativo (%s) e' peggiore del tentativo %d (%d test passano): valuto il tentativo %d%n",
                     lastOutcome, bestN, bestPassing, bestN);
         }
+        // v0.7.0: nessun tentativo compila -> si tolgono i test che non compilano dall'ultimo tentativo con COMPILE_ERROR
+        Rescue rescue = null;
+        if (bestCode == null && ceCode != null) {
+            if (lastTestFile != null) Files.deleteIfExists(lastTestFile);
+            lastTestFile = testDir.resolve(CodeExtractor.className(ceCode) + ".java");
+            Files.writeString(lastTestFile, ceCode);
+            rescue = rescueCompile(summary.putObject("compileRescue"), ceCode, ceOutput, ceN, lastTestFile, ws, runDir);
+        }
         summary.put("lastAttemptOutcome", lastOutcome.name());
         summary.put("evaluatedAttempt", evaluatedAttempt);
         summary.put("finalOutcome", outcome.name());
@@ -202,7 +228,7 @@ public class GenerationRun {
         if (outcome == Outcome.PASS && lastTestFile != null)
             Files.copy(lastTestFile, runDir.resolve("FINAL_" + lastTestFile.getFileName() + ".txt"), StandardCopyOption.REPLACE_EXISTING);
         long e0 = System.currentTimeMillis();
-        String line = evaluate(summary.putObject("evaluation"), outcome, lastTestFile, ws, runDir, target);
+        String line = evaluate(summary.putObject("evaluation"), outcome, lastTestFile, ws, runDir, target, cfg.method(), rescue);
         summary.put("evaluationSeconds", (System.currentTimeMillis() - e0) / 1000);
         if (!cfg.keepWorkspace()) {
             boolean removed = deleteTree(ws);
@@ -225,12 +251,17 @@ public class GenerationRun {
      * @return la parte della riga RIEPILOGO dopo i secondi
      */
     private String evaluate(ObjectNode eval, Outcome outcome, Path testFile, Path ws, Path runDir,
-                            SourceReader.Target target) throws IOException, InterruptedException {
+                            SourceReader.Target target, String method, Rescue rescue) throws IOException, InterruptedException {
         String code = testFile == null ? null : Files.readString(testFile);
         List<String> tests = code == null ? List.of() : Pruner.testMethodNames(code);
+        // v0.7.0: dopo il recupero si valuta la classe senza i test che non compilavano; i test generati restano quelli del modello
+        boolean rescued = rescue != null && rescue.ok();
+        if (rescued) outcome = rescue.outcome();
+        int generated = rescue != null ? rescue.generated() : tests.size();
         boolean compiles = outcome == Outcome.PASS || outcome == Outcome.TEST_FAILURE;
-        eval.put("testsGenerated", tests.size());
+        eval.put("testsGenerated", generated);
         eval.put("compiles", compiles);
+        if (rescued) eval.put("testsRemovedNotCompiling", rescue.removed().size());
         String testClass = testFile == null ? null : testFile.getFileName().toString().replace(".java", "");
         String internal = (target.packageName().isEmpty() ? "" : target.packageName().replace('.', '/') + "/") + target.className();
         boolean pomHasJacoco = Files.readString(ws.resolve("pom.xml")).contains("jacoco-maven-plugin");
@@ -238,24 +269,24 @@ public class GenerationRun {
         if (!compiles) {
             eval.put("testsPassed", 0);
             pruning.put("outcome", "NOT_APPLICABLE");
-            System.out.println("      valutazione: il test non compila, 0 test su " + tests.size() + " utilizzabili");
+            System.out.println("      valutazione: il test non compila, 0 test su " + generated + " utilizzabili");
             eval.put("testsValid", 0);
             eval.putArray("suspicious");
-            return tests.size() + "|0|NOT_APPLICABLE|0|-|-|0|-";
+            return generated + "|0|NOT_APPLICABLE|0|-|-|0|-";
         }
         System.out.println("      misuro la copertura (JaCoCo) con tutti i test ...");
-        Measure before = measure(ws, testClass, pomHasJacoco, internal, runDir.resolve("copertura_prima_jacoco.xml"),
+        Measure before = measure(ws, testClass, pomHasJacoco, internal, method, runDir.resolve("copertura_prima_jacoco.xml"),
                 runDir.resolve("copertura_prima_maven.txt"));
         long passed = before.cases.stream().filter(c -> c.status() == SurefireReport.Status.PASSED).count();
         List<SurefireReport.TestCase> failing = before.cases.stream().filter(SurefireReport.TestCase::failing).toList();
         eval.put("testsRun", before.cases.size());
         eval.put("testsPassed", passed);
         eval.put("testsFailing", failing.size());
-        if (!tests.isEmpty()) eval.put("passRate", Math.round(1000.0 * passed / tests.size()) / 10.0);
+        if (generated > 0) eval.put("passRate", Math.round(1000.0 * passed / generated) / 10.0);
         if (before.coverage != null) before.coverage.writeTo(eval.putObject("coverageBefore"));
         else eval.putNull("coverageBefore");
         System.out.printf("      prima: %d test su %d passano; copertura del metodo: righe %s, branch %s%n",
-                passed, tests.size(), pct(before.coverage, true), pct(before.coverage, false));
+                passed, generated, pct(before.coverage, true), pct(before.coverage, false));
 
         String pruneOutcome;
         JacocoReport.Coverage after = null;
@@ -296,7 +327,7 @@ public class GenerationRun {
                 Files.writeString(testFile, current);
                 System.out.println("      potatura, giro " + round + ": disattivati con @Disabled " + pr.disabled().size()
                         + " test, ne restano attivi " + kept + "; rilancio Maven ...");
-                Measure m = measure(ws, testClass, pomHasJacoco, internal, pd.resolve("copertura_dopo_jacoco.xml"),
+                Measure m = measure(ws, testClass, pomHasJacoco, internal, method, pd.resolve("copertura_dopo_jacoco.xml"),
                         pd.resolve("giro" + round + "_maven.txt"));
                 if (!m.compiled) break;
                 failing = m.cases.stream().filter(SurefireReport.TestCase::failing).toList();
@@ -317,6 +348,7 @@ public class GenerationRun {
                 kept = 0;
             }
         }
+        if (rescued) pruneOutcome = "RESCUED_" + pruneOutcome; // v0.7.0: si vede che i test vengono dal recupero
         pruning.put("outcome", pruneOutcome);
         pruning.put("testsKept", kept);
         if (after != null) after.writeTo(eval.putObject("coverageAfter"));
@@ -331,7 +363,7 @@ public class GenerationRun {
         eval.put("testsValid", valid);
         if (!flags.isEmpty())
             System.out.println("      ATTENZIONE, test sospetti: " + flags + (valid == 0 && kept > 0 ? " -> i " + kept + " test tenuti NON contano come validi" : ""));
-        return tests.size() + "|" + passed + "|" + pruneOutcome + "|" + kept + "|" + pct(after, true) + "|" + pct(after, false)
+        return generated + "|" + passed + "|" + pruneOutcome + "|" + kept + "|" + pct(after, true) + "|" + pct(after, false)
                 + "|" + valid + "|" + (flags.isEmpty() ? "-" : String.join(",", flags));
     }
 
@@ -353,6 +385,188 @@ public class GenerationRun {
         return out;
     }
 
+    /** v0.7.0: esito del recupero. ok = dopo aver tolto i test che non compilano la classe compila (outcome PASS o TEST_FAILURE). */
+    record Rescue(boolean ok, Outcome outcome, int generated, List<String> removed) {}
+
+    /**
+     * v0.7.0: recupero dei test che compilano. Se nessun tentativo compila, dal codice dell'ultimo tentativo con
+     * COMPILE_ERROR si tolgono i metodi @Test che contengono le righe segnalate da javac e si ricompila, fino a 3 giri
+     * (alcuni errori, come le eccezioni non dichiarate, javac li segnala solo quando gli altri sono spariti).
+     * Non si usa @Disabled perche' un metodo disattivato viene compilato lo stesso. Se un errore sta fuori dai test
+     * (import, campi, @BeforeEach, metodi di appoggio) non si tocca nulla. I test tolti restano tracciati in
+     * recupero_compilazione/test_tolti_non_compilano.txt, con il messaggio di javac.
+     * Se il recupero non riesce, nel file di test resta il codice originale.
+     */
+    private Rescue rescueCompile(ObjectNode node, String code, String mavenOutput, int attempt, Path testFile, Path ws,
+                                 Path runDir) throws IOException, InterruptedException {
+        String testClass = testFile.getFileName().toString().replace(".java", "");
+        int generated = Pruner.testMethodNames(code).size();
+        Path rd = runDir.resolve("recupero_compilazione");
+        Files.createDirectories(rd);
+        node.put("fromAttempt", attempt);
+        ArrayNode removedJson = node.putArray("removed");
+        List<String> removed = new ArrayList<>();
+        StringBuilder report = new StringBuilder("Test tolti perche' non compilano (v0.7.0), dal tentativo " + attempt + "\n"
+                + "(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt" + attempt + "_*.java.txt)\n\n");
+        String current = code, output = mavenOutput, status = "STILL_NOT_COMPILING";
+        Outcome result = Outcome.COMPILE_ERROR;
+        int round = 0;
+        System.out.println("      nessun tentativo compila: provo a togliere i test che non compilano (tentativo " + attempt + ")");
+        while (round < 3) {
+            round++;
+            List<Pruner.CompileError> errors = Pruner.compileErrors(output, testClass);
+            if (errors.isEmpty()) { status = "NO_ERROR_LINES"; break; }
+            Pruner.TestsAtLines at = Pruner.testsAtLines(current, errors);
+            if (!at.outside().isEmpty()) {
+                status = "ERRORS_OUTSIDE_TESTS";
+                ArrayNode o = node.putArray("linesOutsideTests");
+                at.outside().forEach(o::add);
+                break;
+            }
+            current = Pruner.prune(current, at.tests().keySet()).code();
+            for (Map.Entry<String, String> e : at.tests().entrySet()) {
+                removed.add(e.getKey());
+                ObjectNode r = removedJson.addObject();
+                r.put("test", e.getKey()); r.put("round", round); r.put("error", e.getValue());
+                report.append("- ").append(e.getKey()).append(" (giro ").append(round).append("): ").append(e.getValue()).append('\n');
+            }
+            int left = Pruner.testMethodNames(current).size();
+            if (left == 0) { status = "NOTHING_LEFT"; break; }
+            Files.writeString(testFile, current);
+            System.out.println("      recupero, giro " + round + ": tolti " + at.tests().size() + " test che non compilano, ne restano "
+                    + left + "; rilancio Maven ...");
+            MavenRunner.Run r = mvn.test(ws, testClass);
+            Files.writeString(rd.resolve("giro" + round + "_maven.txt"), r.output());
+            result = OutcomeClassifier.classify(r.output(), r.timedOut()).outcome();
+            if (result == Outcome.PASS || result == Outcome.TEST_FAILURE) { status = "RESCUED"; break; }
+            if (result != Outcome.COMPILE_ERROR) { status = "BUILD_" + result; break; }
+            output = r.output();
+        }
+        boolean ok = status.equals("RESCUED");
+        node.put("status", status);
+        node.put("rounds", round);
+        node.put("testsRemoved", removed.size());
+        node.put("testsLeft", ok ? Pruner.testMethodNames(current).size() : 0);
+        Files.writeString(rd.resolve("test_tolti_non_compilano.txt"), report.toString());
+        Files.writeString(rd.resolve(testClass + "_recuperata.java.txt"), current);
+        if (ok) System.out.println("      recupero riuscito: tolti " + removed.size() + " test, la classe compila (" + result + ")");
+        else {
+            Files.writeString(testFile, code);
+            System.out.println("      recupero non riuscito: " + status);
+        }
+        return new Rescue(ok, ok ? result : Outcome.COMPILE_ERROR, generated, removed);
+    }
+
+    /** Intestazione di riepilogo.txt, uguale a quella degli script delle prove. */
+    static final String SUMMARY_HEADER = "inizio  sessione  versione  modello  prompt  progetto  classe  metodo  esito  tentativi  durata  "
+            + "test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella";
+
+    /**
+     * v0.7.0, --rivaluta: applica il recupero dei test che compilano alle prove gia' fatte che non compilavano, senza
+     * chiamare il modello. Cerca le prove in cfg.reevaluate() (struttura progetto/classe/prova), riprende il codice e
+     * l'output di Maven dell'ultimo tentativo con COMPILE_ERROR e rifa' solo recupero e valutazione su una copia nuova
+     * del progetto (cfg.inputs()/progetto). Il risultato e' quello che la v0.7.0 avrebbe dato con le stesse risposte
+     * del modello, perche' il ciclo di generazione e riparazione non cambia. Le prove gia' rivalutate si saltano.
+     */
+    public void reevaluateAll() throws IOException, InterruptedException {
+        List<Path> runs;
+        try (var s = Files.walk(cfg.reevaluate(), 4)) {
+            runs = s.filter(p -> p.getFileName().toString().equals("result.json")).map(Path::getParent)
+                    .filter(p -> !p.getFileName().toString().contains("_dryrun_")).sorted().toList();
+        }
+        Files.createDirectories(cfg.outDir());
+        Path riep = cfg.outDir().resolve("riepilogo.txt");
+        if (!Files.exists(riep)) Files.writeString(riep, SUMMARY_HEADER + System.lineSeparator());
+        System.out.println("Rivalutazione v" + Main.VERSION + " di " + cfg.reevaluate() + ": " + runs.size() + " prove trovate");
+        int done = 0;
+        for (Path old : runs) {
+            String row = reevaluate(old);
+            if (row == null) continue;
+            Files.writeString(riep, row + System.lineSeparator(), StandardOpenOption.APPEND);
+            done++;
+        }
+        System.out.println("Rivalutate " + done + " prove. Riepilogo in " + riep);
+    }
+
+    /** Rivaluta una prova; null se non serve (compilava gia', nessun COMPILE_ERROR) o se e' gia' stata rivalutata. */
+    private String reevaluate(Path old) throws IOException, InterruptedException {
+        com.fasterxml.jackson.databind.JsonNode res = json.readTree(old.resolve("result.json").toFile());
+        String oldName = old.getFileName().toString();
+        if (res.path("evaluation").path("compiles").asBoolean(false)) return null;
+        int ce = -1;
+        for (com.fasterxml.jackson.databind.JsonNode a : res.path("attempts"))
+            if ("COMPILE_ERROR".equals(a.path("outcome").asText())) ce = a.path("attempt").asInt();
+        if (ce < 0) return null;
+        Path codeFile = null;
+        try (var s = Files.list(old)) {
+            String pre = "attempt" + ce + "_";
+            for (Path p : s.toList()) {
+                String f = p.getFileName().toString();
+                if (f.startsWith(pre) && f.endsWith(".java.txt")) codeFile = p;
+            }
+        }
+        Path mavenFile = old.resolve("attempt" + ce + "_maven.txt");
+        if (codeFile == null || !Files.exists(mavenFile)) {
+            System.out.println("[" + oldName + "] mancano i file del tentativo " + ce + ": salto");
+            return null;
+        }
+        String cls = old.getParent().getFileName().toString();
+        String proj = old.getParent().getParent().getFileName().toString();
+        String newName = oldName.replaceFirst("_v\\d+_", "_" + versionTag() + "r_");
+        Path dir = cfg.outDir().resolve(proj).resolve(cls).resolve(newName);
+        if (Files.exists(dir.resolve("result.json"))) {
+            System.out.println("[" + oldName + "] gia' rivalutata, salto: " + newName);
+            return null;
+        }
+        String code = Files.readString(codeFile);
+        java.util.regex.Matcher pm = java.util.regex.Pattern.compile("(?m)^\\s*package\\s+([\\w.]+)\\s*;").matcher(code);
+        String pkg = pm.find() ? pm.group(1) : "";
+        String source = "src/main/java/" + (pkg.isEmpty() ? "" : pkg.replace('.', '/') + "/") + cls + ".java";
+        String method = res.path("method").asText();
+        Path project = cfg.inputs().resolve(proj);
+        String start = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        System.out.println();
+        System.out.println("[" + start + "] rivaluto " + oldName + " (" + res.path("model").asText() + ", " + cls + "." + method
+                + ", esito originale " + res.path("finalOutcome").asText() + ")");
+        SourceReader.Target target = new SourceReader().read(project, source, method);
+        Path ws = dir.resolve("workspace");
+        Files.createDirectories(ws);
+        WorkspaceCopier.copy(project, ws);
+        String mockitoJupiter = WorkspaceCopier.addMockitoJunitJupiter(ws.resolve("pom.xml"));
+        Path testDir = ws.resolve("src/test/java").resolve(target.packageName().replace('.', '/'));
+        Files.createDirectories(testDir);
+        Path testFile = testDir.resolve(CodeExtractor.className(code) + ".java");
+        Files.writeString(testFile, code);
+
+        ObjectNode summary = json.createObjectNode();
+        summary.put("prototypeVersion", Main.VERSION);
+        summary.put("reevaluatedFrom", old.toString());
+        summary.put("originalVersion", res.path("prototypeVersion").asText());
+        if (mockitoJupiter != null) summary.put("mockitoJunitJupiterAdded", mockitoJupiter);
+        summary.put("model", res.path("model").asText());
+        summary.put("class", cls);
+        summary.put("method", method);
+        summary.put("promptVersion", res.path("promptVersion").asText());
+        summary.put("finalOutcome", res.path("finalOutcome").asText());
+        summary.put("attemptsUsed", res.path("attemptsUsed").asInt());
+        summary.put("totalSeconds", res.path("totalSeconds").asLong());
+        long e0 = System.currentTimeMillis();
+        Rescue rescue = rescueCompile(summary.putObject("compileRescue"), code, Files.readString(mavenFile), ce, testFile, ws, dir);
+        String line = evaluate(summary.putObject("evaluation"), Outcome.COMPILE_ERROR, testFile, ws, dir, target, method, rescue);
+        summary.put("evaluationSeconds", (System.currentTimeMillis() - e0) / 1000);
+        if (!cfg.keepWorkspace()) summary.put("workspaceKept", !deleteTree(ws));
+        else summary.put("workspaceKept", true);
+        json.writeValue(dir.resolve("result.json").toFile(), summary);
+        // stesse colonne di riepilogo.txt degli script: esito, tentativi e durata sono quelli della prova originale
+        String[] parts = oldName.split("_");
+        String shortModel = parts.length > 2 ? parts[2] : "?", prompt = parts.length > 3 ? parts[3] : "?";
+        String row = String.join("  ", start, "rivalutazione", versionTag() + "r", shortModel, prompt, proj, cls, method,
+                res.path("finalOutcome").asText(), String.valueOf(res.path("attemptsUsed").asInt()),
+                res.path("totalSeconds").asLong() + " s", line.replace("|", "  "), newName);
+        System.out.println("    " + row);
+        return row;
+    }
+
     /** "v040" per la versione 0.4.0: entra nel nome delle cartelle. */
     static String versionTag() {
         return "v" + Main.VERSION.replace(".", "");
@@ -361,7 +575,7 @@ public class GenerationRun {
     private record Measure(boolean compiled, List<SurefireReport.TestCase> cases, JacocoReport.Coverage coverage) {}
 
     /** Esegue i test con JaCoCo e legge esiti (Surefire) e copertura; salva report e output di Maven. */
-    private Measure measure(Path ws, String testClass, boolean pomHasJacoco, String classInternalName,
+    private Measure measure(Path ws, String testClass, boolean pomHasJacoco, String classInternalName, String method,
                             Path jacocoCopy, Path mavenLog) throws IOException, InterruptedException {
         Path target = ws.resolve("target");
         deleteTree(target.resolve("surefire-reports"));
@@ -372,7 +586,7 @@ public class GenerationRun {
         if (r.timedOut() || r.output().contains("COMPILATION ERROR")) return new Measure(false, List.of(), null);
         List<SurefireReport.TestCase> cases = SurefireReport.read(target.resolve("surefire-reports"), testClass);
         Path xml = target.resolve("site").resolve("jacoco").resolve("jacoco.xml");
-        JacocoReport.Coverage cov = JacocoReport.read(xml, classInternalName, cfg.method());
+        JacocoReport.Coverage cov = JacocoReport.read(xml, classInternalName, method);
         if (Files.exists(xml)) Files.copy(xml, jacocoCopy, StandardCopyOption.REPLACE_EXISTING);
         return new Measure(true, cases, cov);
     }

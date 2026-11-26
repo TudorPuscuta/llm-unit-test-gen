@@ -10,11 +10,13 @@ import java.util.regex.*;
  *  L2 come L1, ma classi collegate ridotte a firme
  *  L3 come L2, ma solo le classi collegate usate dal metodo
  *  L4 come L3, senza le firme degli altri metodi della classe
+ *  L5 (v0.6.2) come L4, ma delle classi collegate solo i membri chiamati dal metodo (prove del 20/11: le firme intere
+ *     di ArrayUtils e StringUtils facevano saltare ObjectUtils.mode e CharSetUtils.keep)
  * Il metodo da testare non viene mai tolto.
  */
 public final class ContextBuilder {
 
-    public static final int MAX_LEVEL = 4;
+    public static final int MAX_LEVEL = 5;
     /** Stima prudente (per eccesso): misurati ~4,3 caratteri/token su OrderService con qwen2.5-coder. */
     public static final double CHARS_PER_TOKEN = 3.5;
     /** Token lasciati liberi per cio' che Ollama aggiunge al messaggio (template della chat). */
@@ -74,7 +76,8 @@ public final class ContextBuilder {
         StringBuilder sb = new StringBuilder();
         for (var e : related.entrySet()) {
             if (level >= 3 && !usedByMethod.contains(e.getKey())) continue;
-            String code = level == 1 ? e.getValue().full() : e.getValue().signatures();
+            String code = level == 1 ? e.getValue().full()
+                    : level >= 5 ? calledMembers(e.getValue()) : e.getValue().signatures();
             sb.append("// ").append(e.getKey()).append(".java\n").append(code).append("\n\n");
         }
         return sb.length() == 0 ? "(none)" : sb.toString().strip();
@@ -84,8 +87,21 @@ public final class ContextBuilder {
         return switch (level) {
             case 1 -> "full source";
             case 2 -> "signatures only";
-            default -> "only those used by the method, signatures only";
+            case 3, 4 -> "only those used by the method, signatures only";
+            default -> "only those used by the method, and only the members it calls";
         };
+    }
+
+    /** v0.6.2 (L5): dichiarazione della classe collegata con le sole firme dei metodi chiamati dal metodo da testare. */
+    String calledMembers(JavaOutline o) {
+        String body = JavaOutline.maskLiterals(focal.text());
+        StringBuilder sb = new StringBuilder(o.declaration()).append(" {\n");
+        for (var m : o.members()) {
+            if (m.kind() != JavaOutline.Kind.METHOD && m.kind() != JavaOutline.Kind.CONSTRUCTOR) continue;
+            if (Pattern.compile("\\b" + Pattern.quote(m.name()) + "\\s*\\(").matcher(body).find())
+                sb.append("    ").append(m.signature()).append(";\n");
+        }
+        return sb.append("    // other members omitted\n}").toString();
     }
 
     public Set<String> usedByMethod() { return usedByMethod; }

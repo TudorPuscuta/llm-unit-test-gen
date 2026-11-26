@@ -33,6 +33,54 @@ public class CodeExtractor {
         return best == null ? null : best.strip() + "\n";
     }
 
+    /** Risultato del recupero di una risposta troncata: codice chiuso e numero di metodi @Test completi tenuti. */
+    public record Recovered(String code, int tests) {}
+
+    /**
+     * v0.6.3: recupera una risposta troncata al limite di token. Tiene la classe fino all'ultimo membro completo
+     * (l'ultima graffa che riporta la profondita' a 1, ignorando stringhe, caratteri e commenti), scarta il pezzo
+     * incompleto dopo e chiude la classe. Prove del 21/11: 13 risposte del 9B su 27 troncate, 3 metodi su 10 persi.
+     * @return il codice recuperato, oppure null se non resta nemmeno un metodo @Test completo
+     */
+    public static Recovered recoverTruncated(String response) {
+        String code = extract(response);
+        if (code == null) return null;
+        Matcher cm = CLASS_NAME.matcher(code);
+        if (!cm.find()) return null;
+        int open = code.indexOf('{', cm.end());
+        if (open < 0) return null;
+        int depth = 0, lastCut = -1;
+        for (int i = open; i < code.length(); i++) {
+            char c = code.charAt(i);
+            char next = i + 1 < code.length() ? code.charAt(i + 1) : 0;
+            if (c == '/' && next == '/') { int e = code.indexOf('\n', i); if (e < 0) break; i = e; continue; }
+            if (c == '/' && next == '*') { int e = code.indexOf("*/", i + 2); if (e < 0) break; i = e + 1; continue; }
+            if (c == '"' || c == '\'') {
+                int j = i + 1;
+                while (j < code.length() && code.charAt(j) != c && code.charAt(j) != '\n') {
+                    if (code.charAt(j) == '\\') j++;
+                    j++;
+                }
+                if (j >= code.length()) break;
+                i = j;
+                continue;
+            }
+            if (c == '{') depth++;
+            else if (c == '}') {
+                depth--;
+                if (depth == 1) lastCut = i + 1;
+                if (depth == 0) return null; // la classe e' gia' chiusa: non e' un troncamento da recuperare
+            }
+        }
+        if (lastCut < 0) return null;
+        String kept = code.substring(0, lastCut);
+        int tests = 0;
+        Matcher t = Pattern.compile("@Test\\b").matcher(kept);
+        while (t.find()) tests++;
+        if (tests == 0) return null;
+        return new Recovered(kept.stripTrailing() + "\n}\n", tests);
+    }
+
     /** Nome della prima classe dichiarata nel codice, o null. */
     public static String className(String code) {
         Matcher m = CLASS_NAME.matcher(code);
