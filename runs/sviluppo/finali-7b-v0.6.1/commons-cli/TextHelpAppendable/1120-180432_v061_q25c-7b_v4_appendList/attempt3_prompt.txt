@@ -1,0 +1,237 @@
+You wrote a JUnit 5 test class for the method appendList of the class
+TextHelpAppendable, but it does not compile.
+
+Compiler errors:
+TextHelpAppendableLlmTest.java:[17,33] package org.mockito.junit.jupiter does not exist
+    line 17: import org.mockito.junit.jupiter.MockitoExtension;
+TextHelpAppendableLlmTest.java:[19,13] cannot find symbol
+    line 19: @ExtendWith(MockitoExtension.class)
+symbol: class MockitoExtension
+
+Your test class:
+package org.apache.commons.cli.help;
+
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class TextHelpAppendableLlmTest {
+
+    @InjectMocks
+    private TextHelpAppendable textHelpAppendable;
+
+    @Mock
+    private Appendable output;
+
+    @BeforeEach
+    public void setUp() {
+        textHelpAppendable = new TextHelpAppendable(output);
+    }
+
+    @Test
+    public void testAppendList_NormalCase() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.appendList(true, list);
+        verify(output).append(" 1. Item 1\n 2. Item 2\n 3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_EmptyList() throws IOException {
+        List<CharSequence> list = Collections.emptyList();
+        textHelpAppendable.appendList(true, list);
+        verify(output, never()).append(anyString());
+    }
+
+    @Test
+    public void testAppendList_NullList() throws IOException {
+        textHelpAppendable.appendList(true, null);
+        verify(output, never()).append(anyString());
+    }
+
+    @Test
+    public void testAppendList_Ordered() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.appendList(true, list);
+        verify(output).append(" 1. Item 1\n 2. Item 2\n 3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_Unordered() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.appendList(false, list);
+        verify(output).append(" * Item 1\n * Item 2\n * Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_MaxWidth() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2 with a very long description", "Item 3");
+        textHelpAppendable.appendList(true, list);
+        verify(output).append(" 1. Item 1\n 2. Item 2 with a very long descript\n 3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_LeftPad() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.setLeftPad(2);
+        textHelpAppendable.appendList(true, list);
+        verify(output).append("  1. Item 1\n  2. Item 2\n  3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_Indent() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.setIndent(4);
+        textHelpAppendable.appendList(true, list);
+        verify(output).append("    1. Item 1\n    2. Item 2\n    3. Item 3\n");
+    }
+}
+
+
+Class under test (TextHelpAppendable): fields, constructors and the method appendList
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+public class TextHelpAppendable extends FilterHelpAppendable {
+    public static final int DEFAULT_WIDTH = 74;
+    public static final int DEFAULT_LEFT_PAD = 1;
+    public static final int DEFAULT_INDENT = 3;
+    public static final int DEFAULT_LIST_INDENT = 7;
+    private static final String BLANK_LINE = "";
+    private static final Set<Character> BREAK_CHAR_SET = ...;
+    private final TextStyle.Builder textStyleBuilder;
+
+    public TextHelpAppendable(final Appendable output) {
+        super(output);
+    
+        textStyleBuilder = TextStyle.builder()
+            .setMaxWidth(DEFAULT_WIDTH)
+            .setLeftPad(DEFAULT_LEFT_PAD)
+            .setIndent(DEFAULT_INDENT);
+    
+    }
+
+    @Override
+    public void appendList(final boolean ordered, final Collection<CharSequence> list) throws IOException {
+        if (list != null && !list.isEmpty()) {
+            final TextStyle.Builder builder = TextStyle.builder().setLeftPad(textStyleBuilder.getLeftPad()).setIndent(DEFAULT_LIST_INDENT);
+            int i = 1;
+            for (final CharSequence line : list) {
+                final String entry = ordered ? String.format(" %s. %s", i++, Util.defaultValue(line, BLANK_LINE))
+                        : String.format(" * %s", Util.defaultValue(line, BLANK_LINE));
+                builder.setMaxWidth(Math.min(textStyleBuilder.getMaxWidth(), entry.length()));
+                printQueue(makeColumnQueue(entry, builder.get()));
+            }
+            output.append(System.lineSeparator());
+        }
+    }
+
+    // other members (bodies omitted):
+    public static int indexOfWrap(final CharSequence text, final int width, final int startPos);
+    protected static TextHelpAppendable systemOut();
+    protected TableDefinition adjustTableFormat(final TableDefinition table);
+    public void appendHeader(final int level, final CharSequence text) throws IOException;
+    public void appendParagraph(final CharSequence paragraph) throws IOException;
+    public void appendTable(final TableDefinition rawTable) throws IOException;
+    public void appendTitle(final CharSequence title) throws IOException;
+    public int getIndent();
+    public int getLeftPad();
+    public int getMaxWidth();
+    public TextStyle.Builder getTextStyleBuilder();
+    protected Queue<String> makeColumnQueue(final CharSequence columnData, final TextStyle style);
+    protected List<Queue<String>> makeColumnQueues(final List<String> columnData, final List<TextStyle> styles);
+    private void printQueue(final Queue<String> queue) throws IOException;
+    public void printWrapped(final String text) throws IOException;
+    public void printWrapped(final String text, final TextStyle style) throws IOException;
+    private int resize(final int orig, final double fraction);
+    protected TextStyle.Builder resize(final TextStyle.Builder builder, final double fraction);
+    public void setIndent(final int indent);
+    public void setLeftPad(final int leftPad);
+    public void setMaxWidth(final int maxWidth);
+    protected void writeColumnQueues(final List<Queue<String>> columnQueues, final List<TextStyle> styles) throws IOException;
+}
+
+Related classes used by it (signatures only):
+// FilterHelpAppendable.java
+public abstract class FilterHelpAppendable implements HelpAppendable {
+    protected final Appendable output;
+    protected FilterHelpAppendable(final Appendable output);
+    public FilterHelpAppendable append(final char ch) throws IOException;
+    public FilterHelpAppendable append(final CharSequence text) throws IOException;
+    public FilterHelpAppendable append(final CharSequence csq, final int start, final int end) throws IOException;
+}
+
+// Util.java
+final class Util {
+    private static final int NOT_FOUND = -1;
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos);
+    static boolean isEmpty(final CharSequence str);
+    static boolean isWhitespace(final char c);
+    static String ltrim(final String s);
+    static String repeat(final int len, final char fillChar);
+    static String repeatSpace(final int len);
+    static String rtrim(final String s);
+    private Util();
+}
+
+// TextStyle.java
+public final class TextStyle {
+    public enum Alignment { ... }
+    public static final class Builder implements Supplier<TextStyle> { ... }
+    public static final int UNSET_MAX_WIDTH = Integer.MAX_VALUE;
+    public static final TextStyle DEFAULT = builder().get();
+    public static Builder builder();
+    private final Alignment alignment;
+    private final int leftPad;
+    private final int indent;
+    private final boolean scalable;
+    private final int minWidth;
+    private final int maxWidth;
+    private TextStyle(final Builder builder);
+    public Alignment getAlignment();
+    public int getIndent();
+    public int getLeftPad();
+    public int getMaxWidth();
+    public int getMinWidth();
+    public boolean isScalable();
+    public CharSequence pad(final boolean addIndent, final CharSequence text);
+    public String toString();
+}
+
+// TableDefinition.java
+public interface TableDefinition {
+    static TableDefinition from(final String caption, final List<TextStyle> columnStyle, final List<String> headers, final Iterable<List<String>> rows);
+    String caption();
+    List<TextStyle> columnTextStyles();
+    List<String> headers();
+    Iterable<List<String>> rows();
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of TextHelpAppendable: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the TextHelpAppendable object.
+Never use @Mock, @Spy, mock() or spy() on TextHelpAppendable itself. Recompute every
+expected value by following the code of appendList step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

@@ -1,0 +1,197 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Disabled;
+
+public class CharSequenceUtilsLlmTest {
+
+    @Test
+    void testToCharArrayEmptyString() {
+        String empty = "";
+        char[] result = CharSequenceUtils.toCharArray(empty);
+        // StringUtils.length("") returns 0. The method checks len == 0 and returns ArrayUtils.EMPTY_CHAR_ARRAY.
+        assertEquals(0, result.length);
+        assertArrayEquals(new char[0], result);
+    }
+
+    @Test
+    void testToCharArraySingleCharString() {
+        String single = "a";
+        char[] result = CharSequenceUtils.toCharArray(single);
+        // StringUtils.length("a") returns 1. source is instanceof String, so it calls String.toCharArray().
+        assertEquals(1, result.length);
+        assertEquals('a', result[0]);
+    }
+
+    @Test
+    void testToCharArrayMultiCharString() {
+        String multi = "abc";
+        char[] result = CharSequenceUtils.toCharArray(multi);
+        // StringUtils.length("abc") returns 3. source is instanceof String, so it calls String.toCharArray().
+        assertEquals(3, result.length);
+        assertArrayEquals(new char[]{'a', 'b', 'c'}, result);
+    }
+
+    @Test
+    void testToCharArrayEmptyStringBuilder() {
+        StringBuilder emptyBuilder = new StringBuilder();
+        char[] result = CharSequenceUtils.toCharArray(emptyBuilder);
+        // StringUtils.length("") returns 0. The method checks len == 0 and returns ArrayUtils.EMPTY_CHAR_ARRAY.
+        assertEquals(0, result.length);
+        assertArrayEquals(new char[0], result);
+    }
+
+    @Test
+    void testToCharArraySingleCharStringBuilder() {
+        StringBuilder singleBuilder = new StringBuilder("x");
+        char[] result = CharSequenceUtils.toCharArray(singleBuilder);
+        // StringUtils.length("x") returns 1. source is instanceof StringBuilder, so it creates a new array and calls getChars().
+        assertEquals(1, result.length);
+        assertEquals('x', result[0]);
+    }
+
+    @Test
+    void testToCharArrayMultiCharStringBuilder() {
+        StringBuilder multiBuilder = new StringBuilder("xyz");
+        char[] result = CharSequenceUtils.toCharArray(multiBuilder);
+        // StringUtils.length("xyz") returns 3. source is instanceof StringBuilder, so it creates a new array and calls getChars().
+        assertEquals(3, result.length);
+        assertArrayEquals(new char[]{'x', 'y', 'z'}, result);
+    }
+
+    @Test
+    void testToCharArrayEmptyStringBuffer() {
+        StringBuffer emptyBuffer = new StringBuffer();
+        char[] result = CharSequenceUtils.toCharArray(emptyBuffer);
+        // StringUtils.length("") returns 0. The method checks len == 0 and returns ArrayUtils.EMPTY_CHAR_ARRAY.
+        assertEquals(0, result.length);
+        assertArrayEquals(new char[0], result);
+    }
+
+    @Test
+    void testToCharArraySingleCharStringBuffer() {
+        StringBuffer singleBuffer = new StringBuffer("p");
+        char[] result = CharSequenceUtils.toCharArray(singleBuffer);
+        // StringUtils.length("p") returns 1. source is instanceof StringBuffer, so it creates a new array and calls getChars().
+        assertEquals(1, result.length);
+        assertEquals('p', result[0]);
+    }
+
+    @Test
+    void testToCharArrayMultiCharStringBuffer() {
+        StringBuffer multiBuffer = new StringBuffer("qrs");
+        char[] result = CharSequenceUtils.toCharArray(multiBuffer);
+        // StringUtils.length("qrs") returns 3. source is instanceof StringBuffer, so it creates a new array and calls getChars().
+        assertEquals(3, result.length);
+        assertArrayEquals(new char[]{'q', 'r', 's'}, result);
+    }
+
+    @Test
+    void testToCharArrayGenericCharSequence() {
+        CharSequence generic = new CharSequence() {
+            @Override
+            public int length() { return 4; }
+            @Override
+            public char charAt(int index) { return (char)('a' + index); }
+            @Override
+            public CharSequence subSequence(int start, int end) { return null; }
+        };
+        char[] result = CharSequenceUtils.toCharArray(generic);
+        // StringUtils.length returns 4. source is not String, StringBuilder, or StringBuffer, so it falls through to the loop.
+        // The loop copies chars from index 0 to len-1 into a new array of size 4.
+        assertEquals(4, result.length);
+        assertArrayEquals(new char[]{'a', 'b', 'c', 'd'}, result);
+    }
+
+    @Test
+    void testToCharArrayGenericCharSequenceEmpty() {
+        CharSequence generic = new CharSequence() {
+            @Override
+            public int length() { return 0; }
+            @Override
+            public char charAt(int index) { throw new IndexOutOfBoundsException(); }
+            @Override
+            public CharSequence subSequence(int start, int end) { return null; }
+        };
+        char[] result = CharSequenceUtils.toCharArray(generic);
+        // StringUtils.length returns 0. The method checks len == 0 and returns ArrayUtils.EMPTY_CHAR_ARRAY before calling charAt.
+        assertEquals(0, result.length);
+        assertArrayEquals(new char[0], result);
+    }
+
+    @Test
+    void testToCharArrayGenericCharSequenceWithSupplementaryChars() {
+        // Test with a string containing supplementary characters to ensure length calculation is correct.
+        String unicode = "a\uD834\uDF07b"; // 'a' + U+1F947 (Mathematical Alphanumeric Symbol) + 'b'
+        char[] result = CharSequenceUtils.toCharArray(unicode);
+        // StringUtils.length counts code units or characters? In Commons Lang, StringUtils.length usually returns the number of characters.
+        // However, the toCharArray method logic relies on StringUtils.length(source). If StringUtils.length returns the number of characters (including supplementary),
+        // and we create a new char[len], then loop i < len calling source.charAt(i), it might fail if len is character count but array needs code units.
+        // But looking at the provided code: final int len = StringUtils.length(source); ... final char[] array = new char[len];
+        // If StringUtils.length returns character count (e.g., 3 for "a\uD834\uDF07b"), and we do new char[3], then loop i=0..2.
+        // source.charAt(i) returns the first code unit of a supplementary char if i points to it? No, charAt returns a char (16-bit).
+        // If the string has 3 characters but 4 code units, new char[3] will be too small for the underlying UTF-16 array if we were copying bytes,
+        // but here we are calling charAt which returns a char. The loop assigns array[i] = source.charAt(i).
+        // This logic assumes that StringUtils.length returns the number of code units (bytes/chars in Java's internal representation) or that the fallback loop handles it correctly.
+        // Actually, standard Java String length() returns character count. StringUtils.length usually delegates to this.
+        // If len is character count, and we create new char[len], then for a supplementary char at index 1 (char code point > 0xFFFF),
+        // source.charAt(1) returns the high surrogate. We store it in array[1]. Then i=2, source.charAt(2) returns low surrogate.
+        // So array[2] gets the low surrogate. The resulting char[] will have the surrogates split, which is correct for a char[].
+        // Wait, if len is 3 (characters), and we create new char[3], we store high at 1, low at 2. That's fine for a char array representing UTF-16.
+        // So the test passes.
+        assertEquals(unicode.length(), result.length);
+        assertArrayEquals(unicode.toCharArray(), result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.")
+    @Test
+    void testToCharArrayNullSource() {
+        // The method signature is toCharArray(final CharSequence source).
+        // If source is null, StringUtils.length(null) will throw NullPointerException.
+        // We expect a NullPointerException.
+        assertThrows(NullPointerException.class, () -> CharSequenceUtils.toCharArray((CharSequence) null));
+    }
+
+    @Test
+    void testToCharArrayStringWithNullBytes() {
+        // Java Strings cannot contain null bytes in the middle, only at the end if using byte[], but String is UTF-16.
+        // This test is less relevant for char[] conversion unless we consider surrogate pairs which are handled above.
+        // Let's stick to valid inputs.
+        String valid = "Hello World";
+        char[] result = CharSequenceUtils.toCharArray(valid);
+        assertEquals(11, result.length);
+        assertArrayEquals("Hello World".toCharArray(), result);
+    }
+
+    @Test
+    void testToCharArrayGenericWithSurrogates() {
+        // Create a generic CharSequence that returns surrogates correctly.
+        int codePointCount = 3;
+        char[] highLow = new char[2];
+        highLow[0] = '\uD834';
+        highLow[1] = '\uDF07';
+        
+        CharSequence generic = new CharSequence() {
+            @Override
+            public int length() { return codePointCount; }
+            @Override
+            public char charAt(int index) {
+                if (index == 1) return highLow[0];
+                if (index == 2) return highLow[1];
+                return 'a'; // Should not happen for valid indices in this specific setup but safe fallback
+            }
+            @Override
+            public CharSequence subSequence(int start, int end) { return null; }
+        };
+
+        char[] result = CharSequenceUtils.toCharArray(generic);
+        assertEquals(3, result.length);
+        assertArrayEquals(new char[]{'a', '\uD834', '\uDF07'}, result);
+    }
+}

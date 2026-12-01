@@ -1,0 +1,6 @@
+Test disattivati con @Disabled perche' falliscono sul codice attuale
+(restano nella classe di test; da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testAppendHeader_ExceptionCase (giro 1): AssertionFailedError: Unexpected exception type thrown, expected: <java.io.IOException> but was: <org.mockito.exceptions.misusing.PotentialStubbingProblem>
+- testAppendHeader_NormalCase (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testAppendHeader_BoundaryCase_EmptyText (giro 1): Wanted but not invoked: Wanted but not invoked:

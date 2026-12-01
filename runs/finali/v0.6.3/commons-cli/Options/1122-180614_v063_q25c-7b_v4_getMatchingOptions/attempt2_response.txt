@@ -1,0 +1,79 @@
+```java
+package org.apache.commons.cli;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionsLlmTest {
+
+    @InjectMocks
+    private Options options;
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @BeforeEach
+    public void setUp() {
+        when(option1.getOpt()).thenReturn("a");
+        when(option2.getOpt()).thenReturn("b");
+        when(option1.getLongOpt()).thenReturn("alpha");
+        when(option2.getLongOpt()).thenReturn("beta");
+        when(option1.hasArg()).thenReturn(true);
+        when(option2.hasArg()).thenReturn(false);
+        when(option1.getDescription()).thenReturn("Option A");
+        when(option2.getDescription()).thenReturn("Option B");
+    }
+
+    @Test
+    public void testGetMatchingOptions_NormalCase() {
+        options.addOption(option1);
+        options.addOption(option2);
+
+        List<String> result = options.getMatchingOptions("a");
+
+        assertEquals(Collections.singletonList("a"), result);
+    }
+
+    @Test
+    public void testGetMatchingOptions_BoundaryCase_EmptyCollection() {
+        List<String> result = options.getMatchingOptions("a");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testGetMatchingOptions_BoundaryCase_ZeroValues() {
+        when(option1.getOpt()).thenReturn("");
+        when(option2.getOpt()).thenReturn("");
+
+        options.addOption(option1);
+        options.addOption(option2);
+
+        List<String> result = options.getMatchingOptions("");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testGetMatchingOptions_ExceptionCase() {
+        // No exceptions are expected to be thrown by the method under test
+    }
+}
+```

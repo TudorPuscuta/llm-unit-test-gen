@@ -1,0 +1,425 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+appendList of the class TextHelpAppendable shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.cli.help;", class name TextHelpAppendableLlmTest.
+- Use Mockito to isolate the dependencies of TextHelpAppendable: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the TextHelpAppendable object.
+- Never use @Mock, @Spy, mock() or spy() on TextHelpAppendable itself: the tests must
+  call the real method appendList of a real TextHelpAppendable object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of appendList actually throws.
+- Compute every expected value by following the code of appendList step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (TextHelpAppendable): fields, constructors and the method appendList
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+public class TextHelpAppendable extends FilterHelpAppendable {
+    public static final int DEFAULT_WIDTH = 74;
+    public static final int DEFAULT_LEFT_PAD = 1;
+    public static final int DEFAULT_INDENT = 3;
+    public static final int DEFAULT_LIST_INDENT = 7;
+    private static final String BLANK_LINE = "";
+    private static final Set<Character> BREAK_CHAR_SET = ...;
+    private final TextStyle.Builder textStyleBuilder;
+
+    public TextHelpAppendable(final Appendable output) {
+        super(output);
+    
+        textStyleBuilder = TextStyle.builder()
+            .setMaxWidth(DEFAULT_WIDTH)
+            .setLeftPad(DEFAULT_LEFT_PAD)
+            .setIndent(DEFAULT_INDENT);
+    
+    }
+
+    @Override
+    public void appendList(final boolean ordered, final Collection<CharSequence> list) throws IOException {
+        if (list != null && !list.isEmpty()) {
+            final TextStyle.Builder builder = TextStyle.builder().setLeftPad(textStyleBuilder.getLeftPad()).setIndent(DEFAULT_LIST_INDENT);
+            int i = 1;
+            for (final CharSequence line : list) {
+                final String entry = ordered ? String.format(" %s. %s", i++, Util.defaultValue(line, BLANK_LINE))
+                        : String.format(" * %s", Util.defaultValue(line, BLANK_LINE));
+                builder.setMaxWidth(Math.min(textStyleBuilder.getMaxWidth(), entry.length()));
+                printQueue(makeColumnQueue(entry, builder.get()));
+            }
+            output.append(System.lineSeparator());
+        }
+    }
+
+    // other members (bodies omitted):
+    public static int indexOfWrap(final CharSequence text, final int width, final int startPos);
+    protected static TextHelpAppendable systemOut();
+    protected TableDefinition adjustTableFormat(final TableDefinition table);
+    public void appendHeader(final int level, final CharSequence text) throws IOException;
+    public void appendParagraph(final CharSequence paragraph) throws IOException;
+    public void appendTable(final TableDefinition rawTable) throws IOException;
+    public void appendTitle(final CharSequence title) throws IOException;
+    public int getIndent();
+    public int getLeftPad();
+    public int getMaxWidth();
+    public TextStyle.Builder getTextStyleBuilder();
+    protected Queue<String> makeColumnQueue(final CharSequence columnData, final TextStyle style);
+    protected List<Queue<String>> makeColumnQueues(final List<String> columnData, final List<TextStyle> styles);
+    private void printQueue(final Queue<String> queue) throws IOException;
+    public void printWrapped(final String text) throws IOException;
+    public void printWrapped(final String text, final TextStyle style) throws IOException;
+    private int resize(final int orig, final double fraction);
+    protected TextStyle.Builder resize(final TextStyle.Builder builder, final double fraction);
+    public void setIndent(final int indent);
+    public void setLeftPad(final int leftPad);
+    public void setMaxWidth(final int maxWidth);
+    protected void writeColumnQueues(final List<Queue<String>> columnQueues, final List<TextStyle> styles) throws IOException;
+}
+
+Related classes used by it (full source):
+// FilterHelpAppendable.java
+public abstract class FilterHelpAppendable implements HelpAppendable {
+
+    protected final Appendable output;
+
+    protected FilterHelpAppendable(final Appendable output) {
+        this.output = output;
+    }
+
+    @Override
+    public FilterHelpAppendable append(final char ch) throws IOException {
+        output.append(ch);
+        return this;
+    }
+
+    @Override
+    public FilterHelpAppendable append(final CharSequence text) throws IOException {
+        output.append(text);
+        return this;
+    }
+
+    @Override
+    public FilterHelpAppendable append(final CharSequence csq, final int start, final int end) throws IOException {
+        output.append(csq, start, end);
+        return this;
+    }
+}
+
+// Util.java
+final class Util {
+
+    private static final int NOT_FOUND = -1;
+
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue) {
+        return isEmpty(str) ? defaultValue : str;
+    }
+
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos) {
+        if (isEmpty(text)) {
+            return NOT_FOUND;
+        }
+        
+        int idx = startPos;
+        while (idx < text.length() && isWhitespace(text.charAt(idx))) {
+            idx++;
+        }
+        return idx < text.length() ? idx : NOT_FOUND;
+    }
+
+    static boolean isEmpty(final CharSequence str) {
+        return str == null || str.length() == 0;
+    }
+
+    static boolean isWhitespace(final char c) {
+        return Character.isWhitespace(c) || Character.PARAGRAPH_SEPARATOR == c;
+    }
+
+    static String ltrim(final String s) {
+        final int pos = indexOfNonWhitespace(s, 0);
+        return pos == NOT_FOUND ? "" : s.substring(pos);
+    }
+
+    static String repeat(final int len, final char fillChar) {
+        final char[] padding = new char[len];
+        Arrays.fill(padding, fillChar);
+        return new String(padding);
+    }
+
+    static String repeatSpace(final int len) {
+        return repeat(len, ' ');
+    }
+
+    static String rtrim(final String s) {
+        if (isEmpty(s)) {
+            return s;
+        }
+        int pos = s.length();
+        while (pos > 0 && isWhitespace(s.charAt(pos - 1))) {
+            --pos;
+        }
+        return s.substring(0, pos);
+    }
+
+    private Util() {
+        
+    }
+}
+
+// TextStyle.java
+public final class TextStyle {
+
+    public enum Alignment {
+
+        LEFT,
+
+        CENTER,
+
+        RIGHT
+    }
+
+    public static final class Builder implements Supplier<TextStyle> {
+
+        private Alignment alignment = Alignment.LEFT;
+
+        private int leftPad;
+
+        private int indent;
+
+        private boolean scalable = true;
+
+        private int minWidth;
+
+        private int maxWidth = UNSET_MAX_WIDTH;
+
+        private Builder() {
+        }
+
+        @Override
+        public TextStyle get() {
+            return new TextStyle(this);
+        }
+
+        public int getIndent() {
+            return indent;
+        }
+
+        public int getLeftPad() {
+            return leftPad;
+        }
+
+        public int getMaxWidth() {
+            return maxWidth;
+        }
+
+        public int getMinWidth() {
+            return minWidth;
+        }
+
+        public boolean isScalable() {
+            return scalable;
+        }
+
+        public Builder setAlignment(final Alignment alignment) {
+            this.alignment = alignment;
+            return this;
+        }
+
+        public Builder setIndent(final int indent) {
+            this.indent = indent;
+            return this;
+        }
+
+        public Builder setLeftPad(final int leftPad) {
+            this.leftPad = leftPad;
+            return this;
+        }
+
+        public Builder setMaxWidth(final int maxWidth) {
+            this.maxWidth = maxWidth;
+            return this;
+        }
+
+        public Builder setMinWidth(final int minWidth) {
+            this.minWidth = minWidth;
+            return this;
+        }
+
+        public Builder setScalable(final boolean scalable) {
+            this.scalable = scalable;
+            return this;
+        }
+
+        public Builder setTextStyle(final TextStyle style) {
+            this.alignment = style.alignment;
+            this.leftPad = style.leftPad;
+            this.indent = style.indent;
+            this.scalable = style.scalable;
+            this.minWidth = style.minWidth;
+            this.maxWidth = style.maxWidth;
+            return this;
+        }
+
+    }
+
+    public static final int UNSET_MAX_WIDTH = Integer.MAX_VALUE;
+
+    public static final TextStyle DEFAULT = builder().get();
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    private final Alignment alignment;
+
+    private final int leftPad;
+
+    private final int indent;
+
+    private final boolean scalable;
+
+    private final int minWidth;
+
+    private final int maxWidth;
+
+    private TextStyle(final Builder builder) {
+        this.alignment = builder.alignment;
+        this.leftPad = builder.leftPad;
+        this.indent = builder.indent;
+        this.scalable = builder.scalable;
+        this.minWidth = builder.minWidth;
+        this.maxWidth = builder.maxWidth;
+    }
+
+    public Alignment getAlignment() {
+        return alignment;
+    }
+
+    public int getIndent() {
+        return indent;
+    }
+
+    public int getLeftPad() {
+        return leftPad;
+    }
+
+    public int getMaxWidth() {
+        return maxWidth;
+    }
+
+    public int getMinWidth() {
+        return minWidth;
+    }
+
+    public boolean isScalable() {
+        return scalable;
+    }
+
+    public CharSequence pad(final boolean addIndent, final CharSequence text) {
+        if (text.length() >= maxWidth) {
+            return text;
+        }
+        String indentPad;
+        String rest;
+        final StringBuilder sb = new StringBuilder();
+        switch (alignment) {
+        case CENTER:
+            int padLen;
+            if (maxWidth == UNSET_MAX_WIDTH) {
+                padLen = addIndent ? indent : 0;
+            } else {
+                padLen = maxWidth - text.length();
+            }
+            final int left = padLen / 2;
+            indentPad = Util.repeatSpace(left);
+            rest = Util.repeatSpace(padLen - left);
+            sb.append(indentPad).append(text).append(rest);
+            break;
+        case LEFT:
+        case RIGHT:
+        default: 
+            if (maxWidth == UNSET_MAX_WIDTH) {
+                indentPad = addIndent ? Util.repeatSpace(indent) : "";
+                rest = "";
+            } else {
+                int restLen = maxWidth - text.length();
+                if (addIndent && restLen > indent) {
+                    indentPad = Util.repeatSpace(indent);
+                    restLen -= indent;
+                } else {
+                    indentPad = "";
+                }
+                rest = Util.repeatSpace(restLen);
+            }
+
+            if (alignment == Alignment.LEFT) {
+                sb.append(indentPad).append(text).append(rest);
+            } else {
+                sb.append(indentPad).append(rest).append(text);
+            }
+            break;
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public String toString() {
+        return String.format("TextStyle{%s, l:%s, i:%s, %s, min:%s, max:%s}", alignment, leftPad, indent, scalable, minWidth,
+                maxWidth == UNSET_MAX_WIDTH ? "unset" : maxWidth);
+    }
+}
+
+// TableDefinition.java
+public interface TableDefinition {
+
+    static TableDefinition from(final String caption, final List<TextStyle> columnStyle, final List<String> headers, final Iterable<List<String>> rows) {
+        return new TableDefinition() {
+
+            @Override
+            public String caption() {
+                return caption;
+            }
+
+            @Override
+            public List<TextStyle> columnTextStyles() {
+                return columnStyle;
+            }
+
+            @Override
+            public List<String> headers() {
+                return headers;
+            }
+
+            @Override
+            public Iterable<List<String>> rows() {
+                return rows;
+            }
+        };
+    }
+
+    String caption();
+
+    List<TextStyle> columnTextStyles();
+
+    List<String> headers();
+
+    Iterable<List<String>> rows();
+}
+
+Important: Your previous answer was cut off. Be concise: write only the test class, do not repeat imports or code.

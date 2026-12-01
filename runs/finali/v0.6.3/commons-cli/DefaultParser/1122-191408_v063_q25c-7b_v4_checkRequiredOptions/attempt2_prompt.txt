@@ -1,0 +1,166 @@
+You wrote a JUnit 5 test class for the method checkRequiredOptions of the class
+DefaultParser, but it does not compile.
+
+Compiler errors:
+DefaultParserLlmTest.java:[36,43] unreported exception org.apache.commons.cli.MissingOptionException; must be caught or declared to be thrown
+    line 36: defaultParser.checkRequiredOptions();
+DefaultParserLlmTest.java:[43,43] unreported exception org.apache.commons.cli.MissingOptionException; must be caught or declared to be thrown
+    line 43: defaultParser.checkRequiredOptions();
+
+Your test class:
+package org.apache.commons.cli;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class DefaultParserLlmTest {
+
+    @InjectMocks
+    private DefaultParser defaultParser;
+
+    @Mock
+    private CommandLine cmd;
+
+    @Mock
+    private Options options;
+
+    @BeforeEach
+    public void setUp() {
+        defaultParser.expectedOpts = new ArrayList<>();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_NormalCase() {
+        // The method should not throw any exception if expectedOpts is empty
+        defaultParser.checkRequiredOptions();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_BoundaryCase_EmptyList() {
+        // The method should not throw any exception if expectedOpts is empty
+        defaultParser.expectedOpts.clear();
+        defaultParser.checkRequiredOptions();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_ExceptionCase() {
+        // The method should throw MissingOptionException if expectedOpts is not empty
+        defaultParser.expectedOpts.add("option1");
+        assertThrows(MissingOptionException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+    }
+}
+
+
+Class under test (DefaultParser): fields, constructors and the method checkRequiredOptions
+in full; the bodies of the other methods are omitted.
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.Objects;
+import java.util.Properties;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import org.apache.commons.cli.help.OptionFormatter;
+
+public class DefaultParser implements CommandLineParser {
+    protected CommandLine cmd;
+    protected Options options;
+    @Deprecated protected boolean stopAtNonOption;
+    protected NonOptionAction nonOptionAction;
+    protected String currentToken;
+    protected Option currentOption;
+    protected boolean skipParsing;
+    protected List expectedOpts;
+    private final boolean allowPartialMatching;
+    private final Boolean stripLeadingAndTrailingQuotes;
+    private final Consumer<Option> deprecatedHandler;
+
+    public DefaultParser() {
+        this.allowPartialMatching = true;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    public DefaultParser(final boolean allowPartialMatching) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    private DefaultParser(final boolean allowPartialMatching, final Boolean stripLeadingAndTrailingQuotes, final Consumer<Option> deprecatedHandler) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = stripLeadingAndTrailingQuotes;
+        this.deprecatedHandler = deprecatedHandler;
+    }
+
+    protected void checkRequiredOptions() throws MissingOptionException {
+    
+        if (!expectedOpts.isEmpty()) {
+            throw new MissingOptionException(expectedOpts);
+        }
+    }
+
+    // other members (bodies omitted):
+    public static final class Builder implements Supplier<DefaultParser> { ... }
+    public enum NonOptionAction { ... }
+    public static Builder builder();
+    static int indexOfEqual(final String token);
+    protected void addArg(final String token);
+    private void checkRequiredArgs() throws ParseException;
+    private String getLongPrefix(final String token);
+    private List<String> getMatchingLongOptions(final String token);
+    protected void handleConcatenatedOptions(final String token) throws ParseException;
+    private void handleLongOption(final String token) throws ParseException;
+    private void handleLongOptionWithEqual(final String token) throws ParseException;
+    private void handleLongOptionWithoutEqual(final String token) throws ParseException;
+    private void handleOption(final Option option) throws ParseException;
+    private void handleProperties(final Properties properties) throws ParseException;
+    private void handleShortAndLongOption(final String hyphenToken) throws ParseException;
+    private void handleToken(final String token) throws ParseException;
+    protected void handleUnknownToken(final String token) throws ParseException;
+    private boolean isArgument(final String token);
+    private boolean isJavaProperty(final String token);
+    private boolean isLongOption(final String token);
+    private boolean isNegativeNumber(final String token);
+    private boolean isOption(final String token);
+    private boolean isShortOption(final String token);
+    public CommandLine parse(final Options options, final Properties properties, final NonOptionAction nonOptionAction, final String... arguments) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final boolean stopAtNonOption) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final Properties properties) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final Properties properties, final boolean stopAtNonOption) throws ParseException;
+    private String stripLeadingAndTrailingQuotesDefaultOff(final String token);
+    private String stripLeadingAndTrailingQuotesDefaultOn(final String token);
+    private void updateRequiredOptions(final Option option) throws AlreadySelectedException;
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// MissingOptionException.java
+public class MissingOptionException extends ParseException {
+    private static final long serialVersionUID = 8161889051578563249L;
+    private static String createMessage(final List<?> missingOptions);
+    private List missingOptions;
+    public MissingOptionException(final List missingOptions);
+    public MissingOptionException(final String message);
+    public List getMissingOptions();
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of DefaultParser: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the DefaultParser object.
+Never use @Mock, @Spy, mock() or spy() on DefaultParser itself. Recompute every
+expected value by following the code of checkRequiredOptions step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

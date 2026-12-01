@@ -1,0 +1,56 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
+
+public class ConversionLlmTest {
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <-252645136> but was: <252645135>")
+    @Test
+    public void testHexToInt_NormalCase() {
+        int expected = 0xf0f0f0f0;
+        int result = Conversion.hexToInt("f0f0f0f0", 0, 0, 0, 8);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testHexToInt_BoundaryCase_NHexZero() {
+        int expected = 0;
+        int result = Conversion.hexToInt("0", 0, 0, 0, 0);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <61680> but was: <3855>")
+    @Test
+    public void testHexToInt_BoundaryCase_DstPosZero() {
+        int expected = 0xf0f0;
+        int result = Conversion.hexToInt("f0f0", 0, 0, 0, 4);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <284225776> but was: <268439311>")
+    @Test
+    public void testHexToInt_BoundaryCase_DstInitNonZero() {
+        int expected = 0x10f0f0f0;
+        int result = Conversion.hexToInt("f0f0", 0, 0x10000000, 0, 4);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.")
+    @Test
+    public void testHexToInt_Exception_NegativeNHex() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 0, -1));
+    }
+
+    @Test
+    public void testHexToInt_Exception_NHexTooLarge() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 0, 9));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Strin...")
+    @Test
+    public void testHexToInt_Exception_NHexTooLargeWithDstPos() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 1, 8));
+    }
+}

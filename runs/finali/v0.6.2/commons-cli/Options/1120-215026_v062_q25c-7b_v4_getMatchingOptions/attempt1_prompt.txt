@@ -1,0 +1,187 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+getMatchingOptions of the class Options shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.cli;", class name OptionsLlmTest.
+- Use Mockito to isolate the dependencies of Options: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the Options object.
+- Never use @Mock, @Spy, mock() or spy() on Options itself: the tests must
+  call the real method getMatchingOptions of a real Options object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of getMatchingOptions actually throws.
+- Compute every expected value by following the code of getMatchingOptions step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (Options): fields, constructors and the method getMatchingOptions
+in full; the bodies of the other methods are omitted.
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class Options implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private final Map<String, Option> shortOpts = new LinkedHashMap<>();
+    private final Map<String, Option> longOpts = new LinkedHashMap<>();
+    private final List<Object> requiredOpts = new ArrayList<>();
+    private final Map<String, OptionGroup> optionGroups = new LinkedHashMap<>();
+
+    public Options() {
+    
+    }
+
+    public List<String> getMatchingOptions(final String opt) {
+        final String clean = Util.stripLeadingHyphens(opt);
+        final List<String> matchingOpts = new ArrayList<>();
+    
+        if (longOpts.containsKey(clean)) {
+            return Collections.singletonList(clean);
+        }
+        longOpts.keySet().forEach(longOpt -> {
+            if (longOpt.startsWith(clean)) {
+                matchingOpts.add(longOpt);
+            }
+        });
+        return matchingOpts;
+    }
+
+    // other members (bodies omitted):
+    public Options addOption(final Option opt);
+    public Options addOption(final String opt, final boolean hasArg, final String description);
+    public Options addOption(final String opt, final String description);
+    public Options addOption(final String opt, final String longOpt, final boolean hasArg, final String description);
+    public Options addOptionGroup(final OptionGroup optionGroup);
+    public Options addOptions(final Options options);
+    public Options addRequiredOption(final String opt, final String longOpt, final boolean hasArg, final String description);
+    public Option getOption(final String opt);
+    public OptionGroup getOptionGroup(final Option option);
+    Collection<OptionGroup> getOptionGroups();
+    public Collection<Option> getOptions();
+    public List<?> getRequiredOptions();
+    public boolean hasLongOption(final String opt);
+    public boolean hasOption(final String opt);
+    public boolean hasShortOption(final String opt);
+    List<Option> helpOptions();
+    public String toString();
+}
+
+Related classes used by it (signatures only):
+// Option.java
+public class Option implements Cloneable, Serializable {
+    public static final class Builder implements Supplier<Option> { ... }
+    static final Option[] EMPTY_ARRAY = {};
+    private static final long serialVersionUID = 1L;
+    public static final int UNINITIALIZED = -1;
+    public static final int UNLIMITED_VALUES = -2;
+    public static Builder builder();
+    public static Builder builder(final String option);
+    private int argCount = UNINITIALIZED;
+    private String argName;
+    private transient Converter<?, ?> converter;
+    private final transient DeprecatedAttributes deprecated;
+    private String description;
+    private String longOption;
+    private final String option;
+    private boolean optionalArg;
+    private boolean required;
+    private String since;
+    private Class<?> type = String.class;
+    private List<String> values = new ArrayList<>();
+    private char valueSeparator;
+    private Option(final Builder builder);
+    public Option(final String option, final boolean hasArg, final String description) throws IllegalArgumentException;
+    public Option(final String option, final String description) throws IllegalArgumentException;
+    public Option(final String option, final String longOption, final boolean hasArg, final String description) throws IllegalArgumentException;
+    boolean acceptsArg();
+    private void add(final String value);
+    public boolean addValue(final String value);
+    void clearValues();
+    public Object clone();
+    public boolean equals(final Object obj);
+    public String getArgName();
+    public int getArgs();
+    public Converter<?, ?> getConverter();
+    public DeprecatedAttributes getDeprecated();
+    public String getDescription();
+    public int getId();
+    public String getKey();
+    public String getLongOpt();
+    public String getOpt();
+    public String getSince();
+    public Object getType();
+    public String getValue();
+    public String getValue(final int index) throws IndexOutOfBoundsException;
+    public String getValue(final String defaultValue);
+    public String[] getValues();
+    public char getValueSeparator();
+    public List<String> getValuesList();
+    public boolean hasArg();
+    public boolean hasArgName();
+    public boolean hasArgs();
+    public int hashCode();
+    public boolean hasLongOpt();
+    public boolean hasOptionalArg();
+    public boolean hasValueSeparator();
+    public boolean isDeprecated();
+    public boolean isRequired();
+    boolean isValuesEmpty();
+    void processValue(final String value);
+    boolean requiresArg();
+    public void setArgName(final String argName);
+    public void setArgs(final int num);
+    public void setConverter(final Converter<?, ?> converter);
+    public void setDescription(final String description);
+    public void setLongOpt(final String longOpt);
+    public void setOptionalArg(final boolean optionalArg);
+    public void setRequired(final boolean required);
+    public void setType(final Class<?> type);
+    public void setType(final Object type);
+    public void setValueSeparator(final char valueSeparator);
+    String toDeprecatedString();
+    public String toString();
+}
+
+// OptionGroup.java
+public class OptionGroup implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private final Map<String, Option> optionMap = new LinkedHashMap<>();
+    private String selected;
+    private boolean required;
+    public OptionGroup();
+    public OptionGroup addOption(final Option option);
+    public Collection<String> getNames();
+    public Collection<Option> getOptions();
+    public String getSelected();
+    public boolean isRequired();
+    public boolean isSelected();
+    public void setRequired(final boolean required);
+    public void setSelected(final Option option) throws AlreadySelectedException;
+    public String toString();
+}
+
+// Util.java
+final class Util {
+    private static final int NOT_FOUND = -1;
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos);
+    static boolean isEmpty(final CharSequence str);
+    static boolean isWhitespace(final char c);
+    static String ltrim(final String s);
+    static String repeat(final int len, final char fillChar);
+    static String repeatSpace(final int len);
+    static String rtrim(final String s);
+    private Util();
+}

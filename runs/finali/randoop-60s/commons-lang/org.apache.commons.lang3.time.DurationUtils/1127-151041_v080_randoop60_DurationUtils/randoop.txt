@@ -1,0 +1,41 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 4 classes.
+PUBLIC MEMBERS=28
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-11-27T14:10:54.698359100Z     23,7M used)
+Progress update: steps=1000, test inputs generated=368, failing inputs=0      (2026-11-27T14:11:10.947892600Z     32,5M used)
+Progress update: steps=2000, test inputs generated=675, failing inputs=0      (2026-11-27T14:11:21.605899200Z     73,7M used)
+Progress update: steps=3000, test inputs generated=970, failing inputs=0      (2026-11-27T14:11:31.512426600Z     87,5M used)
+Progress update: steps=4000, test inputs generated=1272, failing inputs=0      (2026-11-27T14:11:41.894197500Z     77,7M used)
+Progress update: steps=5000, test inputs generated=1544, failing inputs=0      (2026-11-27T14:11:50.692834200Z     51,1M used)
+Progress update: steps=5474, test inputs generated=1670, failing inputs=0      (2026-11-27T14:11:54.711667700Z     83,8M used)
+Progress update: steps=5474, test inputs generated=1670, failing inputs=0      (2026-11-27T14:11:54.726668600Z     91,8M used)
+Normal method executions: 32037
+Exceptional method executions: 135
+
+Average method execution time (normal termination):      0,00206
+Average method execution time (exceptional termination): 0,194
+Approximate memory usage 91,8M
+Explorer = ForwardGenerator(steps: 5474, null steps: 3804, num_sequences_generated: 1670;
+    allSequences: 1670, regresson seqs: 1669, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 1;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 64)
+
+About to look for failing assertions in 959 regression sequences.
+
+Regression test output:
+Regression test count: 959
+Writing regression JUnit tests...
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.time.DurationUtils\1127-151041_v080_randoop60_DurationUtils\randoop_out\org\apache\commons\lang3\time\DurationUtilsRandoopTest0.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.time.DurationUtils\1127-151041_v080_randoop60_DurationUtils\randoop_out\org\apache\commons\lang3\time\DurationUtilsRandoopTest1.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.time.DurationUtils\1127-151041_v080_randoop60_DurationUtils\randoop_out\org\apache\commons\lang3\time\DurationUtilsRandoopTest.java
+Wrote regression JUnit tests.
+About to look for flaky methods.
+Done looking for flaky methods.
+
+Invalid tests generated: 0
+
+[uscita 0]

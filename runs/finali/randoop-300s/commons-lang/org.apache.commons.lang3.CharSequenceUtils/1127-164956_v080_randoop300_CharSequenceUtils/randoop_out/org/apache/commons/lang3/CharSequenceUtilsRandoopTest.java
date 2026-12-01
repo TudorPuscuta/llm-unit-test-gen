@@ -1,0 +1,10 @@
+package org.apache.commons.lang3;
+
+import org.junit.runner.RunWith;
+import org.junit.runners.Suite;
+
+@RunWith(Suite.class)
+@Suite.SuiteClasses({ CharSequenceUtilsRandoopTest0.class, CharSequenceUtilsRandoopTest1.class, CharSequenceUtilsRandoopTest2.class, CharSequenceUtilsRandoopTest3.class, CharSequenceUtilsRandoopTest4.class, CharSequenceUtilsRandoopTest5.class, CharSequenceUtilsRandoopTest6.class, CharSequenceUtilsRandoopTest7.class, CharSequenceUtilsRandoopTest8.class, CharSequenceUtilsRandoopTest9.class, CharSequenceUtilsRandoopTest10.class, CharSequenceUtilsRandoopTest11.class, CharSequenceUtilsRandoopTest12.class, CharSequenceUtilsRandoopTest13.class, CharSequenceUtilsRandoopTest14.class, CharSequenceUtilsRandoopTest15.class, CharSequenceUtilsRandoopTest16.class, CharSequenceUtilsRandoopTest17.class, CharSequenceUtilsRandoopTest18.class, CharSequenceUtilsRandoopTest19.class, CharSequenceUtilsRandoopTest20.class, CharSequenceUtilsRandoopTest21.class, CharSequenceUtilsRandoopTest22.class, CharSequenceUtilsRandoopTest23.class, CharSequenceUtilsRandoopTest24.class, CharSequenceUtilsRandoopTest25.class, CharSequenceUtilsRandoopTest26.class, CharSequenceUtilsRandoopTest27.class, CharSequenceUtilsRandoopTest28.class })
+public class CharSequenceUtilsRandoopTest {
+}
+

@@ -1,0 +1,238 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\TextHelpAppendable\\1123-214546_v063_q35-9b_v4_appendList",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "TextHelpAppendable",
+  "method" : "appendList",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1340,
+  "compileRescue" : {
+    "fromAttempt" : 2,
+    "removed" : [ {
+      "test" : "testAppendListNormalCaseOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListNormalCaseUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListEmptyList",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListSingleItemOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListSingleItemUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithEmptyStringInListOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithNullStringInListOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListThrowsIOExceptionOnPrintQueue",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithVeryLongEntry",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithVeryShortEntry",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithMixedLengthEntries",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSpecialCharacters",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithUnicodeCharacters",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithNumbers",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSpecialCharsInOrderedMode",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSpecialCharsInUnorderedMode",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithExactlyDefaultWidthEntry",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithExactlyDefaultWidthEntryUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithEntryLongerThanDefaultWidth",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithEntryLongerThanDefaultWidthUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithEmptyStringInUnorderedMode",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithNullStringInUnorderedMode",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithOnlyEmptyStrings",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithOnlyNullStrings",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithMixedEmptyAndNullStrings",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleEmptyString",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleNullString",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleLongEntryOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleLongEntryUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleShortEntryOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleShortEntryUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleMediumEntryOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleMediumEntryUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleEntryContainingSpacesOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleEntryContainingSpacesUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleEntryContainingTabsOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleEntryContainingTabsUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleEntryContainingNewlinesOrdered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    }, {
+      "test" : "testAppendListWithSingleEntryContainingNewlinesUnordered",
+      "round" : 1,
+      "error" : "incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 39,
+    "testsLeft" : 1
+  },
+  "evaluation" : {
+    "testsGenerated" : 40,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 39,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testAppendListNullList",
+        "round" : 1,
+        "reason" : "MockitoException: Cannot mock/spy class org.apache.commons.cli.help.TextStyle$Builder"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "RESCUED_NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 1,
+    "testsPassed" : 0,
+    "testsFailing" : 1,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 164,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 78,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 908,
+          "pct" : 0.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 11,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 8,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 78,
+          "pct" : 0.0
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 18,
+  "workspaceKept" : false
+}

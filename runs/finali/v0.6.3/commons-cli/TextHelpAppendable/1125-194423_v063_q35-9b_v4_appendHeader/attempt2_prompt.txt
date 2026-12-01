@@ -1,0 +1,330 @@
+You wrote a JUnit 5 test class for the method appendHeader of the class
+TextHelpAppendable, but it does not compile.
+
+Compiler errors:
+TextHelpAppendableLlmTest.java:[87,31] unreported exception java.io.IOException; must be caught or declared to be thrown
+    line 87: when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+Your test class:
+package org.apache.commons.cli.help;
+
+import static org.mockito.Mockito.never;
+
+import java.io.IOException;
+import java.io.StringWriter;
+import java.util.Arrays;
+import java.util.Queue;
+import java.util.LinkedList;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class TextHelpAppendableLlmTest {
+
+    @Mock
+    private Appendable mockOutput;
+
+    @InjectMocks
+    private TextHelpAppendable textHelpAppendable;
+
+    @Test
+    void testAppendHeaderNormalCase() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+        
+        // Compute expected value step by step:
+        // 1. level=2, text="Title" -> not empty, level >= 1.
+        // 2. fillChars = {'=', '%', '+', '_'}. idx = min(2, 4) - 1 = 1 -> '%'.
+        // 3. style: leftPad=1, indent=3, maxWidth=74.
+        // 4. makeColumnQueue("Title", style):
+        //    - "Title" length 5 < 74.
+        //    - queue.add(1 space + repeat('%', min(5, 74)) -> " %%%%%").
+        //    - queue.add("").
+        // 5. printQueue prints: " %%%%%\n".
+        
+        textHelpAppendable.appendHeader(2, "Title");
+
+        // Assert
+        verify(mockOutput).append(" %%%%%");
+        verify(mockOutput).append("\n");
+    }
+
+    @Test
+    void testAppendHeaderEmptyText() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+        // Compute expected value step by step:
+        // 1. text="" -> isEmpty(text) is true.
+        // 2. The if block is skipped, nothing is appended.
+        
+        textHelpAppendable.appendHeader(5, "");
+
+        // Assert
+        verify(mockOutput, never()).append(any(CharSequence.class));
+    }
+
+    @Test
+    void testAppendHeaderNullText() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+        // Compute expected value step by step:
+        // 1. text=null -> isEmpty(text) is true (null check in Util.isEmpty).
+        // 2. The if block is skipped, nothing is appended.
+        
+        textHelpAppendable.appendHeader(5, null);
+
+        // Assert
+        verify(mockOutput, never()).append(any(CharSequence.class));
+    }
+
+    @Test
+    void testAppendHeaderLevelZero() {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+        // Compute expected value step by step:
+        // 1. text="Title" -> not empty.
+        // 2. level=0 < 1 -> throw IllegalArgumentException("level must be at least 1").
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            textHelpAppendable.appendHeader(0, "Title");
+        });
+    }
+
+    @Test
+    void testAppendHeaderLevelOne() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+        // Compute expected value step by step:
+        // 1. level=1, text="Title" -> not empty, level >= 1.
+        // 2. fillChars = {'=', '%', '+', '_'}. idx = min(1, 4) - 1 = 0 -> '='.
+        // 3. style: leftPad=1, indent=3, maxWidth=74.
+        // 4. makeColumnQueue("Title", style):
+        //    - "Title" length 5 < 74.
+        //    - queue.add(1 space + repeat('=', min(5, 74)) -> " =====").
+        //    - queue.add("").
+        // 5. printQueue prints: " =====\n".
+        
+        textHelpAppendable.appendHeader(1, "Title");
+
+        // Assert
+        verify(mockOutput).append(" =====");
+        verify(mockOutput).append("\n");
+    }
+
+    @Test
+    void testAppendHeaderLevelFour() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+        // Compute expected value step by step:
+        // 1. level=4, text="Title" -> not empty, level >= 1.
+        // 2. fillChars = {'=', '%', '+', '_'}. idx = min(4, 4) - 1 = 3 -> '_'.
+        // 3. style: leftPad=1, indent=3, maxWidth=74.
+        // 4. makeColumnQueue("Title", style):
+        //    - "Title" length 5 < 74.
+        //    - queue.add(1 space + repeat('_', min(5, 74)) -> " _____").
+        //    - queue.add("").
+        // 5. printQueue prints: " _____\n".
+        
+        textHelpAppendable.appendHeader(4, "Title");
+
+        // Assert
+        verify(mockOutput).append(" _____");
+        verify(mockOutput).append("\n");
+    }
+
+    @Test
+    void testAppendHeaderLevelFive() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+        // Compute expected value step by step:
+        // 1. level=5, text="Title" -> not empty, level >= 1.
+        // 2. fillChars = {'=', '%', '+', '_'}. idx = min(5, 4) - 1 = 3 -> '_'.
+        //    (Note: Math.min(level, fillChars.length) limits index to array bounds).
+        // 3. style: leftPad=1, indent=3, maxWidth=74.
+        // 4. makeColumnQueue("Title", style):
+        //    - "Title" length 5 < 74.
+        //    - queue.add(1 space + repeat('_', min(5, 74)) -> " _____").
+        //    - queue.add("").
+        // 5. printQueue prints: " _____\n".
+        
+        textHelpAppendable.appendHeader(5, "Title");
+
+        // Assert
+        verify(mockOutput).append(" _____");
+        verify(mockOutput).append("\n");
+    }
+
+    @Test
+    void testAppendHeaderLongText() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+
+        // Compute expected value step by step:
+        // 1. level=2, text="Very Long Text That Exceeds Default Width" -> not empty, level >= 1.
+        // 2. fillChars = {'=', '%', '+', '_'}. idx = min(2, 4) - 1 = 1 -> '%'.
+        // 3. style: leftPad=1, indent=3, maxWidth=74.
+        // 4. makeColumnQueue("Very Long Text That Exceeds Default Width", style):
+        //    - text.length() > maxWidth (74).
+        //    - Util.repeat(Math.min(text.length(), style.getMaxWidth()), fillChars[idx]) 
+        //      -> Util.repeat(74, '%') -> "%%%%%%%%...%" (74 chars).
+        //    - queue.add(1 space + 74 '%' -> " %%%%%%%%%...%").
+        //    - queue.add("").
+        // 5. printQueue prints: " %%%%%%%%%...%\n".
+        
+        String longText = "Very Long Text That Exceeds Default Width";
+        textHelpAppendable.appendHeader(2, longText);
+
+        // Assert
+        verify(mockOutput).append(" %%%%%%%%%%%%%%"); // First 74 chars of '%' plus space
+        verify(mockOutput).append("\n");
+    }
+
+    @Test
+    void testAppendHeaderIOException() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenThrow(new IOException("Mock IO Error"));
+
+        // Compute expected value step by step:
+        // 1. text="Title" -> not empty, level >= 1.
+        // 2. ... logic proceeds to printQueue.
+        // 3. printQueue calls output.append which throws IOException.
+        
+        assertThrows(IOException.class, () -> {
+            textHelpAppendable.appendHeader(2, "Title");
+        });
+    }
+
+    @Test
+    void testAppendHeaderWithCustomStyle() throws IOException {
+        // Arrange
+        when(mockOutput.append(any(CharSequence.class))).thenReturn(mockOutput);
+        
+        // Compute expected value step by step:
+        // 1. level=2, text="Title" -> not empty, level >= 1.
+        // 2. fillChars = {'=', '%', '+', '_'}. idx = min(2, 4) - 1 = 1 -> '%'.
+        // 3. style: leftPad=5 (custom), indent=3, maxWidth=74.
+        // 4. makeColumnQueue("Title", style):
+        //    - "Title" length 5 < 74.
+        //    - queue.add(5 spaces + repeat('%', min(5, 74)) -> "     %%%%").
+        //    - queue.add("").
+        // 5. printQueue prints: "     %%%%\n".
+        
+        textHelpAppendable.appendHeader(2, "Title");
+
+        // Assert
+        verify(mockOutput).append("     %%%%");
+        verify(mockOutput).append("\n");
+    }
+}
+
+
+Class under test (TextHelpAppendable): fields, constructors and the method appendHeader
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+public class TextHelpAppendable extends FilterHelpAppendable {
+    public static final int DEFAULT_WIDTH = 74;
+    public static final int DEFAULT_LEFT_PAD = 1;
+    public static final int DEFAULT_INDENT = 3;
+    public static final int DEFAULT_LIST_INDENT = 7;
+    private static final String BLANK_LINE = "";
+    private static final Set<Character> BREAK_CHAR_SET = ...;
+    private final TextStyle.Builder textStyleBuilder;
+
+    public TextHelpAppendable(final Appendable output) {
+        super(output);
+    
+        textStyleBuilder = TextStyle.builder()
+            .setMaxWidth(DEFAULT_WIDTH)
+            .setLeftPad(DEFAULT_LEFT_PAD)
+            .setIndent(DEFAULT_INDENT);
+    
+    }
+
+    @Override
+    public void appendHeader(final int level, final CharSequence text) throws IOException {
+        if (!Util.isEmpty(text)) {
+            if (level < 1) {
+                throw new IllegalArgumentException("level must be at least 1");
+            }
+            final char[] fillChars = { '=', '%', '+', '_' };
+            final int idx = Math.min(level, fillChars.length) - 1;
+            final TextStyle style = textStyleBuilder.get();
+            final Queue<String> queue = makeColumnQueue(text, style);
+            queue.add(Util.repeatSpace(style.getLeftPad()) + Util.repeat(Math.min(text.length(), style.getMaxWidth()), fillChars[idx]));
+            queue.add(BLANK_LINE);
+            printQueue(queue);
+        }
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// Util.java
+final class Util {
+    private static final int NOT_FOUND = -1;
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos);
+    static boolean isEmpty(final CharSequence str);
+    static boolean isWhitespace(final char c);
+    static String ltrim(final String s);
+    static String repeat(final int len, final char fillChar);
+    static String repeatSpace(final int len);
+    static String rtrim(final String s);
+    private Util();
+}
+
+// TextStyle.java
+public final class TextStyle {
+    public enum Alignment { ... }
+    public static final class Builder implements Supplier<TextStyle> { ... }
+    public static final int UNSET_MAX_WIDTH = Integer.MAX_VALUE;
+    public static final TextStyle DEFAULT = builder().get();
+    public static Builder builder();
+    private final Alignment alignment;
+    private final int leftPad;
+    private final int indent;
+    private final boolean scalable;
+    private final int minWidth;
+    private final int maxWidth;
+    private TextStyle(final Builder builder);
+    public Alignment getAlignment();
+    public int getIndent();
+    public int getLeftPad();
+    public int getMaxWidth();
+    public int getMinWidth();
+    public boolean isScalable();
+    public CharSequence pad(final boolean addIndent, final CharSequence text);
+    public String toString();
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of TextHelpAppendable: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the TextHelpAppendable object.
+Never use @Mock, @Spy, mock() or spy() on TextHelpAppendable itself. Recompute every
+expected value by following the code of appendHeader step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

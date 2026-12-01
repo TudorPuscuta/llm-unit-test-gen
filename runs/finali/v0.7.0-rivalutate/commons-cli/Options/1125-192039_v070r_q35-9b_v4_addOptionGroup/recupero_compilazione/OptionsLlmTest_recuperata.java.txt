@@ -1,0 +1,78 @@
+package org.apache.commons.cli;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.InjectMocks;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionsLlmTest {
+
+    @Mock
+    private OptionGroup mockOptionGroup;
+
+    @Mock
+    private Option mockOption1;
+
+    @Mock
+    private Option mockOption2;
+
+    @InjectMocks
+    private Options options;
+
+    @BeforeEach
+    public void setUp() {
+        // Reset mocks to ensure clean state for each test
+        reset(mockOptionGroup);
+        reset(mockOption1);
+        reset(mockOption2);
+        
+        // Initialize the internal maps in Options to avoid NPE if not handled by constructor logic
+        // Since we are injecting into a new instance, fields are null initially.
+        // However, the provided code initializes them in the class definition.
+        // We must ensure the real 'addOptionGroup' runs on the real object.
+        // The real Options object has initialized maps.
+    }
+
+    @Test
+    public void testAddOptionGroupEmptyGroup() {
+        // Setup: Create an empty OptionGroup.
+        OptionGroup optionGroup = new OptionGroup();
+        optionGroup.setRequired(false);
+
+        // Execute: Call the real method.
+        options.addOptionGroup(optionGroup);
+
+        // Verify: 
+        // Logic:
+        // 1. isRequired() -> false.
+        // 2. forEach loop does not execute (empty collection).
+        
+        assertEquals(0, options.getRequiredOptions().size(), "requiredOpts should be empty");
+        assertTrue(options.getOptionGroups().isEmpty(), "optionGroups should be empty");
+    }
+
+    @Test
+    public void testAddOptionGroupNullOptionGroup() {
+        // Setup: null OptionGroup.
+        
+        // Execute: Call the real method.
+        assertThrows(NullPointerException.class, () -> options.addOptionGroup(null), 
+            "addOptionGroup should throw NullPointerException for null argument");
+    }
+}

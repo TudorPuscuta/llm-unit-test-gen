@@ -1,0 +1,149 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\TextHelpAppendable\\1125-194423_v063_q35-9b_v4_appendHeader",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "TextHelpAppendable",
+  "method" : "appendHeader",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1609,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testAppendHeaderLevelZero",
+      "round" : 1,
+      "error" : "unreported exception java.io.IOException; must be caught or declared to be thrown"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 1,
+    "testsLeft" : 9
+  },
+  "evaluation" : {
+    "testsGenerated" : 10,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 1,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testAppendHeaderWithCustomStyle",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testAppendHeaderLevelFive",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testAppendHeaderLevelFour",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testAppendHeaderLevelOne",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testAppendHeaderEmptyText",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testAppendHeaderLongText",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      }, {
+        "test" : "testAppendHeaderNullText",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testAppendHeaderNormalCase",
+        "round" : 1,
+        "reason" : "Wanted but not invoked: Wanted but not invoked:"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 8,
+      "outcome" : "RESCUED_PRUNED_PASS",
+      "testsKept" : 1
+    },
+    "testsRun" : 9,
+    "testsPassed" : 1,
+    "testsFailing" : 8,
+    "passRate" : 10.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 48,
+          "total" : 164,
+          "pct" : 29.3
+        },
+        "branch" : {
+          "covered" : 15,
+          "total" : 78,
+          "pct" : 19.2
+        },
+        "instruction" : {
+          "covered" : 273,
+          "total" : 908,
+          "pct" : 30.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 10,
+          "total" : 11,
+          "pct" : 90.9
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 4,
+          "pct" : 75.0
+        },
+        "instruction" : {
+          "covered" : 70,
+          "total" : 75,
+          "pct" : 93.3
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 43,
+          "total" : 164,
+          "pct" : 26.2
+        },
+        "branch" : {
+          "covered" : 13,
+          "total" : 78,
+          "pct" : 16.7
+        },
+        "instruction" : {
+          "covered" : 257,
+          "total" : 908,
+          "pct" : 28.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 11,
+          "pct" : 72.7
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 4,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 66,
+          "total" : 75,
+          "pct" : 88.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 1
+  },
+  "evaluationSeconds" : 29,
+  "workspaceKept" : false
+}

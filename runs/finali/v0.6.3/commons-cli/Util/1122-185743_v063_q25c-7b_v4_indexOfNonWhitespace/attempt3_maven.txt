@@ -1,0 +1,111 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24575 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< commons-cli:commons-cli >-----------------------
+[INFO] Building Apache Commons CLI 1.11.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.17:check (rat-check) @ commons-cli ---
+[WARNING]  Parameter 'excludes' is deprecated: Deprecated for removal since 0.17: Use <inputExclude> instead.
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.6.1:check-buildplan (check-buildplan) @ commons-cli ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ commons-cli ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (javadoc.resources) @ commons-cli ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-cli ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ commons-cli ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Executing: cmd.exe /X /C "git log -1 --no-merges "--format=format:%H %aI %aE %aN""
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-cli\Util\1122-185743_v063_q25c-7b_v4_indexOfNonWhitespace\workspace
+[INFO] Storing buildNumber: null at timestamp: 1795370579222
+[INFO] Executing: cmd.exe /X /C "git symbolic-ref HEAD"
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-cli\Util\1122-185743_v063_q25c-7b_v4_indexOfNonWhitespace\workspace
+[INFO] Storing scmBranch: main
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commons-cli ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-cli\Util\1122-185743_v063_q25c-7b_v4_indexOfNonWhitespace\workspace\src\main\resources
+[INFO] Copying 2 resources from  to target\classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ commons-cli ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bundle:6.0.0:manifest (bundle-manifest) @ commons-cli ---
+[INFO] Writing manifest: C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-cli\Util\1122-185743_v063_q25c-7b_v4_indexOfNonWhitespace\workspace\target\osgi\MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ commons-cli ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] Copying 2 resources from  to target\test-classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ commons-cli ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 52 source files with javac [debug release 17] to target\test-classes
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-cli/Util/1122-185743_v063_q25c-7b_v4_indexOfNonWhitespace/workspace/src/test/java/org/apache/commons/cli/HelpFormatterTest.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-cli/Util/1122-185743_v063_q25c-7b_v4_indexOfNonWhitespace/workspace/src/test/java/org/apache/commons/cli/HelpFormatterTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ commons-cli ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.cli.help.UtilLlmTest
+[ERROR] Tests run: 11, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.078 s <<< FAILURE! -- in org.apache.commons.cli.help.UtilLlmTest
+[ERROR] org.apache.commons.cli.help.UtilLlmTest.testIndexOfNonWhitespace_StartsAtNegative -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.StringIndexOutOfBoundsException: Index -1 out of bounds for length 5
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.lang.String.checkIndex(String.java:4904)
+	at java.base/java.lang.StringLatin1.charAt(StringLatin1.java:45)
+	at java.base/java.lang.String.charAt(String.java:1624)
+	at org.apache.commons.cli.help.Util.indexOfNonWhitespace(Util.java:57)
+	at org.apache.commons.cli.help.UtilLlmTest.testIndexOfNonWhitespace_StartsAtNegative(UtilLlmTest.java:47)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   UtilLlmTest.testIndexOfNonWhitespace_StartsAtNegative:47 � StringIndexOutOfBounds Index -1 out of bounds for length 5
+[INFO] 
+[ERROR] Tests run: 11, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.852 s
+[INFO] Finished at: 2026-11-22T19:03:04+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project commons-cli: 
+[ERROR] 
+[ERROR] See C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-cli\Util\1122-185743_v063_q25c-7b_v4_indexOfNonWhitespace\workspace\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

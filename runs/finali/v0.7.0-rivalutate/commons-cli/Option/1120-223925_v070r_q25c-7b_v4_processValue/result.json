@@ -1,0 +1,53 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.2\\commons-cli\\Option\\1120-223925_v062_q25c-7b_v4_processValue",
+  "originalVersion" : "0.6.2",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "Option",
+  "method" : "processValue",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 498,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testProcessValue_NormalCase",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testProcessValue_BoundaryCase_EmptyValue",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testProcessValue_BoundaryCase_ZeroValues",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testProcessValue_Exception_NoArgsAllowed",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testProcessValue_Exception_NullValue",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    } ],
+    "status" : "NOTHING_LEFT",
+    "rounds" : 1,
+    "testsRemoved" : 5,
+    "testsLeft" : 0
+  },
+  "evaluation" : {
+    "testsGenerated" : 5,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

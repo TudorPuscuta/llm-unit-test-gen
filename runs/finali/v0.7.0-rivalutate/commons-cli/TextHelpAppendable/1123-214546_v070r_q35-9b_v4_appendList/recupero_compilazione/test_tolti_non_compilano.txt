@@ -1,0 +1,42 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 2
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt2_*.java.txt)
+
+- testAppendListNormalCaseOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListNormalCaseUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListEmptyList (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListSingleItemOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListSingleItemUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithEmptyStringInListOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithNullStringInListOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListThrowsIOExceptionOnPrintQueue (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithVeryLongEntry (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithVeryShortEntry (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithMixedLengthEntries (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSpecialCharacters (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithUnicodeCharacters (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithNumbers (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSpecialCharsInOrderedMode (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSpecialCharsInUnorderedMode (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithExactlyDefaultWidthEntry (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithExactlyDefaultWidthEntryUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithEntryLongerThanDefaultWidth (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithEntryLongerThanDefaultWidthUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithEmptyStringInUnorderedMode (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithNullStringInUnorderedMode (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithOnlyEmptyStrings (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithOnlyNullStrings (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithMixedEmptyAndNullStrings (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleEmptyString (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleNullString (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleLongEntryOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleLongEntryUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleShortEntryOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleShortEntryUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleMediumEntryOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleMediumEntryUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleEntryContainingSpacesOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleEntryContainingSpacesUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleEntryContainingTabsOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleEntryContainingTabsUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleEntryContainingNewlinesOrdered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+- testAppendListWithSingleEntryContainingNewlinesUnordered (giro 1): incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>

@@ -1,0 +1,1109 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 2 classes.
+PUBLIC MEMBERS=441
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-11-27T13:57:51.430670400Z     51,8M used)
+Progress update: steps=683, test inputs generated=658, failing inputs=0      (2026-11-27T13:58:51.464262600Z     112M used)
+Progress update: steps=683, test inputs generated=658, failing inputs=0      (2026-11-27T13:58:51.509261500Z     121M used)
+Normal method executions: 320543
+Exceptional method executions: 53
+
+Average method execution time (normal termination):      0,00127
+Average method execution time (exceptional termination): 0,704
+Approximate memory usage 121M
+Explorer = ForwardGenerator(steps: 683, null steps: 25, num_sequences_generated: 658;
+    allSequences: 658, regresson seqs: 585, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 73;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 52)
+
+About to look for failing assertions in 335 regression sequences.
+
+Regression test output:
+Regression test count: 335
+Writing regression JUnit tests...
+JUnit version 4.13.2
+............................E..................................E.................E....E.............E........E.............................................................E...E...E.......................E........................E.........................................E....................E.......E....E.E...................E.........................
+Time: 0,323
+There were 17 failures:
+1) test028(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<0> but was:<-1>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:343)
+	at org.junit.Assert.assertArrayEquals(Assert.java:354)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test028(ArrayUtilsRandoopTest0.java:502)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<0> but was:<-1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+2) test062(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test062(ArrayUtilsRandoopTest0.java:1040)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+3) test079(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:<100.0> but was:<10.0>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.assertArrayEquals(Assert.java:471)
+	at org.junit.Assert.assertArrayEquals(Assert.java:485)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test079(ArrayUtilsRandoopTest0.java:1409)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<100.0> but was:<10.0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:555)
+	at org.junit.Assert.assertEquals(Assert.java:685)
+	at org.junit.internal.InexactComparisonCriteria.assertElementsEqual(InexactComparisonCriteria.java:19)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 35 more
+4) test083(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test083(ArrayUtilsRandoopTest0.java:1478)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+5) test096(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<1> but was:<10>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:393)
+	at org.junit.Assert.assertArrayEquals(Assert.java:404)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test096(ArrayUtilsRandoopTest0.java:1775)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<1> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+6) test104(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test104(ArrayUtilsRandoopTest0.java:2109)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+7) test165(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:<-1> but was:<1>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:393)
+	at org.junit.Assert.assertArrayEquals(Assert.java:404)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test165(ArrayUtilsRandoopTest0.java:3802)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<-1> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+8) test168(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test168(ArrayUtilsRandoopTest0.java:3895)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+9) test171(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test171(ArrayUtilsRandoopTest0.java:3962)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+10) test194(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test194(ArrayUtilsRandoopTest0.java:4595)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+11) test218(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test218(ArrayUtilsRandoopTest0.java:5157)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+12) test259(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test259(ArrayUtilsRandoopTest0.java:6383)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+13) test279(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:<4> but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test279(ArrayUtilsRandoopTest0.java:6851)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+14) test286(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test286(ArrayUtilsRandoopTest0.java:7015)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+15) test290(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test290(ArrayUtilsRandoopTest0.java:7089)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+16) test291(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<100> but was:<1>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:393)
+	at org.junit.Assert.assertArrayEquals(Assert.java:404)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test291(ArrayUtilsRandoopTest0.java:7114)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<100> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+17) test310(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test310(ArrayUtilsRandoopTest0.java:7582)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+
+FAILURES!!!
+Tests run: 335,  Failures: 17
+JUnit version 4.13.2
+.............................................................E.E.....................E.............................E.......E.................................................E...E.......................E........................E..........................................................E...E.......E...........E.............E....E........E.............
+Time: 0,331
+There were 16 failures:
+1) test061(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test061(ArrayUtilsRandoopTest0.java:1012)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+2) test062(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test062(ArrayUtilsRandoopTest0.java:1048)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+3) test083(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [3]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test083(ArrayUtilsRandoopTest0.java:1486)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+4) test112(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test112(ArrayUtilsRandoopTest0.java:2308)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+5) test119(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test119(ArrayUtilsRandoopTest0.java:2463)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+6) test168(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test168(ArrayUtilsRandoopTest0.java:3903)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+7) test171(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test171(ArrayUtilsRandoopTest0.java:3970)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+8) test194(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test194(ArrayUtilsRandoopTest0.java:4603)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+9) test218(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test218(ArrayUtilsRandoopTest0.java:5146)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+10) test276(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [1]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test276(ArrayUtilsRandoopTest0.java:6765)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+11) test279(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test279(ArrayUtilsRandoopTest0.java:6859)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+12) test286(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test286(ArrayUtilsRandoopTest0.java:7023)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+13) test297(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test297(ArrayUtilsRandoopTest0.java:7264)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+14) test310(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test310(ArrayUtilsRandoopTest0.java:7590)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+15) test314(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test314(ArrayUtilsRandoopTest0.java:7676)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+16) test322(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test322(ArrayUtilsRandoopTest0.java:7873)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+
+FAILURES!!!
+Tests run: 335,  Failures: 16
+JUnit version 4.13.2
+.............................................................E...........................................E...................................................................E...............................................E.........................................E.................E...E.......E....E.......E.................E........E.............
+Time: 0,329
+There were 12 failures:
+1) test061(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test061(ArrayUtilsRandoopTest0.java:1020)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+2) test104(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [2]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test104(ArrayUtilsRandoopTest0.java:2117)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+3) test171(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:285)
+	at org.junit.Assert.assertArrayEquals(Assert.java:300)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test171(ArrayUtilsRandoopTest0.java:3972)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+4) test218(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test218(ArrayUtilsRandoopTest0.java:5154)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+5) test259(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test259(ArrayUtilsRandoopTest0.java:6391)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+6) test276(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test276(ArrayUtilsRandoopTest0.java:6773)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+7) test279(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test279(ArrayUtilsRandoopTest0.java:6862)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+8) test286(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test286(ArrayUtilsRandoopTest0.java:7025)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+9) test290(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test290(ArrayUtilsRandoopTest0.java:7097)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+10) test297(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test297(ArrayUtilsRandoopTest0.java:7272)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+11) test314(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test314(ArrayUtilsRandoopTest0.java:7684)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+12) test322(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test322(ArrayUtilsRandoopTest0.java:7881)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+
+FAILURES!!!
+Tests run: 335,  Failures: 12
+JUnit version 4.13.2
+..............................................................E..........................................E........E.......E...................................................................................................E..................................................E...........E..................E.................E.....................
+Time: 0,321
+There were 9 failures:
+1) test062(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+java.lang.AssertionError: '1' != '0'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test062(ArrayUtilsRandoopTest0.java:1049)
+2) test104(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [2]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test104(ArrayUtilsRandoopTest0.java:2120)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+3) test112(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test112(ArrayUtilsRandoopTest0.java:2316)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+4) test119(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<#>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test119(ArrayUtilsRandoopTest0.java:2471)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<#>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+5) test218(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test218(ArrayUtilsRandoopTest0.java:5165)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+6) test268(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:< > but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test268(ArrayUtilsRandoopTest0.java:6615)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:< > but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+7) test279(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:<a>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test279(ArrayUtilsRandoopTest0.java:6870)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:<a>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+8) test297(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test297(ArrayUtilsRandoopTest0.java:7275)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+9) test314(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test314(ArrayUtilsRandoopTest0.java:7687)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+
+FAILURES!!!
+Tests run: 335,  Failures: 9
+JUnit version 4.13.2
+........................................................................................................E........E.......E............................................................................................................................................E.........E...........E..................E.................E.....................
+Time: 0,326
+There were 8 failures:
+1) test104(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test104(ArrayUtilsRandoopTest0.java:2122)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+2) test112(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test112(ArrayUtilsRandoopTest0.java:2319)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+3) test119(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+java.lang.AssertionError: '3' != '4'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test119(ArrayUtilsRandoopTest0.java:2473)
+4) test259(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [4]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test259(ArrayUtilsRandoopTest0.java:6396)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+5) test268(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<#> but was:<4>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test268(ArrayUtilsRandoopTest0.java:6623)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<#> but was:<4>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+6) test279(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test279(ArrayUtilsRandoopTest0.java:6864)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+7) test297(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+arrays first differed at element [0]; expected:<4> but was:< >
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test297(ArrayUtilsRandoopTest0.java:7277)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<4> but was:< >
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+8) test314(org.apache.commons.lang3.ArrayUtilsRandoopTest0)
+java.lang.AssertionError: '2' != '1'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ArrayUtilsRandoopTest0.test314(ArrayUtilsRandoopTest0.java:7688)
+
+FAILURES!!!
+Tests run: 335,  Failures: 8
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.ArrayUtils\1127-145723_v080_randoop60_ArrayUtils\randoop_out\org\apache\commons\lang3\ArrayUtilsRandoopTest0.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.ArrayUtils\1127-145723_v080_randoop60_ArrayUtils\randoop_out\org\apache\commons\lang3\ArrayUtilsRandoopTest.java
+Wrote regression JUnit tests.
+About to look for flaky methods.
+
+Flaky tests were generated. This means that your program contains
+methods that are nondeterministic or depend on non-local state.
+The following methods, in decreasing order of likelihood,
+are the most likely to be the problem.
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.toObject(char[])
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.swap(short[],int,int)
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.subarray(char[],int,int)
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.shuffle(double[])
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.shuffle(char[])
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.shuffle(short[])
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.shuffle(byte[])
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.reverse(char[])
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.reverse(char[],int,int)
+  Possibly flaky:  org.apache.commons.lang3.ArrayUtils.removeAllOccurences(char[],char)
+To prevent the generation of flaky tests, see section 'Randoop generated flaky tests'
+ at https://randoop.github.io/randoop/manual/#flaky-tests .
+
+Done looking for flaky methods.
+
+Invalid tests generated: 0
+
+Uncompilable sequences generated (count: 72).
+Please report uncompilable sequences at https://github.com/randoop/randoop/issues ,
+providing the information requested at https://randoop.github.io/randoop/manual/index.html#bug-reporting .
+
+[uscita 0]

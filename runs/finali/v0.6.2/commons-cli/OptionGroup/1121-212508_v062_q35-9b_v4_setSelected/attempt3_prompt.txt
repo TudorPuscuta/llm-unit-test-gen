@@ -1,0 +1,205 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+setSelected of the class OptionGroup shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.cli;", class name OptionGroupLlmTest.
+- Use Mockito to isolate the dependencies of OptionGroup: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the OptionGroup object.
+- Never use @Mock, @Spy, mock() or spy() on OptionGroup itself: the tests must
+  call the real method setSelected of a real OptionGroup object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of setSelected actually throws.
+- Compute every expected value by following the code of setSelected step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (OptionGroup): fields, constructors and the method setSelected
+in full; the bodies of the other methods are omitted.
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.apache.commons.cli.help.OptionFormatter;
+
+public class OptionGroup implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private final Map<String, Option> optionMap = new LinkedHashMap<>();
+    private String selected;
+    private boolean required;
+
+    public OptionGroup() {
+    
+    }
+
+    public void setSelected(final Option option) throws AlreadySelectedException {
+        if (option == null) {
+    
+            selected = null;
+            return;
+        }
+    
+        if (selected != null && !selected.equals(option.getKey())) {
+            throw new AlreadySelectedException(this, option);
+        }
+        selected = option.getKey();
+    }
+
+    // other members (bodies omitted):
+    public OptionGroup addOption(final Option option);
+    public Collection<String> getNames();
+    public Collection<Option> getOptions();
+    public String getSelected();
+    public boolean isRequired();
+    public boolean isSelected();
+    public void setRequired(final boolean required);
+    public String toString();
+}
+
+Related classes used by it (signatures only):
+// OptionFormatter.java
+public final class OptionFormatter {
+    public static final class Builder implements Supplier<OptionFormatter> { ... }
+    private static final String[] DEFAULT_OPTIONAL_DELIMITERS = { "[", "]" };
+    private static final String[] DEFAULT_ARG_NAME_DELIMITERS = { "<", ">" };
+    public static final String DEFAULT_ARG_NAME = "arg";
+    public static final Function<Option, String> SIMPLE_DEPRECATED_FORMAT = ...;
+    public static final Function<Option, String> COMPLEX_DEPRECATED_FORMAT = ...;
+    public static final Function<Option, String> NO_DEPRECATED_FORMAT = o -> Util.defaultValue(o.getDescription(), "");
+    public static final String DEFAULT_SYNTAX_PREFIX = "usage: ";
+    public static final String DEFAULT_OPT_PREFIX = "-";
+    public static final String DEFAULT_LONG_OPT_PREFIX = "--";
+    public static final String DEFAULT_OPT_SEPARATOR = ", ";
+    public static final String DEFAULT_OPT_ARG_SEPARATOR = " ";
+    public static Builder builder();
+    public static OptionFormatter from(final Option option);
+    private final String[] argNameDelimiters;
+    private final String defaultArgName;
+    private final Function<Option, String> deprecatedFormatFunction;
+    private final String longOptPrefix;
+    private final String optPrefix;
+    private final String optSeparator;
+    private final String optArgSeparator;
+    private final String[] optionalDelimiters;
+    private final BiFunction<OptionFormatter, Boolean, String> syntaxFormatFunction;
+    private final Option option;
+    private OptionFormatter(final Option option, final Builder builder);
+    public String getArgName();
+    public String getBothOpt();
+    public String getDescription();
+    public String getLongOpt();
+    public String getOpt();
+    public String getSince();
+    public boolean isRequired();
+    public String toOptional(final String text);
+    public String toSyntaxOption();
+    public String toSyntaxOption(final boolean isRequired);
+}
+
+// Option.java
+public class Option implements Cloneable, Serializable {
+    public static final class Builder implements Supplier<Option> { ... }
+    static final Option[] EMPTY_ARRAY = {};
+    private static final long serialVersionUID = 1L;
+    public static final int UNINITIALIZED = -1;
+    public static final int UNLIMITED_VALUES = -2;
+    public static Builder builder();
+    public static Builder builder(final String option);
+    private int argCount = UNINITIALIZED;
+    private String argName;
+    private transient Converter<?, ?> converter;
+    private final transient DeprecatedAttributes deprecated;
+    private String description;
+    private String longOption;
+    private final String option;
+    private boolean optionalArg;
+    private boolean required;
+    private String since;
+    private Class<?> type = String.class;
+    private List<String> values = new ArrayList<>();
+    private char valueSeparator;
+    private Option(final Builder builder);
+    public Option(final String option, final boolean hasArg, final String description) throws IllegalArgumentException;
+    public Option(final String option, final String description) throws IllegalArgumentException;
+    public Option(final String option, final String longOption, final boolean hasArg, final String description) throws IllegalArgumentException;
+    boolean acceptsArg();
+    private void add(final String value);
+    public boolean addValue(final String value);
+    void clearValues();
+    public Object clone();
+    public boolean equals(final Object obj);
+    public String getArgName();
+    public int getArgs();
+    public Converter<?, ?> getConverter();
+    public DeprecatedAttributes getDeprecated();
+    public String getDescription();
+    public int getId();
+    public String getKey();
+    public String getLongOpt();
+    public String getOpt();
+    public String getSince();
+    public Object getType();
+    public String getValue();
+    public String getValue(final int index) throws IndexOutOfBoundsException;
+    public String getValue(final String defaultValue);
+    public String[] getValues();
+    public char getValueSeparator();
+    public List<String> getValuesList();
+    public boolean hasArg();
+    public boolean hasArgName();
+    public boolean hasArgs();
+    public int hashCode();
+    public boolean hasLongOpt();
+    public boolean hasOptionalArg();
+    public boolean hasValueSeparator();
+    public boolean isDeprecated();
+    public boolean isRequired();
+    boolean isValuesEmpty();
+    void processValue(final String value);
+    boolean requiresArg();
+    public void setArgName(final String argName);
+    public void setArgs(final int num);
+    public void setConverter(final Converter<?, ?> converter);
+    public void setDescription(final String description);
+    public void setLongOpt(final String longOpt);
+    public void setOptionalArg(final boolean optionalArg);
+    public void setRequired(final boolean required);
+    public void setType(final Class<?> type);
+    public void setType(final Object type);
+    public void setValueSeparator(final char valueSeparator);
+    String toDeprecatedString();
+    public String toString();
+}
+
+// AlreadySelectedException.java
+public class AlreadySelectedException extends ParseException {
+    private static final long serialVersionUID = 3674381532418544760L;
+    private final OptionGroup optionGroup;
+    private final Option option;
+    public AlreadySelectedException(final OptionGroup optionGroup, final Option option);
+    public AlreadySelectedException(final String message);
+    private AlreadySelectedException(final String message, final OptionGroup optionGroup, final Option option);
+    public Option getOption();
+    public OptionGroup getOptionGroup();
+}
+
+// Char.java
+final class Char {
+    static final char APOS = '\'';
+    static final char CR = '\r';
+    static final char EQUAL = '=';
+    static final char LF = '\n';
+    static final char SP = ' ';
+    static final char TAB = '\t';
+    private Char();
+}
+
+Important: Your previous answer was cut off. Be concise: write only the test class, do not repeat imports or code.

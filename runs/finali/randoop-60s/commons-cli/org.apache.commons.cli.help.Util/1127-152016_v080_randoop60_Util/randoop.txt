@@ -1,0 +1,69 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 1 classes.
+PUBLIC MEMBERS=10
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-11-27T14:20:25.006810700Z     21,8M used)
+Progress update: steps=1000, test inputs generated=343, failing inputs=0      (2026-11-27T14:20:36.411079800Z     101M used)
+Progress update: steps=2000, test inputs generated=577, failing inputs=0      (2026-11-27T14:20:41.954326400Z     128M used)
+Progress update: steps=3000, test inputs generated=762, failing inputs=0      (2026-11-27T14:20:46.170807900Z     99,9M used)
+Progress update: steps=4000, test inputs generated=911, failing inputs=0      (2026-11-27T14:20:49.573792300Z     89,4M used)
+Progress update: steps=5000, test inputs generated=1037, failing inputs=0      (2026-11-27T14:20:52.341143700Z     103M used)
+Progress update: steps=6000, test inputs generated=1174, failing inputs=0      (2026-11-27T14:20:55.486747600Z     97,9M used)
+Progress update: steps=7000, test inputs generated=1282, failing inputs=0      (2026-11-27T14:20:57.882878300Z     46,5M used)
+Progress update: steps=8000, test inputs generated=1382, failing inputs=0      (2026-11-27T14:21:00.080433500Z     49,5M used)
+Progress update: steps=9000, test inputs generated=1473, failing inputs=0      (2026-11-27T14:21:02.044490900Z     96,8M used)
+Progress update: steps=10000, test inputs generated=1559, failing inputs=0      (2026-11-27T14:21:03.861357300Z     89,0M used)
+Progress update: steps=11000, test inputs generated=1641, failing inputs=0      (2026-11-27T14:21:06.141597700Z     37,4M used)
+Progress update: steps=12000, test inputs generated=1723, failing inputs=0      (2026-11-27T14:21:08.958929400Z     121M used)
+Progress update: steps=13000, test inputs generated=1793, failing inputs=0      (2026-11-27T14:21:10.564129300Z     78,2M used)
+Progress update: steps=14000, test inputs generated=1856, failing inputs=0      (2026-11-27T14:21:12.106192300Z     93,1M used)
+Progress update: steps=15000, test inputs generated=1905, failing inputs=0      (2026-11-27T14:21:13.214599600Z     91,4M used)
+Progress update: steps=16000, test inputs generated=1958, failing inputs=0      (2026-11-27T14:21:14.381012500Z     134M used)
+Progress update: steps=17000, test inputs generated=2017, failing inputs=0      (2026-11-27T14:21:15.645283900Z     107M used)
+Progress update: steps=18000, test inputs generated=2068, failing inputs=0      (2026-11-27T14:21:16.702896800Z     130M used)
+Progress update: steps=19000, test inputs generated=2105, failing inputs=0      (2026-11-27T14:21:17.461891300Z     136M used)
+Progress update: steps=20000, test inputs generated=2140, failing inputs=0      (2026-11-27T14:21:18.279059600Z     123M used)
+Progress update: steps=21000, test inputs generated=2171, failing inputs=0      (2026-11-27T14:21:19.006018700Z     61,3M used)
+Progress update: steps=22000, test inputs generated=2212, failing inputs=0      (2026-11-27T14:21:19.967169200Z     113M used)
+Progress update: steps=23000, test inputs generated=2246, failing inputs=0      (2026-11-27T14:21:20.714593900Z     89,5M used)
+Progress update: steps=24000, test inputs generated=2278, failing inputs=0      (2026-11-27T14:21:21.514285100Z     38,3M used)
+Progress update: steps=25000, test inputs generated=2303, failing inputs=0      (2026-11-27T14:21:22.129866700Z     47,3M used)
+Progress update: steps=26000, test inputs generated=2339, failing inputs=0      (2026-11-27T14:21:22.895346500Z     46,9M used)
+Progress update: steps=27000, test inputs generated=2355, failing inputs=0      (2026-11-27T14:21:23.245346300Z     97,5M used)
+Progress update: steps=28000, test inputs generated=2370, failing inputs=0      (2026-11-27T14:21:23.556417800Z     137M used)
+Progress update: steps=29000, test inputs generated=2390, failing inputs=0      (2026-11-27T14:21:23.990873900Z     95,1M used)
+Progress update: steps=30000, test inputs generated=2415, failing inputs=0      (2026-11-27T14:21:24.511569600Z     106M used)
+Progress update: steps=31000, test inputs generated=2434, failing inputs=0      (2026-11-27T14:21:24.908849100Z     51,8M used)
+Progress update: steps=31315, test inputs generated=2439, failing inputs=0      (2026-11-27T14:21:25.011847400Z     111M used)
+Normal method executions: 4714
+Exceptional method executions: 101
+
+Average method execution time (normal termination):      0,00880
+Average method execution time (exceptional termination): 0,0613
+Approximate memory usage 111M
+Explorer = ForwardGenerator(steps: 31315, null steps: 28876, num_sequences_generated: 2439;
+    allSequences: 2439, regresson seqs: 2438, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 1;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 70)
+
+About to look for failing assertions in 2438 regression sequences.
+
+Regression test output:
+Regression test count: 2438
+Writing regression JUnit tests...
+                                                                                                                                                                                                       Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.help.Util\1127-152016_v080_randoop60_Util\randoop_out\org\apache\commons\cli\help\UtilRandoopTest0.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.help.Util\1127-152016_v080_randoop60_Util\randoop_out\org\apache\commons\cli\help\UtilRandoopTest1.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.help.Util\1127-152016_v080_randoop60_Util\randoop_out\org\apache\commons\cli\help\UtilRandoopTest2.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.help.Util\1127-152016_v080_randoop60_Util\randoop_out\org\apache\commons\cli\help\UtilRandoopTest3.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.help.Util\1127-152016_v080_randoop60_Util\randoop_out\org\apache\commons\cli\help\UtilRandoopTest4.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.help.Util\1127-152016_v080_randoop60_Util\randoop_out\org\apache\commons\cli\help\UtilRandoopTest.java
+Wrote regression JUnit tests.
+About to look for flaky methods.
+Done looking for flaky methods.
+
+Invalid tests generated: 0
+
+[uscita 0]

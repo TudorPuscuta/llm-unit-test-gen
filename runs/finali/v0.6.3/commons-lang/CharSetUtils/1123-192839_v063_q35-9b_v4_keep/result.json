@@ -1,0 +1,231 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "CharSetUtils",
+  "method" : "keep",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 602,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=32503", "L2=7672", "L3=6872", "L4=6712", "L5=602" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 6.0,
+    "llmSeconds" : 529.7,
+    "promptTokens" : 508,
+    "truncatedRecovered" : 45,
+    "nonAsciiEscaped" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 22.6,
+    "testsRun" : 45,
+    "failures" : 15,
+    "errors" : 0,
+    "feedback" : "testKeepWithSetContainingCharsWithBrackets: AssertionFailedError: expected: <[b]> but was: <[]>  (at CharSetUtilsLlmTest.java:329)\n    line 329: Assertions.assertEquals(\"[b]\", result);\ntestKeepWithSetContainingCharsWithParenthesis: AssertionFailedError: expected: <(b)> but was: <()>  (at CharSetUtilsLlmTest.java:322)\n    line 322: Assertions.assertEquals(\"(b)\", result);\ntestKeepWithWhitespaceInSet: AssertionFailedError: expected: <  > but was: < >  (at CharSetUtilsLlmTest.java:70)\n    line 70: Assertions.assertEquals(\"  \", result);\ntestKeepWithSpecialCharactersInSet: AssertionFailedError: expected: <.b.c> but was: <._>  (at CharSetUtilsLlmTest.java:63)\n    line 63: Assertions.assertEquals(\".b.c\", result);\ntestKeepWithSetContainingCharsWithQuote: AssertionFailedError: expected: <'b> but was: <'>  (at CharSetUtilsLlmTest.java:308)\n    line 308: Assertions.assertEquals(\"'b\", result);\ntestKeepWithVeryLongInput: AssertionFailedError: expected: <09> but was: <0909090909090909099099999999990000000000090909090909090909909999999999000000000009090909090909090990999999999900000000000909090909090909099099999999990000000000090909090909090909909999999999000000000009090909090909090990999999999900000000000909090909090909099099999999990000000000090909090909090909909999999999000000000009090909090909090990999999999990090909090909090909099099999999999099999999999099999999999099999999999099999999999099999999999099999999999099999999999909999999999999999999>  (at CharSetUtilsLlmTest.java:173)\n    line 173: Assertions.assertEquals(\"0\" + input.charAt(input.length() - 1), result);\ntestKeepWithMixedNullAndCharsInSet: AssertionFailedError: expected: <> but was: <ab>  (at CharSetUtilsLlmTest.java:202)\n    line 202: Assertions.assertEquals(\"\", result);\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 4029,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=36102", "L2=11270", "L3=10471", "L4=10310", "L5=4029 (feedback accorciato)" ],
+    "evalTokens" : 2509,
+    "tokensPerSecond" : 5.16,
+    "llmSeconds" : 616.7,
+    "promptTokens" : 3775,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 20.5,
+    "testsRun" : 45,
+    "failures" : 15,
+    "errors" : 0,
+    "feedback" : "testKeepWithSetContainingCharsWithBrackets: AssertionFailedError: expected: <[b]> but was: <[]>  (at CharSetUtilsLlmTest.java:298)\n    line 298: Assertions.assertEquals(\"[b]\", result);\ntestKeepWithSetContainingCharsWithParenthesis: AssertionFailedError: expected: <(b)> but was: <()>  (at CharSetUtilsLlmTest.java:291)\n    line 291: Assertions.assertEquals(\"(b)\", result);\ntestKeepWithWhitespaceInSet: AssertionFailedError: expected: <  > but was: < >  (at CharSetUtilsLlmTest.java:61)\n    line 61: Assertions.assertEquals(\"  \", result);\ntestKeepWithSpecialCharactersInSet: AssertionFailedError: expected: <.b.c> but was: <._>  (at CharSetUtilsLlmTest.java:54)\n    line 54: Assertions.assertEquals(\".b.c\", result);\ntestKeepWithSetContainingCharsWithQuote: AssertionFailedError: expected: <'b> but was: <'>  (at CharSetUtilsLlmTest.java:277)\n    line 277: Assertions.assertEquals(\"'b\", result);\ntestKeepWithVeryLongInput: AssertionFailedError: expected: <09> but was: <0909090909090909099099999999990000000000090909090909090909909999999999000000000009090909090909090990999999999900000000000909090909090909099099999999990000000000090909090909090909909999999999000000000009090909090909090990999999999900000000000909090909090909099099999999990000000000090909090909090909909999999999000000000009090909090909090990999999999990090909090909090909099099999999999099999999999099999999999099999999999099999999999099999999999099999999999099999999999909999999999999999999>  (at CharSetUtilsLlmTest.java:158)\n    line 158: Assertions.assertEquals(\"0\" + input.charAt(input.length() - 1), result);\ntestKeepWithMixedNullAndCharsInSet: AssertionFailedError: expected: <> but was: <ab>  (at CharSetUtilsLlmTest.java:182)\n    line 182: Assertions.assertEquals(\"\", result);\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3611,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=35512", "L2=10681", "L3=9881", "L4=9720", "L5=3611" ],
+    "evalTokens" : 2778,
+    "tokensPerSecond" : 5.13,
+    "llmSeconds" : 668.6,
+    "promptTokens" : 3740,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 20.8,
+    "testsRun" : 45,
+    "failures" : 15,
+    "errors" : 0,
+    "feedback" : "testKeepWithSetContainingCharsWithBrackets: AssertionFailedError: expected: <[b]> but was: <[]>  (at CharSetUtilsLlmTest.java:316)\n    line 316: Assertions.assertEquals(\"[b]\", result);\ntestKeepWithSetContainingCharsWithParenthesis: AssertionFailedError: expected: <(b)> but was: <()>  (at CharSetUtilsLlmTest.java:309)\n    line 309: Assertions.assertEquals(\"(b)\", result);\ntestKeepWithWhitespaceInSet: AssertionFailedError: expected: <  > but was: < >  (at CharSetUtilsLlmTest.java:61)\n    line 61: Assertions.assertEquals(\"  \", result);\ntestKeepWithSpecialCharactersInSet: AssertionFailedError: expected: <.b.c> but was: <._>  (at CharSetUtilsLlmTest.java:54)\n    line 54: Assertions.assertEquals(\".b.c\", result);\ntestKeepWithSetContainingCharsWithQuote: AssertionFailedError: expected: <'b> but was: <'>  (at CharSetUtilsLlmTest.java:295)\n    line 295: Assertions.assertEquals(\"'b\", result);\ntestKeepWithVeryLongInput: AssertionFailedError: expected: <9> but was: <999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999>  (at CharSetUtilsLlmTest.java:161)\n    line 161: Assertions.assertEquals(\"9\", result);\ntestKeepWithMixedNullAndCharsInSet: AssertionFailedError: expected: <> but was: <ab>  (at CharSetUtilsLlmTest.java:200)\n    line 200: Assertions.assertEquals(\"\", result);\ntestKeepWithSetContainingCharsWithApostrophe: AssertionFailedError: expected: <'b> but was: <'>  (at CharSetUtilsLlmTest.java:302)\n    line 302: Assertions.assertEquals(\"'b\", result);\n... (truncated)"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1879,
+  "evaluation" : {
+    "testsGenerated" : 45,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testKeepWithSetContainingCharsWithBrackets",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <[b]> but was: <[]>"
+      }, {
+        "test" : "testKeepWithSetContainingCharsWithParenthesis",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <(b)> but was: <()>"
+      }, {
+        "test" : "testKeepWithWhitespaceInSet",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <  > but was: < >"
+      }, {
+        "test" : "testKeepWithSpecialCharactersInSet",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <.b.c> but was: <._>"
+      }, {
+        "test" : "testKeepWithSetContainingCharsWithQuote",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <'b> but was: <'>"
+      }, {
+        "test" : "testKeepWithVeryLongInput",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <9> but was: <99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 ..."
+      }, {
+        "test" : "testKeepWithMixedNullAndCharsInSet",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <> but was: <ab>"
+      }, {
+        "test" : "testKeepWithSetContainingCharsWithApostrophe",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <'b> but was: <'>"
+      }, {
+        "test" : "testKeepWithSetContainingCharsWithCurlyBraces",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <{b}> but was: <{}>"
+      }, {
+        "test" : "testKeepWithSetContainingCharsWithWhitespace",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <a b> but was: <a >"
+      }, {
+        "test" : "testKeepWithCarriageReturn",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <"
+      }, {
+        "test" : "testKeepWithNewline",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <"
+      }, {
+        "test" : "testKeepWithTab",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: < b> but was: < >"
+      }, {
+        "test" : "testKeepWithDigits",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <13abc> but was: <13>"
+      }, {
+        "test" : "testKeepWithSetContainingCharsWithSpecialRegexChars",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <.b.c> but was: <.*>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 15,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 30
+    },
+    "testsRun" : 45,
+    "testsPassed" : 30,
+    "testsFailing" : 15,
+    "passRate" : 66.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 57,
+          "pct" : 22.8
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 44,
+          "pct" : 22.7
+        },
+        "instruction" : {
+          "covered" : 62,
+          "total" : 235,
+          "pct" : 26.4
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 5,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 17,
+          "total" : 17,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 57,
+          "pct" : 22.8
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 44,
+          "pct" : 22.7
+        },
+        "instruction" : {
+          "covered" : 62,
+          "total" : 235,
+          "pct" : 26.4
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 5,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 17,
+          "total" : 17,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 30
+  },
+  "evaluationSeconds" : 33,
+  "workspaceKept" : false
+}

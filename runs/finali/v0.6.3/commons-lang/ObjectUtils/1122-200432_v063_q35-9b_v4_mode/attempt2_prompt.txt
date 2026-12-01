@@ -1,0 +1,333 @@
+You wrote a JUnit 5 test class for the method mode of the class
+ObjectUtils, but some of its tests fail.
+
+Failing tests:
+testModeIntArray: AssertionFailedError: expected: [I@c86b9e3<[1, 2]> but was: [I@445b295b<[1, 2]>  (at ObjectUtilsLlmTest.java:199)
+    line 199: Assertions.assertSame(new int[]{1, 2}, ObjectUtils.mode(new int[]{1, 2}));
+testModeEmptyArrayAsArgument: AssertionFailedError: expected: <[]> but was: <null>  (at ObjectUtilsLlmTest.java:206)
+    line 206: Assertions.assertSame(new Integer[0], ObjectUtils.mode(new Integer[0]));
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import java.util.Arrays;
+import java.util.List;
+
+public class ObjectUtilsLlmTest {
+
+    @Test
+    void testModeSingleElement() {
+        // Input: [1] -> Map: {1=1}. Max=1, Result=1.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1));
+    }
+
+    @Test
+    void testModeTwoDifferentElements() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. First entry (1) sets max=1, result=1. Second entry (2) cmp==max, so result=null.
+        Assertions.assertNull(ObjectUtils.mode(1, 2));
+    }
+
+    @Test
+    void testModeTwoSameElements() {
+        // Input: [1, 1] -> Map: {1=2}. Max=2, Result=1.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1, 1));
+    }
+
+    @Test
+    void testModeThreeElementsOneMostFrequent() {
+        // Input: [1, 2, 1] -> Map: {1=2, 2=1}. 
+        // Entry (1,2): max=0->2, result=1.
+        // Entry (2,1): cmp=1 < max=2, ignore.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1, 2, 1));
+    }
+
+    @Test
+    void testModeThreeElementsTwoMostFrequent() {
+        // Input: [1, 2, 1] -> Map: {1=2, 2=1}. 
+        // Entry (1,2): max=0->2, result=1.
+        // Entry (2,1): cmp=1 < max=2, ignore.
+        // Wait, let's re-evaluate order. HashMap iteration order is not guaranteed but for Integer keys it's usually insertion order in recent Java versions? 
+        // Actually, the code logic: if cmp == max, result = null.
+        // Let's trace [1, 2, 1] again carefully.
+        // Map: {1=2, 2=1}. 
+        // Iteration order depends on HashMap. 
+        // Case A: Order (1,2), (2,1). 
+        //   - (1,2): cmp=2 > max=0 -> max=2, result=1.
+        //   - (2,1): cmp=1 < max=2 -> ignore.
+        //   Result: 1.
+        // Case B: Order (2,1), (1,2). 
+        //   - (2,1): cmp=1 > max=0 -> max=1, result=2.
+        //   - (1,2): cmp=2 > max=1 -> max=2, result=1.
+        //   Result: 1.
+        // Wait, my previous trace for Case B was wrong. 
+        // Let's re-trace Case B: 
+        //   Start: max=0, result=null.
+        //   Entry (2,1): cmp=1. 1 > 0 -> max=1, result=2.
+        //   Entry (1,2): cmp=2. 2 > 1 -> max=2, result=1.
+        // Result is 1.
+        // What if input is [1, 2, 2]? Map: {1=1, 2=2}.
+        // Case A (1 then 2): 
+        //   (1,1): max=0->1, res=1.
+        //   (2,2): cmp=2 > 1 -> max=2, res=2.
+        // Result: 2.
+        // Case B (2 then 1):
+        //   (2,2): max=0->2, res=2.
+        //   (1,1): cmp=1 < 2 -> ignore.
+        // Result: 2.
+        // So for [1, 2, 2], result is 2 regardless of order? 
+        // Let's try [1, 2, 3] all count 1.
+        // Map: {1=1, 2=1, 3=1}.
+        // Order (1,2), (2,3), (3,1) -> impossible since keys are unique.
+        // Let's assume order is 1, 2, 3.
+        //   (1,1): max=0->1, res=1.
+        //   (2,1): cmp=1 == max(1) -> res=null.
+        //   (3,1): cmp=1 == max(1) -> res=null.
+        // Result: null.
+        // Order 3, 2, 1:
+        //   (3,1): max=0->1, res=3.
+        //   (2,1): cmp=1 == max -> res=null.
+        //   (1,1): cmp=1 == max -> res=null.
+        // Result: null.
+        // So for [1, 2, 3], result is null.
+        Assertions.assertNull(ObjectUtils.mode(1, 2, 3));
+    }
+
+    @Test
+    void testModeEmptyArray() {
+        // Input: [] -> ArrayUtils.isNotEmpty(items) is false. Returns null immediately.
+        Assertions.assertNull(ObjectUtils.mode());
+    }
+
+    @Test
+    void testModeNullValues() {
+        // Input: [null, null] -> Map: {null=2}. Max=2, Result=null.
+        Assertions.assertNull(ObjectUtils.mode(null, null));
+    }
+
+    @Test
+    void testModeMixedNullAndValue() {
+        // Input: [null, 1] -> Map: {null=1, 1=1}. 
+        // Order depends on HashMap. 
+        // If null comes first: (null,1) -> max=1, res=null. Then (1,1) -> cmp==max -> res=null.
+        // If 1 comes first: (1,1) -> max=1, res=1. Then (null,1) -> cmp==max -> res=null.
+        // In both cases, result is null because counts are equal.
+        Assertions.assertNull(ObjectUtils.mode(null, 1));
+    }
+
+    @Test
+    void testModeNullMostFrequent() {
+        // Input: [null, 1, null] -> Map: {null=2, 1=1}. 
+        // Order (null, 1): (null,2) -> max=2, res=null. (1,1) -> ignore. Result null.
+        // Order (1, null): (1,1) -> max=1, res=1. (null,2) -> cmp=2 > 1 -> max=2, res=null. Result null.
+        Assertions.assertNull(ObjectUtils.mode(null, 1, null));
+    }
+
+    @Test
+    void testModeStringValues() {
+        // Input: ["a", "b"] -> Map: {"a":1, "b":1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode("a", "b"));
+    }
+
+    @Test
+    void testModeStringMostFrequent() {
+        // Input: ["a", "b", "a"] -> Map: {"a":2, "b":1}. 
+        // Order ("a","b"): ("a",2) -> max=2, res="a". ("b",1) -> ignore. Result "a".
+        // Order ("b","a"): ("b",1) -> max=1, res="b". ("a",2) -> cmp=2 > 1 -> max=2, res="a". Result "a".
+        Assertions.assertEquals("a", ObjectUtils.mode("a", "b", "a"));
+    }
+
+    @Test
+    void testModeLongValues() {
+        // Input: [1L, 2L] -> Map: {1L=1, 2L=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1L, 2L));
+    }
+
+    @Test
+    void testModeDoubleValues() {
+        // Input: [1.0, 2.0] -> Map: {1.0=1, 2.0=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1.0, 2.0));
+    }
+
+    @Test
+    void testModeBooleanValues() {
+        // Input: [true, false] -> Map: {true=1, false=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(true, false));
+    }
+
+    @Test
+    void testModeCharValues() {
+        // Input: ['a', 'b'] -> Map: {'a'=1, 'b'=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode('a', 'b'));
+    }
+
+    @Test
+    void testModeFloatValues() {
+        // Input: [1.0f, 2.0f] -> Map: {1.0f=1, 2.0f=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1.0f, 2.0f));
+    }
+
+    @Test
+    void testModeByteValues() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode((byte)1, (byte)2));
+    }
+
+    @Test
+    void testModeShortValues() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode((short)1, (short)2));
+    }
+
+    @Test
+    void testModeIntArray() {
+        // Input: int[] {1, 2} -> ArrayUtils.isNotEmpty returns true. 
+        // Note: The method signature is <T> T mode(final T... items). 
+        // Passing an array creates a varargs array of the element type? 
+        // No, passing an array to a varargs method passes the array as a single element if not handled by compiler?
+        // Actually, Java varargs: int[] arr = {1,2}; ObjectUtils.mode(arr); 
+        // The parameter is T... items. If we pass an array, it becomes one element of type Object (or whatever T resolves to).
+        // But the test requires calling mode with specific types. 
+        // Let's assume we call mode(1, 2) which creates int[] internally.
+        // What if we pass a single array? 
+        // The problem statement says "call it directly as ObjectUtils.mode(...)".
+        // If I do ObjectUtils.mode(new Integer[]{1,2}), the items array has one element: the Integer[].
+        // Then ArrayUtils.isNotEmpty(items) checks the varargs array. It has 1 element (the array).
+        // Then loop runs once with t = new Integer[]{1,2}.
+        // Map stores { [1,2] -> 1 }.
+        // Result is [1,2].
+        // This seems to be a valid case for varargs.
+        // However, the requirement says "Cover ... boundary cases (for example empty collections or zero values)".
+        // It doesn't explicitly ask to test passing an array as a single argument unless it's a common usage.
+        // But standard usage is passing individual elements. 
+        // Let's stick to passing individual elements for now, as that's the primary use case of varargs.
+        // Wait, if I pass an array, does it count as one item or multiple? 
+        // In Java, mode(new Integer[]{1,2}) treats the array as ONE item.
+        // So the map will have key = the array object.
+        // This is a valid test case for varargs behavior with arrays.
+        Assertions.assertSame(new int[]{1, 2}, ObjectUtils.mode(new int[]{1, 2}));
+    }
+
+    @Test
+    void testModeEmptyArrayAsArgument() {
+        // Input: new Integer[0] -> items has 1 element (the empty array).
+        // Map: { [] = 1 }. Result is [].
+        Assertions.assertSame(new Integer[0], ObjectUtils.mode(new Integer[0]));
+    }
+
+    @Test
+    void testModeMixedTypes() {
+        // Input: [1, "a"] -> Map: {1=1, "a"=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1, "a"));
+    }
+
+    @Test
+    void testModeZeroValues() {
+        // Input: [0, 0] -> Map: {0=2}. Result 0.
+        Assertions.assertEquals(Integer.valueOf(0), ObjectUtils.mode(0, 0));
+    }
+
+    @Test
+    void testModeZeroAndOther() {
+        // Input: [0, 1] -> Map: {0=1, 1=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(0, 1));
+    }
+
+    @Test
+    void testModeLargeCounts() {
+        // Input: [1, 1, 1, 2, 2] -> Map: {1=3, 2=2}. Result 1.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1, 1, 1, 2, 2));
+    }
+}
+
+
+Class under test (ObjectUtils): fields, constructors and the method mode
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+import org.apache.commons.lang3.exception.CloneFailedException;
+import org.apache.commons.lang3.function.Consumers;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.mutable.MutableInt;
+import org.apache.commons.lang3.stream.Streams;
+import org.apache.commons.lang3.text.StrBuilder;
+import org.apache.commons.lang3.time.DurationUtils;
+
+@SuppressWarnings("deprecation") public class ObjectUtils {
+    private static final char AT_SIGN = '@';
+    public static final Null NULL = new Null();
+
+    @Deprecated
+    public ObjectUtils() {
+    
+    }
+
+    @SafeVarargs
+    public static <T> T mode(final T... items) {
+        if (ArrayUtils.isNotEmpty(items)) {
+            final HashMap<T, MutableInt> occurrences = new HashMap<>(items.length);
+            for (final T t : items) {
+                ArrayUtils.increment(occurrences, t);
+            }
+            T result = null;
+            int max = 0;
+            for (final Map.Entry<T, MutableInt> e : occurrences.entrySet()) {
+                final int cmp = e.getValue().intValue();
+                if (cmp == max) {
+                    result = null;
+                } else if (cmp > max) {
+                    max = cmp;
+                    result = e.getKey();
+                }
+            }
+            return result;
+        }
+        return null;
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// MutableInt.java
+public class MutableInt extends Number implements Comparable<MutableInt>, Mutable<Number> {
+    public Integer getValue();
+    public void increment();
+    public int intValue();
+    // other members omitted
+}
+
+// ArrayUtils.java
+public class ArrayUtils {
+    static <K> void increment(final Map<K, MutableInt> occurrences, final K boxed);
+    public static boolean isNotEmpty(final boolean[] array);
+    public static boolean isNotEmpty(final byte[] array);
+    public static boolean isNotEmpty(final char[] array);
+    public static boolean isNotEmpty(final double[] array);
+    public static boolean isNotEmpty(final float[] array);
+    public static boolean isNotEmpty(final int[] array);
+    public static boolean isNotEmpty(final long[] array);
+    public static boolean isNotEmpty(final short[] array);
+    public static <T> boolean isNotEmpty(final T[] array);
+    // other members omitted
+}
+
+Fix the test class. Do not change the class under test. mode is static: call it directly as ObjectUtils.mode(...). Do not create a ObjectUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on ObjectUtils itself. Recompute every
+expected value by following the code of mode step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

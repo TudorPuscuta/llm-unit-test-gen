@@ -1,0 +1,150 @@
+{
+  "prototypeVersion" : "0.6.2",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "Options",
+  "method" : "getMatchingOptions",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2343,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5778", "L2=2343" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.61,
+    "llmSeconds" : 596.8,
+    "promptTokens" : 1607,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2376,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5811", "L2=2376" ],
+    "evalTokens" : 398,
+    "tokensPerSecond" : 6.83,
+    "llmSeconds" : 60.1,
+    "promptTokens" : 1632,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 11.5,
+    "testsRun" : 5,
+    "failures" : 2,
+    "errors" : 3,
+    "feedback" : "testNormalCase: AssertionFailedError: expected: <2> but was: <0>  (at OptionsLlmTest.java:41)\n    line 41: assertEquals(2, result.size());\ntestBoundaryCaseSingleChar: AssertionFailedError: expected: <1> but was: <0>  (at OptionsLlmTest.java:67)\n    line 67: assertEquals(1, result.size());\ntestNoMatchingOptions: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, OptionsLlmTest.java:30\n    line 30: when(option1.getLongOpt()).thenReturn(\"long1\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:31\n    line 31: when(option2.getLongOpt()).thenReturn(\"long2\");\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBoundaryCaseEmptyCollection: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, OptionsLlmTest.java:30\n  unnecessary stubbing in setUp, OptionsLlmTest.java:31\ntestBoundaryCaseEmptyPrefix: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, OptionsLlmTest.java:30\n  unnecessary stubbing in setUp, OptionsLlmTest.java:31"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3004,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=6439", "L2=3004" ],
+    "evalTokens" : 398,
+    "tokensPerSecond" : 6.51,
+    "llmSeconds" : 128.9,
+    "promptTokens" : 2135,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 10.1,
+    "testsRun" : 5,
+    "failures" : 2,
+    "errors" : 3,
+    "feedback" : "testNormalCase: AssertionFailedError: expected: <2> but was: <0>  (at OptionsLlmTest.java:41)\n    line 41: assertEquals(2, result.size());\ntestBoundaryCaseSingleChar: AssertionFailedError: expected: <1> but was: <0>  (at OptionsLlmTest.java:67)\n    line 67: assertEquals(1, result.size());\ntestNoMatchingOptions: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, OptionsLlmTest.java:30\n    line 30: when(option1.getLongOpt()).thenReturn(\"long1\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:31\n    line 31: when(option2.getLongOpt()).thenReturn(\"long2\");\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestBoundaryCaseEmptyCollection: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, OptionsLlmTest.java:30\n  unnecessary stubbing in setUp, OptionsLlmTest.java:31\ntestBoundaryCaseEmptyPrefix: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, OptionsLlmTest.java:30\n  unnecessary stubbing in setUp, OptionsLlmTest.java:31"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 807,
+  "evaluation" : {
+    "testsGenerated" : 5,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testNormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <2> but was: <0>"
+      }, {
+        "test" : "testBoundaryCaseSingleChar",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <1> but was: <0>"
+      }, {
+        "test" : "testNoMatchingOptions",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testBoundaryCaseEmptyCollection",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testBoundaryCaseEmptyPrefix",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 5,
+      "outcome" : "NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 5,
+    "testsPassed" : 0,
+    "testsFailing" : 5,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 71,
+          "pct" : 22.5
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 20,
+          "pct" : 15.0
+        },
+        "instruction" : {
+          "covered" : 61,
+          "total" : 327,
+          "pct" : 18.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 21,
+          "total" : 24,
+          "pct" : 87.5
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 9,
+  "workspaceKept" : false
+}

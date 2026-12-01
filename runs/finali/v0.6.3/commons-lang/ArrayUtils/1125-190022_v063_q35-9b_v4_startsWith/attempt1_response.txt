@@ -1,0 +1,334 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ArrayUtilsLlmTest {
+
+    @Test
+    void testStartsWithSameReference() {
+        byte[] data = new byte[]{1, 2, 3};
+        byte[] expected = data; // Same reference
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: if (data == expected) return true;
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithNullData() {
+        byte[] expected = new byte[]{1};
+        boolean result = ArrayUtils.startsWith(null, expected);
+        // Code: if (data == null || expected == null) return false;
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithNullExpected() {
+        byte[] data = new byte[]{1};
+        boolean result = ArrayUtils.startsWith(data, null);
+        // Code: if (data == null || expected == null) return false;
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithEmptyData() {
+        byte[] expected = new byte[0];
+        boolean result = ArrayUtils.startsWith(new byte[0], expected);
+        // Code: dataLen=0, expected.length=0. Loop doesn't run. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithEmptyExpected() {
+        byte[] data = new byte[]{1};
+        boolean result = ArrayUtils.startsWith(data, new byte[0]);
+        // Code: expected.length=0 <= dataLen=1. Loop doesn't run. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithExpectedLongerThanData() {
+        byte[] data = new byte[]{1};
+        byte[] expected = new byte[]{1, 2};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: expected.length (2) > dataLen (1). Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithExactMatch() {
+        byte[] data = new byte[]{1, 2, 3};
+        byte[] expected = new byte[]{1, 2, 3};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: expected.length == dataLen. Arrays.equals returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithMismatchAtFirstByte() {
+        byte[] data = new byte[]{2, 3};
+        byte[] expected = new byte[]{1, 3};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Loop i=0. data[0] (2) != expected[0] (1). Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithMismatchAtLastByte() {
+        byte[] data = new byte[]{1, 3};
+        byte[] expected = new byte[]{1, 2};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Loop i=0 matches. Loop i=1. data[1] (3) != expected[1] (2). Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithEmptyExpectedAndNonEmptyData() {
+        byte[] data = new byte[]{1};
+        byte[] expected = new byte[0];
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: expected.length (0) <= dataLen (1). Loop doesn't run. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithBothEmpty() {
+        byte[] data = new byte[0];
+        byte[] expected = new byte[0];
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: data != expected (references). Both null checks fail. 
+        // dataLen=0, expected.length=0. Loop doesn't run. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithLargeDataExactMatch() {
+        int size = 100;
+        byte[] data = new byte[size];
+        byte[] expected = new byte[size];
+        for (int i = 0; i < size; i++) {
+            data[i] = (byte) (i % 256);
+            expected[i] = (byte) (i % 256);
+        }
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: exact match logic. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithLargeDataMismatch() {
+        int size = 100;
+        byte[] data = new byte[size];
+        byte[] expected = new byte[size];
+        for (int i = 0; i < size; i++) {
+            data[i] = (byte) (i % 256);
+            expected[i] = (byte) ((i + 1) % 256); // Shifted by 1
+        }
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: mismatch will be found. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithNegativeValues() {
+        byte[] data = new byte[]{(byte) -1}; // 255
+        byte[] expected = new byte[]{(byte) -1};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: values match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithMixedPositiveNegative() {
+        byte[] data = new byte[]{10, (byte)-5};
+        byte[] expected = new byte[]{10, (byte)-5};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: values match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithMixedPositiveNegativeMismatch() {
+        byte[] data = new byte[]{10, (byte)-5};
+        byte[] expected = new byte[]{10, (byte) 5};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: mismatch at index 1. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithMaxByteValue() {
+        byte[] data = new byte[]{(byte) Byte.MAX_VALUE};
+        byte[] expected = new byte[]{(byte) Byte.MAX_VALUE};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: values match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithMinByteValue() {
+        byte[] data = new byte[]{(byte) Byte.MIN_VALUE};
+        byte[] expected = new byte[]{(byte) Byte.MIN_VALUE};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: values match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithMaxByteValueMismatch() {
+        byte[] data = new byte[]{(byte) Byte.MAX_VALUE};
+        byte[] expected = new byte[]{(byte) Byte.MIN_VALUE};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: values differ. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithEmptyArrayReferenceEquality() {
+        byte[] data = ArrayUtils.EMPTY_BYTE_ARRAY;
+        byte[] expected = ArrayUtils.EMPTY_BYTE_ARRAY;
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: data == expected is true (same constant reference). Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithDifferentEmptyArrays() {
+        byte[] data = new byte[0];
+        byte[] expected = new byte[0];
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: data != expected (different instances). 
+        // Lengths equal. Loop doesn't run. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithOneElementMatch() {
+        byte[] data = new byte[]{42};
+        byte[] expected = new byte[]{42};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithOneElementMismatch() {
+        byte[] data = new byte[]{42};
+        byte[] expected = new byte[]{43};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Mismatch. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithTwoElementsMatch() {
+        byte[] data = new byte[]{1, 2};
+        byte[] expected = new byte[]{1, 2};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithTwoElementsMismatchFirst() {
+        byte[] data = new byte[]{1, 2};
+        byte[] expected = new byte[]{3, 2};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Mismatch at index 0. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithTwoElementsMismatchSecond() {
+        byte[] data = new byte[]{1, 2};
+        byte[] expected = new byte[]{1, 3};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match at index 0. Mismatch at index 1. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithThreeElementsMatch() {
+        byte[] data = new byte[]{1, 2, 3};
+        byte[] expected = new byte[]{1, 2, 3};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithThreeElementsMismatchMiddle() {
+        byte[] data = new byte[]{1, 5, 3};
+        byte[] expected = new byte[]{1, 2, 3};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match at 0. Mismatch at 1. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithThreeElementsMismatchLast() {
+        byte[] data = new byte[]{1, 2, 5};
+        byte[] expected = new byte[]{1, 2, 3};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match at 0, 1. Mismatch at 2. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithThreeElementsMismatchFirst() {
+        byte[] data = new byte[]{5, 2, 3};
+        byte[] expected = new byte[]{1, 2, 3};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Mismatch at 0. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithFourElementsMatch() {
+        byte[] data = new byte[]{1, 2, 3, 4};
+        byte[] expected = new byte[]{1, 2, 3, 4};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match. Returns true.
+        assertTrue(result);
+    }
+
+    @Test
+    void testStartsWithFourElementsMismatchLast() {
+        byte[] data = new byte[]{1, 2, 3, 5};
+        byte[] expected = new byte[]{1, 2, 3, 4};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match at 0,1,2. Mismatch at 3. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithFourElementsMismatchFirst() {
+        byte[] data = new byte[]{5, 2, 3, 4};
+        byte[] expected = new byte[]{1, 2, 3, 4};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Mismatch at 0. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithFourElementsMismatchSecond() {
+        byte[] data = new byte[]{1, 5, 3, 4};
+        byte[] expected = new byte[]{1, 2, 3, 4};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match at 0. Mismatch at 1. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithFourElementsMismatchThird() {
+        byte[] data = new byte[]{1, 2, 5, 4};
+        byte[] expected = new byte[]{1, 2, 3, 4};
+        boolean result = ArrayUtils.startsWith(data, expected);
+        // Code: Match at 0,1. Mismatch at 2. Returns false.
+        assertFalse(result);
+    }
+
+    @Test
+    void testStartsWithFiveElementsMatch() {
+        byte[] data = new byte[]{1, 2, 3, 4, 5};
+        byte[] expected = new byte[]{1, 2, 3, 4, 5

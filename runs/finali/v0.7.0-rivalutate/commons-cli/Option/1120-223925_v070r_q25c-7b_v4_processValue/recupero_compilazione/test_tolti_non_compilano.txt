@@ -1,0 +1,8 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 3
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt3_*.java.txt)
+
+- testProcessValue_NormalCase (giro 1): cannot find symbol
+- testProcessValue_BoundaryCase_EmptyValue (giro 1): cannot find symbol
+- testProcessValue_BoundaryCase_ZeroValues (giro 1): cannot find symbol
+- testProcessValue_Exception_NoArgsAllowed (giro 1): cannot find symbol
+- testProcessValue_Exception_NullValue (giro 1): cannot find symbol

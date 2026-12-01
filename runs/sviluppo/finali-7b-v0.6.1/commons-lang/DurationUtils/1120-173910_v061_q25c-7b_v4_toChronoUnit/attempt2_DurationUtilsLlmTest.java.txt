@@ -1,0 +1,42 @@
+package org.apache.commons.lang3.time;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DurationUtilsLlmTest {
+
+    @Test
+    public void testToChronoUnit_NormalCase() {
+        assertEquals(ChronoUnit.SECONDS, DurationUtils.toChronoUnit(TimeUnit.SECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_NanoSeconds() {
+        assertEquals(ChronoUnit.NANOS, DurationUtils.toChronoUnit(TimeUnit.NANOSECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_MicroSeconds() {
+        assertEquals(ChronoUnit.MICROS, DurationUtils.toChronoUnit(TimeUnit.MICROSECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_MilliSeconds() {
+        assertEquals(ChronoUnit.MILLIS, DurationUtils.toChronoUnit(TimeUnit.MILLISECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_Hours() {
+        assertEquals(ChronoUnit.HOURS, DurationUtils.toChronoUnit(TimeUnit.HOURS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_Days() {
+        assertEquals(ChronoUnit.DAYS, DurationUtils.toChronoUnit(TimeUnit.DAYS));
+    }
+
+    @Test
+    public void testToChronoUnit_ExceptionCase_UnknownTimeUnit() {
+        assertThrows(IllegalArgumentException.class, () -> DurationUtils.toChronoUnit(TimeUnit.valueOf("UNKNOWN")));
+    }
+}

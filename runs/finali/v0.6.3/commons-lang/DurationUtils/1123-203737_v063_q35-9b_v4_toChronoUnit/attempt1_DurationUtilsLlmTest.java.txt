@@ -1,0 +1,88 @@
+package org.apache.commons.lang3.time;
+
+import java.time.temporal.ChronoUnit;
+import java.util.concurrent.TimeUnit;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class DurationUtilsLlmTest {
+
+    @Test
+    void testToChronoUnitNanos() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.NANOSECONDS);
+        Assertions.assertEquals(ChronoUnit.NANOS, result);
+        // Computation: switch matches NANOSECONDS -> returns ChronoUnit.NANOS
+    }
+
+    @Test
+    void testToChronoUnitMicros() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MICROSECONDS);
+        Assertions.assertEquals(ChronoUnit.MICROS, result);
+        // Computation: switch matches MICROSECONDS -> returns ChronoUnit.MICROS
+    }
+
+    @Test
+    void testToChronoUnitMillis() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MILLISECONDS);
+        Assertions.assertEquals(ChronoUnit.MILLIS, result);
+        // Computation: switch matches MILLISECONDS -> returns ChronoUnit.MILLIS
+    }
+
+    @Test
+    void testToChronoUnitSeconds() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.SECONDS);
+        Assertions.assertEquals(ChronoUnit.SECONDS, result);
+        // Computation: switch matches SECONDS -> returns ChronoUnit.SECONDS
+    }
+
+    @Test
+    void testToChronoUnitMinutes() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MINUTES);
+        Assertions.assertEquals(ChronoUnit.MINUTES, result);
+        // Computation: switch matches MINUTES -> returns ChronoUnit.MINUTES
+    }
+
+    @Test
+    void testToChronoUnitHours() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.HOURS);
+        Assertions.assertEquals(ChronoUnit.HOURS, result);
+        // Computation: switch matches HOURS -> returns ChronoUnit.HOURS
+    }
+
+    @Test
+    void testToChronoUnitDays() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.DAYS);
+        Assertions.assertEquals(ChronoUnit.DAYS, result);
+        // Computation: switch matches DAYS -> returns ChronoUnit.DAYS
+    }
+
+    @Test
+    void testToChronoUnitNullThrowsIllegalArgumentException() {
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            DurationUtils.toChronoUnit(null);
+        });
+        Assertions.assertEquals("null", exception.getMessage());
+        // Computation: Objects.requireNonNull throws IllegalArgumentException with message "timeUnit" when null is passed
+    }
+
+    @Test
+    void testToChronoUnitUnknownEnumThrowsIllegalArgumentException() {
+        TimeUnit unknownTimeUnit = new TimeUnit() {
+            public long toNanos(long l) { return 0; }
+            public long toMicros(long l) { return 0; }
+            public long toMillis(long l) { return 0; }
+            public long toSeconds(long l) { return 0; }
+            public long toMinutes(long l) { return 0; }
+            public long toHours(long l) { return 0; }
+            public long toDays(long l) { return 0; }
+            @Override
+            public String toString() { return "UNKNOWN_TIME_UNIT"; }
+        };
+
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            DurationUtils.toChronoUnit(unknownTimeUnit);
+        });
+        Assertions.assertEquals("UNKNOWN_TIME_UNIT", exception.getMessage());
+        // Computation: switch does not match any known case -> throws IllegalArgumentException with timeUnit.toString()
+    }
+}

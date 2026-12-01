@@ -1,0 +1,72 @@
+===== [26/11/2026 20:07:59] rifare_9b_parte2  v070  qwen3.5:9b  prompt v4  commons-lang  StringUtils.normalizeSpace =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.7.0\commons-lang\StringUtils\1126-200800_v070_q35-9b_v4_normalizeSpace
+      contesto livello 4, stima 1097 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,87 tok/s, 562 s
+      risposta arrivata al limite di token (3072): recuperati 18 metodi @Test completi, scartato il pezzo incompleto
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 18, falliti 8, errori 0)
+      contesto livello 5, stima 4208 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      l'ultimo tentativo (SKIPPED_CONTEXT) e' peggiore del tentativo 1 (10 test passano): valuto il tentativo 1
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 10 test su 18 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 8 test, ne restano attivi 10; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 10; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 2 tentativo/i (valutato il tentativo 1)
+RIEPILOGO|TEST_FAILURE|2|584|18|10|PRUNED_PASS|10|100.0%|100.0%|10|-
+===== [26/11/2026 20:18:33] rifare_9b_parte2  v070  qwen3.5:9b  prompt v4  commons-lang  StringUtils.isMixedCase =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.7.0\commons-lang\StringUtils\1126-201834_v070_q35-9b_v4_isMixedCase
+      contesto livello 4, stima 1010 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,64 tok/s, 577 s
+      risposta arrivata al limite di token (3072): recuperati 41 metodi @Test completi, scartato il pezzo incompleto
+      caratteri non ASCII convertiti in \uXXXX
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 41, falliti 1, errori 0)
+      contesto livello 4, stima 3824 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      818 token, 5,44 tok/s, 282 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: PASS (test eseguiti 19, falliti 0, errori 0)
+      l'ultimo tentativo (PASS) e' peggiore del tentativo 1 (40 test passano): valuto il tentativo 1
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 40 test su 41 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 1 test, ne restano attivi 40; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 40; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 2 tentativo/i (valutato il tentativo 1)
+RIEPILOGO|TEST_FAILURE|2|901|41|40|PRUNED_PASS|40|100.0%|100.0%|40|-
+===== [26/11/2026 20:34:26] rifare_9b_parte2  v070  qwen3.5:9b  prompt v4  commons-cli  Util.stripLeadingAndTrailingQuotes =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.7.0\commons-cli\Util\1126-203427_v070_q35-9b_v4_stripLeadingAndTrailingQuotes
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 3192 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,22 tok/s, 685 s
+      risposta arrivata al limite di token (3072): recuperati 39 metodi @Test completi, scartato il pezzo incompleto
+      lancio Maven su UtilLlmTest ...
+      esito: PASS (test eseguiti 39, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 39 test su 39 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 39; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|695|39|39|NOT_NEEDED|39|100.0%|100.0%|39|-
+===== [26/11/2026 20:46:13] rifare_9b_parte2  v070  qwen3.5:9b  prompt v4  commons-cli  Options.getMatchingOptions =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.7.0\commons-cli\Options\1126-204613_v070_q35-9b_v4_getMatchingOptions
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 2, stima 2343 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,66 tok/s, 601 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 2, stima 2376 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2546 token, 5,77 tok/s, 477 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su OptionsLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4366 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 2)
+      recupero non riuscito: NOTHING_LEFT
+      valutazione: il test non compila, 0 test su 9 utilizzabili
+ESITO FINALE: SKIPPED_CONTEXT dopo 3 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|3|1089|9|0|NOT_APPLICABLE|0|-|-|0|-

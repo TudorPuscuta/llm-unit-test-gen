@@ -1,0 +1,35 @@
+package org.apache.commons.cli;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.commons.cli.Option;
+import org.apache.commons.cli.OptionGroup;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class OptionGroupLlmTest {
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @InjectMocks
+    private OptionGroup optionGroup;
+
+    @BeforeEach
+    void setUp() {
+        // Initialize the mock options to avoid null pointer issues if getKey is called
+        when(option1.getKey()).thenReturn("-o");
+        when(option2.getKey()).thenReturn("-p");
+    }
+}

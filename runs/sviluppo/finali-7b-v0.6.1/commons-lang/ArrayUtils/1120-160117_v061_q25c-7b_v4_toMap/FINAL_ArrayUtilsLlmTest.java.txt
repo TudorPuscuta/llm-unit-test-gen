@@ -1,0 +1,126 @@
+package org.apache.commons.lang3;
+
+import java.util.AbstractMap;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class ArrayUtilsLlmTest {
+
+    @Test
+    public void testToMap_NormalCase() {
+        Object[] array = {
+            new AbstractMap.SimpleEntry<>("key1", "value1"),
+            new AbstractMap.SimpleEntry<>("key2", "value2")
+        };
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        Assertions.assertEquals(2, result.size());
+        Assertions.assertEquals("value1", result.get("key1"));
+        Assertions.assertEquals("value2", result.get("key2"));
+    }
+
+    @Test
+    public void testToMap_EmptyArray() {
+        Object[] array = {};
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        Assertions.assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testToMap_ArrayWithSingleElement() {
+        Object[] array = {
+            new AbstractMap.SimpleEntry<>("key1", "value1")
+        };
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        Assertions.assertEquals(1, result.size());
+        Assertions.assertEquals("value1", result.get("key1"));
+    }
+
+    @Test
+    public void testToMap_ArrayWithInvalidElement() {
+        Object[] array = {
+            new Object[] {"key1", "value1"},
+            new Object[] {"key2", "value2"},
+            "not an entry or array"
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    public void testToMap_ArrayWithSingleInvalidElement() {
+        Object[] array = {
+            "not an entry or array"
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    public void testToMap_ArrayWithEmptyEntry() {
+        Object[] array = {
+            new AbstractMap.SimpleEntry<>("key1", null)
+        };
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        Assertions.assertEquals(1, result.size());
+        Assertions.assertNull(result.get("key1"));
+    }
+
+    @Test
+    public void testToMap_ArrayWithSingleEmptyEntry() {
+        Object[] array = {
+            new AbstractMap.SimpleEntry<>("key1", null)
+        };
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        Assertions.assertEquals(1, result.size());
+        Assertions.assertNull(result.get("key1"));
+    }
+
+    @Test
+    public void testToMap_ArrayWithNullElement() {
+        Object[] array = {
+            null
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    public void testToMap_ArrayWithSingleNullElement() {
+        Object[] array = {
+            null
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    public void testToMap_ArrayWithEmptyArrayElement() {
+        Object[] array = {
+            new Object[] {}
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    public void testToMap_ArrayWithSingleEmptyArrayElement() {
+        Object[] array = {
+            new Object[] {}
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    public void testToMap_ArrayWithNonEntryNonArrayElement() {
+        Object[] array = {
+            new Object()
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    public void testToMap_ArrayWithSingleNonEntryNonArrayElement() {
+        Object[] array = {
+            new Object()
+        };
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+}

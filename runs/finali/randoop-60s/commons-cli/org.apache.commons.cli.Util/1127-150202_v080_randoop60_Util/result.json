@@ -1,0 +1,98 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "commons-cli",
+  "class" : "org.apache.commons.cli.Util",
+  "methods" : [ "stripLeadingAndTrailingQuotes" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-cli\\org.apache.commons.cli.Util\\1127-150202_v080_randoop60_Util\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.cli.Util --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-cli\\org.apache.commons.cli.Util\\1127-150202_v080_randoop60_Util\\randoop_out --junit-package-name=org.apache.commons.cli --regression-test-basename=UtilRandoopTest",
+  "randoopSeconds" : 68,
+  "testFiles" : 1,
+  "testsGenerated" : 358,
+  "coverageBefore" : {
+    "stripLeadingAndTrailingQuotes" : {
+      "class" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 16,
+          "pct" : 81.3
+        },
+        "branch" : {
+          "covered" : 15,
+          "total" : 24,
+          "pct" : 62.5
+        },
+        "instruction" : {
+          "covered" : 54,
+          "total" : 83,
+          "pct" : 65.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 10,
+          "pct" : 40.0
+        },
+        "instruction" : {
+          "covered" : 17,
+          "total" : 38,
+          "pct" : 44.7
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 358,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 358,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "stripLeadingAndTrailingQuotes" : {
+      "class" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 16,
+          "pct" : 81.3
+        },
+        "branch" : {
+          "covered" : 15,
+          "total" : 24,
+          "pct" : 62.5
+        },
+        "instruction" : {
+          "covered" : 54,
+          "total" : 83,
+          "pct" : 65.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 10,
+          "pct" : 40.0
+        },
+        "instruction" : {
+          "covered" : 17,
+          "total" : 38,
+          "pct" : 44.7
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 120,
+  "workspaceKept" : false
+}

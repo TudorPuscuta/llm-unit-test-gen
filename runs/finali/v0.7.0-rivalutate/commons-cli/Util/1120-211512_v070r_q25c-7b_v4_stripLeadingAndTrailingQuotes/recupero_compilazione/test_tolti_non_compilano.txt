@@ -1,0 +1,6 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 3
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt3_*.java.txt)
+
+- testStripLeadingAndTrailingQuotes_QuotesWithVerticalTabs (giro 1): illegal escape character
+- testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndVerticalTabs (giro 1): illegal escape character
+- testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndBackslashes (giro 1): ')' or ',' expected

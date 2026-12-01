@@ -1,0 +1,31 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ConversionLlmTest {
+
+    @Test
+    public void testIntToHexDigitMsb0_NormalCase() {
+        // Compute expected value: '8' (0x1)
+        assertEquals('8', Conversion.intToHexDigitMsb0(0x1));
+    }
+
+    @Test
+    public void testIntToHexDigitMsb0_BoundaryCaseMin() {
+        // Compute expected value: '0' (0x0)
+        assertEquals('0', Conversion.intToHexDigitMsb0(0x0));
+    }
+
+    @Test
+    public void testIntToHexDigitMsb0_BoundaryCaseMax() {
+        // Compute expected value: 'f' (0xF)
+        assertEquals('f', Conversion.intToHexDigitMsb0(0xF));
+    }
+
+    @Test
+    public void testIntToHexDigitMsb0_ThrowsIllegalArgumentException() {
+        // Compute expected value: throws IllegalArgumentException for value 0x10
+        assertThrows(IllegalArgumentException.class, () -> Conversion.intToHexDigitMsb0(0x10));
+    }
+}

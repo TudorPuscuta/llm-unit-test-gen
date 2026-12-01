@@ -1,0 +1,233 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-lang\\StringUtils\\1125-173813_v063_q35-9b_v4_substringsBetween",
+  "originalVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "StringUtils",
+  "method" : "substringsBetween",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 656,
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ {
+      "test" : "testNormalCase",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseSingle",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseNested",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseEmptyString",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseNoMatches",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseOnlyOpen",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseOnlyClose",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseOpenAtEnd",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNormalCaseCloseAtEnd",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenLongerThanString",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testCloseLongerThanString",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenAndCloseSame",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testMultipleMatches",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testMatchesAtStart",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testMatchesAtEnd",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenInsideClose",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testCloseInsideOpen",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenAndCloseOverlapping",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testEmptyStringWithNonEmptyDelimiters",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testSingleCharStringNoMatches",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testSingleCharStringWithMatches",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenAtEndOfString",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testCloseAtStartOfString",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenAndCloseIdenticalToSubstringContent",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testMultipleSameDelimiters",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNoOpenDelimiter",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testNoCloseDelimiter",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenLongerThanStringLengthMinusCloseLength",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testCloseLongerThanStringLengthMinusOpenLength",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testEmptyDelimitersReturnNull",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testWhitespaceDelimiters",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testWhitespaceDelimitersMultiple",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenAndCloseAreSameString",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    }, {
+      "test" : "testOpenAndCloseAreSameStringWithMultiple",
+      "round" : 1,
+      "error" : "incompatible types: java.lang.String[] cannot be converted to java.lang.String"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 34,
+    "testsLeft" : 5
+  },
+  "evaluation" : {
+    "testsGenerated" : 39,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 34,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testEmptyClose",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testNullOpen",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testEmptyOpen",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testNullString",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testNullClose",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 5,
+      "outcome" : "RESCUED_NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 5,
+    "testsPassed" : 0,
+    "testsFailing" : 5,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 1620,
+          "pct" : 0.3
+        },
+        "branch" : {
+          "covered" : 9,
+          "total" : 1333,
+          "pct" : 0.7
+        },
+        "instruction" : {
+          "covered" : 25,
+          "total" : 6660,
+          "pct" : 0.4
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 2,
+          "total" : 23,
+          "pct" : 8.7
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 16,
+          "pct" : 31.3
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 76,
+          "pct" : 13.2
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 31,
+  "workspaceKept" : false
+}

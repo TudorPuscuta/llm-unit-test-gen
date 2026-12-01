@@ -1,0 +1,5 @@
+inizio  sessione  versione  modello  prompt  progetto  classe  metodo  esito  tentativi  durata  test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella
+26/11/2026 20:07:59  rifare_9b_parte2  v070  q35-9b  v4  commons-lang  StringUtils  normalizeSpace  TEST_FAILURE  2  584 s  18  10  PRUNED_PASS  10  100.0%  100.0%  10  -  1126-200800_v070_q35-9b_v4_normalizeSpace
+26/11/2026 20:18:33  rifare_9b_parte2  v070  q35-9b  v4  commons-lang  StringUtils  isMixedCase  TEST_FAILURE  2  901 s  41  40  PRUNED_PASS  40  100.0%  100.0%  40  -  1126-201834_v070_q35-9b_v4_isMixedCase
+26/11/2026 20:34:26  rifare_9b_parte2  v070  q35-9b  v4  commons-cli  Util  stripLeadingAndTrailingQuotes  PASS  1  695 s  39  39  NOT_NEEDED  39  100.0%  100.0%  39  -  1126-203427_v070_q35-9b_v4_stripLeadingAndTrailingQuotes
+26/11/2026 20:46:13  rifare_9b_parte2  v070  q35-9b  v4  commons-cli  Options  getMatchingOptions  SKIPPED_CONTEXT  3  1089 s  9  0  NOT_APPLICABLE  0  -  -  0  -  1126-204613_v070_q35-9b_v4_getMatchingOptions

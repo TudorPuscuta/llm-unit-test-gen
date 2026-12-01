@@ -1,0 +1,67 @@
+package org.apache.commons.cli.help;
+
+import static org.mockito.Mockito.never;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.io.IOException;
+import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class TextHelpAppendableLlmTest {
+
+    @Mock
+    private Appendable mockOutput;
+
+    @Mock
+    private Queue<String> mockQueue;
+
+    @Mock
+    private TextStyle.Builder mockTextBuilder;
+
+    @InjectMocks
+    private TextHelpAppendable textHelpAppendable;
+
+    private static final String BLANK_LINE = "";
+    private static final int DEFAULT_WIDTH = 74;
+    private static final int DEFAULT_LEFT_PAD = 1;
+    private static final int DEFAULT_INDENT = 3;
+    private static final int DEFAULT_LIST_INDENT = 7;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        when(mockOutput.append(anyString())).thenReturn(mockOutput);
+        when(mockTextBuilder.getLeftPad()).thenReturn(DEFAULT_LEFT_PAD);
+        when(mockTextBuilder.getMaxWidth()).thenReturn(DEFAULT_WIDTH);
+        when(mockTextBuilder.getIndent()).thenReturn(DEFAULT_INDENT);
+        when(mockQueue.toString()).thenReturn(""); // Not strictly used but good practice if toString is called
+    }
+
+    @Test
+    void testAppendListNullList() throws IOException {
+        textHelpAppendable.appendList(true, null);
+        verify(mockOutput, never()).append(anyString());
+    }
+}

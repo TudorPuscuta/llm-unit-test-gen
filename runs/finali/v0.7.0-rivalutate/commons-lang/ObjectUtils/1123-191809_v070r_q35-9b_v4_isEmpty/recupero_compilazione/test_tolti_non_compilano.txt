@@ -1,0 +1,15 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 1
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt1_*.java.txt)
+
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNull (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNull() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyString (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyString() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyString (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyString() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyArray (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyArray() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyArray (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyArray() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyList (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyList() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyList (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyList() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyMap (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyMap() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyMap (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyMap() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyOptional (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyOptional() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyOptional (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyOptional() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest
+- testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithStream (giro 1): method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithStream() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest

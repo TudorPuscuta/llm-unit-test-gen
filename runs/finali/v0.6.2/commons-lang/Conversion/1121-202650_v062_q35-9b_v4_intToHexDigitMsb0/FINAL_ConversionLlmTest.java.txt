@@ -1,0 +1,67 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ConversionLlmTest {
+
+    @Test
+    void testIntToHexDigitMsb0_NormalCases() {
+        // Case 0x0 -> '0'
+        assertEquals('0', Conversion.intToHexDigitMsb0(0));
+        // Case 0x1 -> '8'
+        assertEquals('8', Conversion.intToHexDigitMsb0(1));
+        // Case 0x2 -> '4'
+        assertEquals('4', Conversion.intToHexDigitMsb0(2));
+        // Case 0x3 -> 'c'
+        assertEquals('c', Conversion.intToHexDigitMsb0(3));
+        // Case 0x4 -> '2'
+        assertEquals('2', Conversion.intToHexDigitMsb0(4));
+        // Case 0x5 -> 'a'
+        assertEquals('a', Conversion.intToHexDigitMsb0(5));
+        // Case 0x6 -> '6'
+        assertEquals('6', Conversion.intToHexDigitMsb0(6));
+        // Case 0x7 -> 'e'
+        assertEquals('e', Conversion.intToHexDigitMsb0(7));
+        // Case 0x8 -> '1'
+        assertEquals('1', Conversion.intToHexDigitMsb0(8));
+        // Case 0x9 -> '9'
+        assertEquals('9', Conversion.intToHexDigitMsb0(9));
+        // Case 0xA -> '5'
+        assertEquals('5', Conversion.intToHexDigitMsb0(10));
+        // Case 0xB -> 'd'
+        assertEquals('d', Conversion.intToHexDigitMsb0(11));
+        // Case 0xC -> '3'
+        assertEquals('3', Conversion.intToHexDigitMsb0(12));
+        // Case 0xD -> 'b'
+        assertEquals('b', Conversion.intToHexDigitMsb0(13));
+        // Case 0xE -> '7'
+        assertEquals('7', Conversion.intToHexDigitMsb0(14));
+        // Case 0xF -> 'f'
+        assertEquals('f', Conversion.intToHexDigitMsb0(15));
+    }
+
+    @Test
+    void testIntToHexDigitMsb0_BoundaryNegative() {
+        // Value -1 is outside the valid range [0, 15]
+        assertThrows(IllegalArgumentException.class, () -> Conversion.intToHexDigitMsb0(-1));
+    }
+
+    @Test
+    void testIntToHexDigitMsb0_BoundaryPositive() {
+        // Value 16 is outside the valid range [0, 15]
+        assertThrows(IllegalArgumentException.class, () -> Conversion.intToHexDigitMsb0(16));
+    }
+
+    @Test
+    void testIntToHexDigitMsb0_BoundaryLargePositive() {
+        // Large positive value exceeds valid range
+        assertThrows(IllegalArgumentException.class, () -> Conversion.intToHexDigitMsb0(Integer.MAX_VALUE));
+    }
+
+    @Test
+    void testIntToHexDigitMsb0_BoundaryLargeNegative() {
+        // Large negative value exceeds valid range
+        assertThrows(IllegalArgumentException.class, () -> Conversion.intToHexDigitMsb0(Integer.MIN_VALUE));
+    }
+}

@@ -1,0 +1,256 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testOverlayNormalCase() {
+        // Input: "Hello World", overlay "X", start 6, end 11 (replaces "World")
+        // Expected: "Hello X"
+        String result = StringUtils.overlay("Hello World", "X", 6, 11);
+        assertEquals("Hello X", result);
+    }
+
+    @Test
+    void testOverlayEmptyString() {
+        // Input: "", overlay "X", start 0, end 0
+        // Expected: "X" (entire string replaced)
+        String result = StringUtils.overlay("", "X", 0, 0);
+        assertEquals("X", result);
+    }
+
+    @Test
+    void testOverlayNullString() {
+        // Input: null, overlay "X", start 0, end 0
+        // Expected: null (handled immediately by first check)
+        String result = StringUtils.overlay(null, "X", 0, 0);
+        assertNull(result);
+    }
+
+    @Test
+    void testOverlayNullOverlay() {
+        // Input: "Hello", overlay null, start 1, end 4
+        // Expected: "He" + "" + "lo" = "Helo" (null overlay becomes empty string)
+        String result = StringUtils.overlay("Hello", null, 1, 4);
+        assertEquals("Helo", result);
+    }
+
+    @Test
+    void testOverlayNegativeStart() {
+        // Input: "Hello", overlay "X", start -1, end 5
+        // Expected: start clamped to 0. Result: "" + "X" + "ello" = "Xello"
+        String result = StringUtils.overlay("Hello", "X", -1, 5);
+        assertEquals("Xello", result);
+    }
+
+    @Test
+    void testOverlayStartGreaterThanLength() {
+        // Input: "Hi", overlay "X", start 10, end 20
+        // Expected: start clamped to 2 (length), end clamped to 2. Result: "Hi" + "X" + "" = "HiX"
+        String result = StringUtils.overlay("Hi", "X", 10, 20);
+        assertEquals("HiX", result);
+    }
+
+    @Test
+    void testOverlayNegativeEnd() {
+        // Input: "Hello", overlay "X", start 0, end -5
+        // Expected: end clamped to 0. Result: "Hello" + "X" + "" = "HelloX"
+        String result = StringUtils.overlay("Hello", "X", 0, -5);
+        assertEquals("HelloX", result);
+    }
+
+    @Test
+    void testOverlayEndGreaterThanLength() {
+        // Input: "Hi", overlay "X", start 0, end 100
+        // Expected: end clamped to 2. Result: "" + "X" + "Hi" = "XHi"
+        String result = StringUtils.overlay("Hi", "X", 0, 100);
+        assertEquals("XHi", result);
+    }
+
+    @Test
+    void testOverlayStartGreaterThanEnd() {
+        // Input: "Hello", overlay "X", start 5, end 2
+        // Expected: swap start and end. Result: "" + "X" + "Hello" = "XHello"
+        String result = StringUtils.overlay("Hello", "X", 5, 2);
+        assertEquals("XHello", result);
+    }
+
+    @Test
+    void testOverlaySurrogatePairAtStart() {
+        // Input: "A\u0001B", overlay "X", start 1, end 3
+        // The char at index 1 is '\u0001' (high surrogate). 
+        // splitsSurrogatePair(str, 1) returns true. start becomes 0.
+        // Result: "" + "X" + "\u0001B" = "X\u0001B"
+        String input = "A\u0001B";
+        String result = StringUtils.overlay(input, "X", 1, 3);
+        assertEquals("X\u0001B", result);
+    }
+
+    @Test
+    void testOverlaySurrogatePairAtEnd() {
+        // Input: "A\uDB40", overlay "X", start 1, end 2. 
+        // Index 1 is high surrogate '\uDB40'. splitsSurrogatePair(str, 1) -> true. start becomes 0.
+        // Result: "" + "X" + "\uDB40" = "X\uDB40".
+        String input = "A\uDB40";
+        String result = StringUtils.overlay(input, "X", 1, 2);
+        assertEquals("X\uDB40", result);
+    }
+
+    @Test
+    void testOverlayEmptyOverlay() {
+        // Input: "Hello", overlay "", start 1, end 4
+        // Expected: "H" + "" + "lo" = "Hlo"
+        String result = StringUtils.overlay("Hello", "", 1, 4);
+        assertEquals("Hlo", result);
+    }
+
+    @Test
+    void testOverlaySameStartEnd() {
+        // Input: "Hello", overlay "X", start 2, end 2
+        // Expected: "He" + "X" + "llo" = "Hexllo"
+        String result = StringUtils.overlay("Hello", "X", 2, 2);
+        assertEquals("Hexllo", result);
+    }
+
+    @Test
+    void testOverlayFullReplacement() {
+        // Input: "Hi", overlay "Replaced", start 0, end 2
+        // Expected: "" + "Replaced" + "" = "Replaced"
+        String result = StringUtils.overlay("Hi", "Replaced", 0, 2);
+        assertEquals("Replaced", result);
+    }
+
+    @Test
+    void testOverlayNoReplacement() {
+        // Input: "Hi", overlay "X", start 3, end 5
+        // Expected: start clamped to 2, end clamped to 2. Result: "Hi" + "X" + "" = "HiX"
+        String result = StringUtils.overlay("Hi", "X", 3, 5);
+        assertEquals("HiX", result);
+    }
+
+    @Test
+    void testOverlayWithSpaces() {
+        // Input: "HelloWorld", overlay " ", start 5, end 6
+        // Expected: "Hello" + " " + "World" = "Hello World"
+        String result = StringUtils.overlay("HelloWorld", " ", 5, 6);
+        assertEquals("Hello World", result);
+    }
+
+    @Test
+    void testOverlayWithUnicode() {
+        // Input: "H\u00E9llo", overlay "!", start 1, end 4
+        // Expected: "H" + "!" + "llo" = "H!llo"
+        String result = StringUtils.overlay("H\u00E9llo", "!", 1, 4);
+        assertEquals("H!llo", result);
+    }
+
+    @Test
+    void testOverlayStartEqualsEnd() {
+        // Input: "ABC", overlay "X", start 1, end 1
+        // Expected: "A" + "X" + "BC" = "AXBC"
+        String result = StringUtils.overlay("ABC", "X", 1, 1);
+        assertEquals("AXBC", result);
+    }
+
+    @Test
+    void testOverlayStartZeroEndZero() {
+        // Input: "ABC", overlay "X", start 0, end 0
+        // Expected: "" + "X" + "ABC" = "XABC"
+        String result = StringUtils.overlay("ABC", "X", 0, 0);
+        assertEquals("XABC", result);
+    }
+
+    @Test
+    void testOverlayStartZeroEndLength() {
+        // Input: "ABC", overlay "X", start 0, end 3
+        // Expected: "" + "X" + "" = "X"
+        String result = StringUtils.overlay("ABC", "X", 0, 3);
+        assertEquals("X", result);
+    }
+
+    @Test
+    void testOverlayStartLengthEndLength() {
+        // Input: "ABC", overlay "X", start 3, end 3
+        // Expected: "ABC" + "X" + "" = "ABCX"
+        String result = StringUtils.overlay("ABC", "X", 3, 3);
+        assertEquals("ABCX", result);
+    }
+
+    @Test
+    void testOverlayStartLengthEndZero() {
+        // Input: "ABC", overlay "X", start 3, end 0
+        // Expected: swap -> start 0, end 3. Result: "" + "X" + "" = "X"
+        String result = StringUtils.overlay("ABC", "X", 3, 0);
+        assertEquals("X", result);
+    }
+
+    @Test
+    void testOverlayStartNegativeEndNegative() {
+        // Input: "ABC", overlay "X", start -1, end -1
+        // Expected: start -> 0, end -> 0. Result: "" + "X" + "ABC" = "XABC"
+        String result = StringUtils.overlay("ABC", "X", -1, -1);
+        assertEquals("XABC", result);
+    }
+
+    @Test
+    void testOverlayStartNegativeEndPositive() {
+        // Input: "ABC", overlay "X", start -1, end 2
+        // Expected: start -> 0. Result: "" + "X" + "BC" = "XBC"
+        String result = StringUtils.overlay("ABC", "X", -1, 2);
+        assertEquals("XBC", result);
+    }
+
+    @Test
+    void testOverlayStartPositiveEndNegative() {
+        // Input: "ABC", overlay "X", start 1, end -1
+        // Expected: end -> 0. Result: "A" + "X" + "BC" = "AXBC"
+        String result = StringUtils.overlay("ABC", "X", 1, -1);
+        assertEquals("AXBC", result);
+    }
+
+    @Test
+    void testOverlayStartNegativeEndGreaterThanLength() {
+        // Input: "ABC", overlay "X", start -5, end 10
+        // Expected: start -> 0, end -> 3. Result: "" + "X" + "" = "X"
+        String result = StringUtils.overlay("ABC", "X", -5, 10);
+        assertEquals("X", result);
+    }
+
+    @Test
+    void testOverlayStartGreaterThanLengthEndNegative() {
+        // Input: "ABC", overlay "X", start 10, end -5
+        // Expected: start -> 3, end -> 0. Swap -> start 0, end 3. Result: "" + "X" + "" = "X"
+        String result = StringUtils.overlay("ABC", "X", 10, -5);
+        assertEquals("X", result);
+    }
+
+    @Test
+    void testOverlayEmptyStringWithNullOverlay() {
+        // Input: "", overlay null, start 0, end 0
+        // Expected: "" + "" + "" = ""
+        String result = StringUtils.overlay("", null, 0, 0);
+        assertEquals("", result);
+    }
+
+    @Test
+    void testOverlayEmptyStringWithNonNullOverlay() {
+        // Input: "", overlay "X", start 0, end 0
+        // Expected: "" + "X" + "" = "X"
+        String result = StringUtils.overlay("", "X", 0, 0);
+        assertEquals("X", result);
+    }
+
+    @Test
+    void testOverlaySurrogatePairAtEnd() {
+        // Input: "A\uDB40", overlay "X", start 0, end 2. 
+        // Index 1 is high surrogate '\uDB40'. splitsSurrogatePair(str, 2) checks index 2? 
+        // Actually, the logic in StringUtils usually handles the boundary of a surrogate pair.
+        // If we have "A\uDB40" (length 3: 'A', high, low). 
+        // Let's test with "A\uDB40", start 1, end 2. 
+        // Index 1 is High Surrogate. splitsSurrogatePair(str, 1) -> true. start becomes 0.
+        // Result: "" + "X" + "\uDB40" = "X\uDB40".
+        String input = "A\uDB40";
+        String result = StringUtils.overlay(input, "X", 1, 2);
+        assertEquals("X\uDB40", result

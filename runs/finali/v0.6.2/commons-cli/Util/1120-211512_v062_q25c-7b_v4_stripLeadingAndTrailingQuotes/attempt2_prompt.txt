@@ -1,0 +1,259 @@
+You wrote a JUnit 5 test class for the method stripLeadingAndTrailingQuotes of the class
+Util, but it does not compile.
+
+Compiler errors:
+UtilLlmTest.java:[107,24] illegal escape character
+    line 107: assertEquals("\vvalue\v", Util.stripLeadingAndTrailingQuotes("\"\vvalue\v\""));
+UtilLlmTest.java:[107,31] illegal escape character
+UtilLlmTest.java:[107,74] illegal escape character
+UtilLlmTest.java:[107,81] illegal escape character
+UtilLlmTest.java:[155,24] illegal escape character
+    line 155: assertEquals("\vvalue\v", Util.stripLeadingAndTrailingQuotes("\"\"\vvalue\v\"\""));
+UtilLlmTest.java:[155,31] illegal escape character
+UtilLlmTest.java:[155,76] illegal escape character
+UtilLlmTest.java:[155,83] illegal escape character
+UtilLlmTest.java:[161,78] ')' or ',' expected
+    line 161: assertEquals("\\value\\", Util.stripLeadingAndTrailingQuotes("\"\"\\"value\\"\""));
+UtilLlmTest.java:[161,83] illegal character: '\'
+UtilLlmTest.java:[161,84] illegal character: '\'
+
+Your test class:
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class UtilLlmTest {
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_NormalCase() {
+        // Expected: "value" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_EmptyString() {
+        // Expected: "" remains ""
+        assertEquals("", Util.stripLeadingAndTrailingQuotes("\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_SingleQuote() {
+        // Expected: "'" remains "'"
+        assertEquals("'", Util.stripLeadingAndTrailingQuotes("\"'\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_NoQuotes() {
+        // Expected: "value" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_LeadingQuoteOnly() {
+        // Expected: "\"value" remains "\"value"
+        assertEquals("\"value", Util.stripLeadingAndTrailingQuotes("\"value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_TrailingQuoteOnly() {
+        // Expected: "value\"" remains "value\""
+        assertEquals("value\"", Util.stripLeadingAndTrailingQuotes("value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_MultipleQuotes() {
+        // Expected: "\"value\"" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"\"value\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesInMiddle() {
+        // Expected: "value\"value" remains "value\"value"
+        assertEquals("value\"value", Util.stripLeadingAndTrailingQuotes("\"value\"value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesAtEnd() {
+        // Expected: "value\"" remains "value\""
+        assertEquals("value\"", Util.stripLeadingAndTrailingQuotes("value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesAtStart() {
+        // Expected: "\"value" remains "\"value"
+        assertEquals("\"value", Util.stripLeadingAndTrailingQuotes("\"value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesAtBothEnds() {
+        // Expected: "\"value\"" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithSpaces() {
+        // Expected: "\" value \"" remains " value "
+        assertEquals(" value ", Util.stripLeadingAndTrailingQuotes("\" value \""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithTabs() {
+        // Expected: "\"\tvalue\t\"" remains "\tvalue\t"
+        assertEquals("\tvalue\t", Util.stripLeadingAndTrailingQuotes("\"\tvalue\t\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithNewLines() {
+        // Expected: "\"\nvalue\n\"" remains "\nvalue\n"
+        assertEquals("\nvalue\n", Util.stripLeadingAndTrailingQuotes("\"\nvalue\n\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithCarriageReturns() {
+        // Expected: "\"\rvalue\r\"" remains "\rvalue\r"
+        assertEquals("\rvalue\r", Util.stripLeadingAndTrailingQuotes("\"\rvalue\r\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithFormFeeds() {
+        // Expected: "\"\fvalue\f\"" remains "\fvalue\f"
+        assertEquals("\fvalue\f", Util.stripLeadingAndTrailingQuotes("\"\fvalue\f\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithVerticalTabs() {
+        // Expected: "\"\vvalue\v\"" remains "\vvalue\v"
+        assertEquals("\vvalue\v", Util.stripLeadingAndTrailingQuotes("\"\vvalue\v\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithBackslashes() {
+        // Expected: "\"\\value\\\"" remains "\\value\\"
+        assertEquals("\\value\\", Util.stripLeadingAndTrailingQuotes("\"\\value\\\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotes() {
+        // Expected: "\"\"value\"\"" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"\"value\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndSpaces() {
+        // Expected: "\"\" value \"\"" remains " value "
+        assertEquals(" value ", Util.stripLeadingAndTrailingQuotes("\"\" value \"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndTabs() {
+        // Expected: "\"\"\tvalue\t\"\"" remains "\tvalue\t"
+        assertEquals("\tvalue\t", Util.stripLeadingAndTrailingQuotes("\"\"\tvalue\t\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndNewLines() {
+        // Expected: "\"\"\nvalue\n\"\"" remains "\nvalue\n"
+        assertEquals("\nvalue\n", Util.stripLeadingAndTrailingQuotes("\"\"\nvalue\n\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndCarriageReturns() {
+        // Expected: "\"\"\rvalue\r\"\"" remains "\rvalue\r"
+        assertEquals("\rvalue\r", Util.stripLeadingAndTrailingQuotes("\"\"\rvalue\r\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndFormFeeds() {
+        // Expected: "\"\"\fvalue\f\"\"" remains "\fvalue\f"
+        assertEquals("\fvalue\f", Util.stripLeadingAndTrailingQuotes("\"\"\fvalue\f\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndVerticalTabs() {
+        // Expected: "\"\"\vvalue\v\"\"" remains "\vvalue\v"
+        assertEquals("\vvalue\v", Util.stripLeadingAndTrailingQuotes("\"\"\vvalue\v\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndBackslashes() {
+        // Expected: "\"\"\\"value\\"\"\" remains "\\value\\"
+        assertEquals("\\value\\", Util.stripLeadingAndTrailingQuotes("\"\"\\"value\\"\""));
+    }
+}
+
+
+Class under test (Util): fields, constructors and the method stripLeadingAndTrailingQuotes
+in full; the bodies of the other methods are omitted.
+import org.apache.commons.cli.help.OptionFormatter;
+
+final class Util {
+    static final String[] EMPTY_STRING_ARRAY = {};
+
+    private Util() {
+    
+    }
+
+    static String stripLeadingAndTrailingQuotes(final String str) {
+        if (isEmpty(str)) {
+            return str;
+        }
+        final int length = str.length();
+        if (length > 1 && str.startsWith("\"") && str.endsWith("\"") && str.substring(1, length - 1).indexOf('"') == -1) {
+            return str.substring(1, length - 1);
+        }
+        return str;
+    }
+
+    // other members (bodies omitted):
+    static boolean isEmpty(final Object[] array);
+    static boolean isEmpty(final String str);
+    static String stripLeadingHyphens(final String str);
+}
+
+Related classes used by it (signatures only):
+// OptionFormatter.java
+public final class OptionFormatter {
+    public static final class Builder implements Supplier<OptionFormatter> { ... }
+    private static final String[] DEFAULT_OPTIONAL_DELIMITERS = { "[", "]" };
+    private static final String[] DEFAULT_ARG_NAME_DELIMITERS = { "<", ">" };
+    public static final String DEFAULT_ARG_NAME = "arg";
+    public static final Function<Option, String> SIMPLE_DEPRECATED_FORMAT = ...;
+    public static final Function<Option, String> COMPLEX_DEPRECATED_FORMAT = ...;
+    public static final Function<Option, String> NO_DEPRECATED_FORMAT = o -> Util.defaultValue(o.getDescription(), "");
+    public static final String DEFAULT_SYNTAX_PREFIX = "usage: ";
+    public static final String DEFAULT_OPT_PREFIX = "-";
+    public static final String DEFAULT_LONG_OPT_PREFIX = "--";
+    public static final String DEFAULT_OPT_SEPARATOR = ", ";
+    public static final String DEFAULT_OPT_ARG_SEPARATOR = " ";
+    public static Builder builder();
+    public static OptionFormatter from(final Option option);
+    private final String[] argNameDelimiters;
+    private final String defaultArgName;
+    private final Function<Option, String> deprecatedFormatFunction;
+    private final String longOptPrefix;
+    private final String optPrefix;
+    private final String optSeparator;
+    private final String optArgSeparator;
+    private final String[] optionalDelimiters;
+    private final BiFunction<OptionFormatter, Boolean, String> syntaxFormatFunction;
+    private final Option option;
+    private OptionFormatter(final Option option, final Builder builder);
+    public String getArgName();
+    public String getBothOpt();
+    public String getDescription();
+    public String getLongOpt();
+    public String getOpt();
+    public String getSince();
+    public boolean isRequired();
+    public String toOptional(final String text);
+    public String toSyntaxOption();
+    public String toSyntaxOption(final boolean isRequired);
+}
+
+Fix the test class. Do not change the class under test. stripLeadingAndTrailingQuotes is static: call it directly as Util.stripLeadingAndTrailingQuotes(...). Do not create a Util object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on Util itself. Recompute every
+expected value by following the code of stripLeadingAndTrailingQuotes step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

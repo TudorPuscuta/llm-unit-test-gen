@@ -1,0 +1,4 @@
+Test disattivati con @Disabled perche' falliscono sul codice attuale
+(restano nella classe di test; da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testIndexOfNonWhitespace_StartsAtNegative (giro 1): StringIndexOutOfBoundsException: Index -1 out of bounds for length 5

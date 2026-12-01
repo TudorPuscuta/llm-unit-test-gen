@@ -1,0 +1,229 @@
+package org.apache.commons.lang3.math;
+
+import java.math.BigInteger;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class NumberUtilsLlmTest {
+
+    @Test
+    @DisplayName("Normal case: positive decimal number")
+    void testCreateBigIntegerPositiveDecimal() {
+        // Input "123" -> pos=0, radix=10, negate=false. substring(0)="123". new BigInteger("123", 10) = 123.
+        assertEquals(BigInteger.valueOf(123), NumberUtils.createBigInteger("123"));
+    }
+
+    @Test
+    @DisplayName("Normal case: negative decimal number")
+    void testCreateBigIntegerNegativeDecimal() {
+        // Input "-456" -> char0='-', negate=true, pos=1. substring(1)="456". new BigInteger("456", 10)=456. negate -> -456.
+        assertEquals(BigInteger.valueOf(-456), NumberUtils.createBigInteger("-456"));
+    }
+
+    @Test
+    @DisplayName("Normal case: positive hexadecimal number")
+    void testCreateBigIntegerPositiveHex() {
+        // Input "0xFF" -> starts with "0x", radix=16, pos=2. substring(2)="FF". new BigInteger("FF", 16)=255.
+        assertEquals(BigInteger.valueOf(255), NumberUtils.createBigInteger("0xFF"));
+    }
+
+    @Test
+    @DisplayName("Normal case: negative hexadecimal number")
+    void testCreateBigIntegerNegativeHex() {
+        // Input "-0x10" -> char0='-', negate=true, pos=1. starts with "0x" at pos 1? No, "0x" check is after sign removal logic? 
+        // Wait, code: if (char0 == '-') { negate=true; pos=1; } else ...
+        // Then: if (str.startsWith("0x", pos) ...) -> checks "-0x10".startsWith("0x", 1) -> false.
+        // Actually, the logic in the provided code snippet has a flaw or specific behavior for mixed signs and hex?
+        // Let's re-read the provided code carefully:
+        // if (char0 == '-') { negate = true; pos = 1; } else if (char0 == '+') { pos = 1; }
+        // Then: if (str.startsWith("0x", pos) ...)
+        // If input is "-0xFF": char0='-', negate=true, pos=1. str.substring(1) is "0xFF". 
+        // But the check is str.startsWith("0x", pos). "-0xFF".startsWith("0x", 1) -> checks substring starting at 1 which is "0xFF". Yes, it matches.
+        // So radix becomes 16, pos += 2 -> pos=3.
+        // Then value = new BigInteger(str.substring(3), 16). str.substring(3) is "FF".
+        // Result: -255.
+        assertEquals(BigInteger.valueOf(-255), NumberUtils.createBigInteger("-0xFF"));
+    }
+
+    @Test
+    @DisplayName("Normal case: positive octal number")
+    void testCreateBigIntegerPositiveOctal() {
+        // Input "077" -> char0='0', not '-', not '+'. pos=0. 
+        // startsWith("0x", 0)? No. startsWith("#", 0)? No.
+        // startsWith("0", 0) && length > 1? Yes. radix=8, pos=1.
+        // value = new BigInteger("77", 8) = 64 (decimal).
+        assertEquals(BigInteger.valueOf(64), NumberUtils.createBigInteger("077"));
+    }
+
+    @Test
+    @DisplayName("Normal case: negative octal number")
+    void testCreateBigIntegerNegativeOctal() {
+        // Input "-077" -> char0='-', negate=true, pos=1. 
+        // startsWith("0x", 1)? No. startsWith("#", 1)? No.
+        // startsWith("0", 1) && length > 2? "077".substring(1)="77". str.startsWith("0", 1) checks index 1 which is '7'. False.
+        // So radix remains 10. value = new BigInteger("77", 10) = 77. negate -> -77.
+        assertEquals(BigInteger.valueOf(-77), NumberUtils.createBigInteger("-077"));
+    }
+
+    @Test
+    @DisplayName("Normal case: positive number with hash prefix")
+    void testCreateBigIntegerPositiveHash() {
+        // Input "#10" -> char0='#', not '-', not '+'. pos=0.
+        // startsWith("0x", 0)? No. startsWith("#", 0)? Yes. radix=16, pos=1.
+        // value = new BigInteger("10", 16) = 16 (decimal).
+        assertEquals(BigInteger.valueOf(16), NumberUtils.createBigInteger("#10"));
+    }
+
+    @Test
+    @DisplayName("Normal case: positive number with plus sign")
+    void testCreateBigIntegerPositivePlus() {
+        // Input "+123" -> char0='+', pos=1.
+        // startsWith("0x", 1)? No. startsWith("#", 1)? No. startsWith("0", 1)? No ("1").
+        // value = new BigInteger("123", 10) = 123.
+        assertEquals(BigInteger.valueOf(123), NumberUtils.createBigInteger("+123"));
+    }
+
+    @Test
+    @DisplayName("Boundary case: null input")
+    void testCreateBigIntegerNull() {
+        // Code: if (str == null) return null;
+        assertNull(NumberUtils.createBigInteger(null));
+    }
+
+    @Test
+    @DisplayName("Boundary case: empty string")
+    void testCreateBigIntegerEmptyString() {
+        // Code: if (str.isEmpty()) throw new NumberFormatException(...);
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger(""));
+    }
+
+    @Test
+    @DisplayName("Exception case: sign in wrong position after hex/octal prefix")
+    void testCreateBigIntegerSignAfterHexPrefix() {
+        // Input "0x-1" -> char0='0', pos=0. startsWith("0x", 0) -> radix=16, pos=2.
+        // Check: if (str.startsWith("-", pos) || str.startsWith("+", pos)) -> "-".startsWith("-", 2)? No.
+        // Wait, "0x-1".substring(2) is "-1". 
+        // The check is on the original string `str`. str.startsWith("-", 2). 
+        // "0x-1" at index 2 is '-'. So it matches. Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("0x-1"));
+    }
+
+    @Test
+    @DisplayName("Exception case: sign in wrong position after octal prefix")
+    void testCreateBigIntegerSignAfterOctalPrefix() {
+        // Input "0-7" -> char0='0', pos=0. startsWith("0", 0) && len>1 -> radix=8, pos=1.
+        // Check: str.startsWith("-", 1). "0-7" at index 1 is '-'. Matches. Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("0-7"));
+    }
+
+    @Test
+    @DisplayName("Exception case: sign in wrong position after hash prefix")
+    void testCreateBigIntegerSignAfterHashPrefix() {
+        // Input "#-1" -> char0='#', pos=0. startsWith("#", 0) -> radix=16, pos=1.
+        // Check: str.startsWith("-", 1). "#-1" at index 1 is '-'. Matches. Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("#-1"));
+    }
+
+    @Test
+    @DisplayName("Exception case: sign in wrong position after plus prefix")
+    void testCreateBigIntegerSignAfterPlusPrefix() {
+        // Input "++1" -> char0='+', pos=1.
+        // Check: str.startsWith("+", 1). "++1" at index 1 is '+'. Matches. Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("++1"));
+    }
+
+    @Test
+    @DisplayName("Exception case: sign in wrong position after minus prefix")
+    void testCreateBigIntegerSignAfterMinusPrefix() {
+        // Input "--1" -> char0='-', negate=true, pos=1.
+        // Check: str.startsWith("-", 1). "--1" at index 1 is '-'. Matches. Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("--1"));
+    }
+
+    @Test
+    @DisplayName("Exception case: invalid characters in number")
+    void testCreateBigIntegerInvalidChars() {
+        // Input "12a" -> pos=0, radix=10. new BigInteger("12a", 10) throws NumberFormatException.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("12a"));
+    }
+
+    @Test
+    @DisplayName("Exception case: invalid characters in hex number")
+    void testCreateBigIntegerInvalidCharsHex() {
+        // Input "0xG" -> pos=2. new BigInteger("G", 16) throws NumberFormatException.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("0xG"));
+    }
+
+    @Test
+    @DisplayName("Exception case: invalid characters in octal number")
+    void testCreateBigIntegerInvalidCharsOctal() {
+        // Input "08" -> pos=1. new BigInteger("8", 8) throws NumberFormatException (8 is not valid octal digit).
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("08"));
+    }
+
+    @Test
+    @DisplayName("Exception case: invalid characters in hash number")
+    void testCreateBigIntegerInvalidCharsHash() {
+        // Input "#G" -> pos=1. new BigInteger("G", 16) throws NumberFormatException.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("#G"));
+    }
+
+    @Test
+    @DisplayName("Exception case: invalid characters in plus number")
+    void testCreateBigIntegerInvalidCharsPlus() {
+        // Input "+12a" -> pos=1. new BigInteger("12a", 10) throws NumberFormatException.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("+12a"));
+    }
+
+    @Test
+    @DisplayName("Exception case: invalid characters in minus number")
+    void testCreateBigIntegerInvalidCharsMinus() {
+        // Input "-12a" -> pos=1. new BigInteger("12a", 10) throws NumberFormatException.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("-12a"));
+    }
+
+    @Test
+    @DisplayName("Exception case: invalid characters in octal number with hash")
+    void testCreateBigIntegerInvalidCharsHashOctal() {
+        // Input "#8" -> pos=1. new BigInteger("8", 16) is valid (hex). 
+        // Wait, radix is set to 16 for hash. So "8" in hex is valid.
+        // Let's try "#G". Already tested above.
+        // Try "0x9" -> pos=2. new BigInteger("9", 16) is valid.
+        // Try "0xZ" -> invalid.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("0xZ"));
+    }
+
+    @Test
+    @DisplayName("Exception case: empty string after sign removal")
+    void testCreateBigIntegerEmptyAfterSign() {
+        // Input "-" -> char0='-', negate=true, pos=1. 
+        // startsWith checks fail. value = new BigInteger(str.substring(1), 10) -> substring(1) is "".
+        // new BigInteger("") throws NumberFormatException.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("-"));
+    }
+
+    @Test
+    @DisplayName("Exception case: empty string after plus removal")
+    void testCreateBigIntegerEmptyAfterPlus() {
+        // Input "+" -> char0='+', pos=1. 
+        // value = new BigInteger(str.substring(1), 10) -> "". Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("+"));
+    }
+
+    @Test
+    @DisplayName("Exception case: empty string after hex removal")
+    void testCreateBigIntegerEmptyAfterHex() {
+        // Input "0x" -> char0='0', pos=0. startsWith("0x", 0) -> radix=16, pos=2.
+        // value = new BigInteger(str.substring(2), 16) -> "". Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("0x"));
+    }
+
+    @Test
+    @DisplayName("Exception case: empty string after hash removal")
+    void testCreateBigIntegerEmptyAfterHash() {
+        // Input "#" -> char0='#', pos=0. startsWith("#", 0) -> radix=16, pos=1.
+        // value = new BigInteger(str.substring(1), 16) -> "". Throws exception.
+        assertThrows(NumberFormatException.class, () -> NumberUtils.createBigInteger("#"));
+    }
+}

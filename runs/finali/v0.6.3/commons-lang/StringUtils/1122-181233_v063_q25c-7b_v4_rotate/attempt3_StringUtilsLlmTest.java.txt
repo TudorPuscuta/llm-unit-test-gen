@@ -1,0 +1,89 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testRotate_NormalCase() {
+        String result = StringUtils.rotate("abcdefghijklmno", 3);
+        Assertions.assertEquals("mnoabcdefghijkl", result);
+    }
+
+    @Test
+    public void testRotate_ZeroShift() {
+        String result = StringUtils.rotate("abcdefghijklmno", 0);
+        Assertions.assertEquals("abcdefghijklmno", result);
+    }
+
+    @Test
+    public void testRotate_NegativeShift() {
+        String result = StringUtils.rotate("abcdefghijklmno", -3);
+        Assertions.assertEquals("defghijklmnoabc", result);
+    }
+
+    @Test
+    public void testRotate_ShiftGreaterThanLength() {
+        String result = StringUtils.rotate("abcdefghijklmno", 15);
+        Assertions.assertEquals("mnoabcdefghijkl", result);
+    }
+
+    @Test
+    public void testRotate_ShiftLessThanNegativeLength() {
+        String result = StringUtils.rotate("abcdefghijklmno", -15);
+        Assertions.assertEquals("defghijklmnoabc", result);
+    }
+
+    @Test
+    public void testRotate_EmptyString() {
+        String result = StringUtils.rotate("", 3);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    public void testRotate_NullString() {
+        String result = StringUtils.rotate(null, 3);
+        Assertions.assertNull(result);
+    }
+
+    private static String substring(String str, int start) {
+        if (str == null) {
+            return null;
+        }
+        int len = str.length();
+        if (start < 0) {
+            start += len;
+        }
+        if (start < 0) {
+            start = 0;
+        }
+        if (start >= len) {
+            return "";
+        }
+        return str.substring(start);
+    }
+
+    private static String substring(String str, int start, int end) {
+        if (str == null) {
+            return null;
+        }
+        int len = str.length();
+        if (start < 0) {
+            start += len;
+        }
+        if (end < 0) {
+            end += len;
+        }
+        if (start < 0) {
+            start = 0;
+        }
+        if (end > len) {
+            end = len;
+        }
+        if (start >= end) {
+            return "";
+        }
+        return str.substring(start, end);
+    }
+}

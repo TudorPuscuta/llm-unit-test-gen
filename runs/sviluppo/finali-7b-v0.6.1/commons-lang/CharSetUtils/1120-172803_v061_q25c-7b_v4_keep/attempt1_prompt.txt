@@ -1,0 +1,305 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+keep of the class CharSetUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name CharSetUtilsLlmTest.
+- keep is static: call it directly as CharSetUtils.keep(...). Do not create a CharSetUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on CharSetUtils itself: the tests must
+  call the real method keep of a real CharSetUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of keep actually throws.
+- Compute every expected value by following the code of keep step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (CharSetUtils): fields, constructors and the method keep
+in full; the bodies of the other methods are omitted.
+import org.apache.commons.lang3.stream.Streams;
+
+public class CharSetUtils {
+
+    @Deprecated
+    public CharSetUtils() {
+    }
+
+    public static String keep(final String str, final String... set) {
+        if (str == null) {
+            return null;
+        }
+        if (str.isEmpty() || deepEmpty(set)) {
+            return StringUtils.EMPTY;
+        }
+        return modify(str, set, true);
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// StringUtils.java
+public class StringUtils {
+    private static final String ELLIPSIS3 = "...";
+    public static final String SPACE = " ";
+    public static final String EMPTY = "";
+    static final String NULL = null;
+    public static final String LF = "\n";
+    public static final String CR = "\r";
+    public static final int INDEX_NOT_FOUND = -1;
+    private static final int PAD_LIMIT = 8192;
+    private static final int DEFAULT_TTL = 5;
+    private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+    public static String abbreviate(final String str, final int maxWidth);
+    public static String abbreviate(final String str, final int offset, final int maxWidth);
+    public static String abbreviate(final String str, final String abbrevMarker, final int maxWidth);
+    public static String abbreviate(final String str, String abbrevMarker, final int offset, final int maxWidth);
+    public static String abbreviateMiddle(final String str, final String middle, final int length);
+    public static String appendIfMissing(final String str, final CharSequence suffix, final CharSequence... suffixes);
+    public static String appendIfMissingIgnoreCase(final String str, final CharSequence suffix, final CharSequence... suffixes);
+    private static StringBuilder capacity(final int count, final byte maxElementChars);
+    public static String capitalize(final String str);
+    public static String center(final String str, final int size);
+    public static String center(String str, final int size, final char padChar);
+    public static String center(String str, final int size, String padStr);
+    private static void checkFromToIndex(final int startIndex, final int endIndex, final int length);
+    public static String chomp(final String str);
+    public static String chomp(final String str, final String separator);
+    public static String chop(final String str);
+    public static int compare(final String str1, final String str2);
+    public static int compare(final String str1, final String str2, final boolean nullIsLess);
+    public static int compareIgnoreCase(final String str1, final String str2);
+    public static int compareIgnoreCase(final String str1, final String str2, final boolean nullIsLess);
+    public static boolean contains(final CharSequence seq, final CharSequence searchSeq);
+    public static boolean contains(final CharSequence seq, final int searchChar);
+    public static boolean containsAny(final CharSequence cs, final char... searchChars);
+    public static boolean containsAny(final CharSequence cs, final CharSequence searchChars);
+    public static boolean containsAny(final CharSequence cs, final CharSequence... searchCharSequences);
+    public static boolean containsAnyIgnoreCase(final CharSequence cs, final CharSequence... searchCharSequences);
+    public static boolean containsIgnoreCase(final CharSequence str, final CharSequence searchStr);
+    public static boolean containsNone(final CharSequence cs, final char... searchChars);
+    public static boolean containsNone(final CharSequence cs, final String invalidChars);
+    public static boolean containsOnly(final CharSequence cs, final char... valid);
+    public static boolean containsOnly(final CharSequence cs, final String validChars);
+    public static boolean containsWhitespace(final CharSequence seq);
+    private static void convertRemainingAccentCharacters(final StringBuilder decomposed);
+    public static int countMatches(final CharSequence str, final char ch);
+    public static int countMatches(final CharSequence str, final CharSequence sub);
+    public static <T extends CharSequence> T defaultIfBlank(final T str, final T defaultStr);
+    public static <T extends CharSequence> T defaultIfEmpty(final T str, final T defaultStr);
+    public static String defaultString(final String str);
+    public static String defaultString(final String str, final String nullDefault);
+    public static String deleteWhitespace(final String str);
+    public static String difference(final String str1, final String str2);
+    public static boolean endsWith(final CharSequence str, final CharSequence suffix);
+    public static boolean endsWithAny(final CharSequence sequence, final CharSequence... searchStrings);
+    public static boolean endsWithIgnoreCase(final CharSequence str, final CharSequence suffix);
+    public static boolean equals(final CharSequence cs1, final CharSequence cs2);
+    public static boolean equalsAny(final CharSequence string, final CharSequence... searchStrings);
+    public static boolean equalsAnyIgnoreCase(final CharSequence string, final CharSequence... searchStrings);
+    public static boolean equalsIgnoreCase(final CharSequence cs1, final CharSequence cs2);
+    public static <T extends CharSequence> T firstNonBlank(final T... values);
+    public static <T extends CharSequence> T firstNonEmpty(final T... values);
+    public static byte[] getBytes(final String string, final Charset charset);
+    public static byte[] getBytes(final String string, final String charset) throws UnsupportedEncodingException;
+    public static String getCommonPrefix(final String... strs);
+    public static String getDigits(final String str);
+    public static int getFuzzyDistance(final CharSequence term, final CharSequence query, final Locale locale);
+    public static <T extends CharSequence> T getIfBlank(final T str, final Supplier<T> defaultSupplier);
+    public static <T extends CharSequence> T getIfEmpty(final T str, final Supplier<T> defaultSupplier);
+    public static double getJaroWinklerDistance(final CharSequence first, final CharSequence second);
+    public static int getLevenshteinDistance(CharSequence s, CharSequence t);
+    public static int getLevenshteinDistance(CharSequence s, CharSequence t, final int threshold);
+    public static int indexOf(final CharSequence seq, final CharSequence searchSeq);
+    public static int indexOf(final CharSequence seq, final CharSequence searchSeq, final int startPos);
+    public static int indexOf(final CharSequence seq, final int searchChar);
+    public static int indexOf(final CharSequence seq, final int searchChar, final int startPos);
+    public static int indexOfAny(final CharSequence cs, final char... searchChars);
+    public static int indexOfAny(final CharSequence str, final CharSequence... searchStrs);
+    public static int indexOfAny(final CharSequence cs, final int csStart, final char... searchChars);
+    public static int indexOfAny(final CharSequence cs, final String searchChars);
+    public static int indexOfAnyBut(final CharSequence cs, final char... searchChars);
+    public static int indexOfAnyBut(final CharSequence seq, final CharSequence searchChars);
+    public static int indexOfDifference(final CharSequence... css);
+    public static int indexOfDifference(final CharSequence cs1, final CharSequence cs2);
+    public static int indexOfIgnoreCase(final CharSequence str, final CharSequence searchStr);
+    public static int indexOfIgnoreCase(final CharSequence str, final CharSequence searchStr, final int startPos);
+    public static boolean isAllBlank(final CharSequence... css);
+    public static boolean isAllEmpty(final CharSequence... css);
+    public static boolean isAllLowerCase(final CharSequence cs);
+    public static boolean isAllUpperCase(final CharSequence cs);
+    public static boolean isAlpha(final CharSequence cs);
+    public static boolean isAlphanumeric(final CharSequence cs);
+    public static boolean isAlphanumericSpace(final CharSequence cs);
+    public static boolean isAlphaSpace(final CharSequence cs);
+    public static boolean isAnyBlank(final CharSequence... css);
+    public static boolean isAnyEmpty(final CharSequence... css);
+    public static boolean isAsciiPrintable(final CharSequence cs);
+    public static boolean isBlank(final CharSequence cs);
+    public static boolean isEmpty(final CharSequence cs);
+    public static boolean isMixedCase(final CharSequence cs);
+    public static boolean isNoneBlank(final CharSequence... css);
+    public static boolean isNoneEmpty(final CharSequence... css);
+    public static boolean isNotBlank(final CharSequence cs);
+    public static boolean isNotEmpty(final CharSequence cs);
+    public static boolean isNumeric(final CharSequence cs);
+    public static boolean isNumericSpace(final CharSequence cs);
+    public static boolean isWhitespace(final CharSequence cs);
+    public static String join(final boolean[] array, final char delimiter);
+    public static String join(final boolean[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final byte[] array, final char delimiter);
+    public static String join(final byte[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final char[] array, final char delimiter);
+    public static String join(final char[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final double[] array, final char delimiter);
+    public static String join(final double[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final float[] array, final char delimiter);
+    public static String join(final float[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final int[] array, final char separator);
+    public static String join(final int[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final Iterable<?> iterable, final char separator);
+    public static String join(final Iterable<?> iterable, final String separator);
+    public static String join(final Iterator<?> iterator, final char separator);
+    public static String join(final Iterator<?> iterator, final String separator);
+    public static String join(final List<?> list, final char separator, final int startIndex, final int endIndex);
+    public static String join(final List<?> list, final String separator, final int startIndex, final int endIndex);
+    public static String join(final long[] array, final char separator);
+    public static String join(final long[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final Object[] array, final char delimiter);
+    public static String join(final Object[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static String join(final Object[] array, final String delimiter);
+    public static String join(final Object[] array, final String delimiter, final int startIndex, final int endIndex);
+    public static String join(final short[] array, final char delimiter);
+    public static String join(final short[] array, final char delimiter, final int startIndex, final int endIndex);
+    public static <T> String join(final T... elements);
+    public static String joinWith(final String delimiter, final Object... array);
+    public static int lastIndexOf(final CharSequence seq, final CharSequence searchSeq);
+    public static int lastIndexOf(final CharSequence seq, final CharSequence searchSeq, final int startPos);
+    public static int lastIndexOf(final CharSequence seq, final int searchChar);
+    public static int lastIndexOf(final CharSequence seq, final int searchChar, final int startPos);
+    public static int lastIndexOfAny(final CharSequence str, final CharSequence... searchStrs);
+    public static int lastIndexOfIgnoreCase(final CharSequence str, final CharSequence searchStr);
+    public static int lastIndexOfIgnoreCase(final CharSequence str, final CharSequence searchStr, final int startPos);
+    public static int lastOrdinalIndexOf(final CharSequence str, final CharSequence searchStr, final int ordinal);
+    public static String left(final String str, final int len);
+    public static String leftPad(final String str, final int size);
+    public static String leftPad(final String str, final int size, final char padChar);
+    public static String leftPad(final String str, final int size, String padStr);
+    public static int length(final CharSequence cs);
+    public static String lowerCase(final String str);
+    public static String lowerCase(final String str, final Locale locale);
+    private static int[] matches(final CharSequence first, final CharSequence second);
+    public static String mid(final String str, int pos, final int len);
+    public static String normalizeSpace(final String str);
+    public static int ordinalIndexOf(final CharSequence str, final CharSequence searchStr, final int ordinal);
+    private static int ordinalIndexOf(final CharSequence str, final CharSequence searchStr, final int ordinal, final boolean lastIndex);
+    public static String overlay(final String str, String overlay, int start, int end);
+    public static String prependIfMissing(final String str, final CharSequence prefix, final CharSequence... prefixes);
+    public static String prependIfMissingIgnoreCase(final String str, final CharSequence prefix, final CharSequence... prefixes);
+    public static String remove(final String str, final char remove);
+    public static String remove(final String str, final String remove);
+    public static String removeAll(final String text, final String regex);
+    public static String removeEnd(final String str, final String remove);
+    public static String removeEndIgnoreCase(final String str, final String remove);
+    public static String removeFirst(final String text, final String regex);
+    public static String removeIgnoreCase(final String str, final String remove);
+    public static String removePattern(final String source, final String regex);
+    public static String removeStart(final String str, final char remove);
+    public static String removeStart(final String str, final String remove);
+    public static String removeStartIgnoreCase(final String str, final String remove);
+    public static String repeat(final char repeat, final int count);
+    public static String repeat(final String repeat, final int count);
+    public static String repeat(final String repeat, final String separator, final int count);
+    public static String replace(final String text, final String searchString, final String replacement);
+    public static String replace(final String text, final String searchString, final String replacement, final int max);
+    public static String replaceAll(final String text, final String regex, final String replacement);
+    public static String replaceChars(final String str, final char searchChar, final char replaceChar);
+    public static String replaceChars(final String str, final String searchChars, String replaceChars);
+    public static String replaceEach(final String text, final String[] searchList, final String[] replacementList);
+    private static String replaceEachOnce(final String text, final String[] searchList, final String[] replacementList);
+    public static String replaceEachRepeatedly(final String text, final String[] searchList, final String[] replacementList);
+    public static String replaceFirst(final String text, final String regex, final String replacement);
+    public static String replaceIgnoreCase(final String text, final String searchString, final String replacement);
+    public static String replaceIgnoreCase(final String text, final String searchString, final String replacement, final int max);
+    public static String replaceOnce(final String text, final String searchString, final String replacement);
+    public static String replaceOnceIgnoreCase(final String text, final String searchString, final String replacement);
+    public static String replacePattern(final String source, final String regex, final String replacement);
+    public static String reverse(final String str);
+    public static String reverseDelimited(final String str, final char separatorChar);
+    public static String right(final String str, final int len);
+    public static String rightPad(final String str, final int size);
+    public static String rightPad(final String str, final int size, final char padChar);
+    public static String rightPad(final String str, final int size, String padStr);
+    public static String rotate(final String str, final int shift);
+    public static String[] split(final String str);
+    public static String[] split(final String str, final char separatorChar);
+    public static String[] split(final String str, final String separatorChars);
+    public static String[] split(final String str, final String separatorChars, final int max);
+    public static String[] splitByCharacterType(final String str);
+    private static String[] splitByCharacterType(final String str, final boolean camelCase);
+    public static String[] splitByCharacterTypeCamelCase(final String str);
+    public static String[] splitByWholeSeparator(final String str, final String separator);
+    public static String[] splitByWholeSeparator(final String str, final String separator, final int max);
+    public static String[] splitByWholeSeparatorPreserveAllTokens(final String str, final String separator);
+    public static String[] splitByWholeSeparatorPreserveAllTokens(final String str, final String separator, final int max);
+    private static String[] splitByWholeSeparatorWorker(final String str, final String separator, final int max, final boolean preserveAllTokens);
+    public static String[] splitPreserveAllTokens(final String str);
+    public static String[] splitPreserveAllTokens(final String str, final char separatorChar);
+    public static String[] splitPreserveAllTokens(final String str, final String separatorChars);
+    public static String[] splitPreserveAllTokens(final String str, final String separatorChars, final int max);
+    private static boolean splitsSurrogatePair(final String str, final int index);
+    private static String[] splitWorker(final String str, final char separatorChar, final boolean preserveAllTokens);
+    private static String[] splitWorker(final String str, final String separatorChars, final int max, final boolean preserveAllTokens);
+    public static boolean startsWith(final CharSequence str, final CharSequence prefix);
+    public static boolean startsWithAny(final CharSequence sequence, final CharSequence... searchStrings);
+    public static boolean startsWithIgnoreCase(final CharSequence str, final CharSequence prefix);
+    public static String strip(final String str);
+    public static String strip(String str, final String stripChars);
+    public static String stripAccents(final String input);
+    public static String[] stripAll(final String... strs);
+    public static String[] stripAll(final String[] strs, final String stripChars);
+    public static String stripEnd(final String str, final String stripChars);
+    public static String stripStart(final String str, final String stripChars);
+    public static String stripToEmpty(final String str);
+    public static String stripToNull(String str);
+    public static String substring(final String str, int start);
+    public static String substring(final String str, int start, int end);
+    public static String substringAfter(final String str, final int find);
+    public static String substringAfter(final String str, final String find);
+    public static String substringAfterLast(final String str, final int find);
+    public static String substringAfterLast(final String str, final String find);
+    public static String substringBefore(final String str, final int find);
+    public static String substringBefore(final String str, final String find);
+    public static String substringBeforeLast(final String str, final String find);
+    public static String substringBetween(final String str, final String tag);
+    public static String substringBetween(final String str, final String open, final String close);
+    public static String[] substringsBetween(final String str, final String open, final String close);
+    public static String swapCase(final String str);
+    public static int[] toCodePoints(final CharSequence cs);
+    public static String toEncodedString(final byte[] bytes, final Charset charset);
+    public static String toRootLowerCase(final String source);
+    public static String toRootUpperCase(final String source);
+    public static String toString(final byte[] bytes, final String charsetName);
+    public static String trim(final String str);
+    public static String trimAsciiControl(final String str);
+    public static String trimToEmpty(final String str);
+    public static String trimToNull(final String str);
+    public static String truncate(final String str, final int maxWidth);
+    public static String truncate(final String str, final int offset, final int maxWidth);
+    public static String uncapitalize(final String str);
+    public static String unwrap(final String str, final char wrapChar);
+    public static String unwrap(final String str, final String wrapToken);
+    public static String upperCase(final String str);
+    public static String upperCase(final String str, final Locale locale);
+    public static String valueOf(final char[] value);
+    public static String wrap(final String str, final char wrapWith);
+    public static String wrap(final String str, final String wrapWith);
+    public static String wrapIfMissing(final String str, final char wrapWith);
+    public static String wrapIfMissing(final String str, final String wrapWith);
+    public StringUtils();
+}

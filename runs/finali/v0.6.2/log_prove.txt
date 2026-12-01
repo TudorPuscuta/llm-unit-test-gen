@@ -1,0 +1,579 @@
+===== [20/11/2026 20:41:31] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-lang  StringUtils.difference =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1120-204131_v062_q25c-7b_v4_difference
+      contesto livello 4, stima 895 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      431 token, 6,20 tok/s, 111 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 1, errori 0)
+      contesto livello 4, stima 1351 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      336 token, 5,76 tok/s, 103 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 3, errori 0)
+      contesto livello 4, stima 1312 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      336 token, 6,38 tok/s, 92 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 3, errori 0)
+      l'ultimo tentativo (TEST_FAILURE) e' peggiore del tentativo 1 (8 test passano): valuto il tentativo 1
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 8 test su 9 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 1 test, ne restano attivi 8; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 8; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i (valutato il tentativo 1)
+RIEPILOGO|TEST_FAILURE|3|408|9|8|PRUNED_PASS|8|100.0%|100.0%|8|-
+===== [20/11/2026 20:49:21] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-lang  StringUtils.normalizeSpace =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1120-204922_v062_q25c-7b_v4_normalizeSpace
+      contesto livello 4, stima 1097 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      1096 token, 4,70 tok/s, 268 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: PASS (test eseguiti 19, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 19 test su 19 passano; copertura del metodo: righe 100.0%, branch 93.8%
+      potatura: NOT_NEEDED, test tenuti 19; copertura del metodo dopo: righe 100.0%, branch 93.8%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|295|19|19|NOT_NEEDED|19|100.0%|93.8%|19|-
+===== [20/11/2026 20:54:33] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-lang  StringUtils.isMixedCase =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1120-205434_v062_q25c-7b_v4_isMixedCase
+      contesto livello 4, stima 1010 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      426 token, 6,38 tok/s, 96 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: PASS (test eseguiti 9, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 9 test su 9 passano; copertura del metodo: righe 100.0%, branch 92.9%
+      potatura: NOT_NEEDED, test tenuti 9; copertura del metodo dopo: righe 100.0%, branch 92.9%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|123|9|9|NOT_NEEDED|9|100.0%|92.9%|9|-
+===== [20/11/2026 20:56:56] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-lang  ObjectUtils.mode =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\ObjectUtils\1120-205656_v062_q25c-7b_v4_mode
+      contesto livello 5, stima 1224 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      779 token, 5,91 tok/s, 167 s
+      import aggiunti automaticamente: [java.util.ArrayList, java.util.Arrays, java.util.Collection]
+      lancio Maven su ObjectUtilsLlmTest ...
+      esito: PASS (test eseguiti 11, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 11 test su 11 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 11; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|246|11|11|NOT_NEEDED|11|100.0%|100.0%|11|-
+===== [20/11/2026 21:01:35] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-lang  Conversion.intToHexDigitMsb0 =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\Conversion\1120-210136_v062_q25c-7b_v4_intToHexDigitMsb0
+      contesto livello 1, stima 3588 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      257 token, 5,38 tok/s, 176 s
+      lancio Maven su ConversionLlmTest ...
+      esito: PASS (test eseguiti 4, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 4 test su 4 passano; copertura del metodo: righe 27.8%, branch 23.5%
+      potatura: NOT_NEEDED, test tenuti 4; copertura del metodo dopo: righe 27.8%, branch 23.5%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|197|4|4|NOT_NEEDED|4|27.8%|23.5%|4|-
+===== [20/11/2026 21:05:08] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-lang  ArrayUtils.toMap =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\ArrayUtils\1120-210509_v062_q25c-7b_v4_toMap
+      contesto livello 4, stima 1516 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      807 token, 6,63 tok/s, 157 s
+      import aggiunti automaticamente: [java.util.Map]
+      lancio Maven su ArrayUtilsLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 4, stima 2598 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      823 token, 6,43 tok/s, 189 s
+      lancio Maven su ArrayUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 13, falliti 1, errori 0)
+      contesto livello 4, stima 2478 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      824 token, 6,36 tok/s, 186 s
+      lancio Maven su ArrayUtilsLlmTest ...
+      esito: PASS (test eseguiti 13, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 13 test su 13 passano; copertura del metodo: righe 93.8%, branch 90.0%
+      potatura: NOT_NEEDED, test tenuti 13; copertura del metodo dopo: righe 93.8%, branch 90.0%
+ESITO FINALE: PASS dopo 3 tentativo/i
+RIEPILOGO|PASS|3|589|13|13|NOT_NEEDED|13|93.8%|90.0%|13|-
+===== [20/11/2026 21:15:11] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-cli  Util.stripLeadingAndTrailingQuotes =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\Util\1120-211512_v062_q25c-7b_v4_stripLeadingAndTrailingQuotes
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 3192 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      1462 token, 5,91 tok/s, 318 s
+      lancio Maven su UtilLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3032 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      1460 token, 5,65 tok/s, 338 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su UtilLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3066 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      1460 token, 5,61 tok/s, 262 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su UtilLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      valutazione: il test non compila, 0 test su 26 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|940|26|0|NOT_APPLICABLE|0|-|-|0|-
+===== [20/11/2026 21:30:53] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-cli  TextHelpAppendable.indexOfWrap =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\TextHelpAppendable\1120-213054_v062_q25c-7b_v4_indexOfWrap
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 3780 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      1087 token, 5,43 tok/s, 285 s
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 16, falliti 11, errori 0)
+      contesto livello 2, stima 3630 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      829 token, 5,54 tok/s, 244 s
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 16, falliti 11, errori 0)
+      contesto livello 2, stima 3335 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      829 token, 5,72 tok/s, 227 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 16, falliti 11, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 5 test su 16 passano; copertura del metodo: righe 61.5%, branch 50.0%
+      potatura, giro 1: disattivati con @Disabled 11 test, ne restano attivi 5; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 5; copertura del metodo dopo: righe 61.5%, branch 50.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|787|16|5|PRUNED_PASS|5|61.5%|50.0%|5|-
+===== [20/11/2026 21:44:22] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-cli  OptionGroup.setSelected =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\OptionGroup\1120-214423_v062_q25c-7b_v4_setSelected
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 2, stima 2495 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      393 token, 6,40 tok/s, 114 s
+      lancio Maven su OptionGroupLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3041 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      393 token, 5,88 tok/s, 139 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su OptionGroupLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3075 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      393 token, 6,35 tok/s, 64 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su OptionGroupLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      valutazione: il test non compila, 0 test su 5 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|361|5|0|NOT_APPLICABLE|0|-|-|0|-
+===== [20/11/2026 21:50:25] sessione1  v062  qwen2.5-coder:7b  prompt v4  commons-cli  Options.getMatchingOptions =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\Options\1120-215026_v062_q25c-7b_v4_getMatchingOptions
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 2, stima 2343 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      3072 token, 5,61 tok/s, 597 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 2, stima 2376 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      398 token, 6,83 tok/s, 60 s
+      lancio Maven su OptionsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 2, errori 3)
+      contesto livello 2, stima 3004 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      398 token, 6,51 tok/s, 129 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su OptionsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 2, errori 3)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 0 test su 5 passano; copertura del metodo: righe 83.3%, branch 50.0%
+      potatura: NOTHING_LEFT, test tenuti 0; copertura del metodo dopo: righe -, branch -
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|807|5|0|NOTHING_LEFT|0|-|-|0|-
+===== [20/11/2026 22:04:05] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-lang  StringUtils.getDigits =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1120-220406_v062_q25c-7b_v4_getDigits
+      contesto livello 4, stima 948 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      592 token, 6,91 tok/s, 119 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 2, errori 0)
+      contesto livello 4, stima 1618 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      501 token, 7,03 tok/s, 111 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: PASS (test eseguiti 9, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 9 test su 9 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 9; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 2 tentativo/i
+RIEPILOGO|PASS|2|274|9|9|NOT_NEEDED|9|100.0%|100.0%|9|-
+===== [20/11/2026 22:08:54] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-lang  StringUtils.overlay =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1120-220854_v062_q25c-7b_v4_overlay
+      contesto livello 4, stima 1026 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      644 token, 7,30 tok/s, 113 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 6, errori 0)
+      contesto livello 4, stima 2002 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      644 token, 6,65 tok/s, 147 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 6, errori 0)
+      contesto livello 4, stima 2036 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      644 token, 6,53 tok/s, 100 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 6, errori 0)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 3 test su 9 passano; copertura del metodo: righe 90.9%, branch 88.9%
+      potatura, giro 1: disattivati con @Disabled 6 test, ne restano attivi 3; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 3; copertura del metodo dopo: righe 68.2%, branch 61.1%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|423|9|3|PRUNED_PASS|3|68.2%|61.1%|3|-
+===== [20/11/2026 22:16:34] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-lang  ObjectUtils.isEmpty =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\ObjectUtils\1120-221634_v062_q25c-7b_v4_isEmpty
+      contesto livello 3, stima 1923 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      528 token, 6,28 tok/s, 136 s
+      import aggiunti automaticamente: [java.util.ArrayList, java.util.Map, java.util.Optional, java.util.HashMap, java.util.Arrays]
+      lancio Maven su ObjectUtilsLlmTest ...
+      esito: PASS (test eseguiti 12, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 12 test su 12 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 12; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|158|12|12|NOT_NEEDED|12|100.0%|100.0%|12|-
+===== [20/11/2026 22:19:26] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-lang  CharSetUtils.keep =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\CharSetUtils\1120-221926_v062_q25c-7b_v4_keep
+      contesto livello 5, stima 602 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      710 token, 7,36 tok/s, 111 s
+      lancio Maven su CharSetUtilsLlmTest ...
+      esito: PASS (test eseguiti 15, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 15 test su 15 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 15; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|132|15|15|NOT_NEEDED|15|100.0%|100.0%|15|-
+===== [20/11/2026 22:21:52] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-lang  Conversion.hexToInt =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\Conversion\1120-222153_v062_q25c-7b_v4_hexToInt
+      contesto livello 1, stima 3486 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      587 token, 5,59 tok/s, 201 s
+      lancio Maven su ConversionLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 5, errori 0)
+      contesto livello 2, stima 3582 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      453 token, 5,55 tok/s, 187 s
+      lancio Maven su ConversionLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 5, errori 0)
+      contesto livello 2, stima 3500 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      453 token, 5,67 tok/s, 178 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su ConversionLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 5, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 2 test su 7 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 5 test, ne restano attivi 2; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 2; copertura del metodo dopo: righe 36.4%, branch 50.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|630|7|2|PRUNED_PASS|2|36.4%|50.0%|2|-
+===== [20/11/2026 22:33:00] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-lang  DurationUtils.toChronoUnit =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\DurationUtils\1120-223301_v062_q25c-7b_v4_toChronoUnit
+      contesto livello 3, stima 1263 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      443 token, 6,84 tok/s, 102 s
+      import aggiunti automaticamente: [java.time.temporal.ChronoUnit, java.util.concurrent.TimeUnit]
+      lancio Maven su DurationUtilsLlmTest ...
+      esito: PASS (test eseguiti 7, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 7 test su 7 passano; copertura del metodo: righe 77.8%, branch 75.0%
+      potatura: NOT_NEEDED, test tenuti 7; copertura del metodo dopo: righe 77.8%, branch 75.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|124|7|7|NOT_NEEDED|7|77.8%|75.0%|7|-
+===== [20/11/2026 22:35:18] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-cli  OptionValidator.validate =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\OptionValidator\1120-223519_v062_q25c-7b_v4_validate
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 804 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      359 token, 7,54 tok/s, 65 s
+      lancio Maven su OptionValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 2, errori 1)
+      contesto livello 1, stima 1341 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      359 token, 7,37 tok/s, 79 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su OptionValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 2, errori 1)
+      contesto livello 1, stima 1375 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      358 token, 7,20 tok/s, 51 s
+      lancio Maven su OptionValidatorLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 2, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 5 test su 7 passano; copertura del metodo: righe 92.9%, branch 91.7%
+      potatura, giro 1: disattivati con @Disabled 2 test, ne restano attivi 5; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 5; copertura del metodo dopo: righe 71.4%, branch 58.3%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|225|7|5|PRUNED_PASS|5|71.4%|58.3%|5|-
+===== [20/11/2026 22:39:25] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-cli  Option.processValue =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\Option\1120-223925_v062_q25c-7b_v4_processValue
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 2, stima 3122 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      485 token, 6,30 tok/s, 144 s
+      lancio Maven su OptionLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3731 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      474 token, 5,92 tok/s, 165 s
+      lancio Maven su OptionLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3717 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      474 token, 5,94 tok/s, 163 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su OptionLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      valutazione: il test non compila, 0 test su 5 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|498|5|0|NOT_APPLICABLE|0|-|-|0|-
+===== [20/11/2026 22:47:45] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-cli  DefaultParser.handleConcatenatedOptions =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\DefaultParser\1120-224745_v062_q25c-7b_v4_handleConcatenatedOptions
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 3, stima 3270 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      575 token, 6,30 tok/s, 159 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.anyString]
+      lancio Maven su DefaultParserLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 2, errori 2)
+      contesto livello 4, stima 3538 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      584 token, 6,05 tok/s, 174 s
+      lancio Maven su DefaultParserLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 2, errori 2)
+      contesto livello 4, stima 3537 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      674 token, 6,03 tok/s, 188 s
+      lancio Maven su DefaultParserLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 3, errori 1)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 1 test su 5 passano; copertura del metodo: righe 80.0%, branch 50.0%
+      potatura, giro 1: disattivati con @Disabled 4 test, ne restano attivi 1; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 1; copertura del metodo dopo: righe 20.0%, branch 8.3%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|553|5|1|PRUNED_PASS|1|20.0%|8.3%|1|-
+===== [20/11/2026 22:57:22] sessione2  v062  qwen2.5-coder:7b  prompt v4  commons-cli  TextHelpAppendable.appendList =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\TextHelpAppendable\1120-225722_v062_q25c-7b_v4_appendList
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 3771 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      774 token, 5,84 tok/s, 216 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.anyString]
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 6, errori 0)
+      contesto livello 2, stima 3278 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      783 token, 5,27 tok/s, 235 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 6, errori 0)
+      contesto livello 2, stima 3312 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      783 token, 5,40 tok/s, 148 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 8, falliti 6, errori 0)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 2 test su 8 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 6 test, ne restano attivi 2; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 2; copertura del metodo dopo: righe 18.2%, branch 37.5%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|635|8|2|PRUNED_PASS|2|18.2%|37.5%|2|-
+===== [21/11/2026 19:02:15] sessione1  v062  qwen3.5:9b  prompt v4  commons-lang  StringUtils.difference =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1121-190217_v062_q35-9b_v4_difference
+      contesto livello 4, stima 895 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      620 token, 6,21 tok/s, 144 s
+      caratteri non ASCII convertiti in \uXXXX
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 3, errori 0)
+      contesto livello 4, stima 1609 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      766 token, 6,38 tok/s, 167 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 3, errori 0)
+      contesto livello 4, stima 1740 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      766 token, 5,82 tok/s, 178 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 12, falliti 3, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 9 test su 12 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 3 test, ne restano attivi 9; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 9; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|570|12|9|PRUNED_PASS|9|100.0%|100.0%|9|-
+===== [21/11/2026 19:12:30] sessione1  v062  qwen3.5:9b  prompt v4  commons-lang  StringUtils.normalizeSpace =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1121-191231_v062_q35-9b_v4_normalizeSpace
+      contesto livello 4, stima 1097 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,61 tok/s, 583 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 4, stima 1130 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2782 token, 5,80 tok/s, 512 s
+      lancio Maven su StringUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 10, falliti 2, errori 0)
+      contesto livello 4, stima 3935 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,16 tok/s, 726 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      l'ultimo tentativo (TRUNCATED) e' peggiore del tentativo 2 (8 test passano): valuto il tentativo 2
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 8 test su 10 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 2 test, ne restano attivi 8; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 8; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i (valutato il tentativo 2)
+RIEPILOGO|TEST_FAILURE|3|1846|10|8|PRUNED_PASS|8|100.0%|100.0%|8|-
+===== [21/11/2026 19:44:16] sessione1  v062  qwen3.5:9b  prompt v4  commons-lang  StringUtils.isMixedCase =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\StringUtils\1121-194416_v062_q35-9b_v4_isMixedCase
+      contesto livello 4, stima 1010 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,31 tok/s, 614 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 4, stima 1043 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      797 token, 5,96 tok/s, 170 s
+      caratteri non ASCII convertiti in \uXXXX
+      lancio Maven su StringUtilsLlmTest ...
+      esito: PASS (test eseguiti 16, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 16 test su 16 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 16; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 2 tentativo/i
+RIEPILOGO|PASS|2|810|16|16|NOT_NEEDED|16|100.0%|100.0%|16|-
+===== [21/11/2026 19:58:02] sessione1  v062  qwen3.5:9b  prompt v4  commons-lang  ObjectUtils.mode =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\ObjectUtils\1121-195803_v062_q35-9b_v4_mode
+      contesto livello 5, stima 1224 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,60 tok/s, 590 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 5, stima 1258 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,63 tok/s, 588 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 5, stima 1258 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,63 tok/s, 546 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      valutazione: il test non compila, 0 test su 0 utilizzabili
+ESITO FINALE: TRUNCATED dopo 3 tentativo/i
+RIEPILOGO|TRUNCATED|3|1724|0|0|NOT_APPLICABLE|0|-|-|0|-
+===== [21/11/2026 20:26:50] sessione1  v062  qwen3.5:9b  prompt v4  commons-lang  Conversion.intToHexDigitMsb0 =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\Conversion\1121-202650_v062_q35-9b_v4_intToHexDigitMsb0
+      contesto livello 1, stima 3588 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      758 token, 5,53 tok/s, 249 s
+      lancio Maven su ConversionLlmTest ...
+      esito: PASS (test eseguiti 5, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 5 test su 5 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 5; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|275|5|5|NOT_NEEDED|5|100.0%|100.0%|5|-
+===== [21/11/2026 20:31:40] sessione1  v062  qwen3.5:9b  prompt v4  commons-lang  ArrayUtils.toMap =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-lang\ArrayUtils\1121-203141_v062_q35-9b_v4_toMap
+      contesto livello 4, stima 1516 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      895 token, 5,87 tok/s, 202 s
+      lancio Maven su ArrayUtilsLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 1, errori 0)
+      contesto livello 4, stima 2377 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      900 token, 5,97 tok/s, 217 s
+      lancio Maven su ArrayUtilsLlmTest ...
+      esito: PASS (test eseguiti 9, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 9 test su 9 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 9; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 2 tentativo/i
+RIEPILOGO|PASS|2|468|9|9|NOT_NEEDED|9|100.0%|100.0%|9|-
+===== [21/11/2026 20:39:44] sessione1  v062  qwen3.5:9b  prompt v4  commons-cli  Util.stripLeadingAndTrailingQuotes =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\Util\1121-203944_v062_q35-9b_v4_stripLeadingAndTrailingQuotes
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 3192 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,43 tok/s, 659 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 1, stima 3225 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      481 token, 5,85 tok/s, 119 s
+      lancio Maven su UtilLlmTest ...
+      esito: PASS (test eseguiti 9, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 9 test su 9 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 9; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 2 tentativo/i
+RIEPILOGO|PASS|2|792|9|9|NOT_NEEDED|9|100.0%|100.0%|9|-
+===== [21/11/2026 20:53:08] sessione1  v062  qwen3.5:9b  prompt v4  commons-cli  TextHelpAppendable.indexOfWrap =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\TextHelpAppendable\1121-205309_v062_q35-9b_v4_indexOfWrap
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 3780 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,18 tok/s, 707 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 1, stima 3813 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,26 tok/s, 622 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 1, stima 3813 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,22 tok/s, 589 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      valutazione: il test non compila, 0 test su 0 utilizzabili
+ESITO FINALE: TRUNCATED dopo 3 tentativo/i
+RIEPILOGO|TRUNCATED|3|1917|0|0|NOT_APPLICABLE|0|-|-|0|-
+===== [21/11/2026 21:25:08] sessione1  v062  qwen3.5:9b  prompt v4  commons-cli  OptionGroup.setSelected =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\OptionGroup\1121-212508_v062_q35-9b_v4_setSelected
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 2, stima 2495 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,43 tok/s, 637 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 2, stima 2528 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,59 tok/s, 586 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 2, stima 2528 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,59 tok/s, 550 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      valutazione: il test non compila, 0 test su 0 utilizzabili
+ESITO FINALE: TRUNCATED dopo 3 tentativo/i
+RIEPILOGO|TRUNCATED|3|1773|0|0|NOT_APPLICABLE|0|-|-|0|-
+===== [21/11/2026 21:54:44] sessione1  v062  qwen3.5:9b  prompt v4  commons-cli  Options.getMatchingOptions =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\Options\1121-215444_v062_q35-9b_v4_getMatchingOptions
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 2, stima 2343 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,60 tok/s, 609 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 2, stima 2376 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2546 token, 5,68 tok/s, 484 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su OptionsLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4366 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      valutazione: il test non compila, 0 test su 9 utilizzabili
+ESITO FINALE: SKIPPED_CONTEXT dopo 3 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|3|1104|9|0|NOT_APPLICABLE|0|-|-|0|-

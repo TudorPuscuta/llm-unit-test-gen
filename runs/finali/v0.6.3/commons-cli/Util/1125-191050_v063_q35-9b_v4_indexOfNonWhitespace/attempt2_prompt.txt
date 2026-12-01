@@ -1,0 +1,279 @@
+You wrote a JUnit 5 test class for the method indexOfNonWhitespace of the class
+Util, but some of its tests fail.
+
+Failing tests:
+testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusFive: AssertionFailedError: Expected java.lang.IndexOutOfBoundsException to be thrown, but nothing was thrown.  (at UtilLlmTest.java:153)
+    line 153: Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 5 ...
+testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusFour: AssertionFailedError: Expected java.lang.IndexOutOfBoundsException to be thrown, but nothing was thrown.  (at UtilLlmTest.java:141)
+    line 141: Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 4 ...
+testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusNine: AssertionFailedError: Expected java.lang.IndexOutOfBoundsException to be thrown, but nothing was thrown.  (at UtilLlmTest.java:201)
+    line 201: Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 9 ...
+testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromLarge: AssertionFailedError: Expected java.lang.IndexOutOfBoundsException to be thrown, but nothing was thrown.  (at UtilLlmTest.java:87)
+    line 87: Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", 5));
+testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusSix: AssertionFailedError: Expected java.lang.IndexOutOfBoundsException to be thrown, but nothing was thrown.  (at UtilLlmTest.java:165)
+    line 165: Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 6 ...
+... (truncated)
+
+Your test class:
+package org.apache.commons.cli.help;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+import java.util.Arrays;
+
+final class UtilLlmTest {
+
+    @Test
+    void testIndexOfNonWhitespace_EmptyString() {
+        // isEmpty("") returns true, so the method immediately returns NOT_FOUND (-1).
+        Assertions.assertEquals(-1, Util.indexOfNonWhitespace("", 0));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_NullString() {
+        // isEmpty(null) returns true, so the method immediately returns NOT_FOUND (-1).
+        Assertions.assertEquals(-1, Util.indexOfNonWhitespace(null, 0));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosBeyondLength() {
+        // startPos (5) is >= text.length() (4), so the while loop condition fails immediately.
+        // The return statement checks idx < text.length(), which is false, returning NOT_FOUND (-1).
+        Assertions.assertEquals(-1, Util.indexOfNonWhitespace("abcd", 5));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosAtEnd() {
+        // startPos (4) equals text.length() (4), so the while loop condition fails immediately.
+        // The return statement checks idx < text.length(), which is false, returning NOT_FOUND (-1).
+        Assertions.assertEquals(-1, Util.indexOfNonWhitespace("abcd", 4));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosNegative() {
+        // startPos (-1) is < text.length() (4), so the while loop enters.
+        // charAt(-1) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace("abcd", -1));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosZero_NoWhitespace() {
+        // idx starts at 0. charAt(0) is 'a' (not whitespace). Loop terminates.
+        // Returns idx (0) because 0 < 4.
+        Assertions.assertEquals(0, Util.indexOfNonWhitespace("abcd", 0));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosZero_LeadingSpaces() {
+        // idx starts at 0. charAt(0) is ' ', loop increments idx to 1.
+        // charAt(1) is 'b' (not whitespace). Loop terminates.
+        // Returns idx (1) because 1 < 4.
+        Assertions.assertEquals(1, Util.indexOfNonWhitespace(" abcd", 0));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpaces() {
+        // idx starts at 2. charAt(2) is 'b' (not whitespace). Loop terminates immediately.
+        // Returns idx (2) because 2 < 4.
+        Assertions.assertEquals(2, Util.indexOfNonWhitespace(" abcd", 2));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromInside() {
+        // idx starts at 3. charAt(3) is 'c' (not whitespace). Loop terminates immediately.
+        // Returns idx (3) because 3 < 4.
+        Assertions.assertEquals(3, Util.indexOfNonWhitespace(" abcd", 3));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromEnd() {
+        // idx starts at 4. charAt(4) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", 4));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegative() {
+        // idx starts at -1. charAt(-1) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -1));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromLarge() {
+        // idx starts at 5. charAt(5) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", 5));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromVeryLarge() {
+        // idx starts at Integer.MAX_VALUE. charAt(Integer.MAX_VALUE) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", Integer.MAX_VALUE));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLarge() {
+        // idx starts at -Integer.MAX_VALUE. charAt(-Integer.MAX_VALUE) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusOne() {
+        // idx starts at -Integer.MAX_VALUE - 1. charAt(-Integer.MAX_VALUE - 1) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 1));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusOne() {
+        // idx starts at -Integer.MAX_VALUE + 1. charAt(-Integer.MAX_VALUE + 1) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 1));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusTwo() {
+        // idx starts at -Integer.MAX_VALUE - 2. charAt(-Integer.MAX_VALUE - 2) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 2));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusTwo() {
+        // idx starts at -Integer.MAX_VALUE + 2. charAt(-Integer.MAX_VALUE + 2) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 2));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusThree() {
+        // idx starts at -Integer.MAX_VALUE - 3. charAt(-Integer.MAX_VALUE - 3) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 3));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusThree() {
+        // idx starts at -Integer.MAX_VALUE + 3. charAt(-Integer.MAX_VALUE + 3) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 3));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusFour() {
+        // idx starts at -Integer.MAX_VALUE - 4. charAt(-Integer.MAX_VALUE - 4) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 4));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusFour() {
+        // idx starts at -Integer.MAX_VALUE + 4. charAt(-Integer.MAX_VALUE + 4) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 4));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusFive() {
+        // idx starts at -Integer.MAX_VALUE - 5. charAt(-Integer.MAX_VALUE - 5) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 5));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusFive() {
+        // idx starts at -Integer.MAX_VALUE + 5. charAt(-Integer.MAX_VALUE + 5) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 5));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusSix() {
+        // idx starts at -Integer.MAX_VALUE - 6. charAt(-Integer.MAX_VALUE - 6) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 6));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusSix() {
+        // idx starts at -Integer.MAX_VALUE + 6. charAt(-Integer.MAX_VALUE + 6) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 6));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusSeven() {
+        // idx starts at -Integer.MAX_VALUE - 7. charAt(-Integer.MAX_VALUE - 7) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 7));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusSeven() {
+        // idx starts at -Integer.MAX_VALUE + 7. charAt(-Integer.MAX_VALUE + 7) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 7));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusEight() {
+        // idx starts at -Integer.MAX_VALUE - 8. charAt(-Integer.MAX_VALUE - 8) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 8));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusEight() {
+        // idx starts at -Integer.MAX_VALUE + 8. charAt(-Integer.MAX_VALUE + 8) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 8));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusNine() {
+        // idx starts at -Integer.MAX_VALUE - 9. charAt(-Integer.MAX_VALUE - 9) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 9));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusNine() {
+        // idx starts at -Integer.MAX_VALUE + 9. charAt(-Integer.MAX_VALUE + 9) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 9));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusTen() {
+        // idx starts at -Integer.MAX_VALUE - 10. charAt(-Integer.MAX_VALUE - 10) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 10));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargePlusTen() {
+        // idx starts at -Integer.MAX_VALUE + 10. charAt(-Integer.MAX_VALUE + 10) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE + 10));
+    }
+
+    @Test
+    void testIndexOfNonWhitespace_StartPosMiddle_LeadingSpacesFromNegativeLargeMinusEleven() {
+        // idx starts at -Integer.MAX_VALUE - 11. charAt(-Integer.MAX_VALUE - 11) throws IndexOutOfBoundsException immediately inside the method logic before any return.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> Util.indexOfNonWhitespace(" abcd", -Integer.MAX_VALUE - 11));
+    }
+}
+
+
+Class under test (Util): fields, constructors and the method indexOfNonWhitespace
+in full; the bodies of the other methods are omitted.
+import java.util.Arrays;
+
+final class Util {
+    private static final int NOT_FOUND = -1;
+
+    private Util() {
+    
+    }
+
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos) {
+        if (isEmpty(text)) {
+            return NOT_FOUND;
+        }
+    
+        int idx = startPos;
+        while (idx < text.length() && isWhitespace(text.charAt(idx))) {
+            idx++;
+        }
+        return idx < text.length() ? idx : NOT_FOUND;
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+(none)
+
+Fix the test class. Do not change the class under test. indexOfNonWhitespace is static: call it directly as Util.indexOfNonWhitespace(...). Do not create a Util object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on Util itself. Recompute every
+expected value by following the code of indexOfNonWhitespace step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

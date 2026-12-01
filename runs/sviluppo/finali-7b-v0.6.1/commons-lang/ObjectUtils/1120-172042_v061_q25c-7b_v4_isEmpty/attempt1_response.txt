@@ -1,0 +1,81 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class ObjectUtilsLlmTest {
+
+    @Test
+    public void testIsEmpty_null() {
+        // The object is null, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(null));
+    }
+
+    @Test
+    public void testIsEmpty_emptyString() {
+        // The CharSequence is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(""));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyString() {
+        // The CharSequence is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty("Hello"));
+    }
+
+    @Test
+    public void testIsEmpty_emptyArray() {
+        // The array is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(new int[0]));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyArray() {
+        // The array is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(new int[]{1, 2, 3}));
+    }
+
+    @Test
+    public void testIsEmpty_emptyCollection() {
+        // The collection is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(new ArrayList<>()));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyCollection() {
+        // The collection is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(Arrays.asList(1, 2, 3)));
+    }
+
+    @Test
+    public void testIsEmpty_emptyMap() {
+        // The map is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(new HashMap<>()));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyMap() {
+        // The map is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(Map.of("key", "value")));
+    }
+
+    @Test
+    public void testIsEmpty_emptyOptional() {
+        // The Optional is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(Optional.empty()));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyOptional() {
+        // The Optional is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(Optional.of("value")));
+    }
+
+    @Test
+    public void testIsEmpty_nonCollectionNonMapNonArrayNonString() {
+        // The object is not a collection, map, array, or string, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(42));
+    }
+}
+```

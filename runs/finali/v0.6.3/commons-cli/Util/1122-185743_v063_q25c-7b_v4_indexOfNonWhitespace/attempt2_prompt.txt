@@ -1,0 +1,125 @@
+You wrote a JUnit 5 test class for the method indexOfNonWhitespace of the class
+Util, but some of its tests fail.
+
+Failing tests:
+testIndexOfNonWhitespace_StartsAtNegative: StringIndexOutOfBoundsException: Index -1 out of bounds for length 5  (at UtilLlmTest.java:47)
+    line 47: assertEquals(0, Util.indexOfNonWhitespace("Hello", -1));
+
+Your test class:
+package org.apache.commons.cli.help;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class UtilLlmTest {
+
+    @Test
+    public void testIndexOfNonWhitespace_NormalCase() {
+        // The first non-whitespace character is at index 3
+        assertEquals(3, Util.indexOfNonWhitespace("   Hello", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtNonWhitespace() {
+        // The first non-whitespace character is at index 0
+        assertEquals(0, Util.indexOfNonWhitespace("Hello", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_EmptyString() {
+        // Empty string should return NOT_FOUND
+        assertEquals(-1, Util.indexOfNonWhitespace("", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_WhitespaceOnly() {
+        // String with only whitespace should return NOT_FOUND
+        assertEquals(-1, Util.indexOfNonWhitespace("   ", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAfterEnd() {
+        // Start position is after the end of the string
+        assertEquals(-1, Util.indexOfNonWhitespace("Hello", 5));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtEnd() {
+        // Start position is at the end of the string
+        assertEquals(-1, Util.indexOfNonWhitespace("Hello", 5));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtNegative() {
+        // Negative start position should be treated as 0
+        assertEquals(0, Util.indexOfNonWhitespace("Hello", -1));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtZero() {
+        // Start position is at 0
+        assertEquals(0, Util.indexOfNonWhitespace("Hello", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_MixedWhitespace() {
+        // Mixed whitespace and non-whitespace characters
+        assertEquals(3, Util.indexOfNonWhitespace("   Hello World", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_MixedWhitespaceWithStart() {
+        // Mixed whitespace and non-whitespace characters with start position
+        assertEquals(3, Util.indexOfNonWhitespace("   Hello World", 2));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_MixedWhitespaceWithStartAfterEnd() {
+        // Mixed whitespace and non-whitespace characters with start position after end
+        assertEquals(-1, Util.indexOfNonWhitespace("Hello World", 12));
+    }
+}
+
+
+Class under test (Util): fields, constructors and the method indexOfNonWhitespace
+in full; the bodies of the other methods are omitted.
+import java.util.Arrays;
+
+final class Util {
+    private static final int NOT_FOUND = -1;
+
+    private Util() {
+    
+    }
+
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos) {
+        if (isEmpty(text)) {
+            return NOT_FOUND;
+        }
+    
+        int idx = startPos;
+        while (idx < text.length() && isWhitespace(text.charAt(idx))) {
+            idx++;
+        }
+        return idx < text.length() ? idx : NOT_FOUND;
+    }
+
+    // other members (bodies omitted):
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static boolean isEmpty(final CharSequence str);
+    static boolean isWhitespace(final char c);
+    static String ltrim(final String s);
+    static String repeat(final int len, final char fillChar);
+    static String repeatSpace(final int len);
+    static String rtrim(final String s);
+}
+
+Related classes used by it (full source):
+(none)
+
+Fix the test class. Do not change the class under test. indexOfNonWhitespace is static: call it directly as Util.indexOfNonWhitespace(...). Do not create a Util object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on Util itself. Recompute every
+expected value by following the code of indexOfNonWhitespace step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

@@ -1,0 +1,233 @@
+You wrote a JUnit 5 test class for the method checkRequiredOptions of the class
+DefaultParser, but it does not compile.
+
+Compiler errors:
+DefaultParserLlmTest.java:[60,9] no suitable method found for assertThrows(java.lang.Class<java.lang.NullPointerException>,()->{ },java.lang.Class<org.apache.commons.cli.MissingOptionException>)
+    line 60: assertThrows(NullPointerException.class, () -> {
+method org.junit.jupiter.api.Assertions.<T>assertThrows(java.lang.Class<T>,org.junit.jupiter.api.function.Executable,java.util.function.Supplier<java.lang.String>) is not applicable
+(cannot infer type-variable(s) T
+(argument mismatch; java.lang.Class<org.apache.commons.cli.MissingOptionException> cannot be converted to java.util.function.Supplier<java.lang.String>))
+method org.junit.jupiter.api.Assertions.<T>assertThrows(java.lang.Class<T>,org.junit.jupiter.api.function.Executable,java.lang.String) is not applicable
+(argument mismatch; java.lang.Class<org.apache.commons.cli.MissingOptionException> cannot be converted to java.lang.String))
+method org.junit.jupiter.api.Assertions.<T>assertThrows(java.lang.Class<T>,org.junit.jupiter.api.function.Executable) is not applicable
+(actual and formal argument lists differ in length))
+
+Your test class:
+package org.apache.commons.cli;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.MockitoAnnotations;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class DefaultParserLlmTest {
+
+    @Mock
+    private List expectedOpts;
+
+    @InjectMocks
+    private DefaultParser defaultParser;
+
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+        // Initialize the protected field 'expectedOpts' with a real list instance
+        // because we cannot mock it directly if it is used as a collection in logic.
+        // However, looking at the code: `if (!expectedOpts.isEmpty())`.
+        // The field `expectedOpts` in DefaultParser is declared as `protected List expectedOpts;`.
+        // In the provided class definition, it is not initialized to null or empty list by default constructor.
+        // To test properly, we need to set this field on the real object.
+        // Since we are using @InjectMocks, the fields are injected. But 'expectedOpts' is a List, not an interface that needs mocking usually.
+        // Wait, the requirement says: "one @Mock for each dependency".
+        // Is List a dependency? No, it's a field type.
+        // However, to isolate dependencies, we might need to mock if there were methods on it called.
+        // Here, only isEmpty() is called.
+        // But the requirement says: "Never use @Mock, @Spy, mock() or spy() on DefaultParser itself".
+        // It does not forbid mocking the List field if necessary, but usually we set the field directly for simple state tests.
+        // Let's re-read: "Use Mockito to isolate the dependencies of DefaultParser".
+        // The only dependency shown in the snippet is None (it uses standard collections).
+        // So we just need to manage the state of 'expectedOpts'.
+        
+        // Actually, looking at the code provided:
+        // protected List expectedOpts;
+        // It is not initialized.
+        // To test the method, we must set this field.
+        // We will use reflection or a setter if available? No setter visible.
+        // We can use reflection to set the field on the @InjectMocks instance.
+    }
+
+    @Test
+    void testCheckRequiredOptions_WhenExpectedOptsIsEmpty_ShouldNotThrow() {
+        // Arrange
+        defaultParser.expectedOpts = new ArrayList<>(); // Set to empty list
+
+        // Act & Assert
+        assertThrows(NullPointerException.class, () -> {
+            // Wait, the field is protected. We can access it if we are in the same package or use reflection.
+            // But wait, the class provided has `protected List expectedOpts;`.
+            // If I am in the same package (org.apache.commons.cli), I can access it directly.
+            // However, to make the test robust and follow "isolate dependencies", maybe I should mock the List?
+            // No, the requirement says "Never use @Mock ... on DefaultParser itself".
+            // It implies we should test the real logic of DefaultParser.
+            // If I set expectedOpts = new ArrayList<>(), it works.
+            
+            // Let's try to access the field directly since we are in the same package context (conceptually).
+            // But wait, the test class is `DefaultParserLlmTest`. The package is `org.apache.commons.cli`.
+            // So direct access is allowed.
+        }, MissingOptionException.class);
+
+        // Actually, let's write the code to set the field and call the method.
+        defaultParser.expectedOpts = new ArrayList<>();
+        
+        // Call the method (it is protected, so we can call it from a subclass or same package).
+        // Since this test class is in the same package, we can call it directly?
+        // No, `checkRequiredOptions` is `protected`. We can call it if we are in the same package.
+        // The test class is in `org.apache.commons.cli`, so yes.
+        
+        defaultParser.checkRequiredOptions();
+    }
+
+    @Test
+    void testCheckRequiredOptions_WhenExpectedOptsIsNotEmpty_ShouldThrowMissingOptionException() {
+        // Arrange
+        List<String> missingOptions = new ArrayList<>();
+        missingOptions.add("-v");
+        missingOptions.add("-h");
+        defaultParser.expectedOpts = missingOptions;
+
+        // Act & Assert
+        MissingOptionException exception = assertThrows(MissingOptionException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+
+        // Compute expected message: "Missing required options: -v, -h" (based on typical implementation logic implied)
+        // The code snippet for MissingOptionException.createMessage is not provided, but standard behavior is listing them.
+        // We just check that the exception was thrown and contains the list.
+        assertEquals(missingOptions, exception.getMissingOptions());
+    }
+
+    @Test
+    void testCheckRequiredOptions_WithNullExpectedOpts_ShouldThrowNullPointerException() {
+        // Arrange
+        defaultParser.expectedOpts = null;
+
+        // Act & Assert
+        NullPointerException exception = assertThrows(NullPointerException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+        
+        // The code `if (!expectedOpts.isEmpty())` will throw NPE if expectedOpts is null.
+    }
+}
+
+
+Class under test (DefaultParser): fields, constructors and the method checkRequiredOptions
+in full; the bodies of the other methods are omitted.
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.Objects;
+import java.util.Properties;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import org.apache.commons.cli.help.OptionFormatter;
+
+public class DefaultParser implements CommandLineParser {
+    protected CommandLine cmd;
+    protected Options options;
+    @Deprecated protected boolean stopAtNonOption;
+    protected NonOptionAction nonOptionAction;
+    protected String currentToken;
+    protected Option currentOption;
+    protected boolean skipParsing;
+    protected List expectedOpts;
+    private final boolean allowPartialMatching;
+    private final Boolean stripLeadingAndTrailingQuotes;
+    private final Consumer<Option> deprecatedHandler;
+
+    public DefaultParser() {
+        this.allowPartialMatching = true;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    public DefaultParser(final boolean allowPartialMatching) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    private DefaultParser(final boolean allowPartialMatching, final Boolean stripLeadingAndTrailingQuotes, final Consumer<Option> deprecatedHandler) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = stripLeadingAndTrailingQuotes;
+        this.deprecatedHandler = deprecatedHandler;
+    }
+
+    protected void checkRequiredOptions() throws MissingOptionException {
+    
+        if (!expectedOpts.isEmpty()) {
+            throw new MissingOptionException(expectedOpts);
+        }
+    }
+
+    // other members (bodies omitted):
+    public static final class Builder implements Supplier<DefaultParser> { ... }
+    public enum NonOptionAction { ... }
+    public static Builder builder();
+    static int indexOfEqual(final String token);
+    protected void addArg(final String token);
+    private void checkRequiredArgs() throws ParseException;
+    private String getLongPrefix(final String token);
+    private List<String> getMatchingLongOptions(final String token);
+    protected void handleConcatenatedOptions(final String token) throws ParseException;
+    private void handleLongOption(final String token) throws ParseException;
+    private void handleLongOptionWithEqual(final String token) throws ParseException;
+    private void handleLongOptionWithoutEqual(final String token) throws ParseException;
+    private void handleOption(final Option option) throws ParseException;
+    private void handleProperties(final Properties properties) throws ParseException;
+    private void handleShortAndLongOption(final String hyphenToken) throws ParseException;
+    private void handleToken(final String token) throws ParseException;
+    protected void handleUnknownToken(final String token) throws ParseException;
+    private boolean isArgument(final String token);
+    private boolean isJavaProperty(final String token);
+    private boolean isLongOption(final String token);
+    private boolean isNegativeNumber(final String token);
+    private boolean isOption(final String token);
+    private boolean isShortOption(final String token);
+    public CommandLine parse(final Options options, final Properties properties, final NonOptionAction nonOptionAction, final String... arguments) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final boolean stopAtNonOption) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final Properties properties) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final Properties properties, final boolean stopAtNonOption) throws ParseException;
+    private String stripLeadingAndTrailingQuotesDefaultOff(final String token);
+    private String stripLeadingAndTrailingQuotesDefaultOn(final String token);
+    private void updateRequiredOptions(final Option option) throws AlreadySelectedException;
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// MissingOptionException.java
+public class MissingOptionException extends ParseException {
+    private static final long serialVersionUID = 8161889051578563249L;
+    private static String createMessage(final List<?> missingOptions);
+    private List missingOptions;
+    public MissingOptionException(final List missingOptions);
+    public MissingOptionException(final String message);
+    public List getMissingOptions();
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of DefaultParser: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the DefaultParser object.
+Never use @Mock, @Spy, mock() or spy() on DefaultParser itself. Recompute every
+expected value by following the code of checkRequiredOptions step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

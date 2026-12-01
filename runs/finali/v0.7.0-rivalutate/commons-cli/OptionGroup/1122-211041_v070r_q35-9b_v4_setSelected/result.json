@@ -1,0 +1,89 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\OptionGroup\\1122-211041_v063_q35-9b_v4_setSelected",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "OptionGroup",
+  "method" : "setSelected",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 616,
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ {
+      "test" : "testSetSelected_NullOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_ValidOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_SameOptionAgain",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_DifferentOption_ThrowsException",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterSelection",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterNullSelection",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterDifferentSelection",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterNullSelectionThenDifferentOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterDifferentSelectionThenNullThenDifferentOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgain",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgainThenDifferentOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgainThenDifferentOptionThenNull",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgainThenDifferentOptionThenNullThenSameOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    } ],
+    "status" : "NOTHING_LEFT",
+    "rounds" : 1,
+    "testsRemoved" : 14,
+    "testsLeft" : 0
+  },
+  "evaluation" : {
+    "testsGenerated" : 14,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

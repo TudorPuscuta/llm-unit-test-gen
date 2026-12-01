@@ -1,0 +1,21 @@
+inizio  sessione  versione  modello  prompt  progetto  classe  metodo  esito  tentativi  durata  test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella
+20/11/2026 15:45:44  sessione1  v061  q25c-7b  v4  commons-lang  StringUtils  difference  TEST_FAILURE  3  296 s  9  8  PRUNED_PASS  8  100.0%  100.0%  8  -  1120-154545_v061_q25c-7b_v4_difference
+20/11/2026 15:51:35  sessione1  v061  q25c-7b  v4  commons-lang  StringUtils  normalizeSpace  PASS  1  225 s  19  19  NOT_NEEDED  19  100.0%  93.8%  19  -  1120-155136_v061_q25c-7b_v4_normalizeSpace
+20/11/2026 15:55:36  sessione1  v061  q25c-7b  v4  commons-lang  StringUtils  isMixedCase  PASS  1  111 s  9  9  NOT_NEEDED  9  100.0%  92.9%  9  -  1120-155536_v061_q25c-7b_v4_isMixedCase
+20/11/2026 15:57:44  sessione1  v061  q25c-7b  v4  commons-lang  ObjectUtils  mode  SKIPPED_CONTEXT  1  0 s  0  0  NOT_APPLICABLE  0  -  -  0  -  1120-155745_v061_q25c-7b_v4_mode
+20/11/2026 15:57:47  sessione1  v061  q25c-7b  v4  commons-lang  Conversion  intToHexDigitMsb0  PASS  1  194 s  4  4  NOT_NEEDED  4  27.8%  23.5%  4  -  1120-155747_v061_q25c-7b_v4_intToHexDigitMsb0
+20/11/2026 16:01:16  sessione1  v061  q25c-7b  v4  commons-lang  ArrayUtils  toMap  PASS  3  601 s  13  13  NOT_NEEDED  13  93.8%  90.0%  13  -  1120-160117_v061_q25c-7b_v4_toMap
+20/11/2026 16:11:33  sessione1  v061  q25c-7b  v4  commons-cli  Util  stripLeadingAndTrailingQuotes  COMPILE_ERROR  3  1044 s  26  0  NOT_APPLICABLE  0  -  -  0  -  1120-161134_v061_q25c-7b_v4_stripLeadingAndTrailingQuotes
+20/11/2026 16:29:00  sessione1  v061  q25c-7b  v4  commons-cli  TextHelpAppendable  indexOfWrap  TEST_FAILURE  3  847 s  16  5  PRUNED_PASS  5  61.5%  50.0%  5  -  1120-162900_v061_q25c-7b_v4_indexOfWrap
+20/11/2026 16:43:37  sessione1  v061  q25c-7b  v4  commons-cli  OptionGroup  setSelected  COMPILE_ERROR  3  442 s  5  0  NOT_APPLICABLE  0  -  -  0  -  1120-164338_v061_q25c-7b_v4_setSelected
+20/11/2026 16:51:02  sessione1  v061  q25c-7b  v4  commons-cli  Options  getMatchingOptions  COMPILE_ERROR  3  915 s  5  0  NOT_APPLICABLE  0  -  -  0  -  1120-165103_v061_q25c-7b_v4_getMatchingOptions
+20/11/2026 17:06:20  sessione2  v061  q25c-7b  v4  commons-lang  StringUtils  getDigits  PASS  2  305 s  9  9  NOT_NEEDED  9  100.0%  100.0%  9  -  1120-170621_v061_q25c-7b_v4_getDigits
+20/11/2026 17:11:46  sessione2  v061  q25c-7b  v4  commons-lang  StringUtils  overlay  TEST_FAILURE  3  491 s  9  3  PRUNED_PASS  3  68.2%  61.1%  3  -  1120-171146_v061_q25c-7b_v4_overlay
+20/11/2026 17:20:42  sessione2  v061  q25c-7b  v4  commons-lang  ObjectUtils  isEmpty  COMPILE_ERROR  3  437 s  12  0  NOT_APPLICABLE  0  -  -  0  -  1120-172042_v061_q25c-7b_v4_isEmpty
+20/11/2026 17:28:02  sessione2  v061  q25c-7b  v4  commons-lang  CharSetUtils  keep  SKIPPED_CONTEXT  1  0 s  0  0  NOT_APPLICABLE  0  -  -  0  -  1120-172803_v061_q25c-7b_v4_keep
+20/11/2026 17:28:05  sessione2  v061  q25c-7b  v4  commons-lang  Conversion  hexToInt  COMPILE_ERROR  3  662 s  7  0  NOT_APPLICABLE  0  -  -  0  -  1120-172805_v061_q25c-7b_v4_hexToInt
+20/11/2026 17:39:10  sessione2  v061  q25c-7b  v4  commons-lang  DurationUtils  toChronoUnit  COMPILE_ERROR  3  348 s  7  0  NOT_APPLICABLE  0  -  -  0  -  1120-173910_v061_q25c-7b_v4_toChronoUnit
+20/11/2026 17:45:01  sessione2  v061  q25c-7b  v4  commons-cli  OptionValidator  validate  TEST_FAILURE  3  231 s  7  5  PRUNED_PASS  5  71.4%  58.3%  5  -  1120-174502_v061_q25c-7b_v4_validate
+20/11/2026 17:49:14  sessione2  v061  q25c-7b  v4  commons-cli  Option  processValue  COMPILE_ERROR  3  433 s  5  0  NOT_APPLICABLE  0  -  -  0  -  1120-174915_v061_q25c-7b_v4_processValue
+20/11/2026 17:56:29  sessione2  v061  q25c-7b  v4  commons-cli  DefaultParser  handleConcatenatedOptions  COMPILE_ERROR  3  480 s  5  0  NOT_APPLICABLE  0  -  -  0  -  1120-175630_v061_q25c-7b_v4_handleConcatenatedOptions
+20/11/2026 18:04:32  sessione2  v061  q25c-7b  v4  commons-cli  TextHelpAppendable  appendList  COMPILE_ERROR  3  728 s  8  0  NOT_APPLICABLE  0  -  -  0  -  1120-180432_v061_q25c-7b_v4_appendList

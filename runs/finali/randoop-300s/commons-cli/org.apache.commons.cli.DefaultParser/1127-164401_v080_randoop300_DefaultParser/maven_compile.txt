@@ -1,0 +1,57 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24658 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< commons-cli:commons-cli >-----------------------
+[INFO] Building Apache Commons CLI 1.11.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.17:check (rat-check) @ commons-cli ---
+[WARNING]  Parameter 'excludes' is deprecated: Deprecated for removal since 0.17: Use <inputExclude> instead.
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.6.1:check-buildplan (check-buildplan) @ commons-cli ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ commons-cli ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (javadoc.resources) @ commons-cli ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 2 files to C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.DefaultParser\1127-164401_v080_randoop300_DefaultParser\workspace\target\apidocs\META-INF
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-cli ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ commons-cli ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Executing: cmd.exe /X /C "git log -1 --no-merges "--format=format:%H %aI %aE %aN""
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.DefaultParser\1127-164401_v080_randoop300_DefaultParser\workspace
+[INFO] Storing buildNumber: null at timestamp: 1795794246797
+[INFO] Executing: cmd.exe /X /C "git symbolic-ref HEAD"
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.DefaultParser\1127-164401_v080_randoop300_DefaultParser\workspace
+[INFO] Storing scmBranch: main
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commons-cli ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.DefaultParser\1127-164401_v080_randoop300_DefaultParser\workspace\src\main\resources
+[INFO] Copying 2 resources from  to target\classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ commons-cli ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 36 source files with javac [debug release 8] to target\classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.399 s
+[INFO] Finished at: 2026-11-27T16:44:08+01:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,177 @@
+{
+  "prototypeVersion" : "0.6.1",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "OptionValidator",
+  "method" : "validate",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 804,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=804" ],
+    "evalTokens" : 360,
+    "tokensPerSecond" : 7.07,
+    "llmSeconds" : 69.4,
+    "promptTokens" : 624,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 10.8,
+    "testsRun" : 7,
+    "failures" : 2,
+    "errors" : 1,
+    "feedback" : "testValidate_InvalidCharInOption: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:34)\n    line 34: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(\"A1\"));\ntestValidate_LongOption: IllegalArgumentException: Illegal option name '-'.  (at OptionValidatorLlmTest.java:40)\n    line 40: String result = OptionValidator.validate(\"--option\");\ntestValidate_InvalidOptionChar: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:28)\n    line 28: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(\"1\"));"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1343,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1343" ],
+    "evalTokens" : 360,
+    "tokensPerSecond" : 7.24,
+    "llmSeconds" : 80.9,
+    "promptTokens" : 995,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 9.9,
+    "testsRun" : 7,
+    "failures" : 2,
+    "errors" : 1,
+    "feedback" : "testValidate_InvalidCharInOption: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:34)\n    line 34: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(\"A1\"));\ntestValidate_LongOption: IllegalArgumentException: Illegal option name '-'.  (at OptionValidatorLlmTest.java:40)\n    line 40: String result = OptionValidator.validate(\"--option\");\ntestValidate_InvalidOptionChar: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:28)\n    line 28: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(\"1\"));"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1377,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1377" ],
+    "evalTokens" : 359,
+    "tokensPerSecond" : 7.29,
+    "llmSeconds" : 50.8,
+    "promptTokens" : 1020,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 9.8,
+    "testsRun" : 7,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testValidate_InvalidCharInOption: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:34)\n    line 34: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(\"A1\"));\ntestValidate_InvalidOptionChar: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:28)\n    line 28: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(\"1\"));"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 231,
+  "evaluation" : {
+    "testsGenerated" : 7,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testValidate_InvalidCharInOption",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testValidate_InvalidOptionChar",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 2,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 5
+    },
+    "testsRun" : 7,
+    "testsPassed" : 5,
+    "testsFailing" : 2,
+    "passRate" : 71.4,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 20,
+          "total" : 23,
+          "pct" : 87.0
+        },
+        "branch" : {
+          "covered" : 18,
+          "total" : 24,
+          "pct" : 75.0
+        },
+        "instruction" : {
+          "covered" : 113,
+          "total" : 140,
+          "pct" : 80.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 14,
+          "pct" : 92.9
+        },
+        "branch" : {
+          "covered" : 11,
+          "total" : 12,
+          "pct" : 91.7
+        },
+        "instruction" : {
+          "covered" : 56,
+          "total" : 73,
+          "pct" : 76.7
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 23,
+          "pct" : 69.6
+        },
+        "branch" : {
+          "covered" : 13,
+          "total" : 24,
+          "pct" : 54.2
+        },
+        "instruction" : {
+          "covered" : 92,
+          "total" : 140,
+          "pct" : 65.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 10,
+          "total" : 14,
+          "pct" : 71.4
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 12,
+          "pct" : 58.3
+        },
+        "instruction" : {
+          "covered" : 41,
+          "total" : 73,
+          "pct" : 56.2
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 5
+  },
+  "evaluationSeconds" : 19,
+  "workspaceKept" : false
+}

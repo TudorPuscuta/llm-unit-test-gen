@@ -1,0 +1,69 @@
+```java
+package org.apache.commons.cli;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Collections;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionGroupLlmTest {
+
+    @InjectMocks
+    private OptionGroup optionGroup;
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @BeforeEach
+    public void setUp() {
+        when(option1.getKey()).thenReturn("option1");
+        when(option2.getKey()).thenReturn("option2");
+    }
+
+    @Test
+    public void testSetSelected_NormalCase() {
+        // Compute expected value: option1.getKey() = "option1"
+        optionGroup.setSelected(option1);
+        assertEquals("option1", optionGroup.getSelected());
+    }
+
+    @Test
+    public void testSetSelected_NullOption() {
+        // Compute expected value: null
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    public void testSetSelected_AlreadySelectedException() {
+        // Compute expected value: throws AlreadySelectedException
+        optionGroup.setSelected(option1);
+        assertThrows(AlreadySelectedException.class, () -> optionGroup.setSelected(option2));
+    }
+
+    @Test
+    public void testSetSelected_EmptyOption() {
+        // Compute expected value: throws IllegalArgumentException
+        when(option1.getKey()).thenReturn("");
+        assertThrows(IllegalArgumentException.class, () -> optionGroup.setSelected(option1));
+    }
+
+    @Test
+    public void testSetSelected_NullKeyOption() {
+        // Compute expected value: throws IllegalArgumentException
+        when(option1.getKey()).thenReturn(null);
+        assertThrows(IllegalArgumentException.class, () -> optionGroup.setSelected(option1));
+    }
+}
+```

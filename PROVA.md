@@ -1186,3 +1186,48 @@ dalla v0.6.2, mode e indexOfWrap dalla v0.6.3, gli altri dalla v0.7.0):
   Il 9B riesce su un po' meno metodi ma scrive piu' del doppio dei test e copre di piu' su entrambi i progetti.
   CLI molto piu' difficile di Lang per tutti e due (piu' stato, eccezioni controllate). getMatchingOptions 0 per entrambi.
 Prove dei modelli COMPLETE. Prossimo: confronto con Randoop sugli stessi 30 metodi.
+
+## v0.8.0 (27/11/2026): confronto con Randoop
+
+Randoop 4.3.4 (C:\tools\randoop-4.3.4\randoop-all-4.3.4.jar) sugli stessi 30 metodi delle sessioni 1-3.
+Randoop lavora per classe: i 30 metodi stanno in 16 classi (8 Lang, 8 CLI). Per ogni classe:
+- copia del progetto e mvn compile (stesse opzioni Maven delle prove dei modelli);
+- Randoop con --time-limit=60 --randomseed=42 --no-error-revealing-tests=true, nel pacchetto della classe
+  (cosi' chiama anche i metodi protected e package-private, come i test dei modelli); oltre alla classe riceve le
+  classi del progetto che compaiono nei parametri dei suoi metodi e costruttori non privati (es. DefaultParser:
+  Option e Options), altrimenti non sa creare gli argomenti;
+- i test sono JUnit 4: nella copia di lavoro si aggiungono junit-vintage-engine (versione dal BOM di JUnit di
+  commons-parent) e junit 4.13.2; si toglie la suite RegressionTest, che farebbe girare ogni test due volte;
+- JaCoCo come per i modelli; i test che falliscono si TOLGONO (fino a 3 giri; @Disabled e' di JUnit 5) e si rimisura;
+- riepilogo.txt con le stesse colonne, una riga per metodo. I conteggi dei test sono della classe intera
+  (StringUtils: 60 s in tutto per i suoi 8 metodi); il confronto alla pari e' sulla copertura per metodo.
+Differenza con i modelli: i modelli scrivono JUnit 5 e usano Mockito se servono dipendenze; Randoop scrive JUnit 4 e
+non usa Mockito. Esecuzione e misura identiche (Maven, Surefire, JaCoCo).
+Comandi:
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    scripts\prove_randoop.bat          (60 s a classe, ~40-50 min; risultati in runs\finali\randoop-60s)
+    scripts\prove_randoop.bat 300      (eventuale secondo giro con 300 s a classe, ~2 h; runs\finali\randoop-300s)
+Le classi gia' fatte si saltano: rilanciando si riparte da dove ci si era fermati.
+
+Prove Randoop 60 s (27/11/2026, 14:51-15:20, 29 min, scripts\prove_randoop.bat, runs\finali\randoop-60s):
+    16 classi, tutte compilano; 17.426 test generati, 3 falliti e tolti (ArrayUtils), 17.423 tenuti.
+    Copertura righe media: 30 metodi 72,7% (7B 65,9%, 9B 74,5%); Lang 67,4% (7B 85,0%, 9B 91,4%);
+    CLI 80,7% (7B 37,4%, 9B 49,3%).
+    9B contro Randoop metodo per metodo: 9B meglio su 15, Randoop meglio su 9 (substringsBetween, indexOfWrap,
+    appendList, appendHeader, setSelected, getMatchingOptions, addOptionGroup, processValue, handleConcatenatedOptions),
+    pari su 6. Migliore dei due per ogni metodo: 90,7% -> approcci complementari.
+    Randoop debole su input specifici di Lang: toMap 12,5%, intToHexDigitMsb0 38,9%, toCharArray 29,4%,
+    createBigInteger 46,2%, toChronoUnit 0% (non pubblico: Randoop chiama direttamente solo i membri pubblici,
+    "PUBLIC MEMBERS" nel log di Randoop; il pacchetto dei test non basta).
+    Qualita': Randoop asserzioni di regressione e nessun mock; i modelli asserzioni sul comportamento atteso.
+
+Prove Randoop 300 s (27/11/2026, 15:29-17:04, ~1 h 35 min, scripts\prove_randoop.bat 300, runs\finali\randoop-300s):
+    97.565 test; ArrayUtils 6 falliti e tolti. Copertura righe media: 30 metodi 73,4%; Lang 76,6%; CLI 68,5%.
+    TextHelpAppendable: NO_TESTS, Randoop si e' fermato ("Randoop failed", uscita 1) su una sequenza con
+    setMaxWidth(1) seguito da printWrapped(...): probabile errore grave o ciclo infinito; tutto il lavoro della classe
+    perso. Con i valori del giro da 60 s per quella classe: CLI 89,1%, media 81,6%. Possibile difetto di CLI, da verificare.
+    Migliorano con piu' tempo: toMap 12,5 -> 87,5%, intToHexDigitMsb0 38,9 -> 77,8%, hexToInt 72,7 -> 100%,
+    startsWith 69,2 -> 84,6%, setSelected/getMatchingOptions/processValue/checkRequiredOptions -> 100%.
+    Non migliorano: toCharArray 29,4%, createBigInteger 46,2%, toChronoUnit 0%, difference 62,5%.
+    9B contro Randoop 300 s: 9B meglio su 14, Randoop su 7, pari 9; migliore dei due 91,2%.

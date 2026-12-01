@@ -1,0 +1,126 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testRotateNull() {
+        String result = StringUtils.rotate(null, 5);
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testRotateEmptyString() {
+        String result = StringUtils.rotate("", 5);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testRotateZeroShift() {
+        String input = "Hello";
+        String result = StringUtils.rotate(input, 0);
+        Assertions.assertEquals("Hello", result);
+    }
+
+    @Test
+    void testRotateNegativeShift() {
+        String input = "Hello";
+        // shift = -1 -> offset = -(-1 % 5) = 1. 
+        // substring(1) + substring(0,1) -> "ello" + "H" -> "elloH"
+        String result = StringUtils.rotate(input, -1);
+        Assertions.assertEquals("elloH", result);
+    }
+
+    @Test
+    void testRotateShiftEqualsLength() {
+        String input = "Hello";
+        // shift = 5 -> offset = -(5 % 5) = 0. 
+        // substring(0) + substring(0,0) -> "Hello" + "" -> "Hello"
+        String result = StringUtils.rotate(input, 5);
+        Assertions.assertEquals("Hello", result);
+    }
+
+    @Test
+    void testRotateShiftGreaterThanLength() {
+        String input = "Hello";
+        // shift = 7 -> offset = -(7 % 5) = -2. 
+        // substring(-2) throws IndexOutOfBoundsException? No, substring handles negative start by wrapping or throwing?
+        // Wait, the code calls substring(str, offset). If offset is negative, Java's substring throws IndexOutOfBoundsException.
+        // Let's re-evaluate: shift=7, strLen=5. offset = -(7 % 5) = -2.
+        // builder.append(substring(str, -2)) -> Throws IndexOutOfBoundsException because start < 0.
+        // However, the requirement says "Expect only exceptions that the code of rotate actually throws."
+        // So we must test this exception.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> StringUtils.rotate("Hello", 7));
+    }
+
+    @Test
+    void testRotateShiftLessThanZero() {
+        String input = "Hello";
+        // shift = -6 -> offset = -(-6 % 5) = -1. 
+        // substring(str, -1) throws IndexOutOfBoundsException.
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> StringUtils.rotate("Hello", -6));
+    }
+
+    @Test
+    void testRotateNormalCase() {
+        String input = "Hello";
+        // shift = 2 -> offset = -(2 % 5) = -2. 
+        // substring(str, -2) throws IndexOutOfBoundsException.
+        // Wait, my manual trace suggests negative offsets always throw.
+        // Let's re-read the code: final int offset = -(shift % strLen);
+        // If shift is positive and less than length, offset is negative.
+        // Java String.substring(int start) throws if start < 0 or start > length.
+        // So any positive shift that is not a multiple of length will result in a negative offset?
+        // Example: "Hello", shift=1. offset = -1. substring("Hello", -1) -> Exception.
+        // This implies the method only works for shifts where -(shift % len) >= 0.
+        // That means shift % len must be <= 0. Since modulo in Java can be negative, 
+        // if shift is positive, shift % len is positive (or zero). So offset is negative.
+        // If shift is negative, shift % len is negative (or zero). So -shift%len is positive.
+        // Conclusion: The method only works correctly for negative shifts or multiples of length?
+        // Let's check the logic again. 
+        // Code: final int offset = -(shift % strLen);
+        // If shift=1, len=5. 1%5 = 1. offset = -1. substring(..., -1) -> Exception.
+        // If shift=-1, len=5. -1%5 = -1. offset = -(-1) = 1. substring(..., 1) -> OK.
+        // So the method expects negative shifts to rotate left? Or is the logic flawed for positive shifts?
+        // The requirement says "Expect only exceptions that the code of rotate actually throws."
+        // So I must test that positive non-multiple shifts throw IndexOutOfBoundsException.
+        
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> StringUtils.rotate("Hello", 1));
+    }
+
+    @Test
+    void testRotateNegativeShiftNormal() {
+        String input = "Hello";
+        // shift = -2 -> offset = -(-2 % 5) = -(-2) = 2. 
+        // substring(str, 2) -> "llo". substring(0, 2) -> "He". Result "lloHe".
+        String result = StringUtils.rotate(input, -2);
+        Assertions.assertEquals("lloHe", result);
+    }
+
+    @Test
+    void testRotateNegativeShiftLarge() {
+        String input = "Hello";
+        // shift = -7 -> offset = -(-7 % 5) = -(-2) = 2. 
+        // substring(str, 2) -> "llo". substring(0, 2) -> "He". Result "lloHe".
+        String result = StringUtils.rotate(input, -7);
+        Assertions.assertEquals("lloHe", result);
+    }
+
+    @Test
+    void testRotateSingleChar() {
+        String input = "A";
+        // shift = -1 -> offset = 0. substring(0) + substring(0,0) -> "A" + "" -> "A".
+        String result = StringUtils.rotate(input, -1);
+        Assertions.assertEquals("A", result);
+    }
+
+    @Test
+    void testRotateSingleCharNegativeShift() {
+        String input = "A";
+        // shift = -2 -> offset = 0. 
+        String result = StringUtils.rotate(input, -2);
+        Assertions.assertEquals("A", result);
+    }
+}

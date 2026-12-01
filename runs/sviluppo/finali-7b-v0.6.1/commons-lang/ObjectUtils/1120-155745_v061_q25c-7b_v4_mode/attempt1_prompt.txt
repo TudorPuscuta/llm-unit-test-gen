@@ -1,0 +1,538 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+mode of the class ObjectUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name ObjectUtilsLlmTest.
+- mode is static: call it directly as ObjectUtils.mode(...). Do not create a ObjectUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on ObjectUtils itself: the tests must
+  call the real method mode of a real ObjectUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of mode actually throws.
+- Compute every expected value by following the code of mode step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (ObjectUtils): fields, constructors and the method mode
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+import org.apache.commons.lang3.exception.CloneFailedException;
+import org.apache.commons.lang3.function.Consumers;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.mutable.MutableInt;
+import org.apache.commons.lang3.stream.Streams;
+import org.apache.commons.lang3.text.StrBuilder;
+import org.apache.commons.lang3.time.DurationUtils;
+
+@SuppressWarnings("deprecation") public class ObjectUtils {
+    private static final char AT_SIGN = '@';
+    public static final Null NULL = new Null();
+
+    @Deprecated
+    public ObjectUtils() {
+    
+    }
+
+    @SafeVarargs
+    public static <T> T mode(final T... items) {
+        if (ArrayUtils.isNotEmpty(items)) {
+            final HashMap<T, MutableInt> occurrences = new HashMap<>(items.length);
+            for (final T t : items) {
+                ArrayUtils.increment(occurrences, t);
+            }
+            T result = null;
+            int max = 0;
+            for (final Map.Entry<T, MutableInt> e : occurrences.entrySet()) {
+                final int cmp = e.getValue().intValue();
+                if (cmp == max) {
+                    result = null;
+                } else if (cmp > max) {
+                    max = cmp;
+                    result = e.getKey();
+                }
+            }
+            return result;
+        }
+        return null;
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// MutableInt.java
+public class MutableInt extends Number implements Comparable<MutableInt>, Mutable<Number> {
+    private static final long serialVersionUID = 512176391864L;
+    private int value;
+    public MutableInt();
+    public MutableInt(final int value);
+    public MutableInt(final Number value);
+    public MutableInt(final String value);
+    public void add(final int operand);
+    public void add(final Number operand);
+    public int addAndGet(final int operand);
+    public int addAndGet(final Number operand);
+    public int compareTo(final MutableInt other);
+    public void decrement();
+    public int decrementAndGet();
+    public double doubleValue();
+    public boolean equals(final Object obj);
+    public float floatValue();
+    public int getAndAdd(final int operand);
+    public int getAndAdd(final Number operand);
+    public int getAndDecrement();
+    public int getAndIncrement();
+    public Integer getValue();
+    public int hashCode();
+    public void increment();
+    public int incrementAndGet();
+    public int intValue();
+    public long longValue();
+    public void setValue(final int value);
+    public void setValue(final Number value);
+    public void subtract(final int operand);
+    public void subtract(final Number operand);
+    public Integer toInteger();
+    public String toString();
+}
+
+// ArrayUtils.java
+public class ArrayUtils {
+    static class MathBridge { ... }
+    public static final boolean[] EMPTY_BOOLEAN_ARRAY = {};
+    public static final Boolean[] EMPTY_BOOLEAN_OBJECT_ARRAY = {};
+    public static final byte[] EMPTY_BYTE_ARRAY = {};
+    public static final Byte[] EMPTY_BYTE_OBJECT_ARRAY = {};
+    public static final char[] EMPTY_CHAR_ARRAY = {};
+    public static final Character[] EMPTY_CHARACTER_OBJECT_ARRAY = {};
+    public static final Class<?>[] EMPTY_CLASS_ARRAY = {};
+    public static final double[] EMPTY_DOUBLE_ARRAY = {};
+    public static final Double[] EMPTY_DOUBLE_OBJECT_ARRAY = {};
+    public static final Field[] EMPTY_FIELD_ARRAY = {};
+    public static final float[] EMPTY_FLOAT_ARRAY = {};
+    public static final Float[] EMPTY_FLOAT_OBJECT_ARRAY = {};
+    public static final int[] EMPTY_INT_ARRAY = {};
+    public static final Integer[] EMPTY_INTEGER_OBJECT_ARRAY = {};
+    public static final long[] EMPTY_LONG_ARRAY = {};
+    public static final Long[] EMPTY_LONG_OBJECT_ARRAY = {};
+    public static final Method[] EMPTY_METHOD_ARRAY = {};
+    public static final Object[] EMPTY_OBJECT_ARRAY = {};
+    public static final short[] EMPTY_SHORT_ARRAY = {};
+    public static final Short[] EMPTY_SHORT_OBJECT_ARRAY = {};
+    public static final String[] EMPTY_STRING_ARRAY = {};
+    public static final Throwable[] EMPTY_THROWABLE_ARRAY = {};
+    public static final Type[] EMPTY_TYPE_ARRAY = {};
+    public static final int INDEX_NOT_FOUND = -1;
+    @Deprecated public static int SOFT_MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+    public static final int SAFE_MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+    public static boolean[] add(final boolean[] array, final boolean element);
+    public static boolean[] add(final boolean[] array, final int index, final boolean element);
+    public static byte[] add(final byte[] array, final byte element);
+    public static byte[] add(final byte[] array, final int index, final byte element);
+    public static char[] add(final char[] array, final char element);
+    public static char[] add(final char[] array, final int index, final char element);
+    public static double[] add(final double[] array, final double element);
+    public static double[] add(final double[] array, final int index, final double element);
+    public static float[] add(final float[] array, final float element);
+    public static float[] add(final float[] array, final int index, final float element);
+    public static int[] add(final int[] array, final int element);
+    public static int[] add(final int[] array, final int index, final int element);
+    public static long[] add(final long[] array, final int index, final long element);
+    public static long[] add(final long[] array, final long element);
+    private static Object add(final Object array, final int index, final Object element, final Class<?> clazz);
+    public static short[] add(final short[] array, final int index, final short element);
+    public static short[] add(final short[] array, final short element);
+    public static <T> T[] add(final T[] array, final int index, final T element);
+    public static <T> T[] add(final T[] array, final T element);
+    public static boolean[] addAll(final boolean[] array1, final boolean... array2);
+    public static byte[] addAll(final byte[] array1, final byte... array2);
+    public static char[] addAll(final char[] array1, final char... array2);
+    public static double[] addAll(final double[] array1, final double... array2);
+    public static float[] addAll(final float[] array1, final float... array2);
+    public static int[] addAll(final int[] array1, final int... array2);
+    public static long[] addAll(final long[] array1, final long... array2);
+    public static short[] addAll(final short[] array1, final short... array2);
+    public static <T> T[] addAll(final T[] array1, @SuppressWarnings("unchecked") final T... array2);
+    private static int addExact(final int totalLength, final Object array);
+    public static boolean[] addFirst(final boolean[] array, final boolean element);
+    public static byte[] addFirst(final byte[] array, final byte element);
+    public static char[] addFirst(final char[] array, final char element);
+    public static double[] addFirst(final double[] array, final double element);
+    public static float[] addFirst(final float[] array, final float element);
+    public static int[] addFirst(final int[] array, final int element);
+    public static long[] addFirst(final long[] array, final long element);
+    public static short[] addFirst(final short[] array, final short element);
+    public static <T> T[] addFirst(final T[] array, final T element);
+    public static <T> T arraycopy(final T source, final int sourcePos, final int destPos, final int length, final Function<Integer, T> allocator);
+    public static <T> T arraycopy(final T source, final int sourcePos, final int destPos, final int length, final Supplier<T> allocator);
+    public static <T> T arraycopy(final T source, final int sourcePos, final T dest, final int destPos, final int length);
+    public static boolean[] clone(final boolean[] array);
+    public static byte[] clone(final byte[] array);
+    public static char[] clone(final char[] array);
+    public static double[] clone(final double[] array);
+    public static float[] clone(final float[] array);
+    public static int[] clone(final int[] array);
+    public static long[] clone(final long[] array);
+    public static short[] clone(final short[] array);
+    public static <T> T[] clone(final T[] array);
+    public static boolean[] concat(final boolean[]... arrays);
+    public static byte[] concat(final byte[]... arrays);
+    public static char[] concat(final char[]... arrays);
+    public static double[] concat(final double[]... arrays);
+    public static float[] concat(final float[]... arrays);
+    public static int[] concat(final int[]... arrays);
+    public static long[] concat(final long[]... arrays);
+    public static short[] concat(final short[]... arrays);
+    public static boolean contains(final boolean[] array, final boolean valueToFind);
+    public static boolean contains(final byte[] array, final byte valueToFind);
+    public static boolean contains(final char[] array, final char valueToFind);
+    public static boolean contains(final double[] array, final double valueToFind);
+    public static boolean contains(final double[] array, final double valueToFind, final double tolerance);
+    public static boolean contains(final float[] array, final float valueToFind);
+    public static boolean contains(final int[] array, final int valueToFind);
+    public static boolean contains(final long[] array, final long valueToFind);
+    public static boolean contains(final Object[] array, final Object objectToFind);
+    public static boolean contains(final short[] array, final short valueToFind);
+    public static boolean containsAny(final int[] array, final int... objectsToFind);
+    public static boolean containsAny(final Object[] array, final Object... objectsToFind);
+    private static Object copyArrayGrow1(final Object array, final Class<?> newArrayComponentType);
+    public static <T> T get(final T[] array, final int index);
+    public static <T> T get(final T[] array, final int index, final T defaultValue);
+    public static <T> Class<T> getComponentType(final T[] array);
+    public static int getDimensions(final Object array);
+    public static int getLength(final Object array);
+    public static int hashCode(final Object array);
+    static <K> void increment(final Map<K, MutableInt> occurrences, final K boxed);
+    public static BitSet indexesOf(final boolean[] array, final boolean valueToFind);
+    public static BitSet indexesOf(final boolean[] array, final boolean valueToFind, int startIndex);
+    public static BitSet indexesOf(final byte[] array, final byte valueToFind);
+    public static BitSet indexesOf(final byte[] array, final byte valueToFind, int startIndex);
+    public static BitSet indexesOf(final char[] array, final char valueToFind);
+    public static BitSet indexesOf(final char[] array, final char valueToFind, int startIndex);
+    public static BitSet indexesOf(final double[] array, final double valueToFind);
+    public static BitSet indexesOf(final double[] array, final double valueToFind, final double tolerance);
+    public static BitSet indexesOf(final double[] array, final double valueToFind, int startIndex);
+    public static BitSet indexesOf(final double[] array, final double valueToFind, int startIndex, final double tolerance);
+    public static BitSet indexesOf(final float[] array, final float valueToFind);
+    public static BitSet indexesOf(final float[] array, final float valueToFind, int startIndex);
+    public static BitSet indexesOf(final int[] array, final int valueToFind);
+    public static BitSet indexesOf(final int[] array, final int valueToFind, int startIndex);
+    public static BitSet indexesOf(final long[] array, final long valueToFind);
+    public static BitSet indexesOf(final long[] array, final long valueToFind, int startIndex);
+    public static BitSet indexesOf(final Object[] array, final Object objectToFind);
+    public static BitSet indexesOf(final Object[] array, final Object objectToFind, int startIndex);
+    public static BitSet indexesOf(final short[] array, final short valueToFind);
+    public static BitSet indexesOf(final short[] array, final short valueToFind, int startIndex);
+    public static int indexOf(final boolean[] array, final boolean valueToFind);
+    public static int indexOf(final boolean[] array, final boolean valueToFind, final int startIndex);
+    public static int indexOf(final byte[] array, final byte valueToFind);
+    public static int indexOf(final byte[] array, final byte valueToFind, final int startIndex);
+    public static int indexOf(final char[] array, final char valueToFind);
+    public static int indexOf(final char[] array, final char valueToFind, final int startIndex);
+    public static int indexOf(final double[] array, final double valueToFind);
+    public static int indexOf(final double[] array, final double valueToFind, final double tolerance);
+    public static int indexOf(final double[] array, final double valueToFind, final int startIndex);
+    public static int indexOf(final double[] array, final double valueToFind, final int startIndex, final double tolerance);
+    public static int indexOf(final float[] array, final float valueToFind);
+    public static int indexOf(final float[] array, final float valueToFind, final int startIndex);
+    public static int indexOf(final int[] array, final int valueToFind);
+    public static int indexOf(final int[] array, final int valueToFind, final int startIndex);
+    public static int indexOf(final long[] array, final long valueToFind);
+    public static int indexOf(final long[] array, final long valueToFind, final int startIndex);
+    public static int indexOf(final Object[] array, final Object objectToFind);
+    public static int indexOf(final Object[] array, final Object objectToFind, int startIndex);
+    public static int indexOf(final short[] array, final short valueToFind);
+    public static int indexOf(final short[] array, final short valueToFind, final int startIndex);
+    private static int indexOfNaN(final double[] array, final int startIndex);
+    public static boolean[] insert(final int index, final boolean[] array, final boolean... values);
+    public static byte[] insert(final int index, final byte[] array, final byte... values);
+    public static char[] insert(final int index, final char[] array, final char... values);
+    public static double[] insert(final int index, final double[] array, final double... values);
+    public static float[] insert(final int index, final float[] array, final float... values);
+    public static int[] insert(final int index, final int[] array, final int... values);
+    public static long[] insert(final int index, final long[] array, final long... values);
+    public static short[] insert(final int index, final short[] array, final short... values);
+    public static <T> T[] insert(final int index, final T[] array, final T... values);
+    private static boolean isArrayEmpty(final Object array);
+    public static <T> boolean isArrayIndexValid(final T[] array, final int index);
+    public static boolean isEmpty(final boolean[] array);
+    public static boolean isEmpty(final byte[] array);
+    public static boolean isEmpty(final char[] array);
+    public static boolean isEmpty(final double[] array);
+    public static boolean isEmpty(final float[] array);
+    public static boolean isEmpty(final int[] array);
+    public static boolean isEmpty(final long[] array);
+    public static boolean isEmpty(final Object[] array);
+    public static boolean isEmpty(final short[] array);
+    public static boolean isEquals(final Object array1, final Object array2);
+    public static boolean isNotEmpty(final boolean[] array);
+    public static boolean isNotEmpty(final byte[] array);
+    public static boolean isNotEmpty(final char[] array);
+    public static boolean isNotEmpty(final double[] array);
+    public static boolean isNotEmpty(final float[] array);
+    public static boolean isNotEmpty(final int[] array);
+    public static boolean isNotEmpty(final long[] array);
+    public static boolean isNotEmpty(final short[] array);
+    public static <T> boolean isNotEmpty(final T[] array);
+    public static boolean isSameLength(final boolean[] array1, final boolean[] array2);
+    public static boolean isSameLength(final byte[] array1, final byte[] array2);
+    public static boolean isSameLength(final char[] array1, final char[] array2);
+    public static boolean isSameLength(final double[] array1, final double[] array2);
+    public static boolean isSameLength(final float[] array1, final float[] array2);
+    public static boolean isSameLength(final int[] array1, final int[] array2);
+    public static boolean isSameLength(final long[] array1, final long[] array2);
+    public static boolean isSameLength(final Object array1, final Object array2);
+    public static boolean isSameLength(final Object[] array1, final Object[] array2);
+    public static boolean isSameLength(final short[] array1, final short[] array2);
+    public static boolean isSameType(final Object array1, final Object array2);
+    public static boolean isSorted(final boolean[] array);
+    public static boolean isSorted(final byte[] array);
+    public static boolean isSorted(final char[] array);
+    public static boolean isSorted(final double[] array);
+    public static boolean isSorted(final float[] array);
+    public static boolean isSorted(final int[] array);
+    public static boolean isSorted(final long[] array);
+    public static boolean isSorted(final short[] array);
+    public static <T extends Comparable<? super T>> boolean isSorted(final T[] array);
+    public static <T> boolean isSorted(final T[] array, final Comparator<T> comparator);
+    public static int lastIndexOf(final boolean[] array, final boolean valueToFind);
+    public static int lastIndexOf(final boolean[] array, final boolean valueToFind, int startIndex);
+    public static int lastIndexOf(final byte[] array, final byte valueToFind);
+    public static int lastIndexOf(final byte[] array, final byte valueToFind, int startIndex);
+    public static int lastIndexOf(final char[] array, final char valueToFind);
+    public static int lastIndexOf(final char[] array, final char valueToFind, int startIndex);
+    public static int lastIndexOf(final double[] array, final double valueToFind);
+    public static int lastIndexOf(final double[] array, final double valueToFind, final double tolerance);
+    public static int lastIndexOf(final double[] array, final double valueToFind, int startIndex);
+    public static int lastIndexOf(final double[] array, final double valueToFind, int startIndex, final double tolerance);
+    public static int lastIndexOf(final float[] array, final float valueToFind);
+    public static int lastIndexOf(final float[] array, final float valueToFind, int startIndex);
+    public static int lastIndexOf(final int[] array, final int valueToFind);
+    public static int lastIndexOf(final int[] array, final int valueToFind, int startIndex);
+    public static int lastIndexOf(final long[] array, final long valueToFind);
+    public static int lastIndexOf(final long[] array, final long valueToFind, int startIndex);
+    public static int lastIndexOf(final Object[] array, final Object objectToFind);
+    public static int lastIndexOf(final Object[] array, final Object objectToFind, int startIndex);
+    public static int lastIndexOf(final short[] array, final short valueToFind);
+    public static int lastIndexOf(final short[] array, final short valueToFind, int startIndex);
+    private static int lastIndexOfNaN(final double[] array, final int startIndex);
+    private static <T, R, E extends Throwable> R[] map(final T[] array, final Class<R> componentType, final FailableFunction<? super T, ? extends R, E> mapper) throws E;
+    private static int max0(final int other);
+    public static <T> T[] newInstance(final Class<T> componentType, final int length);
+    public static <T> T[] nullTo(final T[] array, final T[] defaultArray);
+    public static boolean[] nullToEmpty(final boolean[] array);
+    public static Boolean[] nullToEmpty(final Boolean[] array);
+    public static byte[] nullToEmpty(final byte[] array);
+    public static Byte[] nullToEmpty(final Byte[] array);
+    public static char[] nullToEmpty(final char[] array);
+    public static Character[] nullToEmpty(final Character[] array);
+    public static Class<?>[] nullToEmpty(final Class<?>[] array);
+    public static double[] nullToEmpty(final double[] array);
+    public static Double[] nullToEmpty(final Double[] array);
+    public static float[] nullToEmpty(final float[] array);
+    public static Float[] nullToEmpty(final Float[] array);
+    public static int[] nullToEmpty(final int[] array);
+    public static Integer[] nullToEmpty(final Integer[] array);
+    public static long[] nullToEmpty(final long[] array);
+    public static Long[] nullToEmpty(final Long[] array);
+    public static Object[] nullToEmpty(final Object[] array);
+    public static short[] nullToEmpty(final short[] array);
+    public static Short[] nullToEmpty(final Short[] array);
+    public static String[] nullToEmpty(final String[] array);
+    public static <T> T[] nullToEmpty(final T[] array, final Class<T[]> type);
+    private static ThreadLocalRandom random();
+    public static boolean[] remove(final boolean[] array, final int index);
+    public static byte[] remove(final byte[] array, final int index);
+    public static char[] remove(final char[] array, final int index);
+    public static double[] remove(final double[] array, final int index);
+    public static float[] remove(final float[] array, final int index);
+    public static int[] remove(final int[] array, final int index);
+    public static long[] remove(final long[] array, final int index);
+    private static Object remove(final Object array, final int index);
+    public static short[] remove(final short[] array, final int index);
+    public static <T> T[] remove(final T[] array, final int index);
+    public static boolean[] removeAll(final boolean[] array, final int... indices);
+    public static byte[] removeAll(final byte[] array, final int... indices);
+    public static char[] removeAll(final char[] array, final int... indices);
+    public static double[] removeAll(final double[] array, final int... indices);
+    public static float[] removeAll(final float[] array, final int... indices);
+    public static int[] removeAll(final int[] array, final int... indices);
+    public static long[] removeAll(final long[] array, final int... indices);
+    static Object removeAll(final Object array, final int... indices);
+    public static short[] removeAll(final short[] array, final int... indices);
+    public static <T> T[] removeAll(final T[] array, final int... indices);
+    public static boolean[] removeAllOccurences(final boolean[] array, final boolean element);
+    public static byte[] removeAllOccurences(final byte[] array, final byte element);
+    public static char[] removeAllOccurences(final char[] array, final char element);
+    public static double[] removeAllOccurences(final double[] array, final double element);
+    public static float[] removeAllOccurences(final float[] array, final float element);
+    public static int[] removeAllOccurences(final int[] array, final int element);
+    public static long[] removeAllOccurences(final long[] array, final long element);
+    public static short[] removeAllOccurences(final short[] array, final short element);
+    public static <T> T[] removeAllOccurences(final T[] array, final T element);
+    public static boolean[] removeAllOccurrences(final boolean[] array, final boolean element);
+    public static byte[] removeAllOccurrences(final byte[] array, final byte element);
+    public static char[] removeAllOccurrences(final char[] array, final char element);
+    public static double[] removeAllOccurrences(final double[] array, final double element);
+    public static float[] removeAllOccurrences(final float[] array, final float element);
+    public static int[] removeAllOccurrences(final int[] array, final int element);
+    public static long[] removeAllOccurrences(final long[] array, final long element);
+    public static short[] removeAllOccurrences(final short[] array, final short element);
+    public static <T> T[] removeAllOccurrences(final T[] array, final T element);
+    static Object removeAt(final Object array, final BitSet indices);
+    public static boolean[] removeElement(final boolean[] array, final boolean element);
+    public static byte[] removeElement(final byte[] array, final byte element);
+    public static char[] removeElement(final char[] array, final char element);
+    public static double[] removeElement(final double[] array, final double element);
+    public static float[] removeElement(final float[] array, final float element);
+    public static int[] removeElement(final int[] array, final int element);
+    public static long[] removeElement(final long[] array, final long element);
+    public static short[] removeElement(final short[] array, final short element);
+    public static <T> T[] removeElement(final T[] array, final Object element);
+    public static boolean[] removeElements(final boolean[] array, final boolean... values);
+    public static byte[] removeElements(final byte[] array, final byte... values);
+    public static char[] removeElements(final char[] array, final char... values);
+    public static double[] removeElements(final double[] array, final double... values);
+    public static float[] removeElements(final float[] array, final float... values);
+    public static int[] removeElements(final int[] array, final int... values);
+    public static long[] removeElements(final long[] array, final long... values);
+    public static short[] removeElements(final short[] array, final short... values);
+    public static <T> T[] removeElements(final T[] array, final T... values);
+    public static void reverse(final boolean[] array);
+    public static void reverse(final boolean[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final byte[] array);
+    public static void reverse(final byte[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final char[] array);
+    public static void reverse(final char[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final double[] array);
+    public static void reverse(final double[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final float[] array);
+    public static void reverse(final float[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final int[] array);
+    public static void reverse(final int[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final long[] array);
+    public static void reverse(final long[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final Object[] array);
+    public static void reverse(final Object[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static void reverse(final short[] array);
+    public static void reverse(final short[] array, final int startIndexInclusive, final int endIndexExclusive);
+    public static <T> T[] setAll(final T[] array, final IntFunction<? extends T> generator);
+    public static <T> T[] setAll(final T[] array, final Supplier<? extends T> generator);
+    public static void shift(final boolean[] array, final int offset);
+    public static void shift(final boolean[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final byte[] array, final int offset);
+    public static void shift(final byte[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final char[] array, final int offset);
+    public static void shift(final char[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final double[] array, final int offset);
+    public static void shift(final double[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final float[] array, final int offset);
+    public static void shift(final float[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final int[] array, final int offset);
+    public static void shift(final int[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final long[] array, final int offset);
+    public static void shift(final long[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final Object[] array, final int offset);
+    public static void shift(final Object[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shift(final short[] array, final int offset);
+    public static void shift(final short[] array, int startIndexInclusive, int endIndexExclusive, int offset);
+    public static void shuffle(final boolean[] array);
+    public static void shuffle(final boolean[] array, final Random random);
+    public static void shuffle(final byte[] array);
+    public static void shuffle(final byte[] array, final Random random);
+    public static void shuffle(final char[] array);
+    public static void shuffle(final char[] array, final Random random);
+    public static void shuffle(final double[] array);
+    public static void shuffle(final double[] array, final Random random);
+    public static void shuffle(final float[] array);
+    public static void shuffle(final float[] array, final Random random);
+    public static void shuffle(final int[] array);
+    public static void shuffle(final int[] array, final Random random);
+    public static void shuffle(final long[] array);
+    public static void shuffle(final long[] array, final Random random);
+    public static void shuffle(final Object[] array);
+    public static void shuffle(final Object[] array, final Random random);
+    public static void shuffle(final short[] array);
+    public static void shuffle(final short[] array, final Random random);
+    public static boolean startsWith(final byte[] data, final byte[] expected);
+    public static boolean[] subarray(final boolean[] array, int startIndexInclusive, int endIndexExclusive);
+    public static byte[] subarray(final byte[] array, int startIndexInclusive, int endIndexExclusive);
+    public static char[] subarray(final char[] array, int startIndexInclusive, int endIndexExclusive);
+    public static double[] subarray(final double[] array, int startIndexInclusive, int endIndexExclusive);
+    public static float[] subarray(final float[] array, int startIndexInclusive, int endIndexExclusive);
+    public static int[] subarray(final int[] array, int startIndexInclusive, int endIndexExclusive);
+    public static long[] subarray(final long[] array, int startIndexInclusive, int endIndexExclusive);
+    public static short[] subarray(final short[] array, int startIndexInclusive, int endIndexExclusive);
+    public static <T> T[] subarray(final T[] array, int startIndexInclusive, int endIndexExclusive);
+    public static void swap(final boolean[] array, final int offset1, final int offset2);
+    public static void swap(final boolean[] array, int offset1, int offset2, int len);
+    public static void swap(final byte[] array, final int offset1, final int offset2);
+    public static void swap(final byte[] array, int offset1, int offset2, int len);
+    public static void swap(final char[] array, final int offset1, final int offset2);
+    public static void swap(final char[] array, int offset1, int offset2, int len);
+    public static void swap(final double[] array, final int offset1, final int offset2);
+    public static void swap(final double[] array, int offset1, int offset2, int len);
+    public static void swap(final float[] array, final int offset1, final int offset2);
+    public static void swap(final float[] array, int offset1, int offset2, int len);
+    public static void swap(final int[] array, final int offset1, final int offset2);
+    public static void swap(final int[] array, int offset1, int offset2, int len);
+    public static void swap(final long[] array, final int offset1, final int offset2);
+    public static void swap(final long[] array, int offset1, int offset2, int len);
+    public static void swap(final Object[] array, final int offset1, final int offset2);
+    public static void swap(final Object[] array, int offset1, int offset2, int len);
+    public static void swap(final short[] array, final int offset1, final int offset2);
+    public static void swap(final short[] array, int offset1, int offset2, int len);
+    public static <T> T[] toArray(@SuppressWarnings("unchecked") final T... items);
+    public static Map<Object, Object> toMap(final Object[] array);
+    public static Boolean[] toObject(final boolean[] array);
+    public static Byte[] toObject(final byte[] array);
+    public static Character[] toObject(final char[] array);
+    public static Double[] toObject(final double[] array);
+    public static Float[] toObject(final float[] array);
+    public static Integer[] toObject(final int[] array);
+    public static Long[] toObject(final long[] array);
+    public static Short[] toObject(final short[] array);
+    public static boolean[] toPrimitive(final Boolean[] array);
+    public static boolean[] toPrimitive(final Boolean[] array, final boolean valueForNull);
+    public static byte[] toPrimitive(final Byte[] array);
+    public static byte[] toPrimitive(final Byte[] array, final byte valueForNull);
+    public static char[] toPrimitive(final Character[] array);
+    public static char[] toPrimitive(final Character[] array, final char valueForNull);
+    public static double[] toPrimitive(final Double[] array);
+    public static double[] toPrimitive(final Double[] array, final double valueForNull);
+    public static float[] toPrimitive(final Float[] array);
+    public static float[] toPrimitive(final Float[] array, final float valueForNull);
+    public static int[] toPrimitive(final Integer[] array);
+    public static int[] toPrimitive(final Integer[] array, final int valueForNull);
+    public static long[] toPrimitive(final Long[] array);
+    public static long[] toPrimitive(final Long[] array, final long valueForNull);
+    public static Object toPrimitive(final Object array);
+    public static short[] toPrimitive(final Short[] array);
+    public static short[] toPrimitive(final Short[] array, final short valueForNull);
+    public static String toString(final Object array);
+    public static String toString(final Object array, final String stringIfNull);
+    public static String[] toStringArray(final Object[] array);
+    public static String[] toStringArray(final Object[] array, final String valueForNullElements);
+    public ArrayUtils();
+}

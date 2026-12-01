@@ -1,0 +1,55 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testAbbreviateMiddle_NormalCase() {
+        // Expected: "He...ld"
+        assertEquals("He...ld", StringUtils.abbreviateMiddle("HelloWorld", "...", 7));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_BoundaryCase_EmptyString() {
+        // Expected: ""
+        assertEquals("", StringUtils.abbreviateMiddle("", "...", 5));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_BoundaryCase_SameLength() {
+        // Expected: "HelloWorld"
+        assertEquals("HelloWorld", StringUtils.abbreviateMiddle("HelloWorld", "...", 12));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_BoundaryCase_MiddleLength() {
+        // Expected: "HelloWorld"
+        assertEquals("HelloWorld", StringUtils.abbreviateMiddle("HelloWorld", "...", 10));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_Exception_NullString() {
+        // Expected: NullPointerException
+        assertThrows(NullPointerException.class, () -> StringUtils.abbreviateMiddle(null, "...", 5));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_Exception_NullMiddle() {
+        // Expected: NullPointerException
+        assertThrows(NullPointerException.class, () -> StringUtils.abbreviateMiddle("HelloWorld", null, 5));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_Exception_NegativeLength() {
+        // Expected: IllegalArgumentException
+        assertThrows(IllegalArgumentException.class, () -> StringUtils.abbreviateMiddle("HelloWorld", "...", -1));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_Exception_LengthTooSmall() {
+        // Expected: IllegalArgumentException
+        assertThrows(IllegalArgumentException.class, () -> StringUtils.abbreviateMiddle("HelloWorld", "...", 2));
+    }
+}

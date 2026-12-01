@@ -1,0 +1,92 @@
+```java
+package org.apache.commons.cli.help;
+
+import static org.mockito.ArgumentMatchers.anyString;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class TextHelpAppendableLlmTest {
+
+    @InjectMocks
+    private TextHelpAppendable textHelpAppendable;
+
+    @Mock
+    private Appendable output;
+
+    @BeforeEach
+    public void setUp() {
+        textHelpAppendable = new TextHelpAppendable(output);
+    }
+
+    @Test
+    public void testAppendList_NormalCase() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.appendList(true, list);
+        verify(output).append(" 1. Item 1\n 2. Item 2\n 3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_EmptyList() throws IOException {
+        List<CharSequence> list = Collections.emptyList();
+        textHelpAppendable.appendList(true, list);
+        verify(output, never()).append(anyString());
+    }
+
+    @Test
+    public void testAppendList_NullList() throws IOException {
+        textHelpAppendable.appendList(true, null);
+        verify(output, never()).append(anyString());
+    }
+
+    @Test
+    public void testAppendList_Ordered() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.appendList(true, list);
+        verify(output).append(" 1. Item 1\n 2. Item 2\n 3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_Unordered() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.appendList(false, list);
+        verify(output).append(" * Item 1\n * Item 2\n * Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_MaxWidth() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2 with a very long description", "Item 3");
+        textHelpAppendable.appendList(true, list);
+        verify(output).append(" 1. Item 1\n 2. Item 2 with a very long descript\n 3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_LeftPad() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.setLeftPad(2);
+        textHelpAppendable.appendList(true, list);
+        verify(output).append("  1. Item 1\n  2. Item 2\n  3. Item 3\n");
+    }
+
+    @Test
+    public void testAppendList_Indent() throws IOException {
+        List<CharSequence> list = Arrays.asList("Item 1", "Item 2", "Item 3");
+        textHelpAppendable.setIndent(4);
+        textHelpAppendable.appendList(true, list);
+        verify(output).append("    1. Item 1\n    2. Item 2\n    3. Item 3\n");
+    }
+}
+```

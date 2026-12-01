@@ -1,0 +1,125 @@
+You wrote a JUnit 5 test class for the method rotate of the class
+StringUtils, but some of its tests fail.
+
+Failing tests:
+testRotate_ShiftGreaterThanLength: AssertionFailedError: expected: <mnoabcdefghijkl> but was: <abcdefghijklmno>  (at StringUtilsLlmTest.java:29)
+    line 29: Assertions.assertEquals("mnoabcdefghijkl", result);
+testRotate_ShiftLessThanNegativeLength: AssertionFailedError: expected: <mnoabcdefghijkl> but was: <abcdefghijklmno>  (at StringUtilsLlmTest.java:35)
+    line 35: Assertions.assertEquals("mnoabcdefghijkl", result);
+testRotate_NegativeShift: AssertionFailedError: expected: <mnoabcdefghijkl> but was: <defghijklmnoabc>  (at StringUtilsLlmTest.java:23)
+    line 23: Assertions.assertEquals("mnoabcdefghijkl", result);
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testRotate_NormalCase() {
+        String result = StringUtils.rotate("abcdefghijklmno", 3);
+        Assertions.assertEquals("mnoabcdefghijkl", result);
+    }
+
+    @Test
+    public void testRotate_ZeroShift() {
+        String result = StringUtils.rotate("abcdefghijklmno", 0);
+        Assertions.assertEquals("abcdefghijklmno", result);
+    }
+
+    @Test
+    public void testRotate_NegativeShift() {
+        String result = StringUtils.rotate("abcdefghijklmno", -3);
+        Assertions.assertEquals("mnoabcdefghijkl", result);
+    }
+
+    @Test
+    public void testRotate_ShiftGreaterThanLength() {
+        String result = StringUtils.rotate("abcdefghijklmno", 15);
+        Assertions.assertEquals("mnoabcdefghijkl", result);
+    }
+
+    @Test
+    public void testRotate_ShiftLessThanNegativeLength() {
+        String result = StringUtils.rotate("abcdefghijklmno", -15);
+        Assertions.assertEquals("mnoabcdefghijkl", result);
+    }
+
+    @Test
+    public void testRotate_EmptyString() {
+        String result = StringUtils.rotate("", 3);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    public void testRotate_NullString() {
+        String result = StringUtils.rotate(null, 3);
+        Assertions.assertNull(result);
+    }
+}
+
+
+Class under test (StringUtils): fields, constructors and the method rotate
+in full; the bodies of the other methods are omitted.
+import java.io.UnsupportedEncodingException;
+import java.nio.CharBuffer;
+import java.nio.charset.Charset;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.stream.LangCollectors;
+import org.apache.commons.lang3.stream.Streams;
+
+public class StringUtils {
+    private static final String ELLIPSIS3 = "...";
+    public static final String SPACE = " ";
+    public static final String EMPTY = "";
+    static final String NULL = null;
+    public static final String LF = "\n";
+    public static final String CR = "\r";
+    public static final int INDEX_NOT_FOUND = -1;
+    private static final int PAD_LIMIT = 8192;
+    private static final int DEFAULT_TTL = 5;
+    private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+
+    @Deprecated
+    public StringUtils() {
+    
+    }
+
+    public static String rotate(final String str, final int shift) {
+        if (str == null) {
+            return null;
+        }
+        final int strLen = str.length();
+        if (shift == 0 || strLen == 0 || shift % strLen == 0) {
+            return str;
+        }
+        final StringBuilder builder = new StringBuilder(strLen);
+        final int offset = -(shift % strLen);
+        builder.append(substring(str, offset));
+        builder.append(substring(str, 0, offset));
+        return builder.toString();
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. rotate is static: call it directly as StringUtils.rotate(...). Do not create a StringUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on StringUtils itself. Recompute every
+expected value by following the code of rotate step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

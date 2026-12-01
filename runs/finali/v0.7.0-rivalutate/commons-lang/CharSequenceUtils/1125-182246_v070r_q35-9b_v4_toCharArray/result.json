@@ -1,0 +1,124 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-lang\\CharSequenceUtils\\1125-182246_v063_q35-9b_v4_toCharArray",
+  "originalVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "CharSequenceUtils",
+  "method" : "toCharArray",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1561,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testToCharArrayStringBuilderWithSurrogates",
+      "round" : 1,
+      "error" : "character literal contains more than one UTF-16 code unit"
+    }, {
+      "test" : "testToCharArrayStringBufferWithSurrogates",
+      "round" : 1,
+      "error" : "character literal contains more than one UTF-16 code unit"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 2,
+    "testsLeft" : 15
+  },
+  "evaluation" : {
+    "testsGenerated" : 17,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 2,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testToCharArrayNullSource",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "RESCUED_PRUNED_PASS",
+      "testsKept" : 14
+    },
+    "testsRun" : 15,
+    "testsPassed" : 14,
+    "testsFailing" : 1,
+    "passRate" : 82.4,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 19,
+          "total" : 169,
+          "pct" : 11.2
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 170,
+          "pct" : 5.9
+        },
+        "instruction" : {
+          "covered" : 79,
+          "total" : 713,
+          "pct" : 11.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 17,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 62,
+          "total" : 62,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 19,
+          "total" : 169,
+          "pct" : 11.2
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 170,
+          "pct" : 5.9
+        },
+        "instruction" : {
+          "covered" : 79,
+          "total" : 713,
+          "pct" : 11.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 17,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 62,
+          "total" : 62,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 14
+  },
+  "evaluationSeconds" : 56,
+  "workspaceKept" : false
+}

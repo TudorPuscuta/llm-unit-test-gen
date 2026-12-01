@@ -1,0 +1,9 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 1
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt1_*.java.txt)
+
+- testAddOptionGroupNormalCase (giro 1): cannot find symbol
+- testAddOptionGroupWithRequiredGroup (giro 1): cannot find symbol
+- testAddOptionGroupWithNullKeyInOption (giro 1): cannot find symbol
+- testAddOptionGroupDuplicateKeys (giro 1): cannot find symbol
+- testAddOptionGroupWithExistingRequiredOptions (giro 1): cannot find symbol
+- testAddOptionGroupWithRequiredOptionInGroup (giro 1): cannot find symbol

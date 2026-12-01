@@ -1,0 +1,65 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ArrayUtilsLlmTest {
+
+    @Test
+    public void testStartsWith_normalCase() {
+        byte[] data = {1, 2, 3, 4, 5};
+        byte[] expected = {1, 2};
+        assertTrue(ArrayUtils.startsWith(data, expected), "Should return true for normal case");
+    }
+
+    @Test
+    public void testStartsWith_boundaryCase_emptyExpected() {
+        byte[] data = {1, 2, 3, 4, 5};
+        byte[] expected = {};
+        assertTrue(ArrayUtils.startsWith(data, expected), "Should return true for empty expected array");
+    }
+
+    @Test
+    public void testStartsWith_boundaryCase_emptyData() {
+        byte[] data = {};
+        byte[] expected = {1, 2};
+        assertFalse(ArrayUtils.startsWith(data, expected), "Should return false for empty data array");
+    }
+
+    @Test
+    public void testStartsWith_boundaryCase_dataEqualsExpected() {
+        byte[] data = {1, 2};
+        byte[] expected = {1, 2};
+        assertTrue(ArrayUtils.startsWith(data, expected), "Should return true when data equals expected");
+    }
+
+    @Test
+    public void testStartsWith_boundaryCase_expectedLongerThanData() {
+        byte[] data = {1, 2};
+        byte[] expected = {1, 2, 3};
+        assertFalse(ArrayUtils.startsWith(data, expected), "Should return false when expected is longer than data");
+    }
+
+    @Test
+    public void testStartsWith_nullData() {
+        byte[] data = null;
+        byte[] expected = {1, 2};
+        assertFalse(ArrayUtils.startsWith(data, expected), "Should return false when data is null");
+    }
+
+    @Test
+    public void testStartsWith_nullExpected() {
+        byte[] data = {1, 2};
+        byte[] expected = null;
+        assertFalse(ArrayUtils.startsWith(data, expected), "Should return false when expected is null");
+    }
+
+    @Test
+    public void testStartsWith_nullDataAndExpected() {
+        byte[] data = null;
+        byte[] expected = null;
+        assertTrue(ArrayUtils.startsWith(data, expected), "Should return true when both data and expected are null");
+    }
+}
+```

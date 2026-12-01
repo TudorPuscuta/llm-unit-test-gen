@@ -1,0 +1,154 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "Options",
+  "method" : "getMatchingOptions",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2343,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5778", "L2=2343" ],
+    "evalTokens" : 420,
+    "tokensPerSecond" : 6.58,
+    "llmSeconds" : 123.3,
+    "promptTokens" : 1607,
+    "importsAdded" : [ "java.util.List" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 11.7,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 3,
+    "feedback" : "testGetMatchingOptions_NormalCase: AssertionFailedError: expected: <[a]> but was: <[]>  (at OptionsLlmTest.java:50)\n    line 50: assertEquals(Collections.singletonList(\"a\"), result);\ntestGetMatchingOptions_ExceptionCase: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, OptionsLlmTest.java:33\n    line 33: when(option1.getOpt()).thenReturn(\"a\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:34\n    line 34: when(option2.getOpt()).thenReturn(\"b\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:35\n    line 35: when(option1.getLongOpt()).thenReturn(\"alpha\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:36\n    line 36: when(option2.getLongOpt()).thenReturn(\"beta\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:37\n    line 37: when(option1.hasArg()).thenReturn(true);\n  unnecessary stubbing in setUp, OptionsLlmTest.java:38\n    line 38: when(option2.hasArg()).thenReturn(false);\n  unnecessary stubbing in setUp, OptionsLlmTest.java:39\n    line 39: when(option1.getDescription()).thenReturn(\"Option A\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:40\n    line 40: when(option2.getDescription()).thenReturn(\"Option B\");\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestGetMatchingOptions_BoundaryCase_ZeroValues: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, OptionsLlmTest.java:35\n  unnecessary stubbing in setUp, OptionsLlmTest.java:36\n  unnecessary stubbing in setUp, OptionsLlmTest.java:37\n  unnecessary stubbing in setUp, OptionsLlmTest.java:38\n  unnecessary stubbing in setUp, OptionsLlmTest.java:39\n  unnecessary stubbing in setUp, OptionsLlmTest.java:40\n  unnecessary stubbing in testGetMatchingOptions_BoundaryCase_ZeroValues, OptionsLlmTest.java:62\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3268,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=6703", "L2=3268" ],
+    "evalTokens" : 425,
+    "tokensPerSecond" : 6.38,
+    "llmSeconds" : 141.2,
+    "promptTokens" : 2363,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 9.4,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 3,
+    "feedback" : "testGetMatchingOptions_NormalCase: AssertionFailedError: expected: <[a]> but was: <[]>  (at OptionsLlmTest.java:50)\n    line 50: assertEquals(Collections.singletonList(\"a\"), result);\ntestGetMatchingOptions_ExceptionCase: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, OptionsLlmTest.java:33\n    line 33: when(option1.getOpt()).thenReturn(\"a\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:34\n    line 34: when(option2.getOpt()).thenReturn(\"b\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:35\n    line 35: when(option1.getLongOpt()).thenReturn(\"alpha\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:36\n    line 36: when(option2.getLongOpt()).thenReturn(\"beta\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:37\n    line 37: when(option1.hasArg()).thenReturn(true);\n  unnecessary stubbing in setUp, OptionsLlmTest.java:38\n    line 38: when(option2.hasArg()).thenReturn(false);\n  unnecessary stubbing in setUp, OptionsLlmTest.java:39\n    line 39: when(option1.getDescription()).thenReturn(\"Option A\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:40\n    line 40: when(option2.getDescription()).thenReturn(\"Option B\");\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestGetMatchingOptions_BoundaryCase_ZeroValues: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, OptionsLlmTest.java:35\n  unnecessary stubbing in setUp, OptionsLlmTest.java:36\n  unnecessary stubbing in setUp, OptionsLlmTest.java:37\n  unnecessary stubbing in setUp, OptionsLlmTest.java:38\n  unnecessary stubbing in setUp, OptionsLlmTest.java:39\n  unnecessary stubbing in setUp, OptionsLlmTest.java:40\n  unnecessary stubbing in testGetMatchingOptions_BoundaryCase_ZeroValues, OptionsLlmTest.java:62\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3302,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=6737", "L2=3302" ],
+    "evalTokens" : 425,
+    "tokensPerSecond" : 6.16,
+    "llmSeconds" : 70.9,
+    "promptTokens" : 2388,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 10.7,
+    "testsRun" : 4,
+    "failures" : 1,
+    "errors" : 3,
+    "feedback" : "testGetMatchingOptions_NormalCase: AssertionFailedError: expected: <[a]> but was: <[]>  (at OptionsLlmTest.java:50)\n    line 50: assertEquals(Collections.singletonList(\"a\"), result);\ntestGetMatchingOptions_ExceptionCase: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in setUp, OptionsLlmTest.java:33\n    line 33: when(option1.getOpt()).thenReturn(\"a\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:34\n    line 34: when(option2.getOpt()).thenReturn(\"b\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:35\n    line 35: when(option1.getLongOpt()).thenReturn(\"alpha\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:36\n    line 36: when(option2.getLongOpt()).thenReturn(\"beta\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:37\n    line 37: when(option1.hasArg()).thenReturn(true);\n  unnecessary stubbing in setUp, OptionsLlmTest.java:38\n    line 38: when(option2.hasArg()).thenReturn(false);\n  unnecessary stubbing in setUp, OptionsLlmTest.java:39\n    line 39: when(option1.getDescription()).thenReturn(\"Option A\");\n  unnecessary stubbing in setUp, OptionsLlmTest.java:40\n    line 40: when(option2.getDescription()).thenReturn(\"Option B\");\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestGetMatchingOptions_BoundaryCase_ZeroValues: UnnecessaryStubbingException:\n  unnecessary stubbing in setUp, OptionsLlmTest.java:35\n  unnecessary stubbing in setUp, OptionsLlmTest.java:36\n  unnecessary stubbing in setUp, OptionsLlmTest.java:37\n  unnecessary stubbing in setUp, OptionsLlmTest.java:38\n  unnecessary stubbing in setUp, OptionsLlmTest.java:39\n  unnecessary stubbing in setUp, OptionsLlmTest.java:40\n  unnecessary stubbing in testGetMatchingOptions_BoundaryCase_ZeroValues, OptionsLlmTest.java:62\n... (truncated)",
+    "stopReason" : "same code twice in a row"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 367,
+  "evaluation" : {
+    "testsGenerated" : 4,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testGetMatchingOptions_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <[a]> but was: <[]>"
+      }, {
+        "test" : "testGetMatchingOptions_ExceptionCase",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testGetMatchingOptions_BoundaryCase_ZeroValues",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testGetMatchingOptions_BoundaryCase_EmptyCollection",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 4,
+      "outcome" : "NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 4,
+    "testsPassed" : 0,
+    "testsFailing" : 4,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 71,
+          "pct" : 22.5
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 20,
+          "pct" : 15.0
+        },
+        "instruction" : {
+          "covered" : 61,
+          "total" : 327,
+          "pct" : 18.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 21,
+          "total" : 24,
+          "pct" : 87.5
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 9,
+  "workspaceKept" : false
+}

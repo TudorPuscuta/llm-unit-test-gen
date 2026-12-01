@@ -1,0 +1,175 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "CharSequenceUtils",
+  "method" : "toCharArray",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 850,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=66168", "L2=16434", "L3=16443", "L4=16200", "L5=850" ],
+    "evalTokens" : 446,
+    "tokensPerSecond" : 7.02,
+    "llmSeconds" : 88.9,
+    "promptTokens" : 679,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 25.1,
+    "testsRun" : 5,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testToCharArray_NullInput: AssertionFailedError: Expected toCharArray to throw NullPointerException for null input ==> Expected java.lang.NullPointerException to be thrown, but nothing was thrown.  (at CharSequenceUtilsLlmTest.java:42)\n    line 42: Assertions.assertThrows(NullPointerException.class, () -> {"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1314,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=66633", "L2=16899", "L3=16908", "L4=16664", "L5=1314" ],
+    "evalTokens" : 446,
+    "tokensPerSecond" : 7.03,
+    "llmSeconds" : 94.8,
+    "promptTokens" : 1039,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 24.1,
+    "testsRun" : 5,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testToCharArray_NullInput: AssertionFailedError: Expected toCharArray to throw NullPointerException for null input ==> Expected java.lang.NullPointerException to be thrown, but nothing was thrown.  (at CharSequenceUtilsLlmTest.java:42)\n    line 42: Assertions.assertThrows(NullPointerException.class, () -> {"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1349,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=66667", "L2=16933", "L3=16942", "L4=16698", "L5=1349" ],
+    "evalTokens" : 446,
+    "tokensPerSecond" : 7.06,
+    "llmSeconds" : 64.7,
+    "promptTokens" : 1064,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 24.6,
+    "testsRun" : 5,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testToCharArray_NullInput: AssertionFailedError: Expected toCharArray to throw NullPointerException for null input ==> Expected java.lang.NullPointerException to be thrown, but nothing was thrown.  (at CharSequenceUtilsLlmTest.java:42)\n    line 42: Assertions.assertThrows(NullPointerException.class, () -> {",
+    "stopReason" : "same code twice in a row"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 322,
+  "evaluation" : {
+    "testsGenerated" : 5,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testToCharArray_NullInput",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected toCharArray to throw NullPointerException for null input ==> Expected java.lang.NullPointerException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 4
+    },
+    "testsRun" : 5,
+    "testsPassed" : 4,
+    "testsFailing" : 1,
+    "passRate" : 80.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 169,
+          "pct" : 8.9
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 170,
+          "pct" : 4.1
+        },
+        "instruction" : {
+          "covered" : 61,
+          "total" : 713,
+          "pct" : 8.6
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 17,
+          "pct" : 76.5
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 10,
+          "pct" : 70.0
+        },
+        "instruction" : {
+          "covered" : 44,
+          "total" : 62,
+          "pct" : 71.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 169,
+          "pct" : 8.9
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 170,
+          "pct" : 4.1
+        },
+        "instruction" : {
+          "covered" : 61,
+          "total" : 713,
+          "pct" : 8.6
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 17,
+          "pct" : 76.5
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 10,
+          "pct" : 70.0
+        },
+        "instruction" : {
+          "covered" : 44,
+          "total" : 62,
+          "pct" : 71.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 4
+  },
+  "evaluationSeconds" : 38,
+  "workspaceKept" : false
+}

@@ -1,0 +1,140 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-lang\\StringUtils\\1123-183402_v063_q35-9b_v4_getDigits",
+  "originalVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "StringUtils",
+  "method" : "getDigits",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 563,
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ {
+      "test" : "testGetDigits_WithControlCharacters",
+      "round" : 1,
+      "error" : "illegal escape character"
+    }, {
+      "test" : "testGetDigits_WithWhitespace",
+      "round" : 1,
+      "error" : "illegal escape character"
+    }, {
+      "test" : "testGetDigits_WithNumbersAndVerticalTabs",
+      "round" : 1,
+      "error" : "illegal escape character"
+    }, {
+      "test" : "testGetDigits_WithNumbersAndNullChars",
+      "round" : 1,
+      "error" : "illegal escape character"
+    }, {
+      "test" : "testGetDigits_WithNumbersAndOtherControlChars",
+      "round" : 1,
+      "error" : "illegal escape character"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 5,
+    "testsLeft" : 37
+  },
+  "evaluation" : {
+    "testsGenerated" : 42,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 5,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testGetDigits_LargeString",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <02468101214161820> but was: <02468101214161820222>"
+      }, {
+        "test" : "testGetDigits_WithSurrogatePairs",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <> but was: <0>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 2,
+      "outcome" : "RESCUED_PRUNED_PASS",
+      "testsKept" : 35
+    },
+    "testsRun" : 37,
+    "testsPassed" : 35,
+    "testsFailing" : 2,
+    "passRate" : 83.3,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 1620,
+          "pct" : 0.9
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 1333,
+          "pct" : 0.8
+        },
+        "instruction" : {
+          "covered" : 60,
+          "total" : 6660,
+          "pct" : 0.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 12,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 45,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 1620,
+          "pct" : 0.9
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 1333,
+          "pct" : 0.8
+        },
+        "instruction" : {
+          "covered" : 60,
+          "total" : 6660,
+          "pct" : 0.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 12,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 45,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 35
+  },
+  "evaluationSeconds" : 54,
+  "workspaceKept" : false
+}

@@ -1,0 +1,83 @@
+```java
+package org.apache.commons.lang3.time;
+
+import java.time.temporal.ChronoUnit;
+import java.util.concurrent.TimeUnit;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class DurationUtilsLlmTest {
+
+    @Test
+    void testToChronoUnitNanos() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.NANOSECONDS);
+        Assertions.assertEquals(ChronoUnit.NANOS, result);
+    }
+
+    @Test
+    void testToChronoUnitMicros() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MICROSECONDS);
+        Assertions.assertEquals(ChronoUnit.MICROS, result);
+    }
+
+    @Test
+    void testToChronoUnitMillis() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MILLISECONDS);
+        Assertions.assertEquals(ChronoUnit.MILLIS, result);
+    }
+
+    @Test
+    void testToChronoUnitSeconds() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.SECONDS);
+        Assertions.assertEquals(ChronoUnit.SECONDS, result);
+    }
+
+    @Test
+    void testToChronoUnitMinutes() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MINUTES);
+        Assertions.assertEquals(ChronoUnit.MINUTES, result);
+    }
+
+    @Test
+    void testToChronoUnitHours() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.HOURS);
+        Assertions.assertEquals(ChronoUnit.HOURS, result);
+    }
+
+    @Test
+    void testToChronoUnitDays() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.DAYS);
+        Assertions.assertEquals(ChronoUnit.DAYS, result);
+    }
+
+    @Test
+    void testToChronoUnitNullThrowsIllegalArgumentException() {
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            DurationUtils.toChronoUnit(null);
+        });
+        Assertions.assertEquals("timeUnit", exception.getMessage());
+    }
+
+    @Test
+    void testToChronoUnitUnknownEnumThrowsIllegalArgumentException() {
+        // Create an anonymous subclass of TimeUnit to simulate an unknown enum value.
+        // We must override the toString method so that the switch default case catches it.
+        TimeUnit unknownTimeUnit = new TimeUnit() {
+            public long toNanos(long l) { return 0; }
+            public long toMicros(long l) { return 0; }
+            public long toMillis(long l) { return 0; }
+            public long toSeconds(long l) { return 0; }
+            public long toMinutes(long l) { return 0; }
+            public long toHours(long l) { return 0; }
+            public long toDays(long l) { return 0; }
+            @Override
+            public String toString() { return "UNKNOWN_TIME_UNIT"; }
+        };
+
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            DurationUtils.toChronoUnit(unknownTimeUnit);
+        });
+        Assertions.assertEquals("UNKNOWN_TIME_UNIT", exception.getMessage());
+    }
+}
+```

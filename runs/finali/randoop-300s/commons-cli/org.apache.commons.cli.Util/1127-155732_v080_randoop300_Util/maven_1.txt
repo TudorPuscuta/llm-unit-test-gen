@@ -1,0 +1,287 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24658 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< commons-cli:commons-cli >-----------------------
+[INFO] Building Apache Commons CLI 1.11.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ commons-cli ---
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-300s\\commons-cli\\org.apache.commons.cli.Util\\1127-155732_v080_randoop300_Util\\workspace\\target\\jacoco.exec -XX:+EnableDynamicAgentLoading
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.17:check (rat-check) @ commons-cli ---
+[WARNING]  Parameter 'excludes' is deprecated: Deprecated for removal since 0.17: Use <inputExclude> instead.
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.6.1:check-buildplan (check-buildplan) @ commons-cli ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ commons-cli ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (javadoc.resources) @ commons-cli ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-cli ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ commons-cli ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Executing: cmd.exe /X /C "git log -1 --no-merges "--format=format:%H %aI %aE %aN""
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.Util\1127-155732_v080_randoop300_Util\workspace
+[INFO] Storing buildNumber: null at timestamp: 1795791812191
+[INFO] Executing: cmd.exe /X /C "git symbolic-ref HEAD"
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.Util\1127-155732_v080_randoop300_Util\workspace
+[INFO] Storing scmBranch: main
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commons-cli ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.Util\1127-155732_v080_randoop300_Util\workspace\src\main\resources
+[INFO] Copying 2 resources from  to target\classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ commons-cli ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bundle:6.0.0:manifest (bundle-manifest) @ commons-cli ---
+[INFO] No MANIFEST.MF file found, generating manifest.
+[INFO] Writing manifest: C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.Util\1127-155732_v080_randoop300_Util\workspace\target\osgi\MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ commons-cli ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] Copying 2 resources from  to target\test-classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ commons-cli ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 59 source files with javac [debug release 17] to target\test-classes
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/randoop-300s/commons-cli/org.apache.commons.cli.Util/1127-155732_v080_randoop300_Util/workspace/src/test/java/org/apache/commons/cli/HelpFormatterTest.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/randoop-300s/commons-cli/org.apache.commons.cli.Util/1127-155732_v080_randoop300_Util/workspace/src/test/java/org/apache/commons/cli/HelpFormatterTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ commons-cli ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+java.lang.instrument.IllegalClassFormatException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest1 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:100)
+	at java.instrument/java.lang.instrument.ClassFileTransformer.transform(ClassFileTransformer.java:257)
+	at java.instrument/sun.instrument.TransformerManager.transform(TransformerManager.java:188)
+	at java.instrument/sun.instrument.InstrumentationImpl.transform(InstrumentationImpl.java:594)
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:962)
+	at java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:776)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:691)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:620)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:578)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.loadClass(DefaultScanResult.java:115)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.applyFilter(DefaultScanResult.java:85)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:156)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest1 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrumentError(Instrumenter.java:161)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:111)
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:98)
+	... 19 more
+Caused by: org.jacoco.agent.rt.internal_0d33b58.asm.ClassTooLargeException: Class too large: org/apache/commons/cli/UtilRandoopTest1
+	at org.jacoco.agent.rt.internal_0d33b58.asm.ClassWriter.toByteArray(ClassWriter.java:667)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:92)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:109)
+	... 20 more
+java.lang.instrument.IllegalClassFormatException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest2 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:100)
+	at java.instrument/java.lang.instrument.ClassFileTransformer.transform(ClassFileTransformer.java:257)
+	at java.instrument/sun.instrument.TransformerManager.transform(TransformerManager.java:188)
+	at java.instrument/sun.instrument.InstrumentationImpl.transform(InstrumentationImpl.java:594)
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:962)
+	at java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:776)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:691)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:620)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:578)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.loadClass(DefaultScanResult.java:115)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.applyFilter(DefaultScanResult.java:85)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:156)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest2 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrumentError(Instrumenter.java:161)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:111)
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:98)
+	... 19 more
+Caused by: org.jacoco.agent.rt.internal_0d33b58.asm.ClassTooLargeException: Class too large: org/apache/commons/cli/UtilRandoopTest2
+	at org.jacoco.agent.rt.internal_0d33b58.asm.ClassWriter.toByteArray(ClassWriter.java:667)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:92)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:109)
+	... 20 more
+java.lang.instrument.IllegalClassFormatException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest3 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:100)
+	at java.instrument/java.lang.instrument.ClassFileTransformer.transform(ClassFileTransformer.java:257)
+	at java.instrument/sun.instrument.TransformerManager.transform(TransformerManager.java:188)
+	at java.instrument/sun.instrument.InstrumentationImpl.transform(InstrumentationImpl.java:594)
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:962)
+	at java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:776)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:691)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:620)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:578)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.loadClass(DefaultScanResult.java:115)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.applyFilter(DefaultScanResult.java:85)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:156)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest3 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrumentError(Instrumenter.java:161)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:111)
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:98)
+	... 19 more
+Caused by: org.jacoco.agent.rt.internal_0d33b58.asm.ClassTooLargeException: Class too large: org/apache/commons/cli/UtilRandoopTest3
+	at org.jacoco.agent.rt.internal_0d33b58.asm.ClassWriter.toByteArray(ClassWriter.java:667)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:92)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:109)
+	... 20 more
+java.lang.instrument.IllegalClassFormatException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest4 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:100)
+	at java.instrument/java.lang.instrument.ClassFileTransformer.transform(ClassFileTransformer.java:257)
+	at java.instrument/sun.instrument.TransformerManager.transform(TransformerManager.java:188)
+	at java.instrument/sun.instrument.InstrumentationImpl.transform(InstrumentationImpl.java:594)
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:962)
+	at java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:776)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:691)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:620)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:578)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.loadClass(DefaultScanResult.java:115)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.applyFilter(DefaultScanResult.java:85)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:156)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest4 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrumentError(Instrumenter.java:161)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:111)
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:98)
+	... 19 more
+Caused by: org.jacoco.agent.rt.internal_0d33b58.asm.ClassTooLargeException: Class too large: org/apache/commons/cli/UtilRandoopTest4
+	at org.jacoco.agent.rt.internal_0d33b58.asm.ClassWriter.toByteArray(ClassWriter.java:667)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:92)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:109)
+	... 20 more
+java.lang.instrument.IllegalClassFormatException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest5 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:100)
+	at java.instrument/java.lang.instrument.ClassFileTransformer.transform(ClassFileTransformer.java:257)
+	at java.instrument/sun.instrument.TransformerManager.transform(TransformerManager.java:188)
+	at java.instrument/sun.instrument.InstrumentationImpl.transform(InstrumentationImpl.java:594)
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:962)
+	at java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:776)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:691)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:620)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:578)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.loadClass(DefaultScanResult.java:115)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.applyFilter(DefaultScanResult.java:85)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:156)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest5 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrumentError(Instrumenter.java:161)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:111)
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:98)
+	... 19 more
+Caused by: org.jacoco.agent.rt.internal_0d33b58.asm.ClassTooLargeException: Class too large: org/apache/commons/cli/UtilRandoopTest5
+	at org.jacoco.agent.rt.internal_0d33b58.asm.ClassWriter.toByteArray(ClassWriter.java:667)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:92)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:109)
+	... 20 more
+java.lang.instrument.IllegalClassFormatException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest6 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:100)
+	at java.instrument/java.lang.instrument.ClassFileTransformer.transform(ClassFileTransformer.java:257)
+	at java.instrument/sun.instrument.TransformerManager.transform(TransformerManager.java:188)
+	at java.instrument/sun.instrument.InstrumentationImpl.transform(InstrumentationImpl.java:594)
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:962)
+	at java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:776)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:691)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:620)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:578)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.loadClass(DefaultScanResult.java:115)
+	at org.apache.maven.surefire.api.util.DefaultScanResult.applyFilter(DefaultScanResult.java:85)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:156)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: Error while instrumenting org/apache/commons/cli/UtilRandoopTest6 with JaCoCo 0.8.16.202610240946/466838a.
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrumentError(Instrumenter.java:161)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:111)
+	at org.jacoco.agent.rt.internal_0d33b58.CoverageTransformer.transform(CoverageTransformer.java:98)
+	... 19 more
+Caused by: org.jacoco.agent.rt.internal_0d33b58.asm.ClassTooLargeException: Class too large: org/apache/commons/cli/UtilRandoopTest6
+	at org.jacoco.agent.rt.internal_0d33b58.asm.ClassWriter.toByteArray(ClassWriter.java:667)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:92)
+	at org.jacoco.agent.rt.internal_0d33b58.core.instr.Instrumenter.instrument(Instrumenter.java:109)
+	... 20 more
+[INFO] Running org.apache.commons.cli.UtilRandoopTest0
+[INFO] Tests run: 500, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.488 s -- in org.apache.commons.cli.UtilRandoopTest0
+[INFO] Running org.apache.commons.cli.UtilRandoopTest1
+[INFO] Tests run: 500, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.388 s -- in org.apache.commons.cli.UtilRandoopTest1
+[INFO] Running org.apache.commons.cli.UtilRandoopTest2
+[INFO] Tests run: 500, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.282 s -- in org.apache.commons.cli.UtilRandoopTest2
+[INFO] Running org.apache.commons.cli.UtilRandoopTest3
+[INFO] Tests run: 500, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.237 s -- in org.apache.commons.cli.UtilRandoopTest3
+[INFO] Running org.apache.commons.cli.UtilRandoopTest4
+[INFO] Tests run: 500, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.194 s -- in org.apache.commons.cli.UtilRandoopTest4
+[INFO] Running org.apache.commons.cli.UtilRandoopTest5
+[INFO] Tests run: 500, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.214 s -- in org.apache.commons.cli.UtilRandoopTest5
+[INFO] Running org.apache.commons.cli.UtilRandoopTest6
+[INFO] Tests run: 500, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in org.apache.commons.cli.UtilRandoopTest6
+[INFO] Running org.apache.commons.cli.UtilRandoopTest7
+[INFO] Tests run: 241, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in org.apache.commons.cli.UtilRandoopTest7
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3741, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ commons-cli ---
+[INFO] Loading execution data file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-cli\org.apache.commons.cli.Util\1127-155732_v080_randoop300_Util\workspace\target\jacoco.exec
+[INFO] Analyzed bundle 'Apache Commons CLI' with 45 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  34.199 s
+[INFO] Finished at: 2026-11-27T16:04:02+01:00
+[INFO] ------------------------------------------------------------------------

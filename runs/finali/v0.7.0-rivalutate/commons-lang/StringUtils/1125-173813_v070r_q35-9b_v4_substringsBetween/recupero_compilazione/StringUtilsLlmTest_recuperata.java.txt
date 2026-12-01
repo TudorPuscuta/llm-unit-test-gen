@@ -1,0 +1,38 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import java.util.Arrays;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testNullString() {
+        // Expected: null (first check str == null)
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween(null, "[", "]"));
+    }
+
+    @Test
+    void testNullOpen() {
+        // Expected: null (first check isEmpty(open))
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween("abc", null, "]"));
+    }
+
+    @Test
+    void testNullClose() {
+        // Expected: null (first check isEmpty(close))
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween("abc", "[", null));
+    }
+
+    @Test
+    void testEmptyOpen() {
+        // Expected: null (isEmpty(open) is true)
+        Assertions.assertThrows(IllegalArgumentException.class, () -> StringUtils.substringsBetween("abc", "", "]"));
+    }
+
+    @Test
+    void testEmptyClose() {
+        // Expected: null (isEmpty(close) is true)
+        Assertions.assertThrows(IllegalArgumentException.class, () -> StringUtils.substringsBetween("abc", "[", ""));
+    }
+}

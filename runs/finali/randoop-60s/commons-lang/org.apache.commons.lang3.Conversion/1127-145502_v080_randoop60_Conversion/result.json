@@ -1,0 +1,170 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "commons-lang",
+  "class" : "org.apache.commons.lang3.Conversion",
+  "methods" : [ "intToHexDigitMsb0", "hexToInt" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.Conversion\\1127-145502_v080_randoop60_Conversion\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.lang3.Conversion --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.Conversion\\1127-145502_v080_randoop60_Conversion\\randoop_out --junit-package-name=org.apache.commons.lang3 --regression-test-basename=ConversionRandoopTest",
+  "randoopSeconds" : 66,
+  "testFiles" : 2,
+  "testsGenerated" : 977,
+  "coverageBefore" : {
+    "intToHexDigitMsb0" : {
+      "class" : {
+        "line" : {
+          "covered" : 335,
+          "total" : 458,
+          "pct" : 73.1
+        },
+        "branch" : {
+          "covered" : 299,
+          "total" : 426,
+          "pct" : 70.2
+        },
+        "instruction" : {
+          "covered" : 2001,
+          "total" : 2798,
+          "pct" : 71.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 18,
+          "pct" : 38.9
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 17,
+          "pct" : 35.3
+        },
+        "instruction" : {
+          "covered" : 24,
+          "total" : 46,
+          "pct" : 52.2
+        }
+      }
+    },
+    "hexToInt" : {
+      "class" : {
+        "line" : {
+          "covered" : 335,
+          "total" : 458,
+          "pct" : 73.1
+        },
+        "branch" : {
+          "covered" : 299,
+          "total" : 426,
+          "pct" : 70.2
+        },
+        "instruction" : {
+          "covered" : 2001,
+          "total" : 2798,
+          "pct" : 71.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 11,
+          "pct" : 72.7
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 37,
+          "total" : 62,
+          "pct" : 59.7
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 977,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 977,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "intToHexDigitMsb0" : {
+      "class" : {
+        "line" : {
+          "covered" : 335,
+          "total" : 458,
+          "pct" : 73.1
+        },
+        "branch" : {
+          "covered" : 299,
+          "total" : 426,
+          "pct" : 70.2
+        },
+        "instruction" : {
+          "covered" : 2001,
+          "total" : 2798,
+          "pct" : 71.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 18,
+          "pct" : 38.9
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 17,
+          "pct" : 35.3
+        },
+        "instruction" : {
+          "covered" : 24,
+          "total" : 46,
+          "pct" : 52.2
+        }
+      }
+    },
+    "hexToInt" : {
+      "class" : {
+        "line" : {
+          "covered" : 335,
+          "total" : 458,
+          "pct" : 73.1
+        },
+        "branch" : {
+          "covered" : 299,
+          "total" : 426,
+          "pct" : 70.2
+        },
+        "instruction" : {
+          "covered" : 2001,
+          "total" : 2798,
+          "pct" : 71.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 11,
+          "pct" : 72.7
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 37,
+          "total" : 62,
+          "pct" : 59.7
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 139,
+  "workspaceKept" : false
+}

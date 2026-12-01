@@ -1,0 +1,8 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 1
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt1_*.java.txt)
+
+- testGetDigits_WithControlCharacters (giro 1): illegal escape character
+- testGetDigits_WithWhitespace (giro 1): illegal escape character
+- testGetDigits_WithNumbersAndVerticalTabs (giro 1): illegal escape character
+- testGetDigits_WithNumbersAndNullChars (giro 1): illegal escape character
+- testGetDigits_WithNumbersAndOtherControlChars (giro 1): illegal escape character

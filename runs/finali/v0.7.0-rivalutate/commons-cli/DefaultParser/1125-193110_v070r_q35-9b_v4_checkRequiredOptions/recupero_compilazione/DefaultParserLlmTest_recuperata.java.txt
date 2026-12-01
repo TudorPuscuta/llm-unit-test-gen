@@ -1,0 +1,73 @@
+package org.apache.commons.cli;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class DefaultParserLlmTest {
+
+    @InjectMocks
+    private DefaultParser defaultParser;
+
+    // The field 'expectedOpts' is a protected List. 
+    // Since we are testing the logic that depends on this field, and it is not an external dependency 
+    // (like a Service or Repository) but rather internal state managed by the class itself in this context,
+    // we do not mock it with @Mock. We manage its state directly via reflection or direct assignment 
+    // if accessible. However, since 'expectedOpts' is protected and we are in the same package (conceptually for the test),
+    // we can assign to it directly. But wait, the provided class definition shows:
+    // protected List expectedOpts;
+    // It is not initialized in the constructor.
+    // To make the tests work, we must ensure this field is set correctly before calling checkRequiredOptions.
+    
+    @BeforeEach
+    void setUp() {
+        // Initialize the field to null or empty list as per test scenarios.
+        // Since it's a protected field and we are in the same package (org.apache.commons.cli),
+        // direct assignment works. If this were a different package, we would need reflection.
+        // Assuming the test file is in org.apache.commons.cli based on the provided code structure.
+        defaultParser.expectedOpts = null; 
+    }
+
+    @Test
+    void testCheckRequiredOptions_WhenExpectedOptsIsNotEmpty_ShouldThrowMissingOptionException() {
+        // Arrange
+        List<String> missingOptions = new ArrayList<>();
+        missingOptions.add("-v");
+        missingOptions.add("-h");
+        defaultParser.expectedOpts = missingOptions;
+
+        // Act & Assert
+        MissingOptionException exception = assertThrows(MissingOptionException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+
+        // Compute expected message: The constructor of MissingOptionException takes the list.
+        // We verify the exception contains the correct missing options.
+        assertEquals(missingOptions, exception.getMissingOptions());
+    }
+
+    @Test
+    void testCheckRequiredOptions_WithNullExpectedOpts_ShouldThrowNullPointerException() {
+        // Arrange: Ensure expectedOpts is null (default from setUp or explicit set)
+        defaultParser.expectedOpts = null;
+
+        // Act & Assert
+        NullPointerException exception = assertThrows(NullPointerException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+        
+        // The code `if (!expectedOpts.isEmpty())` will throw NPE if expectedOpts is null.
+    }
+}

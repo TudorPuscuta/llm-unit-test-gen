@@ -1,0 +1,371 @@
+You wrote a JUnit 5 test class for the method isMixedCase of the class
+StringUtils, but some of its tests fail.
+
+Failing tests:
+testIsMixedCase_MixedCaseAtEnd: AssertionFailedError: expected: <true> but was: <false>  (at StringUtilsLlmTest.java:52)
+    line 52: assertTrue(StringUtils.isMixedCase("ABCD"));
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testIsMixedCase_EmptyString() {
+        // isEmpty("") returns true, so the method returns false immediately.
+        assertFalse(StringUtils.isMixedCase(""));
+    }
+
+    @Test
+    void testIsMixedCase_NullString() {
+        // isEmpty(null) returns true, so the method returns false immediately.
+        assertFalse(StringUtils.isMixedCase(null));
+    }
+
+    @Test
+    void testIsMixedCase_SingleCharacter() {
+        // cs.length() == 1, so the method returns false immediately regardless of case.
+        assertFalse(StringUtils.isMixedCase("A"));
+        assertFalse(StringUtils.isMixedCase("a"));
+    }
+
+    @Test
+    void testIsMixedCase_AllUppercase() {
+        // Loop runs: codePoint 'A' is upper -> containsUppercase=true. 
+        // Condition (upper && lower) is false. Returns false at end.
+        assertFalse(StringUtils.isMixedCase("ABC"));
+    }
+
+    @Test
+    void testIsMixedCase_AllLowercase() {
+        // Loop runs: codePoint 'a' is lower -> containsLowercase=true. 
+        // Condition (upper && lower) is false. Returns false at end.
+        assertFalse(StringUtils.isMixedCase("abc"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCase() {
+        // Loop runs: 'A' sets upper=true, then 'b' sets lower=true. 
+        // Condition (upper && lower) becomes true, returns true immediately.
+        assertTrue(StringUtils.isMixedCase("Abc"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseAtEnd() {
+        // Loop runs: 'A' sets upper=true, 'B' is upper, 'C' is upper. 
+        // Then 'd' sets lower=true. Condition becomes true at the last char.
+        assertTrue(StringUtils.isMixedCase("ABCD"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithEmoji() {
+        // 'A' sets upper=true, '\ud83d\udc4d' (U+1F44D) is not upper/lower by Character.isUpperCase/LowerCase.
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A\ud83d\udc4db"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSurrogatePair() {
+        // 'A' sets upper=true, '\u20ac' (U+20AC) is not upper/lower. 
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A\u20acb"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithNewline() {
+        // 'A' sets upper=true, '\n' is not upper/lower. 
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A\nb"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithTab() {
+        // 'A' sets upper=true, '\t' is not upper/lower. 
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A\tb"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSpace() {
+        // 'A' sets upper=true, ' ' is not upper/lower. 
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithDigit() {
+        // 'A' sets upper=true, '1' is not upper/lower. 
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A1b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSymbol() {
+        // 'A' sets upper=true, '@' is not upper/lower. 
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A@b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSpecialChars() {
+        // 'A' sets upper=true, '!' is not upper/lower. 
+        // Then 'b' sets lower=true. Condition becomes true.
+        assertTrue(StringUtils.isMixedCase("A!b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleUppercase() {
+        // 'A' sets upper=true, 'B' is upper, 'c' sets lower=true. 
+        // Condition becomes true at 'c'.
+        assertTrue(StringUtils.isMixedCase("ABc"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleLowercase() {
+        // 'A' sets upper=true, 'b' is lower, 'C' is upper. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("AbC"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixed() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("AbCdEfGhIjKlMnOpQrStUvWxYz"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse2() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse3() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse4() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse5() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse6() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse7() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse8() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse9() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse10() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse11() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse12() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse13() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse14() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse15() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse16() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse17() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse18() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse19() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse20() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse21() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse22() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse23() {
+        // 'A' sets upper=true, 'b' sets lower=true. 
+        // Condition becomes true at 'b'.
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+}
+
+
+Class under test (StringUtils): fields, constructors and the method isMixedCase
+in full; the bodies of the other methods are omitted.
+import java.io.UnsupportedEncodingException;
+import java.nio.CharBuffer;
+import java.nio.charset.Charset;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.stream.LangCollectors;
+import org.apache.commons.lang3.stream.Streams;
+
+public class StringUtils {
+    private static final String ELLIPSIS3 = "...";
+    public static final String SPACE = " ";
+    public static final String EMPTY = "";
+    static final String NULL = null;
+    public static final String LF = "\n";
+    public static final String CR = "\r";
+    public static final int INDEX_NOT_FOUND = -1;
+    private static final int PAD_LIMIT = 8192;
+    private static final int DEFAULT_TTL = 5;
+    private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+
+    @Deprecated
+    public StringUtils() {
+    
+    }
+
+    public static boolean isMixedCase(final CharSequence cs) {
+        if (isEmpty(cs) || cs.length() == 1) {
+            return false;
+        }
+        boolean containsUppercase = false;
+        boolean containsLowercase = false;
+        final int sz = cs.length();
+        for (int i = 0; i < sz;) {
+            final int codePoint = Character.codePointAt(cs, i);
+            if (Character.isUpperCase(codePoint)) {
+                containsUppercase = true;
+            } else if (Character.isLowerCase(codePoint)) {
+                containsLowercase = true;
+            }
+            if (containsUppercase && containsLowercase) {
+                return true;
+            }
+            i += Character.charCount(codePoint);
+        }
+        return false;
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. isMixedCase is static: call it directly as StringUtils.isMixedCase(...). Do not create a StringUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on StringUtils itself. Recompute every
+expected value by following the code of isMixedCase step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

@@ -1,0 +1,342 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 3 classes.
+PUBLIC MEMBERS=65
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-11-27T15:04:10.518248400Z     27,0M used)
+Progress update: steps=1000, test inputs generated=866, failing inputs=0      (2026-11-27T15:04:37.566299Z     157M used)hi!TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+Progress update: steps=1880, test inputs generated=1655, failing inputs=0      (2026-11-27T15:05:10.742907200Z     2,22G used)Long execution time 114 sec for
+java.lang.Appendable appendable0 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable1 = new org.apache.commons.cli.help.TextHelpAppendable(appendable0);
+textHelpAppendable1.appendTitle((java.lang.CharSequence) "");
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable4 = new org.apache.commons.cli.help.TextHelpAppendable((java.lang.Appendable)textHelpAppendable1);
+java.lang.Appendable appendable5 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable6 = new org.apache.commons.cli.help.TextHelpAppendable(appendable5);
+org.apache.commons.cli.help.TextStyle.Builder builder7 = textHelpAppendable6.getTextStyleBuilder();
+org.apache.commons.cli.help.TextStyle textStyle8 = builder7.get();
+org.apache.commons.cli.help.TextStyle.Builder builder10 = builder7.setIndent((int) (short)-1);
+org.apache.commons.cli.help.TextStyle.Builder builder12 = textHelpAppendable4.resize(builder7, (double) '#');
+java.lang.Appendable appendable13 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable14 = new org.apache.commons.cli.help.TextHelpAppendable(appendable13);
+textHelpAppendable14.setMaxWidth((int) 'a');
+java.lang.Appendable appendable17 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable18 = new org.apache.commons.cli.help.TextHelpAppendable(appendable17);
+org.apache.commons.cli.help.TextStyle.Builder builder19 = textHelpAppendable18.getTextStyleBuilder();
+org.apache.commons.cli.help.TextStyle textStyle20 = builder19.get();
+int int21 = builder19.getIndent();
+org.apache.commons.cli.help.TextStyle.Builder builder23 = textHelpAppendable14.resize(builder19, (double) (short)10);
+java.lang.Appendable appendable24 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable25 = new org.apache.commons.cli.help.TextHelpAppendable(appendable24);
+org.apache.commons.cli.help.TextStyle.Builder builder26 = textHelpAppendable25.getTextStyleBuilder();
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable27 = new org.apache.commons.cli.help.TextHelpAppendable((java.lang.Appendable)textHelpAppendable25);
+java.lang.Appendable appendable29 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable30 = new org.apache.commons.cli.help.TextHelpAppendable(appendable29);
+org.apache.commons.cli.help.TextStyle.Builder builder31 = textHelpAppendable30.getTextStyleBuilder();
+org.apache.commons.cli.help.TextStyle textStyle32 = builder31.get();
+int int33 = builder31.getIndent();
+org.apache.commons.cli.help.TextStyle textStyle34 = builder31.get();
+java.util.Queue<java.lang.String> strQueue35 = textHelpAppendable27.makeColumnQueue((java.lang.CharSequence) "   hi!                                                                    ", textStyle34);
+org.apache.commons.cli.help.TextStyle.Builder builder36 = builder23.setTextStyle(textStyle34);
+org.apache.commons.cli.help.TextStyle.Builder builder38 = builder36.setLeftPad(1);
+org.apache.commons.cli.help.TextStyle.Builder builder40 = textHelpAppendable4.resize(builder36, (double) (short)-1);
+java.lang.Appendable appendable41 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable42 = new org.apache.commons.cli.help.TextHelpAppendable(appendable41);
+org.apache.commons.cli.help.TextStyle.Builder builder43 = textHelpAppendable42.getTextStyleBuilder();
+org.apache.commons.cli.help.TextStyle textStyle44 = builder43.get();
+int int45 = builder43.getIndent();
+org.apache.commons.cli.help.TextStyle textStyle46 = builder43.get();
+org.apache.commons.cli.help.TextStyle.Builder builder48 = builder43.setScalable(false);
+org.apache.commons.cli.help.TextStyle textStyle49 = builder48.get();
+org.apache.commons.cli.help.TextStyle.Builder builder51 = textHelpAppendable4.resize(builder48, (double) (-1L));
+int int52 = textHelpAppendable4.getMaxWidth();
+java.lang.Appendable appendable54 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable55 = new org.apache.commons.cli.help.TextHelpAppendable(appendable54);
+org.apache.commons.cli.help.TextStyle.Builder builder56 = textHelpAppendable55.getTextStyleBuilder();
+org.apache.commons.cli.help.TextStyle textStyle57 = builder56.get();
+int int58 = builder56.getIndent();
+int int59 = builder56.getIndent();
+org.apache.commons.cli.help.TextStyle.Builder builder61 = builder56.setIndent(1);
+org.apache.commons.cli.help.TextStyle textStyle62 = builder56.get();
+java.util.Queue<java.lang.String> strQueue63 = textHelpAppendable4.makeColumnQueue((java.lang.CharSequence) "", textStyle62);
+textHelpAppendable4.setLeftPad(1);
+textHelpAppendable4.setMaxWidth((int) (byte)1);
+textHelpAppendable4.printWrapped("hi!");
+
+  TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+
+Progress update: steps=2000, test inputs generated=1761, failing inputs=0      (2026-11-27T15:06:55.428598100Z     124M used) TextStyle{LEFT, l:1, i:3, true, min:0, max:74}
+    TextStyle{LEFT, l:1, i:3, true, min:0, max:74}
+ __________________________________________________________________________
+
+  TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+  hi!                                                                       
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+# TextStyle{LEFT, l:1, i:3, true, min:0, max:74}
+    TextStyle{LEFT, l:1, i:3, true, min:0, max:74}
+ __________________________________________________________________________
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+  TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+Progress update: steps=3000, test inputs generated=2631, failing inputs=0      (2026-11-27T15:07:17.506347300Z     83,1M used) TextStyle{LEFT, l:1, i:3, true, min:0, max:74}
+ TextStyle{LEFT, l:1, i:3, true, min:0, max:74}
+ TextStyle{LEFT, l:0, i:100, true, min:0, max:unset}
+hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+#TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+#hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+#hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+ TextStyle{LEFT, l:0, i:100, true, min:0, max:unset}
+ ###################################################
+
+TextStyle{LEFT, l:1, i:0, false, min:0, max:0}TextStyle{LEFT, l:1, i:0, false, min:0, max:0}TextStyle{LEFT, l:1, i:0, false, min:0, max:0}  TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+hi!TextStyle{LEFT, l:1, i:0, false, min:0, max:0}
+
+  *    TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *
+ TextStyle{LEFT, l:0, i:0, true, min:0, max:unset}
+
+  *    TextStyle{LEFT, l:1, i:0, true, min:0, max:0}
+
+  *
+
+  *    hi!
+
+
+hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+  hi!                                                                       
+hi! TextStyle{LEFT, l:1, i:3, false, min:0, max:74}
+
+#
+Progress update: steps=3864, test inputs generated=3387, failing inputs=0      (2026-11-27T15:07:52.720795Z     2,65G used)Long execution time 115 sec for
+java.lang.Appendable appendable0 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable1 = new org.apache.commons.cli.help.TextHelpAppendable(appendable0);
+org.apache.commons.cli.help.TextStyle.Builder builder2 = textHelpAppendable1.getTextStyleBuilder();
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable3 = new org.apache.commons.cli.help.TextHelpAppendable((java.lang.Appendable)textHelpAppendable1);
+int int4 = textHelpAppendable1.getMaxWidth();
+int int5 = textHelpAppendable1.getIndent();
+textHelpAppendable1.setMaxWidth((int) (byte)1);
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable8 = new org.apache.commons.cli.help.TextHelpAppendable((java.lang.Appendable)textHelpAppendable1);
+textHelpAppendable1.setLeftPad(0);
+textHelpAppendable1.printWrapped("TextStyle{LEFT, l:1, i:3, true, min:0, max:74}");
+
+
+Progress update: steps=3864, test inputs generated=3388, failing inputs=0      (2026-11-27T15:09:32.857378600Z     4,22G used)
+Normal method executions: 6158192
+Exceptional method executions: 848
+
+Average method execution time (normal termination):      5,92e-05
+Average method execution time (exceptional termination): 272
+Approximate memory usage 4,22G
+Explorer = ForwardGenerator(steps: 3864, null steps: 476, num_sequences_generated: 3388;
+    allSequences: 3388, regresson seqs: 3384, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 4;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 90)
+
+About to look for failing assertions in 1980 regression sequences.
+
+Regression test output:
+Regression test count: 1980
+Writing regression JUnit tests...
+GenTests.writeTestFiles threw an exception
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Collections.unmodifiableList(Collections.java:1481)
+	at randoop.com.github.javaparser.ast.Node.getOrphanComments(Node.java:426)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:324)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.clone(ClassOrInterfaceType.java:280)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.clone(ClassOrInterfaceType.java:71)
+	at randoop.com.github.javaparser.GeneratedJavaParserBase.juggleArrayType(GeneratedJavaParserBase.java:356)
+	at randoop.com.github.javaparser.GeneratedJavaParser.VariableDeclarator(GeneratedJavaParser.java:1886)
+	at randoop.com.github.javaparser.GeneratedJavaParser.VariableDeclarationExpression(GeneratedJavaParser.java:6102)
+	at randoop.com.github.javaparser.GeneratedJavaParser.BlockStatement(GeneratedJavaParser.java:6017)
+	at randoop.com.github.javaparser.GeneratedJavaParser.Statements(GeneratedJavaParser.java:2811)
+
+Throwable thrown while handling command: java.lang.OutOfMemoryError: Java heap space
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Collections.unmodifiableList(Collections.java:1481)
+	at randoop.com.github.javaparser.ast.Node.getOrphanComments(Node.java:426)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:324)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.cloneNode(CloneVisitor.java:1141)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:317)
+	at randoop.com.github.javaparser.ast.visitor.CloneVisitor.visit(CloneVisitor.java:38)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.accept(ClassOrInterfaceType.java:133)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.clone(ClassOrInterfaceType.java:280)
+	at randoop.com.github.javaparser.ast.type.ClassOrInterfaceType.clone(ClassOrInterfaceType.java:71)
+	at randoop.com.github.javaparser.GeneratedJavaParserBase.juggleArrayType(GeneratedJavaParserBase.java:356)
+	at randoop.com.github.javaparser.GeneratedJavaParser.VariableDeclarator(GeneratedJavaParser.java:1886)
+	at randoop.com.github.javaparser.GeneratedJavaParser.VariableDeclarationExpression(GeneratedJavaParser.java:6102)
+	at randoop.com.github.javaparser.GeneratedJavaParser.BlockStatement(GeneratedJavaParser.java:6017)
+	at randoop.com.github.javaparser.GeneratedJavaParser.Statements(GeneratedJavaParser.java:2811)
+
+Randoop failed.
+Last sequence under execution: 
+java.lang.Appendable appendable0 = null;
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable1 = new org.apache.commons.cli.help.TextHelpAppendable(appendable0);
+org.apache.commons.cli.help.TextStyle.Builder builder2 = textHelpAppendable1.getTextStyleBuilder();
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable3 = new org.apache.commons.cli.help.TextHelpAppendable((java.lang.Appendable)textHelpAppendable1);
+int int4 = textHelpAppendable1.getMaxWidth();
+int int5 = textHelpAppendable1.getIndent();
+textHelpAppendable1.setMaxWidth((int) (byte)1);
+org.apache.commons.cli.help.TextHelpAppendable textHelpAppendable8 = new org.apache.commons.cli.help.TextHelpAppendable((java.lang.Appendable)textHelpAppendable1);
+textHelpAppendable1.setLeftPad(0);
+textHelpAppendable1.printWrapped("TextStyle{LEFT, l:1, i:3, true, min:0, max:74}");
+
+[uscita 1]

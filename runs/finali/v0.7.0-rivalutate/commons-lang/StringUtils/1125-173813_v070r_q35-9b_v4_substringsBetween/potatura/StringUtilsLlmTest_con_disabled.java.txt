@@ -1,0 +1,44 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import java.util.Arrays;
+import org.junit.jupiter.api.Disabled;
+
+public class StringUtilsLlmTest {
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.")
+    @Test
+    void testNullString() {
+        // Expected: null (first check str == null)
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween(null, "[", "]"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.")
+    @Test
+    void testNullOpen() {
+        // Expected: null (first check isEmpty(open))
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween("abc", null, "]"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.")
+    @Test
+    void testNullClose() {
+        // Expected: null (first check isEmpty(close))
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween("abc", "[", null));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.")
+    @Test
+    void testEmptyOpen() {
+        // Expected: null (isEmpty(open) is true)
+        Assertions.assertThrows(IllegalArgumentException.class, () -> StringUtils.substringsBetween("abc", "", "]"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.")
+    @Test
+    void testEmptyClose() {
+        // Expected: null (isEmpty(close) is true)
+        Assertions.assertThrows(IllegalArgumentException.class, () -> StringUtils.substringsBetween("abc", "[", ""));
+    }
+}

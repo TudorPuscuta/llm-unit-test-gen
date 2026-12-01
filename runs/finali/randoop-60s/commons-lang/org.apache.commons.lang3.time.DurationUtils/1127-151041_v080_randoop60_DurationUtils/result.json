@@ -1,0 +1,98 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "commons-lang",
+  "class" : "org.apache.commons.lang3.time.DurationUtils",
+  "methods" : [ "toChronoUnit" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.apache.commons.lang3.function.FailableBiConsumer", "org.apache.commons.lang3.function.FailableConsumer", "org.apache.commons.lang3.function.FailableRunnable" ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.time.DurationUtils\\1127-151041_v080_randoop60_DurationUtils\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.lang3.time.DurationUtils --testclass=org.apache.commons.lang3.function.FailableBiConsumer --testclass=org.apache.commons.lang3.function.FailableConsumer --testclass=org.apache.commons.lang3.function.FailableRunnable --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.time.DurationUtils\\1127-151041_v080_randoop60_DurationUtils\\randoop_out --junit-package-name=org.apache.commons.lang3.time --regression-test-basename=DurationUtilsRandoopTest",
+  "randoopSeconds" : 63,
+  "testFiles" : 2,
+  "testsGenerated" : 959,
+  "coverageBefore" : {
+    "toChronoUnit" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 36,
+          "pct" : 38.9
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 20,
+          "pct" : 30.0
+        },
+        "instruction" : {
+          "covered" : 71,
+          "total" : 157,
+          "pct" : 45.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 9,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 8,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 28,
+          "pct" : 0.0
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 959,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 959,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "toChronoUnit" : {
+      "class" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 36,
+          "pct" : 38.9
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 20,
+          "pct" : 30.0
+        },
+        "instruction" : {
+          "covered" : 71,
+          "total" : 157,
+          "pct" : 45.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 9,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 8,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 28,
+          "pct" : 0.0
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 103,
+  "workspaceKept" : false
+}

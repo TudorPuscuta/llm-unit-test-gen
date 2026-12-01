@@ -1,0 +1,198 @@
+You wrote a JUnit 5 test class for the method overlay of the class
+StringUtils, but some of its tests fail.
+
+Failing tests:
+testOverlayEndNegative: AssertionFailedError: expected: <Hello, Java!> but was: <JavaWorld!>  (at StringUtilsLlmTest.java:35)
+    line 35: assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+testOverlayEmptyOverlay: AssertionFailedError: expected: <Hello,   !> but was: <Hello, !>  (at StringUtilsLlmTest.java:94)
+    line 94: assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+testOverlayStartNegative: AssertionFailedError: expected: <Java, World!> but was: <Java!>  (at StringUtilsLlmTest.java:25)
+    line 25: assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+testOverlayNullOverlay: AssertionFailedError: expected: <Hello,   !> but was: <Hello, !>  (at StringUtilsLlmTest.java:84)
+    line 84: assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+testOverlayStartGreaterThanLength: AssertionFailedError: expected: <Hello, Java!> but was: <Hello, WorldJava>  (at StringUtilsLlmTest.java:55)
+    line 55: assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+testOverlayEndGreaterThanLength: AssertionFailedError: expected: <Hello, Java!> but was: <Hello, Java>  (at StringUtilsLlmTest.java:65)
+    line 65: assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testOverlayNormalCase() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 7;
+        int end = 12;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayStartNegative() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = -1;
+        int end = 12;
+        String expected = "Java, World!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayEndNegative() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 7;
+        int end = -1;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayStartGreaterThanEnd() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 12;
+        int end = 7;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayStartGreaterThanLength() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 20;
+        int end = 12;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayEndGreaterThanLength() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 7;
+        int end = 20;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayNullString() {
+        String str = null;
+        String overlay = "Java";
+        int start = 7;
+        int end = 12;
+        assertNull(StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayNullOverlay() {
+        String str = "Hello, World!";
+        String overlay = null;
+        int start = 7;
+        int end = 12;
+        String expected = "Hello,   !";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayEmptyOverlay() {
+        String str = "Hello, World!";
+        String overlay = "";
+        int start = 7;
+        int end = 12;
+        String expected = "Hello,   !";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+}
+
+
+Class under test (StringUtils): fields, constructors and the method overlay
+in full; the bodies of the other methods are omitted.
+import java.io.UnsupportedEncodingException;
+import java.nio.CharBuffer;
+import java.nio.charset.Charset;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.stream.LangCollectors;
+import org.apache.commons.lang3.stream.Streams;
+
+public class StringUtils {
+    private static final String ELLIPSIS3 = "...";
+    public static final String SPACE = " ";
+    public static final String EMPTY = "";
+    static final String NULL = null;
+    public static final String LF = "\n";
+    public static final String CR = "\r";
+    public static final int INDEX_NOT_FOUND = -1;
+    private static final int PAD_LIMIT = 8192;
+    private static final int DEFAULT_TTL = 5;
+    private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+
+    @Deprecated
+    public StringUtils() {
+    
+    }
+
+    public static String overlay(final String str, String overlay, int start, int end) {
+        if (str == null) {
+            return null;
+        }
+        if (overlay == null) {
+            overlay = EMPTY;
+        }
+        final int len = str.length();
+        if (start < 0) {
+            start = 0;
+        }
+        if (start > len) {
+            start = len;
+        }
+        if (end < 0) {
+            end = 0;
+        }
+        if (end > len) {
+            end = len;
+        }
+        if (start > end) {
+            final int temp = start;
+            start = end;
+            end = temp;
+        }
+    
+        if (splitsSurrogatePair(str, start)) {
+            start--;
+        }
+        if (splitsSurrogatePair(str, end)) {
+            end++;
+        }
+        return str.substring(0, start) + overlay + str.substring(end);
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. overlay is static: call it directly as StringUtils.overlay(...). Do not create a StringUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on StringUtils itself. Recompute every
+expected value by following the code of overlay step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

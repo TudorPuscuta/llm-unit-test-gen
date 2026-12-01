@@ -1,0 +1,41 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 3 classes.
+PUBLIC MEMBERS=104
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-11-27T14:07:31.717864100Z     28,1M used)
+Progress update: steps=1000, test inputs generated=774, failing inputs=0      (2026-11-27T14:07:57.001807Z     118M used)
+Progress update: steps=2000, test inputs generated=1723, failing inputs=0      (2026-11-27T14:08:19.537700800Z     78,7M used)
+Progress update: steps=2561, test inputs generated=2256, failing inputs=0      (2026-11-27T14:08:31.728253700Z     81,6M used)
+Normal method executions: 822903
+Exceptional method executions: 336
+
+Average method execution time (normal termination):      0,000239
+Average method execution time (exceptional termination): 0,115
+Approximate memory usage 81,6M
+Explorer = ForwardGenerator(steps: 2561, null steps: 305, num_sequences_generated: 2256;
+    allSequences: 2256, regresson seqs: 1597, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 659;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 58)
+                                                                                                                                                                                                       
+About to look for failing assertions in 890 regression sequences.
+
+Regression test output:
+Regression test count: 890
+Writing regression JUnit tests...
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.Options\1127-150724_v080_randoop60_Options\randoop_out\org\apache\commons\cli\OptionsRandoopTest0.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.Options\1127-150724_v080_randoop60_Options\randoop_out\org\apache\commons\cli\OptionsRandoopTest1.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-cli\org.apache.commons.cli.Options\1127-150724_v080_randoop60_Options\randoop_out\org\apache\commons\cli\OptionsRandoopTest.java
+Wrote regression JUnit tests.
+About to look for flaky methods.
+Done looking for flaky methods.
+
+Invalid tests generated: 0
+
+Uncompilable sequences generated (count: 658).
+Please report uncompilable sequences at https://github.com/randoop/randoop/issues ,
+providing the information requested at https://randoop.github.io/randoop/manual/index.html#bug-reporting .
+
+[uscita 0]

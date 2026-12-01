@@ -1,0 +1,106 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testMixedCaseNormal() {
+        // "Ab" contains both uppercase 'A' and lowercase 'b', so it returns true.
+        assertTrue(StringUtils.isMixedCase("Ab"));
+    }
+
+    @Test
+    void testMixedCaseAllLower() {
+        // "abc" contains only lowercase letters, so it returns false.
+        assertFalse(StringUtils.isMixedCase("abc"));
+    }
+
+    @Test
+    void testMixedCaseAllUpper() {
+        // "ABC" contains only uppercase letters, so it returns false.
+        assertFalse(StringUtils.isMixedCase("ABC"));
+    }
+
+    @Test
+    void testMixedCaseEmptyString() {
+        // isEmpty("") is true, so the method returns false immediately.
+        assertFalse(StringUtils.isMixedCase(""));
+    }
+
+    @Test
+    void testMixedCaseSingleCharLower() {
+        // Length is 1, so the method returns false immediately.
+        assertFalse(StringUtils.isMixedCase("a"));
+    }
+
+    @Test
+    void testMixedCaseSingleCharUpper() {
+        // Length is 1, so the method returns false immediately.
+        assertFalse(StringUtils.isMixedCase("A"));
+    }
+
+    @Test
+    void testMixedCaseSingleCharDigit() {
+        // Length is 1, so the method returns false immediately.
+        assertFalse(StringUtils.isMixedCase("5"));
+    }
+
+    @Test
+    void testMixedCaseTwoCharsSameCase() {
+        // "aa" has only lowercase; "AA" has only uppercase. Both return false.
+        assertFalse(StringUtils.isMixedCase("aa"));
+        assertFalse(StringUtils.isMixedCase("AA"));
+    }
+
+    @Test
+    void testMixedCaseWithSpaces() {
+        // "A b" contains 'A' (upper) and 'b' (lower), so it returns true.
+        assertTrue(StringUtils.isMixedCase("A b"));
+    }
+
+    @Test
+    void testMixedCaseWithNumbers() {
+        // "A1b" contains 'A' (upper) and 'b' (lower), so it returns true.
+        assertTrue(StringUtils.isMixedCase("A1b"));
+    }
+
+    @Test
+    void testMixedCaseNullInput() {
+        // isEmpty(null) is true, so the method returns false immediately.
+        assertFalse(StringUtils.isMixedCase(null));
+    }
+
+    @Test
+    void testMixedCaseWithSpecialChars() {
+        // "A!b" contains 'A' (upper) and 'b' (lower), so it returns true.
+        assertTrue(StringUtils.isMixedCase("A!b"));
+    }
+
+    @Test
+    void testMixedCaseUnicodeLower() {
+        // "α" is lowercase Greek alpha; length > 1 check passes, but only lower found -> false.
+        assertFalse(StringUtils.isMixedCase("αβ"));
+    }
+
+    @Test
+    void testMixedCaseUnicodeUpper() {
+        // "Α" is uppercase Greek Alpha; only upper found -> false.
+        assertFalse(StringUtils.isMixedCase("ΑΒ"));
+    }
+
+    @Test
+    void testMixedCaseUnicodeMixed() {
+        // "Αβ" contains both upper and lower Greek letters -> true.
+        assertTrue(StringUtils.isMixedCase("Αβ"));
+    }
+
+    @Test
+    void testMixedCaseEmptyStringLiteral() {
+        // Same as empty string test, ensuring literal handling.
+        assertFalse(StringUtils.isMixedCase(""));
+    }
+}
+```

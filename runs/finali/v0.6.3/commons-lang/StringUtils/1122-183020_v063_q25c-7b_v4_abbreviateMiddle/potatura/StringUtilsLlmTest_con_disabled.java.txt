@@ -1,0 +1,60 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Disabled;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testAbbreviateMiddle_NormalCase() {
+        // Expected: "He...ld"
+        assertEquals("He...ld", StringUtils.abbreviateMiddle("HelloWorld", "...", 7));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_BoundaryCase_EmptyString() {
+        // Expected: ""
+        assertEquals("", StringUtils.abbreviateMiddle("", "...", 5));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_BoundaryCase_SameLength() {
+        // Expected: "HelloWorld"
+        assertEquals("HelloWorld", StringUtils.abbreviateMiddle("HelloWorld", "...", 12));
+    }
+
+    @Test
+    public void testAbbreviateMiddle_BoundaryCase_MiddleLength() {
+        // Expected: "HelloWorld"
+        assertEquals("HelloWorld", StringUtils.abbreviateMiddle("HelloWorld", "...", 10));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.")
+    @Test
+    public void testAbbreviateMiddle_Exception_NullString() {
+        // Expected: NullPointerException
+        assertThrows(NullPointerException.class, () -> StringUtils.abbreviateMiddle(null, "...", 5));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.")
+    @Test
+    public void testAbbreviateMiddle_Exception_NullMiddle() {
+        // Expected: NullPointerException
+        assertThrows(NullPointerException.class, () -> StringUtils.abbreviateMiddle("HelloWorld", null, 5));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.")
+    @Test
+    public void testAbbreviateMiddle_Exception_NegativeLength() {
+        // Expected: IllegalArgumentException
+        assertThrows(IllegalArgumentException.class, () -> StringUtils.abbreviateMiddle("HelloWorld", "...", -1));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.")
+    @Test
+    public void testAbbreviateMiddle_Exception_LengthTooSmall() {
+        // Expected: IllegalArgumentException
+        assertThrows(IllegalArgumentException.class, () -> StringUtils.abbreviateMiddle("HelloWorld", "...", 2));
+    }
+}

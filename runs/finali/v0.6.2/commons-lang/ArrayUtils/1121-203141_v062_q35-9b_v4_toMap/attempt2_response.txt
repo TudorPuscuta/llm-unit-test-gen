@@ -1,0 +1,104 @@
+```java
+package org.apache.commons.lang3;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ArrayUtilsLlmTest {
+
+    @Test
+    void testToMapWithNullArray() {
+        // When array is null, the method should return null immediately.
+        assertNull(ArrayUtils.toMap(null));
+    }
+
+    @Test
+    void testToMapWithEmptyArray() {
+        // Empty array results in an empty map.
+        Object[] emptyArray = new Object[0];
+        Map<Object, Object> result = ArrayUtils.toMap(emptyArray);
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void testToMapWithValidEntryObjects() {
+        // Valid Map.Entry objects are converted to key-value pairs.
+        java.util.Map.Entry<String, String> entry1 = new HashMap.SimpleEntry<>("k1", "v1");
+        java.util.Map.Entry<Integer, Integer> entry2 = new HashMap.SimpleEntry<>(2, 4);
+        Object[] array = {entry1, entry2};
+
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        assertEquals("v1", result.get("k1"));
+        assertEquals(4, result.get(2));
+    }
+
+    @Test
+    void testToMapWithValidArrayEntries() {
+        // Valid Object[] arrays with length >= 2 are treated as key-value pairs.
+        Object[] entry1 = new Object[]{"keyA", "valueA"};
+        Object[] entry2 = new Object[]{10, 20};
+        Object[] array = {entry1, entry2};
+
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        assertEquals("valueA", result.get("keyA"));
+        assertEquals(20, result.get(10));
+    }
+
+    @Test
+    void testToMapWithMixedValidEntries() {
+        // Mix of Map.Entry and Object[] entries.
+        java.util.Map.Entry<String, String> entry = new HashMap.SimpleEntry<>("x", "y");
+        Object[] arrayEntry = new Object[]{"a", "b"};
+        Object[] mixedArray = {entry, arrayEntry};
+
+        Map<Object, Object> result = ArrayUtils.toMap(mixedArray);
+        assertEquals("y", result.get("x"));
+        assertEquals("b", result.get("a"));
+    }
+
+    @Test
+    void testToMapWithEmptyObjectArrayThrowsException() {
+        // An Object[] with length < 2 is invalid and must throw IllegalArgumentException.
+        Object[] invalidEntry = new Object[]{"onlyOne"};
+        Object[] array = {invalidEntry};
+
+        assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    void testToMapWithNullElementInArray() {
+        // Null elements are not Map.Entry nor Object[], so they must throw IllegalArgumentException.
+        Object[] array = {null};
+
+        assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    void testToMapWithSingleElementObject() {
+        // A single non-array, non-Entry object is invalid.
+        Object[] array = {"singleString"};
+
+        assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    void testToMapWithLargeArray() {
+        // Ensure capacity calculation works for larger arrays (no overflow).
+        int size = 1000;
+        Object[] array = new Object[size];
+        for (int i = 0; i < size; i++) {
+            array[i] = new Object[]{i, i * 2};
+        }
+
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        assertEquals(size, result.size());
+        for (int i = 0; i < size; i++) {
+            assertEquals(i * 2, result.get(i));
+        }
+    }
+}
+```

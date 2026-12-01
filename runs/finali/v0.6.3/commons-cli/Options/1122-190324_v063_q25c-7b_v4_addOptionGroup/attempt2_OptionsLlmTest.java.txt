@@ -1,0 +1,88 @@
+package org.apache.commons.cli;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionsLlmTest {
+
+    @InjectMocks
+    private Options options;
+
+    @Mock
+    private OptionGroup optionGroup;
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @BeforeEach
+    public void setUp() {
+        when(optionGroup.getOptions()).thenReturn(List.of(option1, option2));
+    }
+
+    @Test
+    public void testAddOptionGroup_NormalCase() {
+        // Compute expected value by following the code of addOptionGroup step by step
+        // Expected: optionGroup is added to optionGroups, option1 and option2 are added to shortOpts and longOpts
+        options.addOptionGroup(optionGroup);
+
+        assertTrue(options.getOptionGroups().containsKey(optionGroup.getOptions().get(0).getKey()));
+        assertTrue(options.getOptionGroups().containsKey(optionGroup.getOptions().get(1).getKey()));
+        assertTrue(options.getShortOpts().containsKey(option1.getKey()));
+        assertTrue(options.getShortOpts().containsKey(option2.getKey()));
+        assertTrue(options.getLongOpts().containsKey(option1.getLongOpt()));
+        assertTrue(options.getLongOpts().containsKey(option2.getLongOpt()));
+    }
+
+    @Test
+    public void testAddOptionGroup_EmptyOptionGroup() {
+        // Compute expected value by following the code of addOptionGroup step by step
+        // Expected: optionGroup is added to optionGroups, no options are added to shortOpts and longOpts
+        OptionGroup emptyGroup = new OptionGroup();
+        options.addOptionGroup(emptyGroup);
+
+        assertTrue(options.getOptionGroups().containsKey(emptyGroup.getOptions().get(0).getKey()));
+        assertTrue(options.getShortOpts().isEmpty());
+        assertTrue(options.getLongOpts().isEmpty());
+    }
+
+    @Test
+    public void testAddOptionGroup_RequiredOptionGroup() {
+        // Compute expected value by following the code of addOptionGroup step by step
+        // Expected: optionGroup is added to optionGroups, option1 and option2 are added to shortOpts and longOpts, and optionGroup is added to requiredOpts
+        when(optionGroup.isRequired()).thenReturn(true);
+        options.addOptionGroup(optionGroup);
+
+        assertTrue(options.getOptionGroups().containsKey(optionGroup.getOptions().get(0).getKey()));
+        assertTrue(options.getOptionGroups().containsKey(optionGroup.getOptions().get(1).getKey()));
+        assertTrue(options.getShortOpts().containsKey(option1.getKey()));
+        assertTrue(options.getShortOpts().containsKey(option2.getKey()));
+        assertTrue(options.getLongOpts().containsKey(option1.getLongOpt()));
+        assertTrue(options.getLongOpts().containsKey(option2.getLongOpt()));
+        assertTrue(options.getRequiredOptions().contains(optionGroup.getOptions().get(0).getKey()));
+        assertTrue(options.getRequiredOptions().contains(optionGroup.getOptions().get(1).getKey()));
+    }
+
+    @Test
+    public void testAddOptionGroup_Exception() {
+        // Compute expected value by following the code of addOptionGroup step by step
+        // Expected: exception is thrown when option1 or option2 has an error
+        when(option1.addValue("value")).thenThrow(new IllegalArgumentException("Invalid value"));
+        assertThrows(IllegalArgumentException.class, () -> options.addOptionGroup(optionGroup));
+    }
+}

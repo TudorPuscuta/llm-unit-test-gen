@@ -1,0 +1,128 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-lang\\NumberUtils\\1122-184241_v063_q25c-7b_v4_createBigInteger",
+  "originalVersion" : "0.6.3",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "NumberUtils",
+  "method" : "createBigInteger",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 756,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testCreateBigInteger_InvalidRadix",
+      "round" : 1,
+      "error" : "method createBigInteger in class org.apache.commons.lang3.math.NumberUtils cannot be applied to given types;"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 1,
+    "testsLeft" : 11
+  },
+  "evaluation" : {
+    "testsGenerated" : 12,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 1,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testCreateBigInteger_HexadecimalWithHashPrefix",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <597> but was: <255>"
+      }, {
+        "test" : "testCreateBigInteger_HexadecimalWithPrefix",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <597> but was: <255>"
+      }, {
+        "test" : "testCreateBigInteger_Hexadecimal",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <597> but was: <255>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 3,
+      "outcome" : "RESCUED_PRUNED_PASS",
+      "testsKept" : 8
+    },
+    "testsRun" : 11,
+    "testsPassed" : 8,
+    "testsFailing" : 3,
+    "passRate" : 66.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 46,
+          "total" : 348,
+          "pct" : 13.2
+        },
+        "branch" : {
+          "covered" : 20,
+          "total" : 268,
+          "pct" : 7.5
+        },
+        "instruction" : {
+          "covered" : 161,
+          "total" : 1423,
+          "pct" : 11.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 25,
+          "total" : 26,
+          "pct" : 96.2
+        },
+        "branch" : {
+          "covered" : 20,
+          "total" : 24,
+          "pct" : 83.3
+        },
+        "instruction" : {
+          "covered" : 97,
+          "total" : 102,
+          "pct" : 95.1
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 42,
+          "total" : 348,
+          "pct" : 12.1
+        },
+        "branch" : {
+          "covered" : 18,
+          "total" : 268,
+          "pct" : 6.7
+        },
+        "instruction" : {
+          "covered" : 153,
+          "total" : 1423,
+          "pct" : 10.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 21,
+          "total" : 26,
+          "pct" : 80.8
+        },
+        "branch" : {
+          "covered" : 18,
+          "total" : 24,
+          "pct" : 75.0
+        },
+        "instruction" : {
+          "covered" : 89,
+          "total" : 102,
+          "pct" : 87.3
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 8
+  },
+  "evaluationSeconds" : 59,
+  "workspaceKept" : false
+}

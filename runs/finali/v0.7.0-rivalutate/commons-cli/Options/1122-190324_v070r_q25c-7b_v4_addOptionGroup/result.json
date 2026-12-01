@@ -1,0 +1,94 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\Options\\1122-190324_v063_q25c-7b_v4_addOptionGroup",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "Options",
+  "method" : "addOptionGroup",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 642,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testAddOptionGroup_NormalCase",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testAddOptionGroup_EmptyOptionGroup",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testAddOptionGroup_RequiredOptionGroup",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 3,
+    "testsLeft" : 1
+  },
+  "evaluation" : {
+    "testsGenerated" : 4,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 3,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testAddOptionGroup_Exception",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "RESCUED_NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 1,
+    "testsPassed" : 0,
+    "testsFailing" : 1,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 20,
+          "total" : 71,
+          "pct" : 28.2
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 20,
+          "pct" : 15.0
+        },
+        "instruction" : {
+          "covered" : 73,
+          "total" : 327,
+          "pct" : 22.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 3,
+          "total" : 4,
+          "pct" : 75.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 11,
+          "total" : 16,
+          "pct" : 68.8
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 20,
+  "workspaceKept" : false
+}

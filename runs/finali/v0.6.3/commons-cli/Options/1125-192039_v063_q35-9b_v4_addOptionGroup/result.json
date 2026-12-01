@@ -1,0 +1,67 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "Options",
+  "method" : "addOptionGroup",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2327,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5762", "L2=2327" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.59,
+    "llmSeconds" : 617.9,
+    "promptTokens" : 1748,
+    "truncatedRecovered" : 8,
+    "importsAdded" : [ "org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension" ],
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 10.2,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "OptionsLlmTest.java:[88,45] cannot find symbol\n    line 88: assertTrue(options.getOptionGroups().containsKey(\"opt1\"), \"optionGroups should contain opt1\");\nsymbol:   method containsKey(java.lang.String)\nlocation: interface java.util.Collection<org.apache.commons.cli.OptionGroup>\nOptionsLlmTest.java:[89,45] cannot find symbol\n    line 89: assertTrue(options.getOptionGroups().containsKey(\"opt2\"), \"optionGroups should contain opt2\");\nOptionsLlmTest.java:[120,45] cannot find symbol\n    line 120: assertTrue(options.getOptionGroups().containsKey(\"opt1\"), \"optionGroups should contain opt1\");\nOptionsLlmTest.java:[180,45] cannot find symbol\n    line 180: assertTrue(options.getOptionGroups().containsKey(null), \"optionGroups should contain null key\");\nsymbol:   method containsKey(<nulltype>)\nOptionsLlmTest.java:[214,45] cannot find symbol\n    line 214: assertTrue(options.getOptionGroups().containsKey(\"opt\"), \"optionGroups should contain opt\");\nOptionsLlmTest.java:[251,45] cannot find symbol\n    line 251: assertTrue(options.getOptionGroups().containsKey(\"opt\"), \"optionGroups should contain opt\");\nOptionsLlmTest.java:[277,45] cannot find symbol\n    line 277: assertTrue(options.getOptionGroups().containsKey(\"opt\"), \"optionGroups should contain opt\");"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 4416,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=9323", "L2=5888", "L3=4833", "L4=4526", "L5=4416" ],
+    "outcome" : "SKIPPED_CONTEXT"
+  } ],
+  "lastAttemptOutcome" : "SKIPPED_CONTEXT",
+  "evaluatedAttempt" : 2,
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 628,
+  "evaluation" : {
+    "testsGenerated" : 8,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

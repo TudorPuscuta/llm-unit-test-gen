@@ -1,0 +1,66 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 1 classes.
+PUBLIC MEMBERS=8
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-11-27T15:21:10.252317800Z     21,2M used)
+Progress update: steps=1000, test inputs generated=876, failing inputs=0      (2026-11-27T15:21:34.516107600Z     50,0M used)
+Progress update: steps=2000, test inputs generated=1735, failing inputs=0      (2026-11-27T15:21:54.403649800Z     140M used)
+Progress update: steps=2855, test inputs generated=2449, failing inputs=0      (2026-11-27T15:22:10.265169800Z     60,0M used)
+Progress update: steps=3000, test inputs generated=2572, failing inputs=0      (2026-11-27T15:22:13.039498800Z     107M used)
+Progress update: steps=4000, test inputs generated=3434, failing inputs=0      (2026-11-27T15:22:32.203848Z     177M used)
+Progress update: steps=5000, test inputs generated=4299, failing inputs=0      (2026-11-27T15:22:51.122308100Z     141M used)
+Progress update: steps=6000, test inputs generated=5155, failing inputs=0      (2026-11-27T15:23:09.977155500Z     137M used)
+Progress update: steps=6015, test inputs generated=5168, failing inputs=0      (2026-11-27T15:23:10.267217200Z     114M used)
+Progress update: steps=7000, test inputs generated=5993, failing inputs=0      (2026-11-27T15:23:28.607425500Z     146M used)
+Progress update: steps=8000, test inputs generated=6857, failing inputs=0      (2026-11-27T15:23:47.613942800Z     129M used)
+Progress update: steps=9000, test inputs generated=7706, failing inputs=0      (2026-11-27T15:24:06.168513900Z     112M used)
+Progress update: steps=9223, test inputs generated=7897, failing inputs=0      (2026-11-27T15:24:10.267569400Z     203M used)
+Progress update: steps=10000, test inputs generated=8542, failing inputs=0      (2026-11-27T15:24:24.162870700Z     136M used)
+Progress update: steps=11000, test inputs generated=9395, failing inputs=0      (2026-11-27T15:24:43.085798600Z     74,7M used)
+Progress update: steps=12000, test inputs generated=10240, failing inputs=0      (2026-11-27T15:25:01.377830200Z     69,6M used)
+Progress update: steps=12486, test inputs generated=10653, failing inputs=0      (2026-11-27T15:25:10.268474900Z     108M used)
+Progress update: steps=13000, test inputs generated=11087, failing inputs=0      (2026-11-27T15:25:19.656191400Z     84,9M used)
+Progress update: steps=14000, test inputs generated=11955, failing inputs=0      (2026-11-27T15:25:38.533416Z     244M used)
+Progress update: steps=15000, test inputs generated=12793, failing inputs=0      (2026-11-27T15:25:56.576891200Z     216M used)
+Progress update: steps=15730, test inputs generated=13413, failing inputs=0      (2026-11-27T15:26:10.264411100Z     239M used)
+Normal method executions: 254915
+Exceptional method executions: 0
+
+Average method execution time (normal termination):      0,000723
+Average method execution time (exceptional termination): NaN
+Approximate memory usage 239M
+Explorer = ForwardGenerator(steps: 15730, null steps: 2317, num_sequences_generated: 13413;
+    allSequences: 13413, regresson seqs: 13412, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 1;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 39)
+                                                                                                                                                                                                       
+About to look for failing assertions in 6944 regression sequences.
+
+Regression test output:
+Regression test count: 6944
+Writing regression JUnit tests...
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest0.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest1.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest2.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest3.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest4.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest5.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest6.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest7.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest8.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest9.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest10.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest11.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest12.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest13.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-300s\commons-lang\org.apache.commons.lang3.CharSetUtils\1127-162058_v080_randoop300_CharSetUtils\randoop_out\org\apache\commons\lang3\CharSetUtilsRandoopTest.java
+Wrote regression JUnit tests.
+About to look for flaky methods.
+Done looking for flaky methods.
+
+Invalid tests generated: 0
+
+[uscita 0]

@@ -1,0 +1,165 @@
+You wrote a JUnit 5 test class for the method getDigits of the class
+StringUtils, but some of its tests fail.
+
+Failing tests:
+testGetDigits_LeadingAndTrailingDigits: AssertionFailedError: expected: <12345> but was: <123456>  (at StringUtilsLlmTest.java:59)
+    line 59: Assertions.assertEquals(expected, result);
+testGetDigits_NormalCase: AssertionFailedError: expected: <12345> but was: <123456>  (at StringUtilsLlmTest.java:14)
+    line 14: Assertions.assertEquals(expected, result);
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testGetDigits_NormalCase() {
+        // Compute expected value: "12345"
+        String input = "abc123def456";
+        String expected = "12345";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_EmptyString() {
+        // Compute expected value: ""
+        String input = "";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_NullInput() {
+        // Compute expected value: null
+        String input = null;
+        String expected = null;
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_NoDigits() {
+        // Compute expected value: ""
+        String input = "abcdef";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_MixedCase() {
+        // Compute expected value: "123"
+        String input = "a1B2c3";
+        String expected = "123";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_LeadingAndTrailingDigits() {
+        // Compute expected value: "12345"
+        String input = "123abc456";
+        String expected = "12345";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_MultipleDigits() {
+        // Compute expected value: "1234567890"
+        String input = "abc123def456ghi789jkl0";
+        String expected = "1234567890";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_SingleDigit() {
+        // Compute expected value: "1"
+        String input = "1";
+        String expected = "1";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_SingleNonDigit() {
+        // Compute expected value: ""
+        String input = "a";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+}
+
+
+Class under test (StringUtils): fields, constructors and the method getDigits
+in full; the bodies of the other methods are omitted.
+import java.io.UnsupportedEncodingException;
+import java.nio.CharBuffer;
+import java.nio.charset.Charset;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.stream.LangCollectors;
+import org.apache.commons.lang3.stream.Streams;
+
+public class StringUtils {
+    private static final String ELLIPSIS3 = "...";
+    public static final String SPACE = " ";
+    public static final String EMPTY = "";
+    static final String NULL = null;
+    public static final String LF = "\n";
+    public static final String CR = "\r";
+    public static final int INDEX_NOT_FOUND = -1;
+    private static final int PAD_LIMIT = 8192;
+    private static final int DEFAULT_TTL = 5;
+    private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+
+    @Deprecated
+    public StringUtils() {
+    
+    }
+
+    public static String getDigits(final String str) {
+        if (isEmpty(str)) {
+            return str;
+        }
+        final int len = str.length();
+        final char[] buffer = new char[len];
+        int count = 0;
+    
+        for (int i = 0; i < len;) {
+            final int codePoint = str.codePointAt(i);
+            if (Character.isDigit(codePoint)) {
+                count += Character.toChars(codePoint, buffer, count);
+            }
+            i += Character.charCount(codePoint);
+        }
+        return new String(buffer, 0, count);
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. getDigits is static: call it directly as StringUtils.getDigits(...). Do not create a StringUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on StringUtils itself. Recompute every
+expected value by following the code of getDigits step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

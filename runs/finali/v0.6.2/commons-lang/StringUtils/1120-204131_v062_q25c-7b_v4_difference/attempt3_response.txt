@@ -1,0 +1,63 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testDifference_NormalCase() {
+        String result = StringUtils.difference("hello world", "world");
+        assertEquals("world", result);
+    }
+
+    @Test
+    public void testDifference_FirstStringNull() {
+        String result = StringUtils.difference(null, "world");
+        assertNull(result);
+    }
+
+    @Test
+    public void testDifference_SecondStringNull() {
+        String result = StringUtils.difference("hello", null);
+        assertNull(result);
+    }
+
+    @Test
+    public void testDifference_BothStringsNull() {
+        String result = StringUtils.difference(null, null);
+        assertNull(result);
+    }
+
+    @Test
+    public void testDifference_EmptyStrings() {
+        String result = StringUtils.difference("", "");
+        assertEquals("", result);
+    }
+
+    @Test
+    public void testDifference_FirstStringEmpty() {
+        String result = StringUtils.difference("", "world");
+        assertEquals("world", result);
+    }
+
+    @Test
+    public void testDifference_SecondStringEmpty() {
+        String result = StringUtils.difference("hello", "");
+        assertEquals("hello", result);
+    }
+
+    @Test
+    public void testDifference_NoDifference() {
+        String result = StringUtils.difference("hello", "hello");
+        assertEquals("", result);
+    }
+
+    @Test
+    public void testDifference_CompleteMismatch() {
+        String result = StringUtils.difference("hello", "world");
+        assertEquals("world", result);
+    }
+}
+```

@@ -1,0 +1,118 @@
+package org.apache.commons.lang3.math;
+
+import java.math.BigInteger;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class NumberUtilsLlmTest {
+
+    @Test
+    public void testCreateBigInteger_NormalCase() {
+        // Compute expected value: BigInteger.valueOf(12345678901234567890L)
+        BigInteger expected = BigInteger.valueOf(12345678901234567890L);
+        // Call the method under test
+        BigInteger result = NumberUtils.createBigInteger("12345678901234567890");
+        // Assert the result
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_EmptyString() {
+        // Expected exception: NumberFormatException
+        Assertions.assertThrows(NumberFormatException.class, () -> {
+            NumberUtils.createBigInteger("");
+        });
+    }
+
+    @Test
+    public void testCreateBigInteger_NullString() {
+        // Expected result: null
+        BigInteger result = NumberUtils.createBigInteger(null);
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    public void testCreateBigInteger_NegativeNumber() {
+        // Compute expected value: BigInteger.valueOf(-12345678901234567890L)
+        BigInteger expected = BigInteger.valueOf(-12345678901234567890L);
+        // Call the method under test
+        BigInteger result = NumberUtils.createBigInteger("-12345678901234567890");
+        // Assert the result
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_LeadingPlusSign() {
+        // Compute expected value: BigInteger.valueOf(12345678901234567890L)
+        BigInteger expected = BigInteger.valueOf(12345678901234567890L);
+        // Call the method under test
+        BigInteger result = NumberUtils.createBigInteger("+12345678901234567890");
+        // Assert the result
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_Hexadecimal() {
+        // Compute expected value: BigInteger.valueOf(255)
+        BigInteger expected = BigInteger.valueOf(255);
+        // Call the method under test
+        BigInteger result = NumberUtils.createBigInteger("0xFF");
+        // Assert the result
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_HexadecimalWithPrefix() {
+        // Compute expected value: BigInteger.valueOf(255)
+        BigInteger expected = BigInteger.valueOf(255);
+        // Call the method under test
+        BigInteger result = NumberUtils.createBigInteger("0x00FF");
+        // Assert the result
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_HexadecimalWithHashPrefix() {
+        // Compute expected value: BigInteger.valueOf(255)
+        BigInteger expected = BigInteger.valueOf(255);
+        // Call the method under test
+        BigInteger result = NumberUtils.createBigInteger("#FF");
+        // Assert the result
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_Octal() {
+        // Compute expected value: BigInteger.valueOf(7)
+        BigInteger expected = BigInteger.valueOf(7);
+        // Call the method under test
+        BigInteger result = NumberUtils.createBigInteger("07");
+        // Assert the result
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_SignCharacterInWrongPosition() {
+        // Expected exception: NumberFormatException
+        Assertions.assertThrows(NumberFormatException.class, () -> {
+            NumberUtils.createBigInteger("+12345678901234567890+");
+        });
+    }
+
+    @Test
+    public void testCreateBigInteger_InvalidRadix() {
+        // Expected exception: NumberFormatException
+        Assertions.assertThrows(NumberFormatException.class, () -> {
+            NumberUtils.createBigInteger("12345678901234567890", 37);
+        });
+    }
+
+    @Test
+    public void testCreateBigInteger_InvalidCharacter() {
+        // Expected exception: NumberFormatException
+        Assertions.assertThrows(NumberFormatException.class, () -> {
+            NumberUtils.createBigInteger("12345678901234567890a");
+        });
+    }
+}

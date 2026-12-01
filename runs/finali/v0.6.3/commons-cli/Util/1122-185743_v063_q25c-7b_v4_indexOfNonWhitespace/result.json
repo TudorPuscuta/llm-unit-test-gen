@@ -1,0 +1,176 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "Util",
+  "method" : "indexOfNonWhitespace",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 706,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=706" ],
+    "evalTokens" : 545,
+    "tokensPerSecond" : 6.98,
+    "llmSeconds" : 97.4,
+    "promptTokens" : 566,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 10.8,
+    "testsRun" : 11,
+    "failures" : 0,
+    "errors" : 1,
+    "feedback" : "testIndexOfNonWhitespace_StartsAtNegative: StringIndexOutOfBoundsException: Index -1 out of bounds for length 5  (at UtilLlmTest.java:47)\n    line 47: assertEquals(0, Util.indexOfNonWhitespace(\"Hello\", -1));"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1266,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1266" ],
+    "evalTokens" : 545,
+    "tokensPerSecond" : 6.87,
+    "llmSeconds" : 110.7,
+    "promptTokens" : 1016,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 9.7,
+    "testsRun" : 11,
+    "failures" : 0,
+    "errors" : 1,
+    "feedback" : "testIndexOfNonWhitespace_StartsAtNegative: StringIndexOutOfBoundsException: Index -1 out of bounds for length 5  (at UtilLlmTest.java:47)\n    line 47: assertEquals(0, Util.indexOfNonWhitespace(\"Hello\", -1));"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1301,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1301" ],
+    "evalTokens" : 545,
+    "tokensPerSecond" : 6.85,
+    "llmSeconds" : 81.2,
+    "promptTokens" : 1041,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 10.3,
+    "testsRun" : 11,
+    "failures" : 0,
+    "errors" : 1,
+    "feedback" : "testIndexOfNonWhitespace_StartsAtNegative: StringIndexOutOfBoundsException: Index -1 out of bounds for length 5  (at UtilLlmTest.java:47)\n    line 47: assertEquals(0, Util.indexOfNonWhitespace(\"Hello\", -1));",
+    "stopReason" : "same code twice in a row"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 320,
+  "evaluation" : {
+    "testsGenerated" : 11,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testIndexOfNonWhitespace_StartsAtNegative",
+        "round" : 1,
+        "reason" : "StringIndexOutOfBoundsException: Index -1 out of bounds for length 5"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 10
+    },
+    "testsRun" : 11,
+    "testsPassed" : 10,
+    "testsFailing" : 1,
+    "passRate" : 90.9,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 21,
+          "pct" : 38.1
+        },
+        "branch" : {
+          "covered" : 14,
+          "total" : 26,
+          "pct" : 53.8
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 104,
+          "pct" : 43.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 8,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 26,
+          "total" : 26,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 21,
+          "pct" : 38.1
+        },
+        "branch" : {
+          "covered" : 14,
+          "total" : 26,
+          "pct" : 53.8
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 104,
+          "pct" : 43.3
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 8,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 26,
+          "total" : 26,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 10
+  },
+  "evaluationSeconds" : 19,
+  "workspaceKept" : false
+}
