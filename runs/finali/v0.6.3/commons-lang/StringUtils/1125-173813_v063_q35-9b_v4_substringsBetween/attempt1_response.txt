@@ -1,0 +1,305 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import java.util.Arrays;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testNormalCase() {
+        String result = StringUtils.substringsBetween("abc[def]ghi[jkl]mno", "[", "]");
+        // Expected: ["def", "jkl"]
+        Assertions.assertArrayEquals(new String[]{"def", "jkl"}, result);
+    }
+
+    @Test
+    void testNormalCaseSingle() {
+        String result = StringUtils.substringsBetween("abc[def]ghi", "[", "]");
+        // Expected: ["def"]
+        Assertions.assertArrayEquals(new String[]{"def"}, result);
+    }
+
+    @Test
+    void testNormalCaseNested() {
+        String result = StringUtils.substringsBetween("a[b[c]d]e", "[", "]");
+        // Expected: ["c", "d"] (nested brackets are treated as separate matches)
+        Assertions.assertArrayEquals(new String[]{"c", "d"}, result);
+    }
+
+    @Test
+    void testNormalCaseEmptyString() {
+        String result = StringUtils.substringsBetween("", "[", "]");
+        // Expected: [] (empty array, not null, because strLen == 0 check returns EMPTY_STRING_ARRAY)
+        Assertions.assertArrayEquals(new String[0], result);
+    }
+
+    @Test
+    void testNormalCaseNoMatches() {
+        String result = StringUtils.substringsBetween("abcdef", "[", "]");
+        // Expected: null (list.isEmpty() is true after loop)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testNormalCaseOnlyOpen() {
+        String result = StringUtils.substringsBetween("abc[def", "[", "]");
+        // Expected: null (indexOf(close) returns -1, breaks loop, list is empty)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testNormalCaseOnlyClose() {
+        String result = StringUtils.substringsBetween("abc]def", "[", "]");
+        // Expected: null (indexOf(open) returns -1, breaks loop, list is empty)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testNormalCaseOpenAtEnd() {
+        String result = StringUtils.substringsBetween("abc[def", "[", "ghi");
+        // Expected: null (open found at end, start becomes length of string, indexOf(close) fails immediately or loop condition fails? 
+        // Actually: start = str.length(), end = str.indexOf(close, start) -> -1. Breaks. List empty -> null.
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testNormalCaseCloseAtEnd() {
+        String result = StringUtils.substringsBetween("abc]def", "[", "]");
+        // Expected: null (open not found)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testNullString() {
+        // Expected: null (first check str == null)
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween(null, "[", "]"));
+    }
+
+    @Test
+    void testNullOpen() {
+        // Expected: null (first check isEmpty(open))
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween("abc", null, "]"));
+    }
+
+    @Test
+    void testNullClose() {
+        // Expected: null (first check isEmpty(close))
+        Assertions.assertThrows(NullPointerException.class, () -> StringUtils.substringsBetween("abc", "[", null));
+    }
+
+    @Test
+    void testEmptyOpen() {
+        // Expected: null (isEmpty(open) is true)
+        Assertions.assertThrows(IllegalArgumentException.class, () -> StringUtils.substringsBetween("abc", "", "]"));
+    }
+
+    @Test
+    void testEmptyClose() {
+        // Expected: null (isEmpty(close) is true)
+        Assertions.assertThrows(IllegalArgumentException.class, () -> StringUtils.substringsBetween("abc", "[", ""));
+    }
+
+    @Test
+    void testOpenLongerThanString() {
+        String result = StringUtils.substringsBetween("a", "ab", "]");
+        // Expected: null (indexOf(open) returns -1 immediately)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testCloseLongerThanString() {
+        String result = StringUtils.substringsBetween("a", "[", "ab");
+        // Expected: null (loop condition pos < strLen - closeLen fails immediately if closeLen > strLen)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testOpenAndCloseSame() {
+        String result = StringUtils.substringsBetween("a[b]c", "[", "]");
+        // Expected: [""] (substring between [ and ] is empty string if they are adjacent like "[]")
+        // Let's use "[]" as input.
+        String input = "[]";
+        String res = StringUtils.substringsBetween(input, "[", "]");
+        // Expected: [""]
+        Assertions.assertArrayEquals(new String[]{""}, res);
+    }
+
+    @Test
+    void testMultipleMatches() {
+        String result = StringUtils.substringsBetween("a[b]c[d]e[f]g", "[", "]");
+        // Expected: ["b", "d", "f"]
+        Assertions.assertArrayEquals(new String[]{"b", "d", "f"}, result);
+    }
+
+    @Test
+    void testMatchesAtStart() {
+        String result = StringUtils.substringsBetween("[abc]def", "[", "]");
+        // Expected: ["abc"]
+        Assertions.assertArrayEquals(new String[]{"abc"}, result);
+    }
+
+    @Test
+    void testMatchesAtEnd() {
+        String result = StringUtils.substringsBetween("abc[def]", "[", "]");
+        // Expected: ["def"]
+        Assertions.assertArrayEquals(new String[]{"def"}, result);
+    }
+
+    @Test
+    void testOpenInsideClose() {
+        String result = StringUtils.substringsBetween("a[b[c]d]e", "[", "]");
+        // Expected: ["c", "d"]
+        Assertions.assertArrayEquals(new String[]{"c", "d"}, result);
+    }
+
+    @Test
+    void testCloseInsideOpen() {
+        String result = StringUtils.substringsBetween("a[b[c]d]e", "[", "]");
+        // Expected: ["c", "d"] (same as above)
+        Assertions.assertArrayEquals(new String[]{"c", "d"}, result);
+    }
+
+    @Test
+    void testOpenAndCloseOverlapping() {
+        String result = StringUtils.substringsBetween("a[b]c[d]e", "[b]", "]");
+        // Expected: null (open not found)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testEmptyStringWithNonEmptyDelimiters() {
+        String result = StringUtils.substringsBetween("", "x", "y");
+        // Expected: [] (strLen == 0 check returns EMPTY_STRING_ARRAY)
+        Assertions.assertArrayEquals(new String[0], result);
+    }
+
+    @Test
+    void testSingleCharStringNoMatches() {
+        String result = StringUtils.substringsBetween("a", "[", "]");
+        // Expected: null (indexOf(open) fails)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testSingleCharStringWithMatches() {
+        String result = StringUtils.substringsBetween("[a]", "[", "]");
+        // Expected: ["a"]
+        Assertions.assertArrayEquals(new String[]{"a"}, result);
+    }
+
+    @Test
+    void testOpenAtEndOfString() {
+        String result = StringUtils.substringsBetween("abc[", "[", "]");
+        // Expected: null (indexOf(close) fails after open)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testCloseAtStartOfString() {
+        String result = StringUtils.substringsBetween("]", "[", "]");
+        // Expected: null (indexOf(open) fails)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testOpenAndCloseIdenticalToSubstringContent() {
+        String result = StringUtils.substringsBetween("abc[def]ghi", "[def]", "]");
+        // Expected: null (open not found as exact substring)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testMultipleSameDelimiters() {
+        String result = StringUtils.substringsBetween("[a][b][c]", "[", "]");
+        // Expected: ["a", "b", "c"]
+        Assertions.assertArrayEquals(new String[]{"a", "b", "c"}, result);
+    }
+
+    @Test
+    void testNoOpenDelimiter() {
+        String result = StringUtils.substringsBetween("abc", "[", "]");
+        // Expected: null
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testNoCloseDelimiter() {
+        String result = StringUtils.substringsBetween("abc]", "[", "]");
+        // Expected: null
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testOpenLongerThanStringLengthMinusCloseLength() {
+        String result = StringUtils.substringsBetween("a", "ab", "c");
+        // Expected: null (indexOf(open) fails)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testCloseLongerThanStringLengthMinusOpenLength() {
+        String result = StringUtils.substringsBetween("a", "[", "abc");
+        // Expected: null (loop condition pos < strLen - closeLen fails immediately if closeLen > strLen)
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testEmptyDelimitersReturnNull() {
+        String result = StringUtils.substringsBetween("abc", "", "");
+        // Expected: null (isEmpty(open) or isEmpty(close))
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testWhitespaceDelimiters() {
+        String result = StringUtils.substringsBetween("a b c", " ", " ");
+        // Expected: ["b", "c"]? No. 
+        // Input: "a b c". Open: " ". Close: " ".
+        // Matches: "a" (between start and first space), "" (between first and second space), "c" (between second space and end? No, close must be found).
+        // Let's trace: 
+        // pos=0. indexOf(" ", 0) -> 1. start=2. indexOf(" ", 2) -> 3. list.add(str.substring(2,3)) -> "b". pos=4.
+        // pos=4. indexOf(" ", 4) -> -1. Break.
+        // Result: ["b"]. Wait, input is "a b c". Indices: a(0), space(1), b(2), space(3), c(4).
+        // First match: open at 1. start=2 (b). close at 3. substring(2,3) is "b". pos=4.
+        // Second match: open at -1. Break.
+        // So result is ["b"].
+        Assertions.assertArrayEquals(new String[]{"b"}, result);
+    }
+
+    @Test
+    void testWhitespaceDelimitersMultiple() {
+        String result = StringUtils.substringsBetween("a b c d", " ", " ");
+        // Expected: ["b", "c"]
+        Assertions.assertArrayEquals(new String[]{"b", "c"}, result);
+    }
+
+    @Test
+    void testOpenAndCloseAreSameString() {
+        String result = StringUtils.substringsBetween("a b c", "b", "b");
+        // Expected: null (open found at 1. start=2. close found at 2? No, indexOf("b", 2) finds the second 'b' at index 4? 
+        // Input: "a b c". Indices: a(0), space(1), b(2), space(3), c(4).
+        // Open "b" at 2. start=3. Close "b" at -1 (not found after index 3). Break. List empty -> null.
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testOpenAndCloseAreSameStringWithMultiple() {
+        String result = StringUtils.substringsBetween("a b a", "a", "a");
+        // Expected: [" "]? 
+        // Input: "a b a". Indices: a(0), space(1), b(2), space(3), a(4).
+        // Open "a" at 0. start=1. Close "a" at 4. substring(1,4) is " b ". Wait, substring(start, end) excludes end.
+        // substring(1, 4) -> indices 1,2,3 -> " b ".
+        // pos = 4 + 1 = 5. Loop ends.
+        // Result: [" b "].
+        Assertions.assertArrayEquals(new String[]{" b "}, result);
+    }
+
+    @Test
+    void testOpenAndCloseAreSameStringWithMultiple2() {
+        String result = StringUtils.substringsBetween("a a a", "a", "a");
+        // Expected: [" ", " "]? 
+        // Input: "a a a". Indices: a(0), space(1), a(2), space(3), a(4).
+        // Open "a" at 0. start=1. Close "a" at 2. substring(1,2) -> " ". pos=3.
+        // Open "a" at 3? No, indexOf("a", 3) finds "a" at 4. start=5. Loop condition pos < strLen - closeLen (5 < 5-1=4) fails? 
+        // Wait, loop condition: pos < strLen - closeLen. strLen=5, closeLen=1. 5 < 4 is

@@ -1,0 +1,99 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CharSetUtilsLlmTest {
+
+    @Test
+    public void testKeep_NormalCase() {
+        // Expected: "abc" because 'd' is not in the set
+        assertEquals("abc", CharSetUtils.keep("abcd", "abc"));
+    }
+
+    @Test
+    public void testKeep_EmptyString() {
+        // Expected: "" because the input string is empty
+        assertEquals("", CharSetUtils.keep("", "abc"));
+    }
+
+    @Test
+    public void testKeep_NullInput() {
+        // Expected: null because the input string is null
+        assertNull(CharSetUtils.keep(null, "abc"));
+    }
+
+    @Test
+    public void testKeep_EmptySet() {
+        // Expected: "" because the set is empty
+        assertEquals("", CharSetUtils.keep("abcd", ""));
+    }
+
+    @Test
+    public void testKeep_AllCharactersInSet() {
+        // Expected: "abcd" because all characters are in the set
+        assertEquals("abcd", CharSetUtils.keep("abcd", "abcd"));
+    }
+
+    @Test
+    public void testKeep_NoCharactersInSet() {
+        // Expected: "" because no characters are in the set
+        assertEquals("", CharSetUtils.keep("abcd", "xyz"));
+    }
+
+    @Test
+    public void testKeep_MixedCharacters() {
+        // Expected: "abc" because 'd' is not in the set
+        assertEquals("abc", CharSetUtils.keep("abcde", "abc"));
+    }
+
+    @Test
+    public void testKeep_MultipleSets() {
+        // Expected: "abc" because 'd' and 'e' are not in the sets
+        assertEquals("abc", CharSetUtils.keep("abcde", "abc", "xyz"));
+    }
+
+    @Test
+    public void testKeep_MixedCase() {
+        // Expected: "Abc" because 'd' is not in the set
+        assertEquals("Abc", CharSetUtils.keep("Abcd", "Abc"));
+    }
+
+    @Test
+    public void testKeep_SpecialCharacters() {
+        // Expected: "!@#" because '@' and '#' are not in the set
+        assertEquals("!@#", CharSetUtils.keep("!@#$%", "!@#"));
+    }
+
+    @Test
+    public void testKeep_EmptyInputAndSet() {
+        // Expected: "" because both input and set are empty
+        assertEquals("", CharSetUtils.keep("", ""));
+    }
+
+    @Test
+    public void testKeep_EmptyInputAndNonEmptySet() {
+        // Expected: "" because the input string is empty
+        assertEquals("", CharSetUtils.keep("", "abc"));
+    }
+
+    @Test
+    public void testKeep_NonEmptyInputAndEmptySet() {
+        // Expected: "" because the set is empty
+        assertEquals("", CharSetUtils.keep("abc", ""));
+    }
+
+    @Test
+    public void testKeep_MultipleEmptySets() {
+        // Expected: "" because all sets are empty
+        assertEquals("", CharSetUtils.keep("abc", "", ""));
+    }
+
+    @Test
+    public void testKeep_MultipleNonEmptySets() {
+        // Expected: "abc" because 'd' and 'e' are not in the sets
+        assertEquals("abc", CharSetUtils.keep("abcde", "abc", "xyz", "123"));
+    }
+}
+```

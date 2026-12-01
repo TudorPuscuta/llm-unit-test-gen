@@ -1,0 +1,168 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+createBigInteger of the class NumberUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3.math;", class name NumberUtilsLlmTest.
+- createBigInteger is static: call it directly as NumberUtils.createBigInteger(...). Do not create a NumberUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on NumberUtils itself: the tests must
+  call the real method createBigInteger of a real NumberUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of createBigInteger actually throws.
+- Compute every expected value by following the code of createBigInteger step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (NumberUtils): fields, constructors and the method createBigInteger
+in full; the bodies of the other methods are omitted.
+import java.lang.reflect.Array;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.Objects;
+import java.util.function.Consumer;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Validate;
+
+public class NumberUtils {
+    public static final Long LONG_ZERO = Long.valueOf(0L);
+    public static final Long LONG_ONE = Long.valueOf(1L);
+    public static final Long LONG_MINUS_ONE = Long.valueOf(-1L);
+    public static final Integer INTEGER_ZERO = Integer.valueOf(0);
+    public static final Integer INTEGER_ONE = Integer.valueOf(1);
+    public static final Integer INTEGER_TWO = Integer.valueOf(2);
+    public static final Integer INTEGER_MINUS_ONE = Integer.valueOf(-1);
+    public static final Short SHORT_ZERO = Short.valueOf((short) 0);
+    public static final Short SHORT_ONE = Short.valueOf((short) 1);
+    public static final Short SHORT_MINUS_ONE = Short.valueOf((short) -1);
+    public static final Byte BYTE_ZERO = Byte.valueOf((byte) 0);
+    public static final Byte BYTE_ONE = Byte.valueOf((byte) 1);
+    public static final Byte BYTE_MINUS_ONE = Byte.valueOf((byte) -1);
+    public static final Double DOUBLE_ZERO = Double.valueOf(0.0d);
+    public static final Double DOUBLE_ONE = Double.valueOf(1.0d);
+    public static final Double DOUBLE_MINUS_ONE = Double.valueOf(-1.0d);
+    public static final Float FLOAT_ZERO = Float.valueOf(0.0f);
+    public static final Float FLOAT_ONE = Float.valueOf(1.0f);
+    public static final Float FLOAT_MINUS_ONE = Float.valueOf(-1.0f);
+    public static final Long LONG_INT_MAX_VALUE = Long.valueOf(Integer.MAX_VALUE);
+    public static final Long LONG_INT_MIN_VALUE = Long.valueOf(Integer.MIN_VALUE);
+
+    @Deprecated
+    public NumberUtils() {
+    
+    }
+
+    public static BigInteger createBigInteger(final String str) {
+        if (str == null) {
+            return null;
+        }
+        if (str.isEmpty()) {
+            throw new NumberFormatException("An empty string is not a valid number");
+        }
+        int pos = 0;
+        int radix = 10;
+        boolean negate = false;
+        final char char0 = str.charAt(0);
+        if (char0 == '-') {
+            negate = true;
+            pos = 1;
+        } else if (char0 == '+') {
+            pos = 1;
+        }
+        if (str.startsWith("0x", pos) || str.startsWith("0X", pos)) {
+            radix = 16;
+            pos += 2;
+        } else if (str.startsWith("#", pos)) {
+            radix = 16;
+            pos++;
+        } else if (str.startsWith("0", pos) && str.length() > pos + 1) {
+            radix = 8;
+            pos++;
+        }
+        if (str.startsWith("-", pos) || str.startsWith("+", pos)) {
+    
+            throw new NumberFormatException("Sign character in wrong position");
+        }
+        final BigInteger value = new BigInteger(str.substring(pos), radix);
+        return negate ? value.negate() : value;
+    }
+
+    // other members (bodies omitted):
+    private static <T> boolean accept(final Consumer<T> consumer, final T obj);
+    public static int compare(final byte x, final byte y);
+    public static int compare(final int x, final int y);
+    public static int compare(final long x, final long y);
+    public static int compare(final short x, final short y);
+    public static BigDecimal createBigDecimal(final String str);
+    public static Double createDouble(final String str);
+    public static Float createFloat(final String str);
+    public static Integer createInteger(final String str);
+    public static Long createLong(final String str);
+    public static Number createNumber(final String str);
+    private static String getMantissa(final String str, final int stopPos);
+    private static boolean isAllZeros(final String str);
+    public static boolean isCreatable(final String str);
+    public static boolean isDigits(final String str);
+    public static boolean isNumber(final String str);
+    public static boolean isParsable(final String str);
+    private static boolean isSign(final char ch);
+    private static boolean isZero(final String mant, final String dec);
+    public static byte max(final byte... array);
+    public static byte max(byte a, final byte b, final byte c);
+    public static double max(final double... array);
+    public static double max(final double a, final double b, final double c);
+    public static float max(final float... array);
+    public static float max(final float a, final float b, final float c);
+    public static int max(final int... array);
+    public static int max(int a, final int b, final int c);
+    public static long max(final long... array);
+    public static long max(long a, final long b, final long c);
+    public static short max(final short... array);
+    public static short max(short a, final short b, final short c);
+    public static byte min(final byte... array);
+    public static byte min(byte a, final byte b, final byte c);
+    public static double min(final double... array);
+    public static double min(final double a, final double b, final double c);
+    public static float min(final float... array);
+    public static float min(final float a, final float b, final float c);
+    public static int min(final int... array);
+    public static int min(int a, final int b, final int c);
+    public static long min(final long... array);
+    public static long min(long a, final long b, final long c);
+    public static short min(final short... array);
+    public static short min(short a, final short b, final short c);
+    public static byte toByte(final String str);
+    public static byte toByte(final String str, final byte defaultValue);
+    public static double toDouble(final BigDecimal value);
+    public static double toDouble(final BigDecimal value, final double defaultValue);
+    public static double toDouble(final String str);
+    public static double toDouble(final String str, final double defaultValue);
+    public static float toFloat(final String str);
+    public static float toFloat(final String str, final float defaultValue);
+    public static int toInt(final String str);
+    public static int toInt(final String str, final int defaultValue);
+    public static long toLong(final String str);
+    public static long toLong(final String str, final long defaultValue);
+    public static BigDecimal toScaledBigDecimal(final BigDecimal value);
+    public static BigDecimal toScaledBigDecimal(final BigDecimal value, final int scale, final RoundingMode roundingMode);
+    public static BigDecimal toScaledBigDecimal(final Double value);
+    public static BigDecimal toScaledBigDecimal(final Double value, final int scale, final RoundingMode roundingMode);
+    public static BigDecimal toScaledBigDecimal(final Float value);
+    public static BigDecimal toScaledBigDecimal(final Float value, final int scale, final RoundingMode roundingMode);
+    public static BigDecimal toScaledBigDecimal(final String value);
+    public static BigDecimal toScaledBigDecimal(final String value, final int scale, final RoundingMode roundingMode);
+    public static short toShort(final String str);
+    public static short toShort(final String str, final short defaultValue);
+    private static void validateArray(final Object array);
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)

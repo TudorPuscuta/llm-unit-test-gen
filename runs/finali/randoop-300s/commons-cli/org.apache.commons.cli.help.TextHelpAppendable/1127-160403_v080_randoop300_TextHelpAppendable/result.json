@@ -1,0 +1,18 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 300,
+  "seed" : 42,
+  "project" : "commons-cli",
+  "class" : "org.apache.commons.cli.help.TextHelpAppendable",
+  "methods" : [ "indexOfWrap", "appendList", "appendHeader" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.apache.commons.cli.help.TableDefinition", "org.apache.commons.cli.help.TextStyle" ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-300s\\commons-cli\\org.apache.commons.cli.help.TextHelpAppendable\\1127-160403_v080_randoop300_TextHelpAppendable\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.cli.help.TextHelpAppendable --testclass=org.apache.commons.cli.help.TableDefinition --testclass=org.apache.commons.cli.help.TextStyle --time-limit=300 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-300s\\commons-cli\\org.apache.commons.cli.help.TextHelpAppendable\\1127-160403_v080_randoop300_TextHelpAppendable\\randoop_out --junit-package-name=org.apache.commons.cli.help --regression-test-basename=TextHelpAppendableRandoopTest",
+  "randoopSeconds" : 323,
+  "testFiles" : 0,
+  "testsGenerated" : 0,
+  "outcome" : "NO_TESTS",
+  "totalSeconds" : 330,
+  "workspaceKept" : false
+}

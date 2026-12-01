@@ -1,0 +1,91 @@
+package org.apache.commons.cli;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionLlmTest {
+
+    @InjectMocks
+    private Option option;
+
+    @Mock
+    private Converter<?, ?> converter;
+
+    @BeforeEach
+    public void setUp() {
+        option = new Option("option", true, "description");
+    }
+
+    @Test
+    public void testProcessValue_NormalCase() {
+        // Given
+        String value = "value1,value2";
+        option.setArgCount(2);
+        option.setValueSeparator(',');
+
+        // When
+        option.processValue(value);
+
+        // Then
+        assertEquals(2, option.getValuesList().size());
+        assertEquals("value1", option.getValuesList().get(0));
+        assertEquals("value2", option.getValuesList().get(1));
+    }
+
+    @Test
+    public void testProcessValue_BoundaryCase_EmptyValue() {
+        // Given
+        String value = "";
+        option.setArgCount(1);
+
+        // When
+        option.processValue(value);
+
+        // Then
+        assertEquals(1, option.getValuesList().size());
+        assertEquals("", option.getValuesList().get(0));
+    }
+
+    @Test
+    public void testProcessValue_BoundaryCase_ZeroValues() {
+        // Given
+        String value = "";
+        option.setArgCount(0);
+
+        // When
+        option.processValue(value);
+
+        // Then
+        assertTrue(option.getValuesList().isEmpty());
+    }
+
+    @Test
+    public void testProcessValue_Exception_NoArgsAllowed() {
+        // Given
+        option.setArgCount(Option.UNINITIALIZED);
+
+        // When & Then
+        assertThrows(IllegalStateException.class, () -> option.processValue("value"));
+    }
+
+    @Test
+    public void testProcessValue_Exception_NullValue() {
+        // Given
+        String value = null;
+        option.setArgCount(1);
+
+        // When & Then
+        assertThrows(NullPointerException.class, () -> option.processValue(value));
+    }
+}

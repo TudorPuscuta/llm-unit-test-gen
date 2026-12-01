@@ -1,0 +1,9 @@
+Test disattivati con @Disabled perche' falliscono sul codice attuale
+(restano nella classe di test; da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testOverlayEndNegative (giro 1): AssertionFailedError: expected: <Hello, Java!> but was: <JavaWorld!>
+- testOverlayEmptyOverlay (giro 1): AssertionFailedError: expected: <Hello,   !> but was: <Hello, !>
+- testOverlayStartNegative (giro 1): AssertionFailedError: expected: <Java, World!> but was: <Java!>
+- testOverlayNullOverlay (giro 1): AssertionFailedError: expected: <Hello,   !> but was: <Hello, !>
+- testOverlayStartGreaterThanLength (giro 1): AssertionFailedError: expected: <Hello, Java!> but was: <Hello, WorldJava>
+- testOverlayEndGreaterThanLength (giro 1): AssertionFailedError: expected: <Hello, Java!> but was: <Hello, Java>

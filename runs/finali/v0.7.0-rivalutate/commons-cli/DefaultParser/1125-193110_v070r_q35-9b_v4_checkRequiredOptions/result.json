@@ -1,0 +1,114 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\DefaultParser\\1125-193110_v063_q35-9b_v4_checkRequiredOptions",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "DefaultParser",
+  "method" : "checkRequiredOptions",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 790,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testCheckRequiredOptions_WhenExpectedOptsIsEmpty_ShouldNotThrow",
+      "round" : 1,
+      "error" : "no suitable method found for assertThrows(java.lang.Class<java.lang.NullPointerException>,()->{ },java.lang.Class<org.apache.commons.cli.MissingOptionException>)"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 1,
+    "testsLeft" : 2
+  },
+  "evaluation" : {
+    "testsGenerated" : 3,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 1,
+    "pruning" : {
+      "outcome" : "RESCUED_NOT_NEEDED",
+      "testsKept" : 2
+    },
+    "testsRun" : 2,
+    "testsPassed" : 2,
+    "testsFailing" : 0,
+    "passRate" : 66.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 226,
+          "pct" : 3.1
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 204,
+          "pct" : 0.5
+        },
+        "instruction" : {
+          "covered" : 22,
+          "total" : 1069,
+          "pct" : 2.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 2,
+          "total" : 3,
+          "pct" : 66.7
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 11,
+          "pct" : 90.9
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 226,
+          "pct" : 3.1
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 204,
+          "pct" : 0.5
+        },
+        "instruction" : {
+          "covered" : 22,
+          "total" : 1069,
+          "pct" : 2.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 2,
+          "total" : 3,
+          "pct" : 66.7
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 11,
+          "pct" : 90.9
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 2
+  },
+  "evaluationSeconds" : 19,
+  "workspaceKept" : false
+}

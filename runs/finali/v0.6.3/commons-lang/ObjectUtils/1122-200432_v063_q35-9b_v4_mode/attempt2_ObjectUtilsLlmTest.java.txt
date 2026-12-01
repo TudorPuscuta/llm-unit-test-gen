@@ -1,0 +1,119 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import java.util.Arrays;
+import java.util.List;
+
+public class ObjectUtilsLlmTest {
+
+    @Test
+    void testModeSingleElement() {
+        // Input: [1] -> Map: {1=1}. Max=1, Result=1.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1));
+    }
+
+    @Test
+    void testModeTwoDifferentElements() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. First entry (1) sets max=1, result=1. Second entry (2) cmp==max, so result=null.
+        Assertions.assertNull(ObjectUtils.mode(1, 2));
+    }
+
+    @Test
+    void testModeTwoSameElements() {
+        // Input: [1, 1] -> Map: {1=2}. Max=2, Result=1.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1, 1));
+    }
+
+    @Test
+    void testModeThreeElementsOneMostFrequent() {
+        // Input: [1, 2, 1] -> Map: {1=2, 2=1}. 
+        // Entry (1,2): max=0->2, result=1.
+        // Entry (2,1): cmp=1 < max=2, ignore.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1, 2, 1));
+    }
+
+    @Test
+    void testModeThreeElementsTwoMostFrequent() {
+        // Input: [1, 2, 3] -> Map: {1=1, 2=1, 3=1}. All counts equal. Result is null.
+        Assertions.assertNull(ObjectUtils.mode(1, 2, 3));
+    }
+
+    @Test
+    void testModeEmptyArray() {
+        // Input: [] -> ArrayUtils.isNotEmpty(items) is false. Returns null immediately.
+        Assertions.assertNull(ObjectUtils.mode());
+    }
+
+    @Test
+    void testModeNullValues() {
+        // Input: [null, null] -> Map: {null=2}. Max=2, Result=null.
+        Assertions.assertNull(ObjectUtils.mode(null, null));
+    }
+
+    @Test
+    void testModeMixedNullAndValue() {
+        // Input: [null, 1] -> Map: {null=1, 1=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(null, 1));
+    }
+
+    @Test
+    void testModeNullMostFrequent() {
+        // Input: [null, 1, null] -> Map: {null=2, 1=1}. Result null.
+        Assertions.assertNull(ObjectUtils.mode(null, 1, null));
+    }
+
+    @Test
+    void testModeStringValues() {
+        // Input: ["a", "b"] -> Map: {"a":1, "b":1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode("a", "b"));
+    }
+
+    @Test
+    void testModeStringMostFrequent() {
+        // Input: ["a", "b", "a"] -> Map: {"a":2, "b":1}. Result "a".
+        Assertions.assertEquals("a", ObjectUtils.mode("a", "b", "a"));
+    }
+
+    @Test
+    void testModeLongValues() {
+        // Input: [1L, 2L] -> Map: {1L=1, 2L=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1L, 2L));
+    }
+
+    @Test
+    void testModeDoubleValues() {
+        // Input: [1.0, 2.0] -> Map: {1.0=1, 2.0=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1.0, 2.0));
+    }
+
+    @Test
+    void testModeBooleanValues() {
+        // Input: [true, false] -> Map: {true=1, false=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(true, false));
+    }
+
+    @Test
+    void testModeCharValues() {
+        // Input: ['a', 'b'] -> Map: {'a'=1, 'b'=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode('a', 'b'));
+    }
+
+    @Test
+    void testModeFloatValues() {
+        // Input: [1.0f, 2.0f] -> Map: {1.0f=1, 2.0f=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1.0f, 2.0f));
+    }
+
+    @Test
+    void testModeByteValues() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode((byte)1, (byte)2));
+    }
+
+    @Test
+    void testModeShortValues() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode((short)1, (short)2));
+    }
+}

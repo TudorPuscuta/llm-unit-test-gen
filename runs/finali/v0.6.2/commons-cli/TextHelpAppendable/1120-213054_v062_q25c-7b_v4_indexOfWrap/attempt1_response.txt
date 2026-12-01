@@ -1,0 +1,123 @@
+```java
+package org.apache.commons.cli.help;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class TextHelpAppendableLlmTest {
+
+    @Test
+    public void testIndexOfWrap_NormalCase() {
+        // Expected value: 10 (breaks at the space after "Hello")
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 0);
+        Assertions.assertEquals(10, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_EmptyString() {
+        // Expected value: 0 (no characters to break)
+        int result = TextHelpAppendable.indexOfWrap("", 10, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_ZeroWidth() {
+        // Expected value: IllegalArgumentException
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            TextHelpAppendable.indexOfWrap("Hello", 0, 0);
+        });
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_StartPosAtEnd() {
+        // Expected value: 11 (breaks at the end of the string)
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 11);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_StartPosBeyondEnd() {
+        // Expected value: IllegalArgumentException
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            TextHelpAppendable.indexOfWrap("Hello", 10, 12);
+        });
+    }
+
+    @Test
+    public void testIndexOfWrap_BreakCharAtEnd() {
+        // Expected value: 11 (breaks at the end of the string)
+        int result = TextHelpAppendable.indexOfWrap("Hello\nWorld", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_NoBreakChar() {
+        // Expected value: 11 (breaks at the end of the string)
+        int result = TextHelpAppendable.indexOfWrap("HelloWorld", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtEnd() {
+        // Expected value: 11 (breaks at the end of the string)
+        int result = TextHelpAppendable.indexOfWrap("Hello World ", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtStart() {
+        // Expected value: 1 (breaks at the first non-whitespace character)
+        int result = TextHelpAppendable.indexOfWrap(" Hello World", 15, 0);
+        Assertions.assertEquals(1, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceInMiddle() {
+        // Expected value: 6 (breaks at the space after "Hello")
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 5);
+        Assertions.assertEquals(6, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtEndOfLine() {
+        // Expected value: 11 (breaks at the end of the string)
+        int result = TextHelpAppendable.indexOfWrap("Hello World\n", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtStartOfLine() {
+        // Expected value: 1 (breaks at the first non-whitespace character)
+        int result = TextHelpAppendable.indexOfWrap("\nHello World", 15, 1);
+        Assertions.assertEquals(1, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceInMiddleOfLine() {
+        // Expected value: 6 (breaks at the space after "Hello")
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 5);
+        Assertions.assertEquals(6, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtEndOfLineWithBreakChar() {
+        // Expected value: 11 (breaks at the end of the string)
+        int result = TextHelpAppendable.indexOfWrap("Hello World\n", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtStartOfLineWithBreakChar() {
+        // Expected value: 1 (breaks at the first non-whitespace character)
+        int result = TextHelpAppendable.indexOfWrap("\nHello World", 15, 1);
+        Assertions.assertEquals(1, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceInMiddleOfLineWithBreakChar() {
+        // Expected value: 6 (breaks at the space after "Hello")
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 5);
+        Assertions.assertEquals(6, result);
+    }
+}
+```

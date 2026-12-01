@@ -1,0 +1,34 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\DefaultParser\\1123-213447_v063_q35-9b_v4_handleConcatenatedOptions",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "DefaultParser",
+  "method" : "handleConcatenatedOptions",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 656,
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ ],
+    "linesOutsideTests" : [ 41 ],
+    "status" : "ERRORS_OUTSIDE_TESTS",
+    "rounds" : 1,
+    "testsRemoved" : 0,
+    "testsLeft" : 0
+  },
+  "evaluation" : {
+    "testsGenerated" : 6,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

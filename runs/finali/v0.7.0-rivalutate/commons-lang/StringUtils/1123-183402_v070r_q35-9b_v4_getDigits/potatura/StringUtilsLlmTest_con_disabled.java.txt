@@ -1,0 +1,315 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testGetDigits_EmptyString() {
+        // Input is empty, returns empty string immediately.
+        String result = StringUtils.getDigits("");
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_NullString() {
+        // Input is null, isEmpty(null) returns true, returns null.
+        String result = StringUtils.getDigits(null);
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    void testGetDigits_OnlyDigits() {
+        // All characters are digits, count equals length, returns original string.
+        String input = "12345";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("12345", result);
+    }
+
+    @Test
+    void testGetDigits_NoDigits() {
+        // No digits found, count remains 0, returns empty string.
+        String input = "abc!@#";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_MixedContent() {
+        // Extracts only digit characters from mixed content.
+        String input = "a1b2c3d4e5f6";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123456", result);
+    }
+
+    @Test
+    void testGetDigits_SingleDigit() {
+        // Single digit in a string.
+        String input = "x9y";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("9", result);
+    }
+
+    @Test
+    void testGetDigits_UnicodeDigits() {
+        // Tests handling of Unicode digits (e.g., Arabic-Indic digits).
+        // '\u0660' is U+0660 (Arabic-Indic Digit Zero), '\u0661' is U+0661.
+        String input = "abc\u0660\u0661def";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("\u0660\u0661", result);
+    }
+
+    @Test
+    void testGetDigits_WithSpaces() {
+        // Spaces are not digits, should be ignored.
+        String input = "1 2 3";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNewlines() {
+        // Newlines are not digits, should be ignored.
+        String input = "1\n2\r3";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithSpecialChars() {
+        // Special characters are not digits, should be ignored.
+        String input = "!@#$%^&*()";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <02468101214161820> but was: <02468101214161820222>")
+    @Test
+    void testGetDigits_LargeString() {
+        // Tests performance and correctness with a large string containing digits.
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 10000; i++) {
+            if (i % 2 == 0) {
+                sb.append(i);
+            } else {
+                sb.append("x");
+            }
+        }
+        String input = sb.toString();
+        String result = StringUtils.getDigits(input);
+        // Expected: even numbers concatenated.
+        Assertions.assertEquals("02468101214161820", result.substring(0, 20));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <> but was: <0>")
+    @Test
+    void testGetDigits_WithSurrogatePairs() {
+        // Tests handling of characters that require surrogate pairs (though digits are usually BMP).
+        // This ensures the codePointAt logic works correctly.
+        String input = "a\u1F600b"; // 'a', emoji, 'b'
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_WithCombiningMarks() {
+        // Combining marks are not digits.
+        String input = "e\u0301"; // 'e' with acute accent
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_WithZeroWidthJoiner() {
+        // Zero width joiner is not a digit.
+        String input = "a\u200D1";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("1", result);
+    }
+
+    @Test
+    void testGetDigits_WithPrivateUseArea() {
+        // Private use area characters are not digits.
+        String input = "\uE000\uE001";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_WithPunctuation() {
+        // Punctuation marks are not digits.
+        String input = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_WithLetters() {
+        // Letters are not digits.
+        String input = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_WithSymbols() {
+        // Symbols are not digits.
+        String input = "[]{};:'\"<>@#$%^&*()-+=|\\`~";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndLetters() {
+        // Mixed numbers and letters.
+        String input = "123abc456def789";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123456789", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndSpaces() {
+        // Numbers and spaces.
+        String input = "1 2 3 4 5";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("12345", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndNewlines() {
+        // Numbers and newlines.
+        String input = "1\n2\r3\f";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndTabs() {
+        // Numbers and tabs.
+        String input = "1\t2\t3\t4\t5";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("12345", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndCarriageReturns() {
+        // Numbers and carriage returns.
+        String input = "1\r\n2\r\n3";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndFormFeeds() {
+        // Numbers and form feeds.
+        String input = "1\f2\f3";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherSymbols() {
+        // Numbers and other symbols.
+        String input = "1!@#2$%^3&*()";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherPunctuation() {
+        // Numbers and other punctuation.
+        String input = "1;:<>?@[]{}";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("1", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherLetters() {
+        // Numbers and other letters.
+        String input = "1a2b3c4d5e6f7g8h9i0j";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("1234567890", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherDigits() {
+        // Numbers and other digits.
+        String input = "1234567890";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("1234567890", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeDigits() {
+        // Numbers and other Unicode digits.
+        String input = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeLetters() {
+        // Numbers and other Unicode letters.
+        String input = "123\u0645\u0646\u0627";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeSymbols() {
+        // Numbers and other Unicode symbols.
+        String input = "123\u2020\u2021\u2022";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodePunctuation() {
+        // Numbers and other Unicode punctuation.
+        String input = "123\u2018\u2019\u201C";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeControlChars() {
+        // Numbers and other Unicode control chars.
+        String input = "123\u0000\u0001\u0002";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeWhitespace() {
+        // Numbers and other Unicode whitespace.
+        String input = "123\u00A0\u2000\u2001";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeSeparators() {
+        // Numbers and other Unicode separators.
+        String input = "123\u00A9\u00AE\u2122";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeCurrencySymbols() {
+        // Numbers and other Unicode currency symbols.
+        String input = "123\u00A3\u00A4\u00A5";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+
+    @Test
+    void testGetDigits_WithNumbersAndOtherUnicodeModifierSymbols() {
+        // Numbers and other Unicode modifier symbols.
+        String input = "123\u02C6\u02D0\u02D1";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals("123", result);
+    }
+}

@@ -1,0 +1,119 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class ObjectUtilsLlmTest {
+
+    @Test
+    public void testModeNormalCase() {
+        // Given
+        String[] items = {"apple", "banana", "apple", "orange", "banana", "apple"};
+        // When
+        String result = ObjectUtils.mode(items);
+        // Then
+        Assertions.assertEquals("apple", result); // "apple" appears 3 times, more than any other item
+    }
+
+    @Test
+    public void testModeBoundaryCaseEmptyArray() {
+        // Given
+        String[] items = {};
+        // When
+        String result = ObjectUtils.mode(items);
+        // Then
+        Assertions.assertNull(result); // Empty array should return null
+    }
+
+    @Test
+    public void testModeBoundaryCaseSingleElement() {
+        // Given
+        String[] items = {"apple"};
+        // When
+        String result = ObjectUtils.mode(items);
+        // Then
+        Assertions.assertEquals("apple", result); // Single element should return that element
+    }
+
+    @Test
+    public void testModeBoundaryCaseTwoElements() {
+        // Given
+        String[] items = {"apple", "banana"};
+        // When
+        String result = ObjectUtils.mode(items);
+        // Then
+        Assertions.assertNull(result); // Both elements appear once, no mode
+    }
+
+    @Test
+    public void testModeBoundaryCaseNullElements() {
+        // Given
+        String[] items = {null, null, "apple"};
+        // When
+        String result = ObjectUtils.mode(items);
+        // Then
+        Assertions.assertEquals(null, result); // Null elements should be ignored
+    }
+
+    @Test
+    public void testModeBoundaryCaseAllNullElements() {
+        // Given
+        String[] items = {null, null, null};
+        // When
+        String result = ObjectUtils.mode(items);
+        // Then
+        Assertions.assertNull(result); // All null elements should return null
+    }
+
+    @Test
+    public void testModeBoundaryCaseEmptyCollection() {
+        // Given
+        Collection<String> items = new ArrayList<>();
+        // When
+        String result = ObjectUtils.mode(items.toArray(new String[0]));
+        // Then
+        Assertions.assertNull(result); // Empty collection should return null
+    }
+
+    @Test
+    public void testModeBoundaryCaseSingleElementCollection() {
+        // Given
+        Collection<String> items = Arrays.asList("apple");
+        // When
+        String result = ObjectUtils.mode(items.toArray(new String[0]));
+        // Then
+        Assertions.assertEquals("apple", result); // Single element should return that element
+    }
+
+    @Test
+    public void testModeBoundaryCaseTwoElementsCollection() {
+        // Given
+        Collection<String> items = Arrays.asList("apple", "banana");
+        // When
+        String result = ObjectUtils.mode(items.toArray(new String[0]));
+        // Then
+        Assertions.assertNull(result); // Both elements appear once, no mode
+    }
+
+    @Test
+    public void testModeBoundaryCaseNullElementsCollection() {
+        // Given
+        Collection<String> items = Arrays.asList(null, null, "apple");
+        // When
+        String result = ObjectUtils.mode(items.toArray(new String[0]));
+        // Then
+        Assertions.assertEquals(null, result); // Null elements should be ignored
+    }
+
+    @Test
+    public void testModeBoundaryCaseAllNullElementsCollection() {
+        // Given
+        Collection<String> items = Arrays.asList(null, null, null);
+        // When
+        String result = ObjectUtils.mode(items.toArray(new String[0]));
+        // Then
+        Assertions.assertNull(result); // All null elements should return null
+    }
+}
+```

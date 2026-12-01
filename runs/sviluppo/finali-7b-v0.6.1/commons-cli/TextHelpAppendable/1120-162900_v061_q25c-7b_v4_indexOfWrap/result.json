@@ -1,0 +1,213 @@
+{
+  "prototypeVersion" : "0.6.1",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "TextHelpAppendable",
+  "method" : "indexOfWrap",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 3780,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3780" ],
+    "evalTokens" : 1087,
+    "tokensPerSecond" : 5.41,
+    "llmSeconds" : 288.8,
+    "promptTokens" : 2689,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 12.1,
+    "testsRun" : 16,
+    "failures" : 11,
+    "errors" : 0,
+    "feedback" : "testIndexOfWrap_NoBreakChar: AssertionFailedError: expected: <11> but was: <10>  (at TextHelpAppendableLlmTest.java:56)\n    line 56: Assertions.assertEquals(11, result);\ntestIndexOfWrap_BreakCharAtEnd: AssertionFailedError: expected: <11> but was: <5>  (at TextHelpAppendableLlmTest.java:49)\n    line 49: Assertions.assertEquals(11, result);\ntestIndexOfWrap_WhitespaceInMiddle: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:77)\n    line 77: Assertions.assertEquals(6, result);\ntestIndexOfWrap_WhitespaceAtEnd: AssertionFailedError: expected: <11> but was: <12>  (at TextHelpAppendableLlmTest.java:63)\n    line 63: Assertions.assertEquals(11, result);\ntestIndexOfWrap_WhitespaceAtStart: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:70)\n    line 70: Assertions.assertEquals(1, result);\ntestIndexOfWrap_WhitespaceAtStartOfLineWithBreakChar: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:112)\n    line 112: Assertions.assertEquals(1, result);\ntestIndexOfWrap_WhitespaceInMiddleOfLine: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:98)\n    line 98: Assertions.assertEquals(6, result);\ntestIndexOfWrap_WhitespaceInMiddleOfLineWithBreakChar: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:119)\n    line 119: Assertions.assertEquals(6, result);\ntestIndexOfWrap_BoundaryCase_StartPosBeyondEnd: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at TextHelpAppendableLlmTest.java:40)\n    line 40: Assertions.assertThrows(IllegalArgumentException.class, () -> {\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3630,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5330", "L2=3630" ],
+    "evalTokens" : 829,
+    "tokensPerSecond" : 5.18,
+    "llmSeconds" : 257.9,
+    "promptTokens" : 2938,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 14.4,
+    "testsRun" : 16,
+    "failures" : 11,
+    "errors" : 0,
+    "feedback" : "testIndexOfWrap_NoBreakChar: AssertionFailedError: expected: <11> but was: <10>  (at TextHelpAppendableLlmTest.java:49)\n    line 49: Assertions.assertEquals(11, result);\ntestIndexOfWrap_BreakCharAtEnd: AssertionFailedError: expected: <11> but was: <5>  (at TextHelpAppendableLlmTest.java:43)\n    line 43: Assertions.assertEquals(11, result);\ntestIndexOfWrap_WhitespaceInMiddle: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:67)\n    line 67: Assertions.assertEquals(6, result);\ntestIndexOfWrap_WhitespaceAtEnd: AssertionFailedError: expected: <11> but was: <12>  (at TextHelpAppendableLlmTest.java:55)\n    line 55: Assertions.assertEquals(11, result);\ntestIndexOfWrap_WhitespaceAtStart: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:61)\n    line 61: Assertions.assertEquals(1, result);\ntestIndexOfWrap_WhitespaceAtStartOfLineWithBreakChar: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:97)\n    line 97: Assertions.assertEquals(1, result);\ntestIndexOfWrap_WhitespaceInMiddleOfLine: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:85)\n    line 85: Assertions.assertEquals(6, result);\ntestIndexOfWrap_WhitespaceInMiddleOfLineWithBreakChar: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:103)\n    line 103: Assertions.assertEquals(6, result);\ntestIndexOfWrap_BoundaryCase_StartPosBeyondEnd: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at TextHelpAppendableLlmTest.java:35)\n    line 35: Assertions.assertThrows(IllegalArgumentException.class, () -> {\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3335,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5035", "L2=3335" ],
+    "evalTokens" : 829,
+    "tokensPerSecond" : 4.97,
+    "llmSeconds" : 262.0,
+    "promptTokens" : 2678,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 12.2,
+    "testsRun" : 16,
+    "failures" : 11,
+    "errors" : 0,
+    "feedback" : "testIndexOfWrap_NoBreakChar: AssertionFailedError: expected: <11> but was: <10>  (at TextHelpAppendableLlmTest.java:49)\n    line 49: Assertions.assertEquals(11, result);\ntestIndexOfWrap_BreakCharAtEnd: AssertionFailedError: expected: <11> but was: <5>  (at TextHelpAppendableLlmTest.java:43)\n    line 43: Assertions.assertEquals(11, result);\ntestIndexOfWrap_WhitespaceInMiddle: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:67)\n    line 67: Assertions.assertEquals(6, result);\ntestIndexOfWrap_WhitespaceAtEnd: AssertionFailedError: expected: <11> but was: <12>  (at TextHelpAppendableLlmTest.java:55)\n    line 55: Assertions.assertEquals(11, result);\ntestIndexOfWrap_WhitespaceAtStart: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:61)\n    line 61: Assertions.assertEquals(1, result);\ntestIndexOfWrap_WhitespaceAtStartOfLineWithBreakChar: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:97)\n    line 97: Assertions.assertEquals(1, result);\ntestIndexOfWrap_WhitespaceInMiddleOfLine: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:85)\n    line 85: Assertions.assertEquals(6, result);\ntestIndexOfWrap_WhitespaceInMiddleOfLineWithBreakChar: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:103)\n    line 103: Assertions.assertEquals(6, result);\ntestIndexOfWrap_BoundaryCase_StartPosBeyondEnd: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at TextHelpAppendableLlmTest.java:35)\n    line 35: Assertions.assertThrows(IllegalArgumentException.class, () -> {\n... (truncated)"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 847,
+  "evaluation" : {
+    "testsGenerated" : 16,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testIndexOfWrap_NoBreakChar",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <11> but was: <10>"
+      }, {
+        "test" : "testIndexOfWrap_BreakCharAtEnd",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <11> but was: <5>"
+      }, {
+        "test" : "testIndexOfWrap_WhitespaceInMiddle",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <6> but was: <11>"
+      }, {
+        "test" : "testIndexOfWrap_WhitespaceAtEnd",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <11> but was: <12>"
+      }, {
+        "test" : "testIndexOfWrap_WhitespaceAtStart",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <1> but was: <12>"
+      }, {
+        "test" : "testIndexOfWrap_WhitespaceAtStartOfLineWithBreakChar",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <1> but was: <12>"
+      }, {
+        "test" : "testIndexOfWrap_WhitespaceInMiddleOfLine",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <6> but was: <11>"
+      }, {
+        "test" : "testIndexOfWrap_WhitespaceInMiddleOfLineWithBreakChar",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <6> but was: <11>"
+      }, {
+        "test" : "testIndexOfWrap_BoundaryCase_StartPosBeyondEnd",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testIndexOfWrap_WhitespaceAtStartOfLine",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <1> but was: <12>"
+      }, {
+        "test" : "testIndexOfWrap_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <10> but was: <11>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 11,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 5
+    },
+    "testsRun" : 16,
+    "testsPassed" : 5,
+    "testsFailing" : 11,
+    "passRate" : 31.3,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 164,
+          "pct" : 9.8
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 78,
+          "pct" : 9.0
+        },
+        "instruction" : {
+          "covered" : 104,
+          "total" : 908,
+          "pct" : 11.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 13,
+          "pct" : 61.5
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 14,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 40,
+          "total" : 71,
+          "pct" : 56.3
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 164,
+          "pct" : 9.8
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 78,
+          "pct" : 9.0
+        },
+        "instruction" : {
+          "covered" : 104,
+          "total" : 908,
+          "pct" : 11.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 13,
+          "pct" : 61.5
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 14,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 40,
+          "total" : 71,
+          "pct" : 56.3
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 5
+  },
+  "evaluationSeconds" : 27,
+  "workspaceKept" : false
+}

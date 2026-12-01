@@ -1,0 +1,231 @@
+You wrote a JUnit 5 test class for the method substringsBetween of the class
+StringUtils, but some of its tests fail.
+
+Failing tests:
+testSubstringsBetween_EmptyOpenAndCloseDelimiter: AssertionFailedError: actual array was <null>  (at StringUtilsLlmTest.java:65)
+    line 65: Assertions.assertArrayEquals(new String[]{}, result);
+testSubstringsBetween_NoOpenDelimiter: AssertionFailedError: actual array was <null>  (at StringUtilsLlmTest.java:17)
+    line 17: Assertions.assertArrayEquals(new String[]{}, result);
+testSubstringsBetween_NullString: AssertionFailedError: actual array was <null>  (at StringUtilsLlmTest.java:47)
+    line 47: Assertions.assertArrayEquals(new String[]{}, result);
+testSubstringsBetween_NoMatches: AssertionFailedError: actual array was <null>  (at StringUtilsLlmTest.java:53)
+    line 53: Assertions.assertArrayEquals(new String[]{}, result);
+testSubstringsBetween_NoCloseDelimiter: AssertionFailedError: actual array was <null>  (at StringUtilsLlmTest.java:23)
+    line 23: Assertions.assertArrayEquals(new String[]{}, result);
+testSubstringsBetween_EmptyCloseDelimiter: AssertionFailedError: actual array was <null>  (at StringUtilsLlmTest.java:41)
+    line 41: Assertions.assertArrayEquals(new String[]{}, result);
+testSubstringsBetween_EmptyOpenDelimiter: AssertionFailedError: actual array was <null>  (at StringUtilsLlmTest.java:35)
+    line 35: Assertions.assertArrayEquals(new String[]{}, result);
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testSubstringsBetween_NormalCase() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world"}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NoOpenDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello world foo", "]", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NoCloseDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello [world foo", "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyString() {
+        String[] result = StringUtils.substringsBetween("", "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyOpenDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo", "", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyCloseDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo", "[", "");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NullString() {
+        String[] result = StringUtils.substringsBetween(null, "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NoMatches() {
+        String[] result = StringUtils.substringsBetween("hello world foo", "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_MultipleMatches() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo [bar]", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world", "bar"}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyOpenAndCloseDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello world foo", "", "");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_OverlappingDelimiters() {
+        String[] result = StringUtils.substringsBetween("hello [world] [foo] bar", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world", "foo"}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_MixedDelimiters() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo {bar}", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world"}, result);
+    }
+}
+
+
+Class under test (StringUtils): fields, constructors and the method substringsBetween
+in full; the bodies of the other methods are omitted.
+import java.io.UnsupportedEncodingException;
+import java.nio.CharBuffer;
+import java.nio.charset.Charset;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.stream.LangCollectors;
+import org.apache.commons.lang3.stream.Streams;
+
+public class StringUtils {
+    private static final String ELLIPSIS3 = "...";
+    public static final String SPACE = " ";
+    public static final String EMPTY = "";
+    static final String NULL = null;
+    public static final String LF = "\n";
+    public static final String CR = "\r";
+    public static final int INDEX_NOT_FOUND = -1;
+    private static final int PAD_LIMIT = 8192;
+    private static final int DEFAULT_TTL = 5;
+    private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+
+    @Deprecated
+    public StringUtils() {
+    
+    }
+
+    public static String[] substringsBetween(final String str, final String open, final String close) {
+        if (str == null || isEmpty(open) || isEmpty(close)) {
+            return null;
+        }
+        final int strLen = str.length();
+        if (strLen == 0) {
+            return ArrayUtils.EMPTY_STRING_ARRAY;
+        }
+        final int closeLen = close.length();
+        final int openLen = open.length();
+        final List<String> list = new ArrayList<>();
+        int pos = 0;
+        while (pos < strLen - closeLen) {
+            int start = str.indexOf(open, pos);
+            if (start < 0) {
+                break;
+            }
+            start += openLen;
+            final int end = str.indexOf(close, start);
+            if (end < 0) {
+                break;
+            }
+            list.add(str.substring(start, end));
+            pos = end + closeLen;
+        }
+        if (list.isEmpty()) {
+            return null;
+        }
+        return list.toArray(ArrayUtils.EMPTY_STRING_ARRAY);
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// ArrayUtils.java
+public class ArrayUtils {
+    public static boolean[] add(final boolean[] array, final boolean element);
+    public static boolean[] add(final boolean[] array, final int index, final boolean element);
+    public static byte[] add(final byte[] array, final byte element);
+    public static byte[] add(final byte[] array, final int index, final byte element);
+    public static char[] add(final char[] array, final char element);
+    public static char[] add(final char[] array, final int index, final char element);
+    public static double[] add(final double[] array, final double element);
+    public static double[] add(final double[] array, final int index, final double element);
+    public static float[] add(final float[] array, final float element);
+    public static float[] add(final float[] array, final int index, final float element);
+    public static int[] add(final int[] array, final int element);
+    public static int[] add(final int[] array, final int index, final int element);
+    public static long[] add(final long[] array, final int index, final long element);
+    public static long[] add(final long[] array, final long element);
+    private static Object add(final Object array, final int index, final Object element, final Class<?> clazz);
+    public static short[] add(final short[] array, final int index, final short element);
+    public static short[] add(final short[] array, final short element);
+    public static <T> T[] add(final T[] array, final int index, final T element);
+    public static <T> T[] add(final T[] array, final T element);
+    public static int indexOf(final boolean[] array, final boolean valueToFind);
+    public static int indexOf(final boolean[] array, final boolean valueToFind, final int startIndex);
+    public static int indexOf(final byte[] array, final byte valueToFind);
+    public static int indexOf(final byte[] array, final byte valueToFind, final int startIndex);
+    public static int indexOf(final char[] array, final char valueToFind);
+    public static int indexOf(final char[] array, final char valueToFind, final int startIndex);
+    public static int indexOf(final double[] array, final double valueToFind);
+    public static int indexOf(final double[] array, final double valueToFind, final double tolerance);
+    public static int indexOf(final double[] array, final double valueToFind, final int startIndex);
+    public static int indexOf(final double[] array, final double valueToFind, final int startIndex, final double tolerance);
+    public static int indexOf(final float[] array, final float valueToFind);
+    public static int indexOf(final float[] array, final float valueToFind, final int startIndex);
+    public static int indexOf(final int[] array, final int valueToFind);
+    public static int indexOf(final int[] array, final int valueToFind, final int startIndex);
+    public static int indexOf(final long[] array, final long valueToFind);
+    public static int indexOf(final long[] array, final long valueToFind, final int startIndex);
+    public static int indexOf(final Object[] array, final Object objectToFind);
+    public static int indexOf(final Object[] array, final Object objectToFind, int startIndex);
+    public static int indexOf(final short[] array, final short valueToFind);
+    public static int indexOf(final short[] array, final short valueToFind, final int startIndex);
+    public static boolean isEmpty(final boolean[] array);
+    public static boolean isEmpty(final byte[] array);
+    public static boolean isEmpty(final char[] array);
+    public static boolean isEmpty(final double[] array);
+    public static boolean isEmpty(final float[] array);
+    public static boolean isEmpty(final int[] array);
+    public static boolean isEmpty(final long[] array);
+    public static boolean isEmpty(final Object[] array);
+    public static boolean isEmpty(final short[] array);
+    public static <T> T[] toArray(@SuppressWarnings("unchecked") final T... items);
+    // other members omitted
+}
+
+Fix the test class. Do not change the class under test. substringsBetween is static: call it directly as StringUtils.substringsBetween(...). Do not create a StringUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on StringUtils itself. Recompute every
+expected value by following the code of substringsBetween step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

@@ -1,0 +1,22 @@
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-cli\TextHelpAppendable\1125-194423_v063_q35-9b_v4_appendHeader
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 1, stima 3754 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      2239 token, 5,51 tok/s, 517 s
+      import aggiunti automaticamente: [static org.mockito.Mockito.never]
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 4, stima 3611 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2268 token, 5,35 tok/s, 531 s
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 4, stima 3642 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2268 token, 5,36 tok/s, 532 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      valutazione: il test non compila, 0 test su 10 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|1609|10|0|NOT_APPLICABLE|0|-|-|0|-

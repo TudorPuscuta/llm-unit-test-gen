@@ -1,0 +1,61 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testIsMixedCase_NormalCase() {
+        // The string "HelloWorld" contains both uppercase and lowercase letters.
+        assertTrue(StringUtils.isMixedCase("HelloWorld"));
+    }
+
+    @Test
+    public void testIsMixedCase_EmptyString() {
+        // An empty string does not contain any characters.
+        assertFalse(StringUtils.isMixedCase(""));
+    }
+
+    @Test
+    public void testIsMixedCase_SingleCharacter() {
+        // A single character string does not contain both uppercase and lowercase letters.
+        assertFalse(StringUtils.isMixedCase("H"));
+    }
+
+    @Test
+    public void testIsMixedCase_AllUppercase() {
+        // A string with only uppercase letters does not contain lowercase letters.
+        assertFalse(StringUtils.isMixedCase("HELLO"));
+    }
+
+    @Test
+    public void testIsMixedCase_AllLowercase() {
+        // A string with only lowercase letters does not contain uppercase letters.
+        assertFalse(StringUtils.isMixedCase("hello"));
+    }
+
+    @Test
+    public void testIsMixedCase_MixedCaseWithNumbers() {
+        // A string with both uppercase and lowercase letters and numbers contains both types.
+        assertTrue(StringUtils.isMixedCase("Hello123World"));
+    }
+
+    @Test
+    public void testIsMixedCase_MixedCaseWithSpecialCharacters() {
+        // A string with both uppercase and lowercase letters and special characters contains both types.
+        assertTrue(StringUtils.isMixedCase("Hello!@#World"));
+    }
+
+    @Test
+    public void testIsMixedCase_MixedCaseWithWhitespace() {
+        // A string with both uppercase and lowercase letters and whitespace contains both types.
+        assertTrue(StringUtils.isMixedCase("Hello World"));
+    }
+
+    @Test
+    public void testIsMixedCase_NullString() {
+        // A null string is considered empty and does not contain any characters.
+        assertFalse(StringUtils.isMixedCase(null));
+    }
+}

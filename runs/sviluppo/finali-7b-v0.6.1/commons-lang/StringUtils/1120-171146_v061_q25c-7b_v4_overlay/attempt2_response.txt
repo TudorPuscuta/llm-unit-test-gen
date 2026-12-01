@@ -1,0 +1,98 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testOverlayNormalCase() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 7;
+        int end = 12;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayStartNegative() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = -1;
+        int end = 12;
+        String expected = "Java, World!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayEndNegative() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 7;
+        int end = -1;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayStartGreaterThanEnd() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 12;
+        int end = 7;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayStartGreaterThanLength() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 20;
+        int end = 12;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayEndGreaterThanLength() {
+        String str = "Hello, World!";
+        String overlay = "Java";
+        int start = 7;
+        int end = 20;
+        String expected = "Hello, Java!";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayNullString() {
+        String str = null;
+        String overlay = "Java";
+        int start = 7;
+        int end = 12;
+        assertNull(StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayNullOverlay() {
+        String str = "Hello, World!";
+        String overlay = null;
+        int start = 7;
+        int end = 12;
+        String expected = "Hello,   !";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+
+    @Test
+    public void testOverlayEmptyOverlay() {
+        String str = "Hello, World!";
+        String overlay = "";
+        int start = 7;
+        int end = 12;
+        String expected = "Hello,   !";
+        assertEquals(expected, StringUtils.overlay(str, overlay, start, end));
+    }
+}
+```

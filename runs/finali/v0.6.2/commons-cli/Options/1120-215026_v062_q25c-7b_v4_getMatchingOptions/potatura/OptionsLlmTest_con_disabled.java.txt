@@ -1,0 +1,86 @@
+package org.apache.commons.cli;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Collections;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.jupiter.api.Disabled;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionsLlmTest {
+
+    @InjectMocks
+    private Options options;
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @BeforeEach
+    public void setUp() {
+        when(option1.getLongOpt()).thenReturn("long1");
+        when(option2.getLongOpt()).thenReturn("long2");
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <2> but was: <0>")
+    @Test
+    public void testNormalCase() {
+        options.addOption(option1);
+        options.addOption(option2);
+
+        List<String> result = options.getMatchingOptions("lo");
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains("long1"));
+        assertTrue(result.contains("long2"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: UnnecessaryStubbingException: Unnecessary stubbings detected.")
+    @Test
+    public void testBoundaryCaseEmptyCollection() {
+        List<String> result = options.getMatchingOptions("lo");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Disabled("Fallisce sul codice attuale: UnnecessaryStubbingException: Unnecessary stubbings detected.")
+    @Test
+    public void testBoundaryCaseEmptyPrefix() {
+        List<String> result = options.getMatchingOptions("");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <1> but was: <0>")
+    @Test
+    public void testBoundaryCaseSingleChar() {
+        options.addOption(option1);
+        options.addOption(option2);
+
+        List<String> result = options.getMatchingOptions("l");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: UnnecessaryStubbingException: Unnecessary stubbings detected.")
+    @Test
+    public void testNoMatchingOptions() {
+        options.addOption(option1);
+        options.addOption(option2);
+
+        List<String> result = options.getMatchingOptions("xyz");
+
+        assertTrue(result.isEmpty());
+    }
+}

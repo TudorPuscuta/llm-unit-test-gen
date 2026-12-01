@@ -1,0 +1,79 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testGetDigits_NormalCase() {
+        String input = "abc123def456";
+        String expected = "123456";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_EmptyString() {
+        String input = "";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_NullInput() {
+        String input = null;
+        String expected = null;
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_NoDigits() {
+        String input = "abcdef";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_MixedCase() {
+        String input = "a1B2c3";
+        String expected = "123";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_LeadingAndTrailingDigits() {
+        String input = "123abc456";
+        String expected = "123456";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_MultipleDigits() {
+        String input = "abc123def456ghi789jkl0";
+        String expected = "1234567890";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_SingleDigit() {
+        String input = "1";
+        String expected = "1";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_SingleNonDigit() {
+        String input = "a";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+}

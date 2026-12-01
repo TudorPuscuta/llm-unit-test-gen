@@ -1,0 +1,161 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "ObjectUtils",
+  "method" : "mode",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1224,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=89240", "L2=23774", "L3=11581", "L4=10599", "L5=1224" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.27,
+    "llmSeconds" : 638.2,
+    "promptTokens" : 988,
+    "truncatedRecovered" : 24,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 57.3,
+    "testsRun" : 24,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testModeIntArray: AssertionFailedError: expected: [I@c86b9e3<[1, 2]> but was: [I@445b295b<[1, 2]>  (at ObjectUtilsLlmTest.java:199)\n    line 199: Assertions.assertSame(new int[]{1, 2}, ObjectUtils.mode(new int[]{1, 2}));\ntestModeEmptyArrayAsArgument: AssertionFailedError: expected: <[]> but was: <null>  (at ObjectUtilsLlmTest.java:206)\n    line 206: Assertions.assertSame(new Integer[0], ObjectUtils.mode(new Integer[0]));"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3830,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=91846", "L2=26380", "L3=14187", "L4=13205", "L5=3830" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 4.3,
+    "llmSeconds" : 894.0,
+    "promptTokens" : 4052,
+    "truncatedRecovered" : 18,
+    "outcome" : "PASS",
+    "mavenSeconds" : 51.0,
+    "testsRun" : 18,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "lastAttemptOutcome" : "PASS",
+  "evaluatedAttempt" : 1,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 1640,
+  "evaluation" : {
+    "testsGenerated" : 24,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testModeIntArray",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: [I@5b529706<[1, 2]> but was: [I@640f11a1<[1, 2]>"
+      }, {
+        "test" : "testModeEmptyArrayAsArgument",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <[]> but was: <null>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 2,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 22
+    },
+    "testsRun" : 24,
+    "testsPassed" : 22,
+    "testsFailing" : 2,
+    "passRate" : 91.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 170,
+          "pct" : 10.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 104,
+          "pct" : 9.6
+        },
+        "instruction" : {
+          "covered" : 72,
+          "total" : 754,
+          "pct" : 9.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 16,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 67,
+          "total" : 67,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 170,
+          "pct" : 10.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 104,
+          "pct" : 9.6
+        },
+        "instruction" : {
+          "covered" : 72,
+          "total" : 754,
+          "pct" : 9.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 16,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 10,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 67,
+          "total" : 67,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 22
+  },
+  "evaluationSeconds" : 113,
+  "workspaceKept" : false
+}

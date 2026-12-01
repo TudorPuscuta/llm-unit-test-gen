@@ -1,0 +1,163 @@
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class UtilLlmTest {
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_NormalCase() {
+        // Expected: "value" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_EmptyString() {
+        // Expected: "" remains ""
+        assertEquals("", Util.stripLeadingAndTrailingQuotes("\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_SingleQuote() {
+        // Expected: "'" remains "'"
+        assertEquals("'", Util.stripLeadingAndTrailingQuotes("\"'\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_NoQuotes() {
+        // Expected: "value" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_LeadingQuoteOnly() {
+        // Expected: "\"value" remains "\"value"
+        assertEquals("\"value", Util.stripLeadingAndTrailingQuotes("\"value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_TrailingQuoteOnly() {
+        // Expected: "value\"" remains "value\""
+        assertEquals("value\"", Util.stripLeadingAndTrailingQuotes("value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_MultipleQuotes() {
+        // Expected: "\"value\"" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"\"value\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesInMiddle() {
+        // Expected: "value\"value" remains "value\"value"
+        assertEquals("value\"value", Util.stripLeadingAndTrailingQuotes("\"value\"value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesAtEnd() {
+        // Expected: "value\"" remains "value\""
+        assertEquals("value\"", Util.stripLeadingAndTrailingQuotes("value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesAtStart() {
+        // Expected: "\"value" remains "\"value"
+        assertEquals("\"value", Util.stripLeadingAndTrailingQuotes("\"value"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesAtBothEnds() {
+        // Expected: "\"value\"" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"value\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithSpaces() {
+        // Expected: "\" value \"" remains " value "
+        assertEquals(" value ", Util.stripLeadingAndTrailingQuotes("\" value \""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithTabs() {
+        // Expected: "\"\tvalue\t\"" remains "\tvalue\t"
+        assertEquals("\tvalue\t", Util.stripLeadingAndTrailingQuotes("\"\tvalue\t\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithNewLines() {
+        // Expected: "\"\nvalue\n\"" remains "\nvalue\n"
+        assertEquals("\nvalue\n", Util.stripLeadingAndTrailingQuotes("\"\nvalue\n\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithCarriageReturns() {
+        // Expected: "\"\rvalue\r\"" remains "\rvalue\r"
+        assertEquals("\rvalue\r", Util.stripLeadingAndTrailingQuotes("\"\rvalue\r\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithFormFeeds() {
+        // Expected: "\"\fvalue\f\"" remains "\fvalue\f"
+        assertEquals("\fvalue\f", Util.stripLeadingAndTrailingQuotes("\"\fvalue\f\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithVerticalTabs() {
+        // Expected: "\"\vvalue\v\"" remains "\vvalue\v"
+        assertEquals("\vvalue\v", Util.stripLeadingAndTrailingQuotes("\"\vvalue\v\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithBackslashes() {
+        // Expected: "\"\\value\\\"" remains "\\value\\"
+        assertEquals("\\value\\", Util.stripLeadingAndTrailingQuotes("\"\\value\\\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotes() {
+        // Expected: "\"\"value\"\"" remains "value"
+        assertEquals("value", Util.stripLeadingAndTrailingQuotes("\"\"value\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndSpaces() {
+        // Expected: "\"\" value \"\"" remains " value "
+        assertEquals(" value ", Util.stripLeadingAndTrailingQuotes("\"\" value \"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndTabs() {
+        // Expected: "\"\"\tvalue\t\"\"" remains "\tvalue\t"
+        assertEquals("\tvalue\t", Util.stripLeadingAndTrailingQuotes("\"\"\tvalue\t\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndNewLines() {
+        // Expected: "\"\"\nvalue\n\"\"" remains "\nvalue\n"
+        assertEquals("\nvalue\n", Util.stripLeadingAndTrailingQuotes("\"\"\nvalue\n\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndCarriageReturns() {
+        // Expected: "\"\"\rvalue\r\"\"" remains "\rvalue\r"
+        assertEquals("\rvalue\r", Util.stripLeadingAndTrailingQuotes("\"\"\rvalue\r\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndFormFeeds() {
+        // Expected: "\"\"\fvalue\f\"\"" remains "\fvalue\f"
+        assertEquals("\fvalue\f", Util.stripLeadingAndTrailingQuotes("\"\"\fvalue\f\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndVerticalTabs() {
+        // Expected: "\"\"\vvalue\v\"\"" remains "\vvalue\v"
+        assertEquals("\vvalue\v", Util.stripLeadingAndTrailingQuotes("\"\"\vvalue\v\"\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndBackslashes() {
+        // Expected: "\"\"\\"value\\"\"\" remains "\\value\\"
+        assertEquals("\\value\\", Util.stripLeadingAndTrailingQuotes("\"\"\\"value\\"\""));
+    }
+}

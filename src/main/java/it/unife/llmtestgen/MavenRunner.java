@@ -12,8 +12,14 @@ public class MavenRunner {
 
     public record Run(String output, boolean timedOut, long millis) {}
 
-    private final Config cfg;
-    public MavenRunner(Config cfg) { this.cfg = cfg; }
+    private final String mvn;
+    private final int timeoutSec;
+    public MavenRunner(Config cfg) { this(cfg.mvn(), cfg.mvnTimeoutSec()); }
+    /** v0.8.0: usato anche dal confronto con Randoop, che non ha una Config. */
+    public MavenRunner(String mvn, int timeoutSec) { this.mvn = mvn; this.timeoutSec = timeoutSec; }
+
+    /** v0.8.0: comandi Maven qualsiasi (es. compile per Randoop). */
+    public Run goals(Path workspace, List<String> args) throws IOException, InterruptedException { return run(workspace, args); }
 
     /** Versione del plugin JaCoCo usata quando il progetto non lo ha gia' nel pom. */
     public static final String JACOCO = "org.jacoco:jacoco-maven-plugin:0.8.16";
@@ -41,7 +47,7 @@ public class MavenRunner {
         List<String> cmd = new ArrayList<>();
         boolean windows = System.getProperty("os.name").toLowerCase().contains("win");
         if (windows) { cmd.add("cmd"); cmd.add("/c"); }
-        cmd.addAll(List.of(cfg.mvn().split(" ")));
+        cmd.addAll(List.of(mvn.split(" ")));
         cmd.addAll(args);
         ProcessBuilder pb = new ProcessBuilder(cmd).directory(workspace.toFile()).redirectErrorStream(true);
         long t0 = System.currentTimeMillis();
@@ -50,7 +56,7 @@ public class MavenRunner {
         var buf = new java.io.ByteArrayOutputStream();
         Thread reader = new Thread(() -> { try { p.getInputStream().transferTo(buf); } catch (IOException ignored) {} });
         reader.start();
-        boolean done = p.waitFor(cfg.mvnTimeoutSec(), TimeUnit.SECONDS);
+        boolean done = p.waitFor(timeoutSec, TimeUnit.SECONDS);
         if (!done) p.destroyForcibly().waitFor();
         reader.join(5000);
         return new Run(buf.toString(StandardCharsets.UTF_8), !done, System.currentTimeMillis() - t0);

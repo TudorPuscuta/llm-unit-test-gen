@@ -1,0 +1,284 @@
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+final class UtilLlmTest {
+
+    @Test
+    void testStripQuotesNormalCase() {
+        String input = "\"hello\"";
+        String expected = "hello";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesEmptyString() {
+        String input = "";
+        String expected = "";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleQuoteStart() {
+        String input = "\"hello";
+        String expected = "\"hello";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleQuoteEnd() {
+        String input = "hello\"";
+        String expected = "hello\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesNoQuotes() {
+        String input = "hello";
+        String expected = "hello";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesEmptyStringInside() {
+        String input = "\"\"";
+        String expected = "";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesQuoteInside() {
+        String input = "\"he\"llo\"";
+        String expected = "\"he\"llo\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleCharacter() {
+        String input = "\"a\"";
+        String expected = "a";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleCharacterNoQuotes() {
+        String input = "a";
+        String expected = "a";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesNullInput() {
+        String input = null;
+        String expected = null;
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInside() {
+        String input = "\"hello\"world\"";
+        String expected = "\"hello\"world\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtEnd() {
+        String input = "hello\"world\"";
+        String expected = "hello\"world\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStart() {
+        String input = "\"hello\"world";
+        String expected = "\"hello\"world";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideInMiddle() {
+        String input = "hello\"world\"test\"";
+        String expected = "hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEnd() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStart() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"world\"test\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesLongStringWithQuotesInsideAtStartAndEndInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddleAtEndAtStartInMiddle() {
+        String input = "\"hello\"world\"test\"";
+        String expected = "\"hello\"

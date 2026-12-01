@@ -1,0 +1,21 @@
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.1\commons-cli\TextHelpAppendable\1120-180432_v061_q25c-7b_v4_appendList
+      contesto livello 1, stima 3771 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      774 token, 5,64 tok/s, 223 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.anyString]
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 2844 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      783 token, 5,17 tok/s, 221 s
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 2844 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      783 token, 4,71 tok/s, 249 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su TextHelpAppendableLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      valutazione: il test non compila, 0 test su 8 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|728|8|0|NOT_APPLICABLE|0|-|-|0|-

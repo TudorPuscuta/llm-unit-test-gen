@@ -1,0 +1,9 @@
+Test disattivati con @Disabled perche' falliscono sul codice attuale
+(restano nella classe di test; da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testAppendList_Ordered (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testAppendList_NormalCase (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testAppendList_Indent (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testAppendList_LeftPad (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testAppendList_Unordered (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:
+- testAppendList_MaxWidth (giro 1): Argument(s) are different! Wanted: Argument(s) are different! Wanted:

@@ -1,0 +1,148 @@
+You wrote a JUnit 5 test class for the method toChronoUnit of the class
+DurationUtils, but it does not compile.
+
+Compiler errors:
+DurationUtilsLlmTest.java:[10,22] cannot find symbol
+    line 10: assertEquals(ChronoUnit.SECONDS, DurationUtils.toChronoUnit(TimeUnit.SECONDS));
+symbol:   variable ChronoUnit
+location: class org.apache.commons.lang3.time.DurationUtilsLlmTest
+DurationUtilsLlmTest.java:[10,69] cannot find symbol
+symbol:   variable TimeUnit
+DurationUtilsLlmTest.java:[15,22] cannot find symbol
+    line 15: assertEquals(ChronoUnit.NANOS, DurationUtils.toChronoUnit(TimeUnit.NANOSECONDS));
+DurationUtilsLlmTest.java:[15,67] cannot find symbol
+DurationUtilsLlmTest.java:[20,22] cannot find symbol
+    line 20: assertEquals(ChronoUnit.MICROS, DurationUtils.toChronoUnit(TimeUnit.MICROSECONDS));
+DurationUtilsLlmTest.java:[20,68] cannot find symbol
+DurationUtilsLlmTest.java:[25,22] cannot find symbol
+    line 25: assertEquals(ChronoUnit.MILLIS, DurationUtils.toChronoUnit(TimeUnit.MILLISECONDS));
+DurationUtilsLlmTest.java:[25,68] cannot find symbol
+DurationUtilsLlmTest.java:[30,22] cannot find symbol
+    line 30: assertEquals(ChronoUnit.HOURS, DurationUtils.toChronoUnit(TimeUnit.HOURS));
+DurationUtilsLlmTest.java:[30,67] cannot find symbol
+DurationUtilsLlmTest.java:[35,22] cannot find symbol
+    line 35: assertEquals(ChronoUnit.DAYS, DurationUtils.toChronoUnit(TimeUnit.DAYS));
+DurationUtilsLlmTest.java:[35,66] cannot find symbol
+DurationUtilsLlmTest.java:[40,87] cannot find symbol
+    line 40: assertThrows(IllegalArgumentException.class, () -> DurationUtils.toChronoUnit(TimeUnit.valueOf("UNKNOWN")));
+
+Your test class:
+package org.apache.commons.lang3.time;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DurationUtilsLlmTest {
+
+    @Test
+    public void testToChronoUnit_NormalCase() {
+        assertEquals(ChronoUnit.SECONDS, DurationUtils.toChronoUnit(TimeUnit.SECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_NanoSeconds() {
+        assertEquals(ChronoUnit.NANOS, DurationUtils.toChronoUnit(TimeUnit.NANOSECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_MicroSeconds() {
+        assertEquals(ChronoUnit.MICROS, DurationUtils.toChronoUnit(TimeUnit.MICROSECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_MilliSeconds() {
+        assertEquals(ChronoUnit.MILLIS, DurationUtils.toChronoUnit(TimeUnit.MILLISECONDS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_Hours() {
+        assertEquals(ChronoUnit.HOURS, DurationUtils.toChronoUnit(TimeUnit.HOURS));
+    }
+
+    @Test
+    public void testToChronoUnit_BoundaryCase_Days() {
+        assertEquals(ChronoUnit.DAYS, DurationUtils.toChronoUnit(TimeUnit.DAYS));
+    }
+
+    @Test
+    public void testToChronoUnit_ExceptionCase_UnknownTimeUnit() {
+        assertThrows(IllegalArgumentException.class, () -> DurationUtils.toChronoUnit(TimeUnit.valueOf("UNKNOWN")));
+    }
+}
+
+
+Class under test (DurationUtils): fields, constructors and the method toChronoUnit
+in full; the bodies of the other methods are omitted.
+import java.time.Duration;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.Temporal;
+import java.time.temporal.TemporalUnit;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
+import org.apache.commons.lang3.LongRange;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.function.FailableBiConsumer;
+import org.apache.commons.lang3.function.FailableConsumer;
+import org.apache.commons.lang3.function.FailableRunnable;
+import org.apache.commons.lang3.math.NumberUtils;
+
+public class DurationUtils {
+    static final LongRange LONG_TO_INT_RANGE = LongRange.of(NumberUtils.LONG_INT_MIN_VALUE, NumberUtils.LONG_INT_MAX_VALUE);
+
+    @Deprecated
+    public DurationUtils() {
+    
+    }
+
+    static ChronoUnit toChronoUnit(final TimeUnit timeUnit) {
+    
+        switch (Objects.requireNonNull(timeUnit, "timeUnit")) {
+        case NANOSECONDS:
+            return ChronoUnit.NANOS;
+        case MICROSECONDS:
+            return ChronoUnit.MICROS;
+        case MILLISECONDS:
+            return ChronoUnit.MILLIS;
+        case SECONDS:
+            return ChronoUnit.SECONDS;
+        case MINUTES:
+            return ChronoUnit.MINUTES;
+        case HOURS:
+            return ChronoUnit.HOURS;
+        case DAYS:
+            return ChronoUnit.DAYS;
+        default:
+            throw new IllegalArgumentException(timeUnit.toString());
+        }
+    }
+
+    // other members (bodies omitted):
+    public static <T extends Throwable> void accept(final FailableBiConsumer<Long, Integer, T> consumer, final Duration duration) throws T;
+    public static Duration get(final String key, final TemporalUnit unit, final long def);
+    private static long getLong(final String key, final long def);
+    public static Duration getMillis(final String key, final long def);
+    public static int getNanosOfMiili(final Duration duration);
+    public static int getNanosOfMilli(final Duration duration);
+    public static Duration getSeconds(final String key, final long def);
+    public static boolean isPositive(final Duration duration);
+    private static <E extends Throwable> Instant now(final FailableConsumer<Instant, E> nowConsumer) throws E;
+    public static <E extends Throwable> Duration of(final FailableConsumer<Instant, E> consumer) throws E;
+    public static <E extends Throwable> Duration of(final FailableRunnable<E> runnable) throws E;
+    public static Duration since(final Temporal startInclusive);
+    public static Duration toDuration(final long amount, final TimeUnit timeUnit);
+    public static int toMillisInt(final Duration duration);
+    public static long toMillisLong(final Duration duration);
+    public static Duration zeroIfNull(final Duration duration);
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. toChronoUnit is static: call it directly as DurationUtils.toChronoUnit(...). Do not create a DurationUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on DurationUtils itself. Recompute every
+expected value by following the code of toChronoUnit step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

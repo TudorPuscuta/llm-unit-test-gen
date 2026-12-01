@@ -1,0 +1,58 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+indexOfNonWhitespace of the class Util shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.cli.help;", class name UtilLlmTest.
+- indexOfNonWhitespace is static: call it directly as Util.indexOfNonWhitespace(...). Do not create a Util object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on Util itself: the tests must
+  call the real method indexOfNonWhitespace of a real Util object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of indexOfNonWhitespace actually throws.
+- Compute every expected value by following the code of indexOfNonWhitespace step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (Util): fields, constructors and the method indexOfNonWhitespace
+in full; the bodies of the other methods are omitted.
+import java.util.Arrays;
+
+final class Util {
+    private static final int NOT_FOUND = -1;
+
+    private Util() {
+    
+    }
+
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos) {
+        if (isEmpty(text)) {
+            return NOT_FOUND;
+        }
+    
+        int idx = startPos;
+        while (idx < text.length() && isWhitespace(text.charAt(idx))) {
+            idx++;
+        }
+        return idx < text.length() ? idx : NOT_FOUND;
+    }
+
+    // other members (bodies omitted):
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static boolean isEmpty(final CharSequence str);
+    static boolean isWhitespace(final char c);
+    static String ltrim(final String s);
+    static String repeat(final int len, final char fillChar);
+    static String repeatSpace(final int len);
+    static String rtrim(final String s);
+}
+
+Related classes used by it (full source):
+(none)

@@ -1,0 +1,37 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 1
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt1_*.java.txt)
+
+- testNormalCase (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseSingle (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseNested (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseEmptyString (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseNoMatches (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseOnlyOpen (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseOnlyClose (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseOpenAtEnd (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNormalCaseCloseAtEnd (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenLongerThanString (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testCloseLongerThanString (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenAndCloseSame (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testMultipleMatches (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testMatchesAtStart (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testMatchesAtEnd (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenInsideClose (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testCloseInsideOpen (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenAndCloseOverlapping (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testEmptyStringWithNonEmptyDelimiters (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testSingleCharStringNoMatches (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testSingleCharStringWithMatches (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenAtEndOfString (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testCloseAtStartOfString (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenAndCloseIdenticalToSubstringContent (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testMultipleSameDelimiters (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNoOpenDelimiter (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testNoCloseDelimiter (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenLongerThanStringLengthMinusCloseLength (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testCloseLongerThanStringLengthMinusOpenLength (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testEmptyDelimitersReturnNull (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testWhitespaceDelimiters (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testWhitespaceDelimitersMultiple (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenAndCloseAreSameString (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String
+- testOpenAndCloseAreSameStringWithMultiple (giro 1): incompatible types: java.lang.String[] cannot be converted to java.lang.String

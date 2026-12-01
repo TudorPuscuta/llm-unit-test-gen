@@ -1,0 +1,141 @@
+You wrote a JUnit 5 test class for the method difference of the class
+StringUtils, but some of its tests fail.
+
+Failing tests:
+testDifference_SecondStringEmpty: AssertionFailedError: expected: <hello> but was: <>  (at StringUtilsLlmTest.java:54)
+    line 54: assertEquals("hello", result);
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testDifference_NormalCase() {
+        // Compute expected value: "world" (substring of "hello world" starting at index 6)
+        String result = StringUtils.difference("hello world", "world");
+        assertEquals("world", result);
+    }
+
+    @Test
+    public void testDifference_FirstStringNull() {
+        // Compute expected value: "world"
+        String result = StringUtils.difference(null, "world");
+        assertEquals("world", result);
+    }
+
+    @Test
+    public void testDifference_SecondStringNull() {
+        // Compute expected value: "hello"
+        String result = StringUtils.difference("hello", null);
+        assertEquals("hello", result);
+    }
+
+    @Test
+    public void testDifference_BothStringsNull() {
+        // Compute expected value: null
+        String result = StringUtils.difference(null, null);
+        assertNull(result);
+    }
+
+    @Test
+    public void testDifference_EmptyStrings() {
+        // Compute expected value: ""
+        String result = StringUtils.difference("", "");
+        assertEquals("", result);
+    }
+
+    @Test
+    public void testDifference_FirstStringEmpty() {
+        // Compute expected value: "world"
+        String result = StringUtils.difference("", "world");
+        assertEquals("world", result);
+    }
+
+    @Test
+    public void testDifference_SecondStringEmpty() {
+        // Compute expected value: "hello"
+        String result = StringUtils.difference("hello", "");
+        assertEquals("hello", result);
+    }
+
+    @Test
+    public void testDifference_NoDifference() {
+        // Compute expected value: ""
+        String result = StringUtils.difference("hello", "hello");
+        assertEquals("", result);
+    }
+
+    @Test
+    public void testDifference_CompleteMismatch() {
+        // Compute expected value: "world"
+        String result = StringUtils.difference("hello", "world");
+        assertEquals("world", result);
+    }
+}
+
+
+Class under test (StringUtils): fields, constructors and the method difference
+in full; the bodies of the other methods are omitted.
+import java.io.UnsupportedEncodingException;
+import java.nio.CharBuffer;
+import java.nio.charset.Charset;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.stream.LangCollectors;
+import org.apache.commons.lang3.stream.Streams;
+
+public class StringUtils {
+    private static final String ELLIPSIS3 = "...";
+    public static final String SPACE = " ";
+    public static final String EMPTY = "";
+    static final String NULL = null;
+    public static final String LF = "\n";
+    public static final String CR = "\r";
+    public static final int INDEX_NOT_FOUND = -1;
+    private static final int PAD_LIMIT = 8192;
+    private static final int DEFAULT_TTL = 5;
+    private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+
+    @Deprecated
+    public StringUtils() {
+    
+    }
+
+    public static String difference(final String str1, final String str2) {
+        if (str1 == null) {
+            return str2;
+        }
+        if (str2 == null) {
+            return str1;
+        }
+        final int at = indexOfDifference(str1, str2);
+        if (at == INDEX_NOT_FOUND) {
+            return EMPTY;
+        }
+        return str2.substring(at);
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. difference is static: call it directly as StringUtils.difference(...). Do not create a StringUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on StringUtils itself. Recompute every
+expected value by following the code of difference step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

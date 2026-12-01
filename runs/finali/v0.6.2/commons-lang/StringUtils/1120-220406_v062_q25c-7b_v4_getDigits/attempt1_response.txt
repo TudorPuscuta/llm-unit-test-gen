@@ -1,0 +1,90 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testGetDigits_NormalCase() {
+        // Compute expected value: "12345"
+        String input = "abc123def456";
+        String expected = "12345";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_EmptyString() {
+        // Compute expected value: ""
+        String input = "";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_NullInput() {
+        // Compute expected value: null
+        String input = null;
+        String expected = null;
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_NoDigits() {
+        // Compute expected value: ""
+        String input = "abcdef";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_MixedCase() {
+        // Compute expected value: "123"
+        String input = "a1B2c3";
+        String expected = "123";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_LeadingAndTrailingDigits() {
+        // Compute expected value: "12345"
+        String input = "123abc456";
+        String expected = "12345";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_MultipleDigits() {
+        // Compute expected value: "1234567890"
+        String input = "abc123def456ghi789jkl0";
+        String expected = "1234567890";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_SingleDigit() {
+        // Compute expected value: "1"
+        String input = "1";
+        String expected = "1";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testGetDigits_SingleNonDigit() {
+        // Compute expected value: ""
+        String input = "a";
+        String expected = "";
+        String result = StringUtils.getDigits(input);
+        Assertions.assertEquals(expected, result);
+    }
+}
+```

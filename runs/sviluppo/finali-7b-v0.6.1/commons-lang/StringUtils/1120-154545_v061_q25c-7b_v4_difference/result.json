@@ -1,0 +1,173 @@
+{
+  "prototypeVersion" : "0.6.1",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "StringUtils",
+  "method" : "difference",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 895,
+    "contextLevel" : 4,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=61801", "L2=21162", "L3=6870", "L4=895" ],
+    "evalTokens" : 431,
+    "tokensPerSecond" : 7.59,
+    "llmSeconds" : 86.5,
+    "promptTokens" : 712,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 25.0,
+    "testsRun" : 9,
+    "failures" : 1,
+    "errors" : 0,
+    "feedback" : "testDifference_SecondStringEmpty: AssertionFailedError: expected: <hello> but was: <>  (at StringUtilsLlmTest.java:54)\n    line 54: assertEquals(\"hello\", result);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1351,
+    "contextLevel" : 4,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=62257", "L2=21618", "L3=7325", "L4=1351" ],
+    "evalTokens" : 336,
+    "tokensPerSecond" : 7.75,
+    "llmSeconds" : 71.1,
+    "promptTokens" : 1041,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 22.3,
+    "testsRun" : 9,
+    "failures" : 3,
+    "errors" : 0,
+    "feedback" : "testDifference_SecondStringEmpty: AssertionFailedError: expected: <hello> but was: <>  (at StringUtilsLlmTest.java:47)\n    line 47: assertEquals(\"hello\", result);\ntestDifference_FirstStringNull: AssertionFailedError: expected: <null> but was: <world>  (at StringUtilsLlmTest.java:17)\n    line 17: assertNull(result);\ntestDifference_SecondStringNull: AssertionFailedError: expected: <null> but was: <hello>  (at StringUtilsLlmTest.java:23)\n    line 23: assertNull(result);"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 1312,
+    "contextLevel" : 4,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=62218", "L2=21579", "L3=7286", "L4=1312" ],
+    "evalTokens" : 336,
+    "tokensPerSecond" : 7.77,
+    "llmSeconds" : 69.5,
+    "promptTokens" : 1031,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 22.1,
+    "testsRun" : 9,
+    "failures" : 3,
+    "errors" : 0,
+    "feedback" : "testDifference_SecondStringEmpty: AssertionFailedError: expected: <hello> but was: <>  (at StringUtilsLlmTest.java:47)\n    line 47: assertEquals(\"hello\", result);\ntestDifference_FirstStringNull: AssertionFailedError: expected: <null> but was: <world>  (at StringUtilsLlmTest.java:17)\n    line 17: assertNull(result);\ntestDifference_SecondStringNull: AssertionFailedError: expected: <null> but was: <hello>  (at StringUtilsLlmTest.java:23)\n    line 23: assertNull(result);"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 1,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 296,
+  "evaluation" : {
+    "testsGenerated" : 9,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testDifference_SecondStringEmpty",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <hello> but was: <>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 8
+    },
+    "testsRun" : 9,
+    "testsPassed" : 8,
+    "testsFailing" : 1,
+    "passRate" : 88.9,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 19,
+          "total" : 1620,
+          "pct" : 1.2
+        },
+        "branch" : {
+          "covered" : 19,
+          "total" : 1333,
+          "pct" : 1.4
+        },
+        "instruction" : {
+          "covered" : 66,
+          "total" : 6660,
+          "pct" : 1.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 8,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 21,
+          "total" : 21,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 19,
+          "total" : 1620,
+          "pct" : 1.2
+        },
+        "branch" : {
+          "covered" : 16,
+          "total" : 1333,
+          "pct" : 1.2
+        },
+        "instruction" : {
+          "covered" : 62,
+          "total" : 6660,
+          "pct" : 0.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 8,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 21,
+          "total" : 21,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 8
+  },
+  "evaluationSeconds" : 51,
+  "workspaceKept" : false
+}

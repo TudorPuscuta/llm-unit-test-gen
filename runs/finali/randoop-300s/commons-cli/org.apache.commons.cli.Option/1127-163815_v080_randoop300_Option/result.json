@@ -1,0 +1,98 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 300,
+  "seed" : 42,
+  "project" : "commons-cli",
+  "class" : "org.apache.commons.cli.Option",
+  "methods" : [ "processValue" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.apache.commons.cli.Converter", "org.apache.commons.cli.DeprecatedAttributes" ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-300s\\commons-cli\\org.apache.commons.cli.Option\\1127-163815_v080_randoop300_Option\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.cli.Option --testclass=org.apache.commons.cli.Converter --testclass=org.apache.commons.cli.DeprecatedAttributes --time-limit=300 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-300s\\commons-cli\\org.apache.commons.cli.Option\\1127-163815_v080_randoop300_Option\\randoop_out --junit-package-name=org.apache.commons.cli --regression-test-basename=OptionRandoopTest",
+  "randoopSeconds" : 318,
+  "testFiles" : 13,
+  "testsGenerated" : 6166,
+  "coverageBefore" : {
+    "processValue" : {
+      "class" : {
+        "line" : {
+          "covered" : 142,
+          "total" : 146,
+          "pct" : 97.3
+        },
+        "branch" : {
+          "covered" : 75,
+          "total" : 80,
+          "pct" : 93.8
+        },
+        "instruction" : {
+          "covered" : 599,
+          "total" : 624,
+          "pct" : 96.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 8,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 57,
+          "total" : 57,
+          "pct" : 100.0
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 6166,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 6166,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "processValue" : {
+      "class" : {
+        "line" : {
+          "covered" : 142,
+          "total" : 146,
+          "pct" : 97.3
+        },
+        "branch" : {
+          "covered" : 75,
+          "total" : 80,
+          "pct" : 93.8
+        },
+        "instruction" : {
+          "covered" : 599,
+          "total" : 624,
+          "pct" : 96.0
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 14,
+          "total" : 14,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 8,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 57,
+          "total" : 57,
+          "pct" : 100.0
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 346,
+  "workspaceKept" : false
+}

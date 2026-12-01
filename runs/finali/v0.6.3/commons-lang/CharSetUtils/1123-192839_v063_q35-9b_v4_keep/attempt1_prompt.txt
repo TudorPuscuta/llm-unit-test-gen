@@ -1,0 +1,50 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+keep of the class CharSetUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name CharSetUtilsLlmTest.
+- keep is static: call it directly as CharSetUtils.keep(...). Do not create a CharSetUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on CharSetUtils itself: the tests must
+  call the real method keep of a real CharSetUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of keep actually throws.
+- Compute every expected value by following the code of keep step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (CharSetUtils): fields, constructors and the method keep
+in full; the bodies of the other methods are omitted.
+import org.apache.commons.lang3.stream.Streams;
+
+public class CharSetUtils {
+
+    @Deprecated
+    public CharSetUtils() {
+    }
+
+    public static String keep(final String str, final String... set) {
+        if (str == null) {
+            return null;
+        }
+        if (str.isEmpty() || deepEmpty(set)) {
+            return StringUtils.EMPTY;
+        }
+        return modify(str, set, true);
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// StringUtils.java
+public class StringUtils {
+    public static boolean isEmpty(final CharSequence cs);
+    // other members omitted
+}

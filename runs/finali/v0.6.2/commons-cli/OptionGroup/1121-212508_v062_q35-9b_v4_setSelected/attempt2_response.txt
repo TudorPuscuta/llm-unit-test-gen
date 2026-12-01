@@ -1,0 +1,373 @@
+```java
+package org.apache.commons.cli;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.commons.cli.Option;
+import org.apache.commons.cli.OptionGroup;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class OptionGroupLlmTest {
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @InjectMocks
+    private OptionGroup optionGroup = new OptionGroup();
+
+    @Test
+    void testSetSelected_NullOption() {
+        // Given: setSelected is called with null
+        // When: setSelected(null) is executed
+        // Then: selected field becomes null and no exception is thrown
+        optionGroup.setSelected(null);
+        Assertions.assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_FirstOption_Success() {
+        // Given: OptionGroup is empty, setSelected is called with a valid option
+        // When: setSelected(option1) is executed
+        // Then: selected field becomes option1.getKey() and no exception is thrown
+        String key1 = "opt1";
+        when(option1.getKey()).thenReturn(key1);
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals(key1, optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_SameOption_Success() {
+        // Given: OptionGroup has selected option1, setSelected is called with the same option
+        // When: setSelected(option1) is executed again
+        // Then: selected field remains option1.getKey() and no exception is thrown
+        String key1 = "opt1";
+        when(option1.getKey()).thenReturn(key1);
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals(key1, optionGroup.getSelected());
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals(key1, optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_DifferentOption_ThrowsAlreadySelectedException() {
+        // Given: OptionGroup has selected option1, setSelected is called with a different option (option2)
+        // When: setSelected(option2) is executed where option2.getKey() != option1.getKey()
+        // Then: AlreadySelectedException is thrown
+        String key1 = "opt1";
+        String key2 = "opt2";
+        when(option1.getKey()).thenReturn(key1);
+        when(option2.getKey()).thenReturn(key2);
+
+        Assertions.assertThrows(AlreadySelectedException.class, () -> {
+            optionGroup.setSelected(option1);
+            optionGroup.setSelected(option2);
+        });
+    }
+
+    @Test
+    void testSetSelected_EmptyOptionGroup_WithNull() {
+        // Given: OptionGroup is new (empty), setSelected is called with null
+        // When: setSelected(null) is executed
+        // Then: selected field becomes null and no exception is thrown
+        optionGroup.setSelected(null);
+        Assertions.assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_EmptyOptionGroup_WithValidOption() {
+        // Given: OptionGroup is new (empty), setSelected is called with a valid option
+        // When: setSelected(option1) is executed
+        // Then: selected field becomes option1.getKey() and no exception is thrown
+        String key = "opt";
+        when(option1.getKey()).thenReturn(key);
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals(key, optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullKey() {
+        // Given: Option has a null key (edge case for equals check)
+        // When: setSelected is called with an option that has a null key
+        // Then: If current selected is not null, it should throw exception unless keys match (both null)
+        // However, Option.getKey() returning null is unusual but possible if not set.
+        // Let's assume getKey() returns null.
+        when(option1.getKey()).thenReturn(null);
+
+        optionGroup.setSelected(option1);
+        Assertions.assertNull(optionGroup.getSelected());
+
+        // Calling again with same null key should be fine
+        optionGroup.setSelected(option1);
+        Assertions.assertNull(optionGroup.getSelected());
+
+        // Calling with another option that also has null key should be fine (equals check on nulls)
+        when(option2.getKey()).thenReturn(null);
+        optionGroup.setSelected(option2);
+        Assertions.assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingEmptyStringKey() {
+        // Given: Option has an empty string key
+        // When: setSelected is called with an option that has an empty string key
+        // Then: It should work normally if no other option with empty key is selected
+        when(option1.getKey()).thenReturn("");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingSpecialCharactersInKey() {
+        // Given: Option has a key with special characters
+        // When: setSelected is called with an option that has a key like "opt-1"
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt-1");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt-1", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingVeryLongKey() {
+        // Given: Option has a very long key
+        // When: setSelected is called with an option that has a very long key
+        // Then: It should work normally
+        String longKey = "opt-" + "a".repeat(100);
+        when(option1.getKey()).thenReturn(longKey);
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals(longKey, optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingUnicodeInKey() {
+        // Given: Option has a key with unicode characters
+        // When: setSelected is called with an option that has a unicode key
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt-日本語");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt-日本語", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingEmojiInKey() {
+        // Given: Option has a key with emoji characters
+        // When: setSelected is called with an option that has an emoji key
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt-😀");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt-😀", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingWhitespaceInKey() {
+        // Given: Option has a key with whitespace characters
+        // When: setSelected is called with an option that has a whitespace key
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt - 1");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt - 1", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingTabInKey() {
+        // Given: Option has a key with tab character
+        // When: setSelected is called with an option that has a tab key
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt\t1");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt\t1", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNewlineInKey() {
+        // Given: Option has a key with newline character
+        // When: setSelected is called with an option that has a newline key
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt\n1");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt\n1", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingCarriageReturnInKey() {
+        // Given: Option has a key with carriage return character
+        // When: setSelected is called with an option that has a carriage return key
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt\r1");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt\r1", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullDescription() {
+        // Given: Option has a null description (not directly used in setSelected but part of Option)
+        // When: setSelected is called with an option that has a null description
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingEmptyDescription() {
+        // Given: Option has an empty description
+        // When: setSelected is called with an option that has an empty description
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingLongDescription() {
+        // Given: Option has a long description
+        // When: setSelected is called with an option that has a long description
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullLongOpt() {
+        // Given: Option has a null long opt
+        // When: setSelected is called with an option that has a null long opt
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingEmptyLongOpt() {
+        // Given: Option has an empty long opt
+        // When: setSelected is called with an option that has an empty long opt
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullArgName() {
+        // Given: Option has a null arg name
+        // When: setSelected is called with an option that has a null arg name
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingEmptyArgName() {
+        // Given: Option has an empty arg name
+        // When: setSelected is called with an option that has an empty arg name
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullConverter() {
+        // Given: Option has a null converter
+        // When: setSelected is called with an option that has a null converter
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullDeprecated() {
+        // Given: Option has a null deprecated attribute
+        // When: setSelected is called with an option that has a null deprecated attribute
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullSince() {
+        // Given: Option has a null since date
+        // When: setSelected is called with an option that has a null since date
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullType() {
+        // Given: Option has a null type
+        // When: setSelected is called with an option that has a null type
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingNullValues() {
+        // Given: Option has null values list (though unlikely in practice)
+        // When: setSelected is called with an option that has null values list
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingEmptyValues() {
+        // Given: Option has an empty values list
+        // When: setSelected is called with an option that has an empty values list
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions.assertEquals("opt", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_WithOptionHavingOneValue() {
+        // Given: Option has one value
+        // When: setSelected is called with an option that has one value
+        // Then: It should work normally
+        when(option1.getKey()).thenReturn("opt");
+
+        optionGroup.setSelected(option1);
+        Assertions

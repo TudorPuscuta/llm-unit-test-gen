@@ -1,0 +1,56 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testRotate_NormalCase() {
+        // Compute expected value: "defghijklmno" + "abcdef"
+        String result = StringUtils.rotate("abcdefghijklmno", 3);
+        Assertions.assertEquals("defghijklmnoabcdef", result);
+    }
+
+    @Test
+    public void testRotate_ZeroShift() {
+        // Compute expected value: "abcdefghijklmno"
+        String result = StringUtils.rotate("abcdefghijklmno", 0);
+        Assertions.assertEquals("abcdefghijklmno", result);
+    }
+
+    @Test
+    public void testRotate_NegativeShift() {
+        // Compute expected value: "defghijklmno" + "abcdef"
+        String result = StringUtils.rotate("abcdefghijklmno", -3);
+        Assertions.assertEquals("defghijklmnoabcdef", result);
+    }
+
+    @Test
+    public void testRotate_ShiftGreaterThanLength() {
+        // Compute expected value: "defghijklmno" + "abcdef"
+        String result = StringUtils.rotate("abcdefghijklmno", 15);
+        Assertions.assertEquals("defghijklmnoabcdef", result);
+    }
+
+    @Test
+    public void testRotate_ShiftLessThanNegativeLength() {
+        // Compute expected value: "defghijklmno" + "abcdef"
+        String result = StringUtils.rotate("abcdefghijklmno", -15);
+        Assertions.assertEquals("defghijklmnoabcdef", result);
+    }
+
+    @Test
+    public void testRotate_EmptyString() {
+        // Compute expected value: ""
+        String result = StringUtils.rotate("", 3);
+        Assertions.assertEquals("", result);
+    }
+
+    @Test
+    public void testRotate_NullString() {
+        // Compute expected value: null
+        String result = StringUtils.rotate(null, 3);
+        Assertions.assertNull(result);
+    }
+}

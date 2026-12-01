@@ -1,0 +1,79 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testDifferenceBothNull() {
+        // str1 is null, returns str2 (null)
+        Assertions.assertNull(StringUtils.difference(null, null));
+    }
+
+    @Test
+    void testDifferenceStr1Null() {
+        // str1 is null, returns str2 ("b")
+        Assertions.assertEquals("b", StringUtils.difference(null, "b"));
+    }
+
+    @Test
+    void testDifferenceStr2Null() {
+        // str2 is null, returns str1 ("a")
+        Assertions.assertEquals("a", StringUtils.difference("a", null));
+    }
+
+    @Test
+    void testDifferenceIdenticalStrings() {
+        // indexOfDifference returns -1, returns EMPTY
+        Assertions.assertEquals("", StringUtils.difference("hello", "hello"));
+    }
+
+    @Test
+    void testDifferenceFirstCharDiff() {
+        // indexOfDifference returns 0, returns substring of str2 from 0 ("bello")
+        Assertions.assertEquals("bello", StringUtils.difference("aello", "bello"));
+    }
+
+    @Test
+    void testDifferenceMiddleCharDiff() {
+        // indexOfDifference returns 3 ('l' vs 'o'), returns substring of str2 from 3 ("lo")
+        Assertions.assertEquals("lo", StringUtils.difference("abce", "abco"));
+    }
+
+    @Test
+    void testDifferenceLastCharDiff() {
+        // indexOfDifference returns 4, returns substring of str2 from 4 ("")
+        Assertions.assertEquals("", StringUtils.difference("abcd", "abcz"));
+    }
+
+    @Test
+    void testDifferenceEmptyStr1NonEmptyStr2() {
+        // indexOfDifference returns -1 (empty prefix matches), returns EMPTY
+        Assertions.assertEquals("", StringUtils.difference("", "hello"));
+    }
+
+    @Test
+    void testDifferenceNonEmptyStr1EmptyStr2() {
+        // indexOfDifference returns -1, returns EMPTY
+        Assertions.assertEquals("", StringUtils.difference("hello", ""));
+    }
+
+    @Test
+    void testDifferenceBothEmpty() {
+        // Both empty, identical, returns EMPTY
+        Assertions.assertEquals("", StringUtils.difference("", ""));
+    }
+
+    @Test
+    void testDifferenceUnicodeChars() {
+        // indexOfDifference finds diff at index 0, returns substring of str2 from 0 ("β")
+        Assertions.assertEquals("β", StringUtils.difference("α", "β"));
+    }
+
+    @Test
+    void testDifferenceWithSpaces() {
+        // indexOfDifference returns 1 (' ' vs 'x'), returns substring of str2 from 1 ("x")
+        Assertions.assertEquals("x", StringUtils.difference(" a", " ax"));
+    }
+}

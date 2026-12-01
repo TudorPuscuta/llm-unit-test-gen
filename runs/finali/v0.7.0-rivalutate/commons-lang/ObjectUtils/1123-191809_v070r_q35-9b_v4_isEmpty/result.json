@@ -1,0 +1,157 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-lang\\ObjectUtils\\1123-191809_v063_q35-9b_v4_isEmpty",
+  "originalVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "ObjectUtils",
+  "method" : "isEmpty",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 626,
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNull",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNull() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyString",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyString() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyString",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyString() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyArray",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyArray() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyArray",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyArray() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyList",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyList() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyList",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyList() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyMap",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyMap() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyMap",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyMap() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyOptional",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithEmptyOptional() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyOptional",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithNonEmptyOptional() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    }, {
+      "test" : "testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithStream",
+      "round" : 1,
+      "error" : "method testIsEmpty_ObjectThatIsNotAnyOfTheTypes_WithStream() is already defined in class org.apache.commons.lang3.ObjectUtilsLlmTest"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 12,
+    "testsLeft" : 24
+  },
+  "evaluation" : {
+    "testsGenerated" : 51,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 12,
+    "pruning" : {
+      "outcome" : "RESCUED_NOT_NEEDED",
+      "testsKept" : 24
+    },
+    "testsRun" : 24,
+    "testsPassed" : 24,
+    "testsFailing" : 0,
+    "passRate" : 47.1,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 170,
+          "pct" : 8.8
+        },
+        "branch" : {
+          "covered" : 21,
+          "total" : 104,
+          "pct" : 20.2
+        },
+        "instruction" : {
+          "covered" : 67,
+          "total" : 754,
+          "pct" : 8.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 13,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 18,
+          "total" : 18,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 52,
+          "total" : 52,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 170,
+          "pct" : 8.8
+        },
+        "branch" : {
+          "covered" : 21,
+          "total" : 104,
+          "pct" : 20.2
+        },
+        "instruction" : {
+          "covered" : 67,
+          "total" : 754,
+          "pct" : 8.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 13,
+          "total" : 13,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 18,
+          "total" : 18,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 52,
+          "total" : 52,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 24
+  },
+  "evaluationSeconds" : 31,
+  "workspaceKept" : false
+}

@@ -1,0 +1,159 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testNormalizeSpace_NormalCase() {
+        // Normal case: multiple spaces between words
+        String input = "  Hello   World  ";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_EmptyString() {
+        // Boundary case: empty string
+        String input = "";
+        String expected = "";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_SingleSpace() {
+        // Boundary case: single space
+        String input = " ";
+        String expected = "";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_AllSpaces() {
+        // Boundary case: string with only spaces
+        String input = "   ";
+        String expected = "";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_NoSpaces() {
+        // Boundary case: string with no spaces
+        String input = "HelloWorld";
+        String expected = "HelloWorld";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_MultipleSpacesAtStart() {
+        // Boundary case: multiple spaces at the start
+        String input = "   Hello World";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_MultipleSpacesAtEnd() {
+        // Boundary case: multiple spaces at the end
+        String input = "Hello World   ";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_MultipleSpacesAtBothEnds() {
+        // Boundary case: multiple spaces at both ends
+        String input = "   Hello World   ";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_TabCharacter() {
+        // Boundary case: tab character
+        String input = "\tHello World";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_NewLineCharacter() {
+        // Boundary case: new line character
+        String input = "\nHello World";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_CarriageReturnCharacter() {
+        // Boundary case: carriage return character
+        String input = "\rHello World";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_MixedWhitespace() {
+        // Boundary case: mixed whitespace characters
+        String input = "\t\n\rHello World";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_LeadingAndTrailingWhitespace() {
+        // Boundary case: leading and trailing whitespace
+        String input = "  Hello World  ";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_LeadingAndTrailingTabs() {
+        // Boundary case: leading and trailing tabs
+        String input = "\tHello World\t";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_LeadingAndTrailingNewLines() {
+        // Boundary case: leading and trailing new lines
+        String input = "\nHello World\n";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_LeadingAndTrailingCarriageReturns() {
+        // Boundary case: leading and trailing carriage returns
+        String input = "\rHello World\r";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_LeadingAndTrailingMixedWhitespace() {
+        // Boundary case: leading and trailing mixed whitespace
+        String input = "\t\n\rHello World\t\n\r";
+        String expected = "Hello World";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_EmptyInput() {
+        // Boundary case: empty input
+        String input = "";
+        String expected = "";
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+
+    @Test
+    public void testNormalizeSpace_BoundaryCase_NullInput() {
+        // Boundary case: null input
+        String input = null;
+        String expected = null;
+        assertEquals(expected, StringUtils.normalizeSpace(input));
+    }
+}

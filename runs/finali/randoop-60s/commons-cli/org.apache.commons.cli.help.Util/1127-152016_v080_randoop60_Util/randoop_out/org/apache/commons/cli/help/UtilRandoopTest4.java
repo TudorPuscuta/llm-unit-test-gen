@@ -1,0 +1,3569 @@
+package org.apache.commons.cli.help;
+
+import org.junit.FixMethodOrder;
+import org.junit.Test;
+import org.junit.runners.MethodSorters;
+
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class UtilRandoopTest4 {
+
+    public static boolean debug = false;
+
+    public void assertBooleanArrayEquals(boolean[] expectedArray, boolean[] actualArray) {
+        if (expectedArray.length != actualArray.length) {
+            throw new AssertionError("Array lengths differ: " + expectedArray.length + " != " + actualArray.length);
+        }
+        for (int i = 0; i < expectedArray.length; i++) {
+            if (expectedArray[i] != actualArray[i]) {
+                throw new AssertionError("Arrays differ at index " + i + ": " + expectedArray[i] + " != " + actualArray[i]);
+            }
+        }
+    }
+
+    @Test
+    public void test2001() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2001");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "#");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2002() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2002");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("###################################", "4");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "###################################" + "'", str2, "###################################");
+    }
+
+    @Test
+    public void test2003() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2003");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (int) (byte) 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 1 + "'", int2 == 1);
+    }
+
+    @Test
+    public void test2004() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2004");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "4");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2005() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2005");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444", "hi!");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444" + "'", str2, "4444444444");
+    }
+
+    @Test
+    public void test2006() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2006");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2007() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2007");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444444", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2008() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2008");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4" + "'", charSequence2, "4");
+    }
+
+    @Test
+    public void test2009() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2009");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################" + "'", charSequence2, "####################################################");
+    }
+
+    @Test
+    public void test2010() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2010");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444444", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2011() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2011");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444" + "'", charSequence2, "4444444444");
+    }
+
+    @Test
+    public void test2012() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2012");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2013() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2013");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2014() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2014");
+        java.lang.CharSequence charSequence0 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue(charSequence0, (java.lang.CharSequence) "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2015() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2015");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2016() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2016");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2017() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2017");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue(" ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + " " + "'", str2, " ");
+    }
+
+    @Test
+    public void test2018() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2018");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2019() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2019");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2020() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2020");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", " ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2021() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2021");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "a", 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2022() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2022");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2023() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2023");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2024() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2024");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "################################", (int) (byte) 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2025() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2025");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################################################################", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################################################################" + "'", str2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2026() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2026");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#################################################################################################", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#################################################################################################" + "'", str2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2027() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2027");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2028() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2028");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4", "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4" + "'", str2, "4");
+    }
+
+    @Test
+    public void test2029() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2029");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) " ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2030() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2030");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2031() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2031");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2032() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2032");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################", "a");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################" + "'", str2, "####################################################");
+    }
+
+    @Test
+    public void test2033() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2033");
+        java.lang.CharSequence charSequence0 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue(charSequence0, (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2034() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2034");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2035() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2035");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2036() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2036");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#################################################################################################", (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#################################################################################################" + "'", charSequence2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2037() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2037");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2038() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2038");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2039() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2039");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "          ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2040() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2040");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2041() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2041");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "44444444444444444444444444444444444", 97);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2042() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2042");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2043() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2043");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "####################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2044() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2044");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "################################", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "################################" + "'", charSequence2, "################################");
+    }
+
+    @Test
+    public void test2045() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2045");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "          ", (java.lang.CharSequence) "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "          " + "'", charSequence2, "          ");
+    }
+
+    @Test
+    public void test2046() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2046");
+        java.lang.CharSequence charSequence1 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "hi!", charSequence1);
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "hi!" + "'", charSequence2, "hi!");
+    }
+
+    @Test
+    public void test2047() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2047");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2048() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2048");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (int) (byte) 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2049() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2049");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#", (java.lang.CharSequence) "################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#" + "'", charSequence2, "#");
+    }
+
+    @Test
+    public void test2050() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2050");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2051() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2051");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("##########", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "##########" + "'", str2, "##########");
+    }
+
+    @Test
+    public void test2052() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2052");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                ", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                " + "'", str2, "                                ");
+    }
+
+    @Test
+    public void test2053() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2053");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444", "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2054() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2054");
+        java.lang.CharSequence charSequence1 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", charSequence1);
+        org.junit.Assert.assertNull(charSequence2);
+    }
+
+    @Test
+    public void test2055() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2055");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#################################################################################################", (java.lang.CharSequence) "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#################################################################################################" + "'", charSequence2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2056() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2056");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "hi!", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "hi!" + "'", charSequence2, "hi!");
+    }
+
+    @Test
+    public void test2057() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2057");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444", (java.lang.CharSequence) "################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444" + "'", charSequence2, "4444444444");
+    }
+
+    @Test
+    public void test2058() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2058");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "##########");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2059() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2059");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2060() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2060");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "a", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2061() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2061");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "4");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2062() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2062");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2063() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2063");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2064() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2064");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaa", "                                   ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaa" + "'", str2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2065() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2065");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2066() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2066");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) "          ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2067() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2067");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                ", "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                " + "'", str2, "                                ");
+    }
+
+    @Test
+    public void test2068() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2068");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444444", "################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2069() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2069");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "                                ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2070() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2070");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaa", (int) '#');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2071() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2071");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                   ", "          ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                   " + "'", str2, "                                   ");
+    }
+
+    @Test
+    public void test2072() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2072");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2073() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2073");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2074() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2074");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", " ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2075() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2075");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2076() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2076");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "a", 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2077() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2077");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2078() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2078");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "          ", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "          " + "'", charSequence2, "          ");
+    }
+
+    @Test
+    public void test2079() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2079");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (int) (byte) 0);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 0 + "'", int2 == 0);
+    }
+
+    @Test
+    public void test2080() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2080");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################" + "'", str2, "####################################################");
+    }
+
+    @Test
+    public void test2081() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2081");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "a", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2082() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2082");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444", "a");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444" + "'", str2, "4444444444");
+    }
+
+    @Test
+    public void test2083() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2083");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2084() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2084");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#################################################################################################", "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#################################################################################################" + "'", str2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2085() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2085");
+        // The following exception was thrown during execution in test generation
+        try {
+            int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4", (int) (short) -1);
+            org.junit.Assert.fail("Expected exception of type java.lang.StringIndexOutOfBoundsException; message: Index -1 out of bounds for length 1");
+        } catch (java.lang.StringIndexOutOfBoundsException e) {
+            // Expected exception.
+        }
+    }
+
+    @Test
+    public void test2086() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2086");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                 ", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                 " + "'", str2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2087() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2087");
+        // The following exception was thrown during execution in test generation
+        try {
+            int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (int) (short) -1);
+            org.junit.Assert.fail("Expected exception of type java.lang.StringIndexOutOfBoundsException; message: Index -1 out of bounds for length 32");
+        } catch (java.lang.StringIndexOutOfBoundsException e) {
+            // Expected exception.
+        }
+    }
+
+    @Test
+    public void test2088() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2088");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                 ", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                 " + "'", str2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2089() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2089");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#" + "'", str2, "#");
+    }
+
+    @Test
+    public void test2090() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2090");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", " ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2091() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2091");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                ", "          ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                " + "'", str2, "                                ");
+    }
+
+    @Test
+    public void test2092() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2092");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2093() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2093");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444444", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2094() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2094");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", 35);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 35 + "'", int2 == 35);
+    }
+
+    @Test
+    public void test2095() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2095");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2096() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2096");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                ", (java.lang.CharSequence) "####################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                " + "'", charSequence2, "                                ");
+    }
+
+    @Test
+    public void test2097() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2097");
+        java.lang.CharSequence charSequence1 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", charSequence1);
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2098() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2098");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2099() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2099");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################" + "'", str2, "####################################################");
+    }
+
+    @Test
+    public void test2100() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2100");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444" + "'", str2, "4444444444");
+    }
+
+    @Test
+    public void test2101() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2101");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2102() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2102");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2103() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2103");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "hi!", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "hi!" + "'", charSequence2, "hi!");
+    }
+
+    @Test
+    public void test2104() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2104");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2105() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2105");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("##########", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "##########" + "'", str2, "##########");
+    }
+
+    @Test
+    public void test2106() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2106");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "hi!");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2107() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2107");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2108() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2108");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444" + "'", charSequence2, "4444444444");
+    }
+
+    @Test
+    public void test2109() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2109");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2110() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2110");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("###################################", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "###################################" + "'", str2, "###################################");
+    }
+
+    @Test
+    public void test2111() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2111");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#", (java.lang.CharSequence) "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#" + "'", charSequence2, "#");
+    }
+
+    @Test
+    public void test2112() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2112");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                   ", "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                   " + "'", str2, "                                   ");
+    }
+
+    @Test
+    public void test2113() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2113");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2114() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2114");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444", "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2115() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2115");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2116() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2116");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2117() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2117");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4", (java.lang.CharSequence) "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4" + "'", charSequence2, "4");
+    }
+
+    @Test
+    public void test2118() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2118");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4444444444", (int) (short) 10);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2119() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2119");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "                                ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2120() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2120");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaa", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaa" + "'", str2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2121() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2121");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2122() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2122");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2123() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2123");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2124() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2124");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2125() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2125");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2126() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2126");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "####################################################################################################", (int) (short) 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 1 + "'", int2 == 1);
+    }
+
+    @Test
+    public void test2127() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2127");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "################################", (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "################################" + "'", charSequence2, "################################");
+    }
+
+    @Test
+    public void test2128() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2128");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2129() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2129");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2130() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2130");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "###################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2131() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2131");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#################################################################################################", "                                   ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#################################################################################################" + "'", str2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2132() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2132");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("a", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "a" + "'", str2, "a");
+    }
+
+    @Test
+    public void test2133() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2133");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#################################################################################################", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#################################################################################################" + "'", charSequence2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2134() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2134");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", (java.lang.CharSequence) "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2135() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2135");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2136() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2136");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) "hi!");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2137() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2137");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################" + "'", str2, "####################################################");
+    }
+
+    @Test
+    public void test2138() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2138");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2139() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2139");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "#", 32);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2140() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2140");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("################################", "#");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "################################" + "'", str2, "################################");
+    }
+
+    @Test
+    public void test2141() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2141");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2142() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2142");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "44444444444444444444444444444444444", (int) 'a');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2143() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2143");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "##########", (int) 'a');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2144() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2144");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "                                   ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2145() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2145");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "a");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2146() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2146");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2147() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2147");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (int) (short) 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 1 + "'", int2 == 1);
+    }
+
+    @Test
+    public void test2148() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2148");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "          ", (int) '#');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2149() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2149");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################################################################", "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################################################################" + "'", str2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2150() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2150");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "hi!", (java.lang.CharSequence) "                                   ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "hi!" + "'", charSequence2, "hi!");
+    }
+
+    @Test
+    public void test2151() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2151");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 52);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2152() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2152");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2153() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2153");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "                                   ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2154() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2154");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2155() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2155");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2156() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2156");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "hi!");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2157() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2157");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "                                   ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2158() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2158");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2159() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2159");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", " ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2160() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2160");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2161() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2161");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2162() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2162");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2163() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2163");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "          ", (java.lang.CharSequence) "4444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "          " + "'", charSequence2, "          ");
+    }
+
+    @Test
+    public void test2164() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2164");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2165() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2165");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "                                   ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2166() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2166");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "################################", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "################################" + "'", charSequence2, "################################");
+    }
+
+    @Test
+    public void test2167() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2167");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "          ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2168() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2168");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2169() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2169");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2170() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2170");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "a", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2171() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2171");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2172() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2172");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) " ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + " " + "'", charSequence2, " ");
+    }
+
+    @Test
+    public void test2173() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2173");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2174() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2174");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (int) '#');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 35 + "'", int2 == 35);
+    }
+
+    @Test
+    public void test2175() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2175");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444" + "'", str2, "4444444444");
+    }
+
+    @Test
+    public void test2176() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2176");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "          ", (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "          " + "'", charSequence2, "          ");
+    }
+
+    @Test
+    public void test2177() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2177");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) " ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2178() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2178");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "#", 35);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2179() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2179");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "hi!", (int) '4');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2180() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2180");
+        // The following exception was thrown during execution in test generation
+        try {
+            int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "                                                                                                    ", (-1));
+            org.junit.Assert.fail("Expected exception of type java.lang.StringIndexOutOfBoundsException; message: Index -1 out of bounds for length 100");
+        } catch (java.lang.StringIndexOutOfBoundsException e) {
+            // Expected exception.
+        }
+    }
+
+    @Test
+    public void test2181() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2181");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "                                   ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2182() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2182");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                " + "'", str2, "                                ");
+    }
+
+    @Test
+    public void test2183() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2183");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) " ", 97);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2184() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2184");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2185() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2185");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################################################################", "#");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################################################################" + "'", str2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2186() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2186");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#################################################################################################", "####################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#################################################################################################" + "'", str2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2187() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2187");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "hi!", (java.lang.CharSequence) "          ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "hi!" + "'", charSequence2, "hi!");
+    }
+
+    @Test
+    public void test2188() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2188");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2189() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2189");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444" + "'", charSequence2, "4444444444");
+    }
+
+    @Test
+    public void test2190() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2190");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "####################################################", 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 1 + "'", int2 == 1);
+    }
+
+    @Test
+    public void test2191() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2191");
+        java.lang.CharSequence charSequence0 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue(charSequence0, (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2192() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2192");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2193() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2193");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) " ", (int) ' ');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2194() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2194");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2195() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2195");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                   ", "hi!");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                   " + "'", str2, "                                   ");
+    }
+
+    @Test
+    public void test2196() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2196");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaa", " ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaa" + "'", str2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2197() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2197");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "4");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2198() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2198");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2199() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2199");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) "####################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2200() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2200");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "##########", (int) (byte) 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2201() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2201");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#", (java.lang.CharSequence) "####################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#" + "'", charSequence2, "#");
+    }
+
+    @Test
+    public void test2202() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2202");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "####################################################################################################", (int) (short) 10);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 10 + "'", int2 == 10);
+    }
+
+    @Test
+    public void test2203() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2203");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2204() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2204");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################" + "'", charSequence2, "####################################################");
+    }
+
+    @Test
+    public void test2205() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2205");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################", (java.lang.CharSequence) "          ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################" + "'", charSequence2, "####################################################");
+    }
+
+    @Test
+    public void test2206() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2206");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################################################################", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################################################################" + "'", str2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2207() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2207");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2208() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2208");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2209() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2209");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444" + "'", charSequence2, "4444444444");
+    }
+
+    @Test
+    public void test2210() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2210");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "################################", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "################################" + "'", charSequence2, "################################");
+    }
+
+    @Test
+    public void test2211() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2211");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "#");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2212() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2212");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################################################################", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################################################################" + "'", str2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2213() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2213");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2214() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2214");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4444444444", 32);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2215() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2215");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444444", (java.lang.CharSequence) "                                   ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2216() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2216");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2217() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2217");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2218() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2218");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("###################################", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "###################################" + "'", str2, "###################################");
+    }
+
+    @Test
+    public void test2219() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2219");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444", "#");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2220() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2220");
+        java.lang.CharSequence charSequence0 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue(charSequence0, (java.lang.CharSequence) "hi!");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "hi!" + "'", charSequence2, "hi!");
+    }
+
+    @Test
+    public void test2221() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2221");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "44444444444444444444444444444444", 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 1 + "'", int2 == 1);
+    }
+
+    @Test
+    public void test2222() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2222");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2223() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2223");
+        java.lang.CharSequence charSequence1 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", charSequence1);
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2224() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2224");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) "####################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2225() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2225");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2226() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2226");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                 ", "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                 " + "'", str2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2227() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2227");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444", " ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2228() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2228");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "hi!");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2229() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2229");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#" + "'", str2, "#");
+    }
+
+    @Test
+    public void test2230() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2230");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4" + "'", str2, "4");
+    }
+
+    @Test
+    public void test2231() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2231");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) " ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2232() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2232");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2233() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2233");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444", "####################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444" + "'", str2, "4444444444");
+    }
+
+    @Test
+    public void test2234() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2234");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2235() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2235");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) "4");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2236() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2236");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", (java.lang.CharSequence) " ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + " " + "'", charSequence2, " ");
+    }
+
+    @Test
+    public void test2237() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2237");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "                                ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2238() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2238");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2239() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2239");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4", (java.lang.CharSequence) "################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4" + "'", charSequence2, "4");
+    }
+
+    @Test
+    public void test2240() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2240");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2241() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2241");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("a", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "a" + "'", str2, "a");
+    }
+
+    @Test
+    public void test2242() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2242");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#################################################################################################", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#################################################################################################" + "'", str2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2243() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2243");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                 ", (java.lang.CharSequence) "");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                 " + "'", charSequence2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2244() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2244");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue(" ", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + " " + "'", str2, " ");
+    }
+
+    @Test
+    public void test2245() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2245");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "################################", (java.lang.CharSequence) "");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "################################" + "'", charSequence2, "################################");
+    }
+
+    @Test
+    public void test2246() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2246");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2247() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2247");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2248() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2248");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4", 35);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2249() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2249");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2250() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2250");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2251() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2251");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "##########", 32);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2252() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2252");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("################################", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "################################" + "'", str2, "################################");
+    }
+
+    @Test
+    public void test2253() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2253");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2254() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2254");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2255() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2255");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2256() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2256");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "                                ", 52);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2257() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2257");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "                                ", (int) (byte) 0);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2258() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2258");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2259() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2259");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2260() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2260");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) "4444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2261() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2261");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "                                   ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2262() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2262");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "hi!", (int) (short) 0);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 0 + "'", int2 == 0);
+    }
+
+    @Test
+    public void test2263() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2263");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2264() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2264");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                 ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                 " + "'", charSequence2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2265() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2265");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2266() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2266");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################################################################", "                                ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################################################################" + "'", str2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2267() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2267");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2268() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2268");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("a", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "a" + "'", str2, "a");
+    }
+
+    @Test
+    public void test2269() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2269");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                 ", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                 " + "'", charSequence2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2270() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2270");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "#");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2271() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2271");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) " ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2272() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2272");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                 ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                 " + "'", str2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2273() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2273");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "                                                                                                    ", 97);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2274() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2274");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                    ", "                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                    " + "'", str2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2275() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2275");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2276() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2276");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "####################################################", (int) (byte) 0);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 0 + "'", int2 == 0);
+    }
+
+    @Test
+    public void test2277() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2277");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "################################", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "################################" + "'", charSequence2, "################################");
+    }
+
+    @Test
+    public void test2278() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2278");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2279() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2279");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4" + "'", str2, "4");
+    }
+
+    @Test
+    public void test2280() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2280");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2281() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2281");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444444", (java.lang.CharSequence) "4444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2282() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2282");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                   ", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                   " + "'", str2, "                                   ");
+    }
+
+    @Test
+    public void test2283() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2283");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                 ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                 " + "'", charSequence2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2284() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2284");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "                                ", (int) (short) 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2285() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2285");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "44444444444444444444444444444444", (int) '#');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2286() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2286");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "hi!");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2287() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2287");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaa", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaa" + "'", str2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2288() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2288");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#################################################################################################", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#################################################################################################" + "'", charSequence2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2289() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2289");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2290() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2290");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444444", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2291() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2291");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2292() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2292");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2293() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2293");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (int) (short) 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 1 + "'", int2 == 1);
+    }
+
+    @Test
+    public void test2294() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2294");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", (java.lang.CharSequence) "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#################################################################################################" + "'", charSequence2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2295() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2295");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "a");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2296() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2296");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2297() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2297");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2298() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2298");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("###################################", "          ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "###################################" + "'", str2, "###################################");
+    }
+
+    @Test
+    public void test2299() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2299");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2300() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2300");
+        // The following exception was thrown during execution in test generation
+        try {
+            int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "################################", (int) (short) -1);
+            org.junit.Assert.fail("Expected exception of type java.lang.StringIndexOutOfBoundsException; message: Index -1 out of bounds for length 32");
+        } catch (java.lang.StringIndexOutOfBoundsException e) {
+            // Expected exception.
+        }
+    }
+
+    @Test
+    public void test2301() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2301");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "####################################################################################################", (int) (short) 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2302() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2302");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                " + "'", str2, "                                ");
+    }
+
+    @Test
+    public void test2303() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2303");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("##########", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "##########" + "'", str2, "##########");
+    }
+
+    @Test
+    public void test2304() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2304");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "                                ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2305() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2305");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444444", (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2306() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2306");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2307() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2307");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################" + "'", charSequence2, "####################################################");
+    }
+
+    @Test
+    public void test2308() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2308");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2309() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2309");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2310() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2310");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2311() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2311");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "          ", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "          " + "'", charSequence2, "          ");
+    }
+
+    @Test
+    public void test2312() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2312");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444" + "'", charSequence2, "4444444444");
+    }
+
+    @Test
+    public void test2313() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2313");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "####################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2314() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2314");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (int) (short) 10);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 10 + "'", int2 == 10);
+    }
+
+    @Test
+    public void test2315() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2315");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                 ", "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                 " + "'", str2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2316() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2316");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("###################################", "a");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "###################################" + "'", str2, "###################################");
+    }
+
+    @Test
+    public void test2317() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2317");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "          ", (java.lang.CharSequence) "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "          " + "'", charSequence2, "          ");
+    }
+
+    @Test
+    public void test2318() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2318");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2319() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2319");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2320() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2320");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "a");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2321() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2321");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2322() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2322");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "################################", (int) ' ');
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2323() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2323");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("###################################", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "###################################" + "'", str2, "###################################");
+    }
+
+    @Test
+    public void test2324() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2324");
+        // The following exception was thrown during execution in test generation
+        try {
+            int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "44444444444444444444444444444444", (int) (short) -1);
+            org.junit.Assert.fail("Expected exception of type java.lang.StringIndexOutOfBoundsException; message: Index -1 out of bounds for length 32");
+        } catch (java.lang.StringIndexOutOfBoundsException e) {
+            // Expected exception.
+        }
+    }
+
+    @Test
+    public void test2325() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2325");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue(" ", "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + " " + "'", str2, " ");
+    }
+
+    @Test
+    public void test2326() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2326");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2327() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2327");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2328() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2328");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2329() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2329");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue(" ", "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + " " + "'", str2, " ");
+    }
+
+    @Test
+    public void test2330() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2330");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "hi!", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "hi!" + "'", charSequence2, "hi!");
+    }
+
+    @Test
+    public void test2331() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2331");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "          ", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "          " + "'", charSequence2, "          ");
+    }
+
+    @Test
+    public void test2332() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2332");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) " ", (java.lang.CharSequence) "4");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + " " + "'", charSequence2, " ");
+    }
+
+    @Test
+    public void test2333() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2333");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2334() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2334");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "a");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2335() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2335");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444444", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2336() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2336");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaa", "##########");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaa" + "'", str2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2337() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2337");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "#");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2338() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2338");
+        // The following exception was thrown during execution in test generation
+        try {
+            int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "####################################################################################################", (int) (byte) -1);
+            org.junit.Assert.fail("Expected exception of type java.lang.StringIndexOutOfBoundsException; message: Index -1 out of bounds for length 100");
+        } catch (java.lang.StringIndexOutOfBoundsException e) {
+            // Expected exception.
+        }
+    }
+
+    @Test
+    public void test2339() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2339");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "a", (java.lang.CharSequence) "####################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2340() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2340");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2341() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2341");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2342() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2342");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                    ", (java.lang.CharSequence) "################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2343() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2343");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#################################################################################################", "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#################################################################################################" + "'", str2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2344() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2344");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("hi!", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "hi!" + "'", str2, "hi!");
+    }
+
+    @Test
+    public void test2345() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2345");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2346() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2346");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2347() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2347");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "################################", (int) (byte) 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 1 + "'", int2 == 1);
+    }
+
+    @Test
+    public void test2348() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2348");
+        java.lang.CharSequence charSequence0 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue(charSequence0, (java.lang.CharSequence) " ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + " " + "'", charSequence2, " ");
+    }
+
+    @Test
+    public void test2349() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2349");
+        java.lang.CharSequence charSequence0 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue(charSequence0, (java.lang.CharSequence) "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2350() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2350");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2351() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2351");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#" + "'", charSequence2, "#");
+    }
+
+    @Test
+    public void test2352() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2352");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                    ", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                    " + "'", str2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2353() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2353");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2354() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2354");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                ", (java.lang.CharSequence) "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                " + "'", charSequence2, "                                ");
+    }
+
+    @Test
+    public void test2355() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2355");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################", "4");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################" + "'", str2, "####################################################");
+    }
+
+    @Test
+    public void test2356() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2356");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                 ", (java.lang.CharSequence) "4444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                 " + "'", charSequence2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2357() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2357");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                   ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                   " + "'", str2, "                                   ");
+    }
+
+    @Test
+    public void test2358() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2358");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2359() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2359");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                    ", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                    " + "'", str2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2360() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2360");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "#");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2361() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2361");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", 97);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 97 + "'", int2 == 97);
+    }
+
+    @Test
+    public void test2362() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2362");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################", "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################" + "'", str2, "####################################################");
+    }
+
+    @Test
+    public void test2363() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2363");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#" + "'", charSequence2, "#");
+    }
+
+    @Test
+    public void test2364() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2364");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                 ", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                 " + "'", charSequence2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2365() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2365");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", (java.lang.CharSequence) "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                    " + "'", charSequence2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2366() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2366");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2367() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2367");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2368() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2368");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################################################################", "##########");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################################################################" + "'", str2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2369() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2369");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4" + "'", str2, "4");
+    }
+
+    @Test
+    public void test2370() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2370");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "###################################", (java.lang.CharSequence) "4444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "###################################" + "'", charSequence2, "###################################");
+    }
+
+    @Test
+    public void test2371() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2371");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2372() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2372");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2373() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2373");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2374() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2374");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2375() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2375");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "####################################################################################################", (java.lang.CharSequence) "###################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "####################################################################################################" + "'", charSequence2, "####################################################################################################");
+    }
+
+    @Test
+    public void test2376() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2376");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                                                                 ", (java.lang.CharSequence) " ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                                                                 " + "'", charSequence2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2377() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2377");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2378() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2378");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) " ", (java.lang.CharSequence) "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + " " + "'", charSequence2, " ");
+    }
+
+    @Test
+    public void test2379() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2379");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2380() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2380");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2381() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2381");
+        java.lang.CharSequence charSequence1 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", charSequence1);
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2382() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2382");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                                    ", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                                    " + "'", charSequence2, "                                                    ");
+    }
+
+    @Test
+    public void test2383() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2383");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2384() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2384");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                    ", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                    " + "'", str2, "                                                                                                    ");
+    }
+
+    @Test
+    public void test2385() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2385");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2386() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2386");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("##########", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "##########" + "'", str2, "##########");
+    }
+
+    @Test
+    public void test2387() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2387");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "##########");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2388() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2388");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2389() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2389");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2390() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2390");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("##########", "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "##########" + "'", str2, "##########");
+    }
+
+    @Test
+    public void test2391() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2391");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "#################################################################################################", (java.lang.CharSequence) "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "#################################################################################################" + "'", charSequence2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2392() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2392");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("####################################################", "################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "####################################################" + "'", str2, "####################################################");
+    }
+
+    @Test
+    public void test2393() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2393");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("################################", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "################################" + "'", str2, "################################");
+    }
+
+    @Test
+    public void test2394() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2394");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                   ", "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                   " + "'", str2, "                                   ");
+    }
+
+    @Test
+    public void test2395() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2395");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "####################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2396() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2396");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (int) (byte) 0);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + 0 + "'", int2 == 0);
+    }
+
+    @Test
+    public void test2397() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2397");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4", (java.lang.CharSequence) "                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4" + "'", charSequence2, "4");
+    }
+
+    @Test
+    public void test2398() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2398");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "a", (java.lang.CharSequence) "hi!");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2399() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2399");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2400() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2400");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("#################################################################################################", "###################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "#################################################################################################" + "'", str2, "#################################################################################################");
+    }
+
+    @Test
+    public void test2401() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2401");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "a", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2402() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2402");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "##########", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "##########" + "'", charSequence2, "##########");
+    }
+
+    @Test
+    public void test2403() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2403");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "a", (java.lang.CharSequence) "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "a" + "'", charSequence2, "a");
+    }
+
+    @Test
+    public void test2404() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2404");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "44444444444444444444444444444444", 32);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2405() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2405");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "####################################################################################################");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2406() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2406");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("44444444444444444444444444444444", "###################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "44444444444444444444444444444444" + "'", str2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2407() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2407");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2408() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2408");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2409() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2409");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2410() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2410");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaa");
+    }
+
+    @Test
+    public void test2411() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2411");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                    ", "                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                    " + "'", str2, "                                                    ");
+    }
+
+    @Test
+    public void test2412() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2412");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                   ", "                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                   " + "'", str2, "                                   ");
+    }
+
+    @Test
+    public void test2413() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2413");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "                                                                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2414() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2414");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "4", (int) (short) 1);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2415() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2415");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444", "                                                    ");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2416() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2416");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2417() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2417");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444" + "'", charSequence2, "4444444444");
+    }
+
+    @Test
+    public void test2418() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2418");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) " ", (java.lang.CharSequence) "                                ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + " " + "'", charSequence2, " ");
+    }
+
+    @Test
+    public void test2419() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2419");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue(" ", "#");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + " " + "'", str2, " ");
+    }
+
+    @Test
+    public void test2420() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2420");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "##########");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2421() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2421");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2422() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2422");
+        java.lang.CharSequence charSequence1 = null;
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", charSequence1);
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2423() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2423");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2424() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2424");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "44444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2425() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2425");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", str2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2426() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2426");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" + "'", charSequence2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    }
+
+    @Test
+    public void test2427() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2427");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                 ", "4444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                 " + "'", str2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2428() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2428");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "                                   ", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "                                   " + "'", charSequence2, "                                   ");
+    }
+
+    @Test
+    public void test2429() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2429");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444444", (java.lang.CharSequence) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2430() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2430");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "", (java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2431() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2431");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444" + "'", str2, "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2432() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2432");
+        int int2 = org.apache.commons.cli.help.Util.indexOfNonWhitespace((java.lang.CharSequence) "################################", 100);
+        org.junit.Assert.assertTrue("'" + int2 + "' != '" + (-1) + "'", int2 == (-1));
+    }
+
+    @Test
+    public void test2433() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2433");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("################################", "4444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "################################" + "'", str2, "################################");
+    }
+
+    @Test
+    public void test2434() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2434");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("###################################", "44444444444444444444444444444444");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "###################################" + "'", str2, "###################################");
+    }
+
+    @Test
+    public void test2435() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2435");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("                                                                                                 ", "#################################################################################################");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "                                                                                                 " + "'", str2, "                                                                                                 ");
+    }
+
+    @Test
+    public void test2436() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2436");
+        java.lang.String str2 = org.apache.commons.cli.help.Util.defaultValue("          ", "hi!");
+        org.junit.Assert.assertEquals("'" + str2 + "' != '" + "          " + "'", str2, "          ");
+    }
+
+    @Test
+    public void test2437() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2437");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "44444444444444444444444444444444", (java.lang.CharSequence) "                                                                                                 ");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "44444444444444444444444444444444" + "'", charSequence2, "44444444444444444444444444444444");
+    }
+
+    @Test
+    public void test2438() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "UtilRandoopTest4.test2438");
+        java.lang.CharSequence charSequence2 = org.apache.commons.cli.help.Util.defaultValue((java.lang.CharSequence) "4444444444444444444444444444444444444444444444444444", (java.lang.CharSequence) "");
+        org.junit.Assert.assertEquals("'" + charSequence2 + "' != '" + "4444444444444444444444444444444444444444444444444444" + "'", charSequence2, "4444444444444444444444444444444444444444444444444444");
+    }
+}
+

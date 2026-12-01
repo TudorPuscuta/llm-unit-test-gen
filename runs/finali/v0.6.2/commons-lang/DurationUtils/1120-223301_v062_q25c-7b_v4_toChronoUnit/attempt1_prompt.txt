@@ -1,0 +1,91 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+toChronoUnit of the class DurationUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3.time;", class name DurationUtilsLlmTest.
+- toChronoUnit is static: call it directly as DurationUtils.toChronoUnit(...). Do not create a DurationUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on DurationUtils itself: the tests must
+  call the real method toChronoUnit of a real DurationUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of toChronoUnit actually throws.
+- Compute every expected value by following the code of toChronoUnit step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (DurationUtils): fields, constructors and the method toChronoUnit
+in full; the bodies of the other methods are omitted.
+import java.time.Duration;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.Temporal;
+import java.time.temporal.TemporalUnit;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
+import org.apache.commons.lang3.LongRange;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.function.FailableBiConsumer;
+import org.apache.commons.lang3.function.FailableConsumer;
+import org.apache.commons.lang3.function.FailableRunnable;
+import org.apache.commons.lang3.math.NumberUtils;
+
+public class DurationUtils {
+    static final LongRange LONG_TO_INT_RANGE = LongRange.of(NumberUtils.LONG_INT_MIN_VALUE, NumberUtils.LONG_INT_MAX_VALUE);
+
+    @Deprecated
+    public DurationUtils() {
+    
+    }
+
+    static ChronoUnit toChronoUnit(final TimeUnit timeUnit) {
+    
+        switch (Objects.requireNonNull(timeUnit, "timeUnit")) {
+        case NANOSECONDS:
+            return ChronoUnit.NANOS;
+        case MICROSECONDS:
+            return ChronoUnit.MICROS;
+        case MILLISECONDS:
+            return ChronoUnit.MILLIS;
+        case SECONDS:
+            return ChronoUnit.SECONDS;
+        case MINUTES:
+            return ChronoUnit.MINUTES;
+        case HOURS:
+            return ChronoUnit.HOURS;
+        case DAYS:
+            return ChronoUnit.DAYS;
+        default:
+            throw new IllegalArgumentException(timeUnit.toString());
+        }
+    }
+
+    // other members (bodies omitted):
+    public static <T extends Throwable> void accept(final FailableBiConsumer<Long, Integer, T> consumer, final Duration duration) throws T;
+    public static Duration get(final String key, final TemporalUnit unit, final long def);
+    private static long getLong(final String key, final long def);
+    public static Duration getMillis(final String key, final long def);
+    public static int getNanosOfMiili(final Duration duration);
+    public static int getNanosOfMilli(final Duration duration);
+    public static Duration getSeconds(final String key, final long def);
+    public static boolean isPositive(final Duration duration);
+    private static <E extends Throwable> Instant now(final FailableConsumer<Instant, E> nowConsumer) throws E;
+    public static <E extends Throwable> Duration of(final FailableConsumer<Instant, E> consumer) throws E;
+    public static <E extends Throwable> Duration of(final FailableRunnable<E> runnable) throws E;
+    public static Duration since(final Temporal startInclusive);
+    public static Duration toDuration(final long amount, final TimeUnit timeUnit);
+    public static int toMillisInt(final Duration duration);
+    public static long toMillisLong(final Duration duration);
+    public static Duration zeroIfNull(final Duration duration);
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)

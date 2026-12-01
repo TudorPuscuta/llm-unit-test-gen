@@ -1,0 +1,223 @@
+You wrote a JUnit 5 test class for the method isEmpty of the class
+ObjectUtils, but it does not compile.
+
+Compiler errors:
+ObjectUtilsLlmTest.java:[51,52] cannot find symbol
+    line 51: Assertions.assertFalse(ObjectUtils.isEmpty(Arrays.asList(1, 2, 3)));
+symbol:   variable Arrays
+location: class org.apache.commons.lang3.ObjectUtilsLlmTest
+ObjectUtilsLlmTest.java:[57,55] cannot find symbol
+    line 57: Assertions.assertTrue(ObjectUtils.isEmpty(new HashMap<>()));
+symbol:   class HashMap
+ObjectUtilsLlmTest.java:[63,55] cannot find symbol
+    line 63: Assertions.assertFalse(ObjectUtils.isEmpty(Map.of("key", "value")));
+symbol:   method of(java.lang.String,java.lang.String)
+location: interface java.util.Map
+
+Your test class:
+package org.apache.commons.lang3;
+
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.Optional;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class ObjectUtilsLlmTest {
+
+    @Test
+    public void testIsEmpty_null() {
+        // The object is null, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(null));
+    }
+
+    @Test
+    public void testIsEmpty_emptyString() {
+        // The CharSequence is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(""));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyString() {
+        // The CharSequence is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty("Hello"));
+    }
+
+    @Test
+    public void testIsEmpty_emptyArray() {
+        // The array is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(new int[0]));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyArray() {
+        // The array is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(new int[]{1, 2, 3}));
+    }
+
+    @Test
+    public void testIsEmpty_emptyCollection() {
+        // The collection is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(new ArrayList<>()));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyCollection() {
+        // The collection is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(Arrays.asList(1, 2, 3)));
+    }
+
+    @Test
+    public void testIsEmpty_emptyMap() {
+        // The map is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(new HashMap<>()));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyMap() {
+        // The map is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(Map.of("key", "value")));
+    }
+
+    @Test
+    public void testIsEmpty_emptyOptional() {
+        // The Optional is empty, so it should return true.
+        Assertions.assertTrue(ObjectUtils.isEmpty(Optional.empty()));
+    }
+
+    @Test
+    public void testIsEmpty_nonEmptyOptional() {
+        // The Optional is not empty, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(Optional.of("value")));
+    }
+
+    @Test
+    public void testIsEmpty_nonCollectionNonMapNonArrayNonString() {
+        // The object is not a collection, map, array, or string, so it should return false.
+        Assertions.assertFalse(ObjectUtils.isEmpty(42));
+    }
+}
+
+
+Class under test (ObjectUtils): fields, constructors and the method isEmpty
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+import org.apache.commons.lang3.exception.CloneFailedException;
+import org.apache.commons.lang3.function.Consumers;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.mutable.MutableInt;
+import org.apache.commons.lang3.stream.Streams;
+import org.apache.commons.lang3.text.StrBuilder;
+import org.apache.commons.lang3.time.DurationUtils;
+
+@SuppressWarnings("deprecation") public class ObjectUtils {
+    private static final char AT_SIGN = '@';
+    public static final Null NULL = new Null();
+
+    @Deprecated
+    public ObjectUtils() {
+    
+    }
+
+    public static boolean isEmpty(final Object object) {
+        if (object == null) {
+            return true;
+        }
+        if (object instanceof CharSequence) {
+            return ((CharSequence) object).length() == 0;
+        }
+        if (isArray(object)) {
+            return Array.getLength(object) == 0;
+        }
+        if (object instanceof Collection<?>) {
+            return ((Collection<?>) object).isEmpty();
+        }
+        if (object instanceof Map<?, ?>) {
+            return ((Map<?, ?>) object).isEmpty();
+        }
+        if (object instanceof Optional<?>) {
+    
+            return !((Optional<?>) object).isPresent();
+        }
+        return false;
+    }
+
+    // other members (bodies omitted):
+    public static class Null implements Serializable { ... }
+    public static boolean allNotNull(final Object... values);
+    public static boolean allNull(final Object... values);
+    public static boolean anyNotNull(final Object... values);
+    public static boolean anyNull(final Object... values);
+    public static <T> T clone(final T obj);
+    public static <T> T cloneIfPossible(final T obj);
+    public static <T extends Comparable<? super T>> int compare(final T c1, final T c2);
+    public static <T extends Comparable<? super T>> int compare(final T c1, final T c2, final boolean nullGreater);
+    public static boolean CONST(final boolean v);
+    public static byte CONST(final byte v);
+    public static char CONST(final char v);
+    public static double CONST(final double v);
+    public static float CONST(final float v);
+    public static int CONST(final int v);
+    public static long CONST(final long v);
+    public static short CONST(final short v);
+    public static <T> T CONST(final T v);
+    public static byte CONST_BYTE(final int v);
+    public static short CONST_SHORT(final int v);
+    public static <T> T defaultIfNull(final T object, final T defaultValue);
+    public static boolean equals(final Object object1, final Object object2);
+    public static <T> T firstNonNull(final T... values);
+    public static <T> Class<T> getClass(final T object);
+    public static <T> T getFirstNonNull(final Supplier<T>... suppliers);
+    public static <T> T getIfNull(final T object, final Supplier<T> defaultSupplier);
+    public static <T> T getIfNull(final T object, final T defaultValue);
+    public static int hashCode(final Object obj);
+    public static String hashCodeHex(final Object object);
+    public static int hashCodeMulti(final Object... objects);
+    public static String identityHashCodeHex(final Object object);
+    public static void identityToString(final Appendable appendable, final Object object) throws IOException;
+    public static String identityToString(final Object object);
+    public static void identityToString(final StrBuilder builder, final Object object);
+    public static void identityToString(final StringBuffer buffer, final Object object);
+    public static void identityToString(final StringBuilder builder, final Object object);
+    public static boolean isArray(final Object object);
+    public static boolean isNotEmpty(final Object object);
+    public static <T extends Comparable<? super T>> T max(final T... values);
+    public static <T> T median(final Comparator<T> comparator, final T... items);
+    public static <T extends Comparable<? super T>> T median(final T... items);
+    public static <T extends Comparable<? super T>> T min(final T... values);
+    public static <T> T mode(final T... items);
+    public static boolean notEqual(final Object object1, final Object object2);
+    public static <T> T requireNonEmpty(final T obj);
+    public static <T> T requireNonEmpty(final T obj, final String message);
+    public static String toString(final Object obj);
+    public static String toString(final Object obj, final String nullStr);
+    public static String toString(final Supplier<Object> obj, final Supplier<String> supplier);
+    public static <T> String toString(final T obj, final Supplier<String> supplier);
+    public static void wait(final Object obj, final Duration duration) throws InterruptedException;
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. isEmpty is static: call it directly as ObjectUtils.isEmpty(...). Do not create a ObjectUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on ObjectUtils itself. Recompute every
+expected value by following the code of isEmpty step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

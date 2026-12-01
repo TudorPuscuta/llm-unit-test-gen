@@ -1,0 +1,5 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 3
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt3_*.java.txt)
+
+- testToCharArrayStringBuilderWithSurrogates (giro 1): character literal contains more than one UTF-16 code unit
+- testToCharArrayStringBufferWithSurrogates (giro 1): character literal contains more than one UTF-16 code unit

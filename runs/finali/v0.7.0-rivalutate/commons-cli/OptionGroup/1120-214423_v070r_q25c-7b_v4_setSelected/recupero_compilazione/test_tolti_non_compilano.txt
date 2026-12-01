@@ -1,0 +1,6 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 3
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt3_*.java.txt)
+
+- testSetSelected_NormalCase (giro 1): unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown
+- testSetSelected_NullOption (giro 1): unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown
+- testSetSelected_AlreadySelectedException (giro 1): unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown

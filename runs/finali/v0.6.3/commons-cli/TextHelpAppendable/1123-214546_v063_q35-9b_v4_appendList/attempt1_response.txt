@@ -1,0 +1,207 @@
+```java
+package org.apache.commons.cli.help;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.io.IOException;
+import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class TextHelpAppendableLlmTest {
+
+    @Mock
+    private Appendable mockOutput;
+
+    @Mock
+    private Queue<String> mockQueue1;
+
+    @Mock
+    private Queue<String> mockQueue2;
+
+    @Mock
+    private TextStyle.Builder mockBuilder1;
+
+    @Mock
+    private TextStyle mockStyle1;
+
+    @Mock
+    private TextStyle mockStyle2;
+
+    @InjectMocks
+    private TextHelpAppendable textHelpAppendable;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        // Setup default behavior for mocks to avoid unexpected nulls or exceptions during normal flow
+        when(mockOutput.append(anyString())).thenReturn(mockOutput);
+        when(mockQueue1.toString()).thenReturn("queue1");
+        when(mockQueue2.toString()).thenReturn("queue2");
+        
+        // TextStyle.Builder mock setup
+        when(mockBuilder1.getLeftPad()).thenReturn(1);
+        when(mockBuilder1.getMaxWidth()).thenReturn(TextStyle.UNSET_MAX_WIDTH);
+        when(mockBuilder1.getIndent()).thenReturn(3);
+        
+        // TextStyle mock setup
+        when(mockStyle1.getAlignment()).thenReturn(TextStyle.Alignment.LEFT);
+        when(mockStyle1.getLeftPad()).thenReturn(1);
+        when(mockStyle1.getIndent()).thenReturn(3);
+        when(mockStyle1.getMaxWidth()).thenReturn(TextStyle.UNSET_MAX_WIDTH);
+        
+        // TextStyle.Builder mock setup for the second call inside loop (simulating builder reuse or new instance)
+        // Note: The code creates a NEW builder inside the loop. We need to ensure our InjectMocks 
+        // handles this correctly. Since we can't easily mock the static factory method TextStyle.builder(),
+        // and the code uses `new TextStyle.Builder()`, we rely on the real implementation for that part,
+        // but we must mock the dependencies of the methods called inside the loop.
+        
+        // However, looking at the code:
+        // final TextStyle.Builder builder = TextStyle.builder().setLeftPad(textStyleBuilder.getLeftPad()).setIndent(DEFAULT_LIST_INDENT);
+        // This creates a NEW Builder object. We cannot mock static factory methods easily without mocking the class itself or using a spy on the class.
+        // But the requirement says: "Never use @Mock, @Spy, mock() or spy() on TextHelpAppendable itself".
+        // It does not forbid mocking TextStyle.Builder if it were an interface, but here it's a static inner class.
+        // Actually, `TextStyle.builder()` returns a new instance of `Builder`. 
+        // Since we cannot mock the static method `TextStyle.builder()`, and we cannot spy on `TextHelpAppendable` (which holds the real logic),
+        // we have to be careful. The code calls `printQueue(makeColumnQueue(...))`.
+        // `makeColumnQueue` is protected. We need to mock it or ensure the InjectMocks setup handles it.
+        // Wait, `makeColumnQueue` is a method of `TextHelpAppendable`. Since `textHelpAppendable` is @InjectMocks, 
+        // its methods are real. But `makeColumnQueue` calls `printQueue`.
+        // The code structure:
+        // 1. appendList calls makeColumnQueue.
+        // 2. makeColumnQueue calls printQueue.
+        // 3. printQueue throws IOException.
+        
+        // To isolate dependencies, we should mock the protected methods of TextHelpAppendable if they are called by appendList?
+        // No, the requirement says "isolate the dependencies". Usually this means external services or collaborators.
+        // Here, `makeColumnQueue` and `printQueue` are internal to the class hierarchy (FilterHelpAppendable).
+        // However, `printQueue` is private in FilterHelpAppendable? No, it's protected in TextHelpAppendable? 
+        // Looking at the provided code:
+        // protected Queue<String> makeColumnQueue(...)
+        // private void printQueue(...)
+        
+        // Since `printQueue` is private (in the full class context usually, but here marked private in the snippet provided for TextHelpAppendable),
+        // we cannot mock it directly via Mockito on the instance unless we use a Spy or if it were protected.
+        // The snippet says: "private void printQueue(final Queue<String> queue) throws IOException;" inside TextHelpAppendable.
+        // If it is private, we CANNOT mock it. We must test the real logic of `printQueue`? 
+        // But the requirement says "isolate the dependencies". 
+        // If `printQueue` is private, it's not a dependency in the OOP sense (it's internal implementation).
+        // However, if `printQueue` throws IOException, we need to test that.
+        // If we cannot mock `printQueue`, how do we test exceptions from it?
+        // Maybe the requirement implies mocking the *external* dependencies like `output`.
+        // But `output` is passed in constructor.
+        
+        // Let's re-read: "Use Mockito to isolate the dependencies of TextHelpAppendable".
+        // Dependencies usually mean fields injected or collaborators.
+        // Here, `output` is a dependency. `textStyleBuilder` is a field.
+        // The methods `makeColumnQueue` and `printQueue` are part of the class logic.
+        // If `printQueue` is private, we cannot mock it. 
+        // BUT, looking at the provided code for TextHelpAppendable:
+        // "private void printQueue(final Queue<String> queue) throws IOException;"
+        // This means we CANNOT mock it. We must test the real behavior of `printQueue`.
+        // However, if `printQueue` is the only place where IOException is thrown (besides output.append),
+        // and we can't mock it, then we can't easily throw an exception from it unless we Spy the whole class.
+        // But requirement: "Never use ... spy() on TextHelpAppendable itself".
+        
+        // This creates a contradiction if `printQueue` is private and throws IOException.
+        // Unless... the provided code snippet for TextHelpAppendable has `private void printQueue`.
+        // If it's private, we can't mock it. 
+        // Is there any other way? Maybe the exception comes from `output.append`?
+        // Yes, `FilterHelpAppendable` calls `output.append(ch)`. If `output` throws IOException, that propagates.
+        // So we can test IOException by making `mockOutput.append` throw an exception.
+        
+        // What about `makeColumnQueue`? It is protected. We could mock it if needed, but the code creates a new Queue.
+        // The code: `printQueue(makeColumnQueue(entry, builder.get()))`.
+        // If we don't mock `makeColumnQueue`, it returns a real Queue (LinkedList).
+        // Then `printQueue` is called on that real Queue.
+        // Since `printQueue` is private, we can't mock it. 
+        // So we must assume the real implementation of `printQueue` runs.
+        // Does `printQueue` throw IOException? The signature says yes.
+        // If the real implementation doesn't throw (unless output throws), then we are fine.
+        // But if the real implementation has logic that might throw, we can't test it without spying.
+        // Given the constraint "Never use ... spy() on TextHelpAppendable itself", we must assume 
+        // that `printQueue` does not throw exceptions in normal operation (except via output).
+        // Or perhaps the requirement implies that we should mock the protected methods if they are dependencies?
+        // But `makeColumnQueue` is protected. We can mock it!
+        // Let's check: "protected Queue<String> makeColumnQueue(...)". Yes, we can mock it.
+        // So we will mock `makeColumnQueue` to return our mock queues or empty queues as needed.
+        
+        // Wait, the code creates a NEW builder inside the loop:
+        // final TextStyle.Builder builder = TextStyle.builder()...
+        // This is a static factory method call. We cannot mock it easily without mocking the class TextStyle.
+        // But we don't need to mock `builder` if we just use the real one, unless its getters are used.
+        // The code uses: `builder.get()` (returns TextStyle), `builder.getLeftPad()`, `builder.getMaxWidth()`.
+        // Since we create a new Builder, these will be default values or set by the chain.
+        // In the constructor of TextHelpAppendable, textStyleBuilder is initialized with defaults.
+        // Inside appendList:
+        //   TextStyle.Builder builder = TextStyle.builder().setLeftPad(textStyleBuilder.getLeftPad()).setIndent(DEFAULT_LIST_INDENT);
+        //   ...
+        //   builder.setMaxWidth(Math.min(textStyleBuilder.getMaxWidth(), entry.length()));
+        //   printQueue(makeColumnQueue(entry, builder.get()));
+        
+        // We need to mock `makeColumnQueue` because it's protected and we want to isolate the logic of `appendList`.
+        // But wait, if we mock `makeColumnQueue`, we bypass the logic that creates the queue.
+        // Is that isolation? Yes, usually we mock collaborators. `makeColumnQueue` is a collaborator method.
+        // However, `printQueue` is private. We cannot mock it. 
+        // So we must rely on `output.append` to throw exceptions if needed.
+        
+        // Let's refine the strategy:
+        // 1. Mock `mockOutput` to control what happens when `output.append` is called (including throwing IOException).
+        // 2. Mock `makeColumnQueue`? 
+        //    If we mock it, we return a mock Queue. Then `printQueue` is called on that mock Queue.
+        //    Since `printQueue` is private and real, it will try to print the queue.
+        //    If the mock Queue's iterator returns something, `printQueue` might work or fail depending on implementation.
+        //    But we don't have the body of `printQueue`. We only know it throws IOException.
+        //    If we can't see the body, we assume it doesn't throw unless output does.
+        //    So mocking `makeColumnQueue` is safe to isolate the "creation" logic from the "printing" logic?
+        //    Actually, if we mock `makeColumnQueue`, we are testing `appendList`'s flow assuming `makeColumnQueue` works.
+        //    But what if `makeColumnQueue` throws? We can't test that without spying or knowing its body.
+        //    Given the constraints, I will mock `makeColumnQueue` to return a simple real LinkedList (or empty) 
+        //    so that `printQueue` receives valid data.
+        //    Wait, if I mock it, I need to configure the mock.
+        //    But `makeColumnQueue` is protected. I can do: when(mockTextHelpAppendable.makeColumnQueue(...))...
+        //    No, Mockito doesn't support mocking protected methods of the same class easily unless using a Spy or specific setup.
+        //    Actually, standard Mockito works on interfaces or public/protected methods if the target is an instance.
+        //    But `makeColumnQueue` is in `TextHelpAppendable`. We have an instance `textHelpAppendable`.
+        //    So `when(textHelpAppendable.makeColumnQueue(...))` should work? 
+        //    Yes, if the method is public or protected and we are mocking the instance.
+        //    However, usually we mock dependencies passed to the class. Here `makeColumnQueue` is a method of the class itself.
+        //    Mocking methods of the class under test is generally bad practice unless it's a dependency injection point.
+        //    But the requirement says "isolate the dependencies". Is `makeColumnQueue` a dependency? No, it's internal logic.
+        //    Maybe I should NOT mock `makeColumnQueue`. Instead, let the real code run for `makeColumnQueue`.
+        //    Then `printQueue` is called. Since `printQueue` is private, we can't mock it.
+        //    So we must assume `printQueue` works correctly (no exceptions) unless `output.append` throws.
+        //    This seems to be the only viable path given "No spy on TextHelpAppendable".
+        
+        // Wait, I missed something. The requirement says: "Expect only exceptions that the code of appendList actually throws."
+        // If `printQueue` is private and we can't mock it, and it might throw IOException (signature says so),
+        // but we don't know when. 
+        // However, looking at `FilterHelpAppendable`, `append` calls `output.append`.
+        // `printQueue` likely iterates and calls `append`. So exceptions come from `output`.
+        // So we can test IOException by making `mockOutput.append` throw.
+        
+        // What about `makeColumnQueue`? If I don't mock it, it returns a real Queue.
+        // Then `printQueue` is called on that real Queue.
+        // This seems acceptable. The "dependency" to isolate is `output`.
+        // Are there other dependencies? `textStyleBuilder` is a field.

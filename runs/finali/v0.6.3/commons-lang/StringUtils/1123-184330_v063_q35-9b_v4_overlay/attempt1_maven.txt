@@ -1,0 +1,275 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24597 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------< org.apache.commons:commons-lang3 >------------------
+[INFO] Building Apache Commons Lang 3.22.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-maven-version) @ commons-lang3 ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-java-version) @ commons-lang3 ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.18:check (rat-check) @ commons-lang3 ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.7.0:check-buildplan (check-buildplan) @ commons-lang3 ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.2:parse-version (parse-version) @ commons-lang3 ---
+[INFO] 
+[INFO] --- antrun:3.2.0:run (javadoc.resources) @ commons-lang3 ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 2 files to C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\StringUtils\1123-184330_v063_q35-9b_v4_overlay\workspace\target\apidocs\META-INF
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-lang3 ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ commons-lang3 ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\StringUtils\1123-184330_v063_q35-9b_v4_overlay\workspace\src\main\resources
+[INFO] Copying 2 resources from . to target\classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ commons-lang3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 264 source files with javac [debug release 8] to target\classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/main/java/org/apache/commons/lang3/builder/ToStringStyle.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/main/java/org/apache/commons/lang3/builder/ToStringStyle.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/main/java/org/apache/commons/lang3/AppendableJoiner.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/main/java/org/apache/commons/lang3/AppendableJoiner.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- bundle:6.2.0:manifest (bundle-manifest) @ commons-lang3 ---
+[INFO] No MANIFEST.MF file found, generating manifest.
+[INFO] Writing manifest: C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\StringUtils\1123-184330_v063_q35-9b_v4_overlay\workspace\target\osgi\MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ commons-lang3 ---
+[INFO] Copying 7 resources from src\test\resources to target\test-classes
+[INFO] Copying 2 resources from . to target\test-classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ commons-lang3 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 373 source files with javac [debug release 17] to target\test-classes
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/CharSetTest.java:[394,55] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[139,33] isDestroyed() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[140,32] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[316,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[340,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[366,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[382,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[433,15] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/FunctionsTest.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/FunctionsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/EnumUtilsTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/StringUtils/1123-184330_v063_q35-9b_v4_overlay/workspace/src/test/java/org/apache/commons/lang3/EnumUtilsTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ commons-lang3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.lang3.StringUtilsLlmTest
+[ERROR] Tests run: 29, Failures: 13, Errors: 0, Skipped: 0, Time elapsed: 0.111 s <<< FAILURE! -- in org.apache.commons.lang3.StringUtilsLlmTest
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlaySurrogatePairAtEnd -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <X
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlaySameStartEnd -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Hexllo> but was: <HeXllo>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlaySameStartEnd(StringUtilsLlmTest.java:126)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayEmptyOverlay -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Hlo> but was: <Ho>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayEmptyOverlay(StringUtilsLlmTest.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayNegativeEnd -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <HelloX> but was: <XHello>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayNegativeEnd(StringUtilsLlmTest.java:61)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayWithUnicode -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <H!llo> but was: <H!o>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayWithUnicode(StringUtilsLlmTest.java:159)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayNullOverlay -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Helo> but was: <Ho>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayNullOverlay(StringUtilsLlmTest.java:37)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayStartGreaterThanEnd -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <XHello> but was: <HeX>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayStartGreaterThanEnd(StringUtilsLlmTest.java:77)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlaySurrogatePairAtStart -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <XB> but was: <AX>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlaySurrogatePairAtStart(StringUtilsLlmTest.java:88)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayStartNegativeEndPositive -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <XBC> but was: <XC>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayStartNegativeEndPositive(StringUtilsLlmTest.java:215)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayStartPositiveEndNegative -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <AXBC> but was: <XBC>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayStartPositiveEndNegative(StringUtilsLlmTest.java:223)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayWithSpaces -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Hello World> but was: <Hello orld>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayWithSpaces(StringUtilsLlmTest.java:151)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayNegativeStart -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Xello> but was: <X>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayNegativeStart(StringUtilsLlmTest.java:45)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.lang3.StringUtilsLlmTest.testOverlayEndGreaterThanLength -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <XHi> but was: <X>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.lang3.StringUtilsLlmTest.testOverlayEndGreaterThanLength(StringUtilsLlmTest.java:69)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   StringUtilsLlmTest.testOverlayEmptyOverlay:118 expected: <Hlo> but was: <Ho>
+[ERROR]   StringUtilsLlmTest.testOverlayEndGreaterThanLength:69 expected: <XHi> but was: <X>
+[ERROR]   StringUtilsLlmTest.testOverlayNegativeEnd:61 expected: <HelloX> but was: <XHello>
+[ERROR]   StringUtilsLlmTest.testOverlayNegativeStart:45 expected: <Xello> but was: <X>
+[ERROR]   StringUtilsLlmTest.testOverlayNullOverlay:37 expected: <Helo> but was: <Ho>
+[ERROR]   StringUtilsLlmTest.testOverlaySameStartEnd:126 expected: <Hexllo> but was: <HeXllo>
+[ERROR]   StringUtilsLlmTest.testOverlayStartGreaterThanEnd:77 expected: <XHello> but was: <HeX>
+[ERROR]   StringUtilsLlmTest.testOverlayStartNegativeEndPositive:215 expected: <XBC> but was: <XC>
+[ERROR]   StringUtilsLlmTest.testOverlayStartPositiveEndNegative:223 expected: <AXBC> but was: <XBC>
+[ERROR]   StringUtilsLlmTest.testOverlaySurrogatePairAtEnd:110 expected: <X
+[ERROR]   StringUtilsLlmTest.testOverlaySurrogatePairAtStart:88 expected: <XB> but was: <AX>
+[ERROR]   StringUtilsLlmTest.testOverlayWithSpaces:151 expected: <Hello World> but was: <Hello orld>
+[ERROR]   StringUtilsLlmTest.testOverlayWithUnicode:159 expected: <H!llo> but was: <H!o>
+[INFO] 
+[ERROR] Tests run: 29, Failures: 13, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.886 s
+[INFO] Finished at: 2026-11-23T18:53:06+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project commons-lang3: There are test failures.
+[ERROR] 
+[ERROR] See C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\StringUtils\1123-184330_v063_q35-9b_v4_overlay\workspace\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

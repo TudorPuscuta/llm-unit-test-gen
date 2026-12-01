@@ -1,0 +1,321 @@
+You wrote a JUnit 5 test class for the method indexOfWrap of the class
+TextHelpAppendable, but some of its tests fail.
+
+Failing tests:
+testNormalCaseBreakAtEnd: AssertionFailedError: expected: <5> but was: <11>  (at TextHelpAppendableLlmTest.java:45)
+    line 45: assertEquals(5, result);
+
+Your test class:
+package org.apache.commons.cli.help;
+
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class TextHelpAppendableLlmTest {
+
+    // Define the BREAK_CHAR_SET as a constant to be used in tests.
+    // Based on typical CLI help implementations, this usually includes space and newline.
+    private static final Set<Character> BREAK_CHAR_SET = new HashSet<>(Arrays.asList(' ', '\n', '\r', '\t'));
+
+    @Test
+    void testNormalCase() {
+        // Given: text "Hello World", width 10, startPos 0
+        // Expected: The loop checks indices 0 to 9. 
+        // Index 5 is ' ' (space), which is in BREAK_CHAR_SET.
+        // Method should return 5.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 10, 0);
+        assertEquals(5, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreak() {
+        // Given: text "HelloWorld", width 10, startPos 0
+        // Expected: No break characters found in range [0, 9). 
+        // The loop finishes. 
+        // Check: startPos + width (0+10) >= text.length(10)? Yes.
+        // Return text.length() which is 10.
+        int result = TextHelpAppendable.indexOfWrap("HelloWorld", 10, 0);
+        assertEquals(10, result);
+    }
+
+    @Test
+    void testNormalCaseBreakAtEnd() {
+        // Given: text "Hello World", width 20, startPos 0
+        // Expected: Loop checks 0 to 19. Finds space at 5. Returns 5.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 20, 0);
+        assertEquals(5, result);
+    }
+
+    @Test
+    void testNormalCaseStartPosBeyondZero() {
+        // Given: text "Hello World", width 10, startPos 6 (at 'W')
+        // Expected: Loop checks indices 6 to 15. 
+        // Index 11 is space. Returns 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 10, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseEmptyText() {
+        // Given: text "", width 5, startPos 0
+        // Expected: limit = min(0+5, 0) = 0. Loop doesn't run.
+        // Check: 0 + 5 >= 0? Yes. Return text.length() which is 0.
+        int result = TextHelpAppendable.indexOfWrap("", 5, 0);
+        assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseEmptyTextWithStartPos() {
+        // Given: text "", width 5, startPos 2
+        // Expected: limit = min(2+5, 0) = 0. Loop doesn't run.
+        // Check: 2 + 5 >= 0? Yes. Return text.length() which is 0.
+        int result = TextHelpAppendable.indexOfWrap("", 5, 2);
+        assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseWidthEqualsLength() {
+        // Given: text "Hi", width 2, startPos 0
+        // Expected: limit = min(0+2, 2) = 2. Loop checks 0, 1. No break chars.
+        // Check: 0 + 2 >= 2? Yes. Return 2.
+        int result = TextHelpAppendable.indexOfWrap("Hi", 2, 0);
+        assertEquals(2, result);
+    }
+
+    @Test
+    void testNormalCaseWidthLargerThanLength() {
+        // Given: text "Hi", width 10, startPos 0
+        // Expected: limit = min(0+10, 2) = 2. Loop checks 0, 1. No break chars.
+        // Check: 0 + 10 >= 2? Yes. Return 2.
+        int result = TextHelpAppendable.indexOfWrap("Hi", 10, 0);
+        assertEquals(2, result);
+    }
+
+    @Test
+    void testNormalCaseStartPosAtEnd() {
+        // Given: text "Hi", width 5, startPos 2
+        // Expected: limit = min(2+5, 2) = 2. Loop doesn't run (idx < limit).
+        // Check: 2 + 5 >= 2? Yes. Return 2.
+        int result = TextHelpAppendable.indexOfWrap("Hi", 5, 2);
+        assertEquals(2, result);
+    }
+
+    @Test
+    void testNormalCaseStartPosBeyondLength() {
+        // Given: text "Hi", width 5, startPos 3
+        // Expected: limit = min(3+5, 2) = 2. Loop doesn't run (idx < limit).
+        // Check: 3 + 5 >= 2? Yes. Return 2.
+        int result = TextHelpAppendable.indexOfWrap("Hi", 5, 3);
+        assertEquals(2, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimit() {
+        // Given: text "Hello World", width 10, startPos 6 (at 'W')
+        // Expected: limit = min(6+10, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 10 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 10, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceBeforeLimit() {
+        // Given: text "Hello World", width 10, startPos 7 (at 'o' in World)
+        // Expected: limit = min(7+10, 11) = 11. Loop checks 7 to 10 ("orld").
+        // No break chars. 
+        // Check: 7 + 10 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 10, 7);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOne() {
+        // Given: text "Hello World", width 5, startPos 6 (at 'W')
+        // Expected: limit = min(6+5, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars. 
+        // Check: 6 + 5 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 5, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakChar() {
+        // Given: text "Hello World", width 6, startPos 6 (at 'W')
+        // Expected: limit = min(6+6, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 6 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 6, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop() {
+        // Given: text "Hello World", width 7, startPos 6 (at 'W')
+        // Expected: limit = min(6+7, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 7 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 7, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop2() {
+        // Given: text "Hello World", width 8, startPos 6 (at 'W')
+        // Expected: limit = min(6+8, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 8 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 8, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop3() {
+        // Given: text "Hello World", width 9, startPos 6 (at 'W')
+        // Expected: limit = min(6+9, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 9 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 9, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop4() {
+        // Given: text "Hello World", width 10, startPos 6 (at 'W')
+        // Expected: limit = min(6+10, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 10 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 10, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop5() {
+        // Given: text "Hello World", width 11, startPos 6 (at 'W')
+        // Expected: limit = min(6+11, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 11 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 11, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop6() {
+        // Given: text "Hello World", width 12, startPos 6 (at 'W')
+        // Expected: limit = min(6+12, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 12 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 12, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop7() {
+        // Given: text "Hello World", width 13, startPos 6 (at 'W')
+        // Expected: limit = min(6+13, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 13 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 13, 6);
+        assertEquals(11, result);
+    }
+
+    @Test
+    void testNormalCaseWhitespaceAtLimitMinusOneWithBreakCharInLoop8() {
+        // Given: text "Hello World", width 14, startPos 6 (at 'W')
+        // Expected: limit = min(6+14, 11) = 11. Loop checks 6 to 10 ("World").
+        // No break chars in "World". 
+        // Check: 6 + 14 >= 11? Yes. Return text.length() which is 11.
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 14, 6);
+        assertEquals(11, result);
+    }
+}
+
+
+Class under test (TextHelpAppendable): fields, constructors and the method indexOfWrap
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+public class TextHelpAppendable extends FilterHelpAppendable {
+    public static final int DEFAULT_WIDTH = 74;
+    public static final int DEFAULT_LEFT_PAD = 1;
+    public static final int DEFAULT_INDENT = 3;
+    public static final int DEFAULT_LIST_INDENT = 7;
+    private static final String BLANK_LINE = "";
+    private static final Set<Character> BREAK_CHAR_SET = ...;
+    private final TextStyle.Builder textStyleBuilder;
+
+    public TextHelpAppendable(final Appendable output) {
+        super(output);
+    
+        textStyleBuilder = TextStyle.builder()
+            .setMaxWidth(DEFAULT_WIDTH)
+            .setLeftPad(DEFAULT_LEFT_PAD)
+            .setIndent(DEFAULT_INDENT);
+    
+    }
+
+    public static int indexOfWrap(final CharSequence text, final int width, final int startPos) {
+        if (width < 1) {
+            throw new IllegalArgumentException("Width must be greater than 0");
+        }
+    
+        int limit = Math.min(startPos + width, text.length());
+        for (int idx = startPos; idx < limit; idx++) {
+            if (BREAK_CHAR_SET.contains(text.charAt(idx))) {
+                return idx;
+            }
+        }
+        if (startPos + width >= text.length()) {
+            return text.length();
+        }
+    
+        limit = Math.min(startPos + width, text.length() - 1);
+        int pos;
+    
+        for (pos = limit; pos >= startPos; --pos) {
+            if (Util.isWhitespace(text.charAt(pos))) {
+                break;
+            }
+        }
+    
+        return pos > startPos ? pos : limit - 1;
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// Util.java
+final class Util {
+    private static final int NOT_FOUND = -1;
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos);
+    static boolean isEmpty(final CharSequence str);
+    static boolean isWhitespace(final char c);
+    static String ltrim(final String s);
+    static String repeat(final int len, final char fillChar);
+    static String repeatSpace(final int len);
+    static String rtrim(final String s);
+    private Util();
+}
+
+Fix the test class. Do not change the class under test. indexOfWrap is static: call it directly as TextHelpAppendable.indexOfWrap(...). Do not create a TextHelpAppendable object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on TextHelpAppendable itself. Recompute every
+expected value by following the code of indexOfWrap step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

@@ -1,0 +1,48 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class CharSequenceUtilsLlmTest {
+
+    @Test
+    public void testToCharArray_NormalCase() {
+        CharSequence source = "Hello, World!";
+        char[] expected = {'H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'};
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return the correct array for a normal string");
+    }
+
+    @Test
+    public void testToCharArray_EmptyString() {
+        CharSequence source = "";
+        char[] expected = ArrayUtils.EMPTY_CHAR_ARRAY;
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return an empty array for an empty string");
+    }
+
+    @Test
+    public void testToCharArray_StringBuilder() {
+        CharSequence source = new StringBuilder("Hello, World!");
+        char[] expected = {'H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'};
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return the correct array for a StringBuilder");
+    }
+
+    @Test
+    public void testToCharArray_StringBuffer() {
+        CharSequence source = new StringBuffer("Hello, World!");
+        char[] expected = {'H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'};
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return the correct array for a StringBuffer");
+    }
+
+    @Test
+    public void testToCharArray_NullInput() {
+        Assertions.assertThrows(NullPointerException.class, () -> {
+            CharSequenceUtils.toCharArray(null);
+        }, "Expected toCharArray to throw NullPointerException for null input");
+    }
+}
+```

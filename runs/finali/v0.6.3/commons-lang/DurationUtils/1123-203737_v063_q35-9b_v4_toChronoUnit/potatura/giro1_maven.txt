@@ -1,0 +1,88 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24597 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------< org.apache.commons:commons-lang3 >------------------
+[INFO] Building Apache Commons Lang 3.22.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ commons-lang3 ---
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-lang\\DurationUtils\\1123-203737_v063_q35-9b_v4_toChronoUnit\\workspace\\target\\jacoco.exec -Xmx1G --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.time=ALL-UNNAMED --add-opens java.base/java.time.chrono=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED -XX:+EnableDynamicAgentLoading
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-maven-version) @ commons-lang3 ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-java-version) @ commons-lang3 ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.18:check (rat-check) @ commons-lang3 ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.7.0:check-buildplan (check-buildplan) @ commons-lang3 ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.2:parse-version (parse-version) @ commons-lang3 ---
+[INFO] 
+[INFO] --- antrun:3.2.0:run (javadoc.resources) @ commons-lang3 ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-lang3 ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ commons-lang3 ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\DurationUtils\1123-203737_v063_q35-9b_v4_toChronoUnit\workspace\src\main\resources
+[INFO] Copying 2 resources from . to target\classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ commons-lang3 ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bundle:6.2.0:manifest (bundle-manifest) @ commons-lang3 ---
+[INFO] Writing manifest: C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\DurationUtils\1123-203737_v063_q35-9b_v4_toChronoUnit\workspace\target\osgi\MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ commons-lang3 ---
+[INFO] Copying 7 resources from src\test\resources to target\test-classes
+[INFO] Copying 2 resources from . to target\test-classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ commons-lang3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 373 source files with javac [debug release 17] to target\test-classes
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/CharSetTest.java:[394,55] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[139,33] isDestroyed() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[140,32] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[316,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[340,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[366,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[382,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[433,15] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/FunctionsTest.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/FunctionsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/EnumUtilsTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/EnumUtilsTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ commons-lang3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.lang3.time.DurationUtilsLlmTest
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.080 s -- in org.apache.commons.lang3.time.DurationUtilsLlmTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ commons-lang3 ---
+[INFO] Loading execution data file C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\DurationUtils\1123-203737_v063_q35-9b_v4_toChronoUnit\workspace\target\jacoco.exec
+[INFO] Analyzed bundle 'Apache Commons Lang' with 354 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.211 s
+[INFO] Finished at: 2026-11-23T20:55:10+01:00
+[INFO] ------------------------------------------------------------------------

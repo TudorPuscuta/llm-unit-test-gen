@@ -1,0 +1,89 @@
+package org.apache.commons.lang3.math;
+
+import java.math.BigInteger;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
+
+public class NumberUtilsLlmTest {
+
+    @Test
+    public void testCreateBigInteger_NormalCase() {
+        BigInteger expected = new BigInteger("12345678901234567890");
+        BigInteger result = NumberUtils.createBigInteger("12345678901234567890");
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_EmptyString() {
+        Assertions.assertThrows(NumberFormatException.class, () -> {
+            NumberUtils.createBigInteger("");
+        });
+    }
+
+    @Test
+    public void testCreateBigInteger_NullString() {
+        BigInteger result = NumberUtils.createBigInteger(null);
+        Assertions.assertNull(result);
+    }
+
+    @Test
+    public void testCreateBigInteger_NegativeNumber() {
+        BigInteger expected = new BigInteger("-12345678901234567890");
+        BigInteger result = NumberUtils.createBigInteger("-12345678901234567890");
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_LeadingPlusSign() {
+        BigInteger expected = new BigInteger("12345678901234567890");
+        BigInteger result = NumberUtils.createBigInteger("+12345678901234567890");
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <597> but was: <255>")
+    @Test
+    public void testCreateBigInteger_Hexadecimal() {
+        BigInteger expected = new BigInteger("255", 16);
+        BigInteger result = NumberUtils.createBigInteger("0xFF");
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <597> but was: <255>")
+    @Test
+    public void testCreateBigInteger_HexadecimalWithPrefix() {
+        BigInteger expected = new BigInteger("255", 16);
+        BigInteger result = NumberUtils.createBigInteger("0x00FF");
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <597> but was: <255>")
+    @Test
+    public void testCreateBigInteger_HexadecimalWithHashPrefix() {
+        BigInteger expected = new BigInteger("255", 16);
+        BigInteger result = NumberUtils.createBigInteger("#FF");
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_Octal() {
+        BigInteger expected = new BigInteger("7", 8);
+        BigInteger result = NumberUtils.createBigInteger("07");
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCreateBigInteger_SignCharacterInWrongPosition() {
+        Assertions.assertThrows(NumberFormatException.class, () -> {
+            NumberUtils.createBigInteger("+12345678901234567890+");
+        });
+    }
+
+    @Test
+    public void testCreateBigInteger_InvalidCharacter() {
+        Assertions.assertThrows(NumberFormatException.class, () -> {
+            NumberUtils.createBigInteger("12345678901234567890a");
+        });
+    }
+}

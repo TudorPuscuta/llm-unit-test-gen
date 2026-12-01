@@ -1,0 +1,73 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+toCharArray of the class CharSequenceUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name CharSequenceUtilsLlmTest.
+- toCharArray is static: call it directly as CharSequenceUtils.toCharArray(...). Do not create a CharSequenceUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on CharSequenceUtils itself: the tests must
+  call the real method toCharArray of a real CharSequenceUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of toCharArray actually throws.
+- Compute every expected value by following the code of toCharArray step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (CharSequenceUtils): fields, constructors and the method toCharArray
+in full; the bodies of the other methods are omitted.
+public class CharSequenceUtils {
+    private static final int NOT_FOUND = -1;
+    private static final boolean STRING_FOLDS_SUPPLEMENTARY_CASE = ...;
+    static final int TO_STRING_LIMIT = 16;
+
+    @Deprecated
+    public CharSequenceUtils() {
+    
+    }
+
+    public static char[] toCharArray(final CharSequence source) {
+    
+        final int len = StringUtils.length(source);
+        if (len == 0) {
+            return ArrayUtils.EMPTY_CHAR_ARRAY;
+        }
+        if (source instanceof String) {
+            return ((String) source).toCharArray();
+        }
+        if (source instanceof StringBuilder) {
+            final char[] array = new char[len];
+            ((StringBuilder) source).getChars(0, len, array, 0);
+            return array;
+        }
+        if (source instanceof StringBuffer) {
+            final char[] array = new char[len];
+            ((StringBuffer) source).getChars(0, len, array, 0);
+            return array;
+        }
+        final char[] array = new char[len];
+        for (int i = 0; i < len; i++) {
+            array[i] = source.charAt(i);
+        }
+        return array;
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// StringUtils.java
+public class StringUtils {
+    public static int length(final CharSequence cs);
+    // other members omitted
+}
+
+// ArrayUtils.java
+public class ArrayUtils {
+    // other members omitted
+}

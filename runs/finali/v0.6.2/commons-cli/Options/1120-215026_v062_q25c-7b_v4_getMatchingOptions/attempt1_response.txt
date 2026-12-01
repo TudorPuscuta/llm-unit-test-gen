@@ -1,0 +1,496 @@
+```java
+package org.apache.commons.cli;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionsLlmTest {
+
+    @InjectMocks
+    private Options options;
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @BeforeEach
+    public void setUp() {
+        when(option1.getLongOpt()).thenReturn("long1");
+        when(option2.getLongOpt()).thenReturn("long2");
+    }
+
+    @Test
+    public void testNormalCase() {
+        options.addOption(option1);
+        options.addOption(option2);
+
+        List<String> result = options.getMatchingOptions("lo");
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains("long1"));
+        assertTrue(result.contains("long2"));
+    }
+
+    @Test
+    public void testBoundaryCaseEmptyCollection() {
+        List<String> result = options.getMatchingOptions("lo");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testBoundaryCaseEmptyPrefix() {
+        List<String> result = options.getMatchingOptions("");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testBoundaryCaseSingleCharacter() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("l");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseExactMatch() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("long1");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseNoMatch() {
+        List<String> result = options.getMatchingOptions("xyz");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testBoundaryCaseSingleOption() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("lo1");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseMultipleMatches() {
+        options.addOption(option1);
+        options.addOption(option2);
+        List<String> result = options.getMatchingOptions("lo");
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains("long1"));
+        assertTrue(result.contains("long2"));
+    }
+
+    @Test
+    public void testBoundaryCaseCaseInsensitive() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("Lo");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseLeadingHyphen() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("-lo");
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseTrailingHyphen() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("lo-");
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseMultipleLeadingHyphens() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--lo");
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseMultipleTrailingHyphens() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("lo--");
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingHyphen() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("-l");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleTrailingHyphen() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("l-");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("-l-");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen2() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen3() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen4() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l-");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen5() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("-l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen6() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("-l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen7() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen8() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen9() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen10() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen11() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen12() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen13() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen14() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen15() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen16() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen17() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen18() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen19() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen20() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen21() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen22() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen23() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen24() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen25() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen26() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen27() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen28() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen29() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen30() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen31() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen32() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen33() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen34() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen35() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen36() {
+        options.addOption(option1);
+        List<String> result = options.getMatchingOptions("--l--");
+
+        assertEquals(1, result.size());
+        assertTrue(result.contains("long1"));
+    }
+
+    @Test
+    public void testBoundaryCaseSingleLeadingTrailingHyphen37()

@@ -1,0 +1,294 @@
+You wrote a JUnit 5 test class for the method handleConcatenatedOptions of the class
+DefaultParser, but some of its tests fail.
+
+Failing tests:
+testHandleConcatenatedOptions_NormalCase: NullPointerException: Cannot invoke "org.apache.commons.cli.Option.clone()" because "option" is null  (at DefaultParserLlmTest.java:45)
+    line 45: defaultParser.handleConcatenatedOptions(token);
+testHandleConcatenatedOptions_Exception_UnknownOption: AssertionFailedError: Expected org.apache.commons.cli.ParseException to be thrown, but nothing was thrown.  (at DefaultParserLlmTest.java:86)
+    line 86: assertThrows(ParseException.class, () -> defaultParser.handleConcatenatedOptions(token));
+testHandleConcatenatedOptions_Exception_MissingOption: AssertionFailedError: Unexpected exception type thrown, expected: <org.apache.commons.cli.ParseException> but was: <java.lang.NullPointerException>  (at DefaultParserLlmTest.java:97)
+    line 97: assertThrows(ParseException.class, () -> defaultParser.handleConcatenatedOptions(token));
+  Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.commons.cli.Option.clone()" because "option" is null
+  ... 6 more
+testHandleConcatenatedOptions_BoundaryCase_SingleOption: NullPointerException: Cannot invoke "org.apache.commons.cli.Option.clone()" because "option" is null  (at DefaultParserLlmTest.java:72)
+    line 72: defaultParser.handleConcatenatedOptions(token);
+
+Your test class:
+package org.apache.commons.cli;
+
+import static org.mockito.ArgumentMatchers.anyString;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class DefaultParserLlmTest {
+
+    @InjectMocks
+    private DefaultParser defaultParser;
+
+    @Mock
+    private CommandLine cmd;
+
+    @Mock
+    private Options options;
+
+    @BeforeEach
+    public void setUp() {
+        defaultParser.cmd = cmd;
+        defaultParser.options = options;
+    }
+
+    @Test
+    public void testHandleConcatenatedOptions_NormalCase() throws ParseException {
+        // Setup
+        String token = "-a-b-c";
+        when(options.hasOption("a")).thenReturn(true);
+        when(options.hasOption("b")).thenReturn(true);
+        when(options.hasOption("c")).thenReturn(true);
+
+        // Call
+        defaultParser.handleConcatenatedOptions(token);
+
+        // Verify
+        verify(options, times(3)).getOption(anyString());
+        verify(cmd, times(3)).addArg(anyString());
+    }
+
+    @Test
+    public void testHandleConcatenatedOptions_BoundaryCase_EmptyToken() throws ParseException {
+        // Setup
+        String token = "";
+
+        // Call
+        defaultParser.handleConcatenatedOptions(token);
+
+        // Verify
+        verify(options, never()).getOption(anyString());
+        verify(cmd, never()).addArg(anyString());
+    }
+
+    @Test
+    public void testHandleConcatenatedOptions_BoundaryCase_SingleOption() throws ParseException {
+        // Setup
+        String token = "-a";
+        when(options.hasOption("a")).thenReturn(true);
+
+        // Call
+        defaultParser.handleConcatenatedOptions(token);
+
+        // Verify
+        verify(options, times(1)).getOption(anyString());
+        verify(cmd, times(1)).addArg(anyString());
+    }
+
+    @Test
+    public void testHandleConcatenatedOptions_Exception_UnknownOption() throws ParseException {
+        // Setup
+        String token = "-x";
+        when(options.hasOption("x")).thenReturn(false);
+
+        // Call and Verify
+        assertThrows(ParseException.class, () -> defaultParser.handleConcatenatedOptions(token));
+    }
+
+    @Test
+    public void testHandleConcatenatedOptions_Exception_MissingOption() throws ParseException {
+        // Setup
+        String token = "-a-b";
+        when(options.hasOption("a")).thenReturn(true);
+        when(options.hasOption("b")).thenReturn(false);
+
+        // Call and Verify
+        assertThrows(ParseException.class, () -> defaultParser.handleConcatenatedOptions(token));
+    }
+}
+
+
+Class under test (DefaultParser): fields, constructors and the method handleConcatenatedOptions
+in full; the bodies of the other methods are omitted.
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.Objects;
+import java.util.Properties;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import org.apache.commons.cli.help.OptionFormatter;
+
+public class DefaultParser implements CommandLineParser {
+    protected CommandLine cmd;
+    protected Options options;
+    @Deprecated protected boolean stopAtNonOption;
+    protected NonOptionAction nonOptionAction;
+    protected String currentToken;
+    protected Option currentOption;
+    protected boolean skipParsing;
+    protected List expectedOpts;
+    private final boolean allowPartialMatching;
+    private final Boolean stripLeadingAndTrailingQuotes;
+    private final Consumer<Option> deprecatedHandler;
+
+    public DefaultParser() {
+        this.allowPartialMatching = true;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    public DefaultParser(final boolean allowPartialMatching) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    private DefaultParser(final boolean allowPartialMatching, final Boolean stripLeadingAndTrailingQuotes, final Consumer<Option> deprecatedHandler) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = stripLeadingAndTrailingQuotes;
+        this.deprecatedHandler = deprecatedHandler;
+    }
+
+    protected void handleConcatenatedOptions(final String token) throws ParseException {
+        for (int i = 1; i < token.length(); i++) {
+            final String ch = String.valueOf(token.charAt(i));
+            if (!options.hasOption(ch)) {
+                handleUnknownToken(nonOptionAction == NonOptionAction.STOP && i > 1 ? token.substring(i) : token);
+                break;
+            }
+            handleOption(options.getOption(ch));
+            if (currentOption != null && token.length() != i + 1) {
+    
+                currentOption.processValue(stripLeadingAndTrailingQuotesDefaultOff(token.substring(i + 1)));
+                break;
+            }
+        }
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// Option.java
+public class Option implements Cloneable, Serializable {
+    public static final class Builder implements Supplier<Option> { ... }
+    static final Option[] EMPTY_ARRAY = {};
+    private static final long serialVersionUID = 1L;
+    public static final int UNINITIALIZED = -1;
+    public static final int UNLIMITED_VALUES = -2;
+    public static Builder builder();
+    public static Builder builder(final String option);
+    private int argCount = UNINITIALIZED;
+    private String argName;
+    private transient Converter<?, ?> converter;
+    private final transient DeprecatedAttributes deprecated;
+    private String description;
+    private String longOption;
+    private final String option;
+    private boolean optionalArg;
+    private boolean required;
+    private String since;
+    private Class<?> type = String.class;
+    private List<String> values = new ArrayList<>();
+    private char valueSeparator;
+    private Option(final Builder builder);
+    public Option(final String option, final boolean hasArg, final String description) throws IllegalArgumentException;
+    public Option(final String option, final String description) throws IllegalArgumentException;
+    public Option(final String option, final String longOption, final boolean hasArg, final String description) throws IllegalArgumentException;
+    boolean acceptsArg();
+    private void add(final String value);
+    public boolean addValue(final String value);
+    void clearValues();
+    public Object clone();
+    public boolean equals(final Object obj);
+    public String getArgName();
+    public int getArgs();
+    public Converter<?, ?> getConverter();
+    public DeprecatedAttributes getDeprecated();
+    public String getDescription();
+    public int getId();
+    public String getKey();
+    public String getLongOpt();
+    public String getOpt();
+    public String getSince();
+    public Object getType();
+    public String getValue();
+    public String getValue(final int index) throws IndexOutOfBoundsException;
+    public String getValue(final String defaultValue);
+    public String[] getValues();
+    public char getValueSeparator();
+    public List<String> getValuesList();
+    public boolean hasArg();
+    public boolean hasArgName();
+    public boolean hasArgs();
+    public int hashCode();
+    public boolean hasLongOpt();
+    public boolean hasOptionalArg();
+    public boolean hasValueSeparator();
+    public boolean isDeprecated();
+    public boolean isRequired();
+    boolean isValuesEmpty();
+    void processValue(final String value);
+    boolean requiresArg();
+    public void setArgName(final String argName);
+    public void setArgs(final int num);
+    public void setConverter(final Converter<?, ?> converter);
+    public void setDescription(final String description);
+    public void setLongOpt(final String longOpt);
+    public void setOptionalArg(final boolean optionalArg);
+    public void setRequired(final boolean required);
+    public void setType(final Class<?> type);
+    public void setType(final Object type);
+    public void setValueSeparator(final char valueSeparator);
+    String toDeprecatedString();
+    public String toString();
+}
+
+// Options.java
+public class Options implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private final Map<String, Option> shortOpts = new LinkedHashMap<>();
+    private final Map<String, Option> longOpts = new LinkedHashMap<>();
+    private final List<Object> requiredOpts = new ArrayList<>();
+    private final Map<String, OptionGroup> optionGroups = new LinkedHashMap<>();
+    public Options();
+    public Options addOption(final Option opt);
+    public Options addOption(final String opt, final boolean hasArg, final String description);
+    public Options addOption(final String opt, final String description);
+    public Options addOption(final String opt, final String longOpt, final boolean hasArg, final String description);
+    public Options addOptionGroup(final OptionGroup optionGroup);
+    public Options addOptions(final Options options);
+    public Options addRequiredOption(final String opt, final String longOpt, final boolean hasArg, final String description);
+    public List<String> getMatchingOptions(final String opt);
+    public Option getOption(final String opt);
+    public OptionGroup getOptionGroup(final Option option);
+    Collection<OptionGroup> getOptionGroups();
+    public Collection<Option> getOptions();
+    public List<?> getRequiredOptions();
+    public boolean hasLongOption(final String opt);
+    public boolean hasOption(final String opt);
+    public boolean hasShortOption(final String opt);
+    List<Option> helpOptions();
+    public String toString();
+}
+
+// ParseException.java
+public class ParseException extends Exception {
+    private static final long serialVersionUID = 9112808380089253192L;
+    public static ParseException wrap(final Throwable e) throws UnsupportedOperationException;
+    public ParseException(final String message);
+    public ParseException(final Throwable e);
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of DefaultParser: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the DefaultParser object.
+Never use @Mock, @Spy, mock() or spy() on DefaultParser itself. Recompute every
+expected value by following the code of handleConcatenatedOptions step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

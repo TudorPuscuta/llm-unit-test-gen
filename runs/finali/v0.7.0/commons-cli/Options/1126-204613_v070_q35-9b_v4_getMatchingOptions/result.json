@@ -1,0 +1,122 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "Options",
+  "method" : "getMatchingOptions",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2343,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5778", "L2=2343" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.66,
+    "llmSeconds" : 601.3,
+    "promptTokens" : 1758,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2376,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5811", "L2=2376" ],
+    "evalTokens" : 2546,
+    "tokensPerSecond" : 5.77,
+    "llmSeconds" : 477.5,
+    "promptTokens" : 1784,
+    "importsAdded" : [ "org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension" ],
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 11.0,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "OptionsLlmTest.java:[69,22] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 69: Option opt = new Option.Builder(\"f\").longOpt(\"foo\").build();\nOptionsLlmTest.java:[81,23] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 81: Option opt1 = new Option.Builder(\"f\").longOpt(\"foo\").build();\nOptionsLlmTest.java:[82,23] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 82: Option opt2 = new Option.Builder(\"f\").longOpt(\"foobar\").build();\nOptionsLlmTest.java:[97,22] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 97: Option opt = new Option.Builder(\"f\").longOpt(\"foo\").build();\nOptionsLlmTest.java:[110,22] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 110: Option opt = new Option.Builder(\"f\").longOpt(\"foo\").build();\nOptionsLlmTest.java:[129,23] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 129: Option opt2 = new Option.Builder(\"a\").longOpt(\"bar\").build();\nOptionsLlmTest.java:[139,22] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 139: Option opt = new Option.Builder(\"-\").longOpt(\"foo\").build(); // Short opt \"-\" is weird but possible. Let's use \"f\".\nOptionsLlmTest.java:[140,23] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 140: Option opt2 = new Option.Builder(\"f\").longOpt(\"foo\").build();\nOptionsLlmTest.java:[152,22] Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder\n    line 152: Option opt = new Option.Builder(\"f\").longOpt(\"foo\").build();\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 4366,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=9296", "L2=5861", "L3=5673", "L4=5366", "L5=4366" ],
+    "outcome" : "SKIPPED_CONTEXT"
+  } ],
+  "compileRescue" : {
+    "fromAttempt" : 2,
+    "removed" : [ {
+      "test" : "testExactLongOptionMatch",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testMultiplePrefixMatches",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testShortOptionPassed",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testEmptyInput",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testInputWithLeadingHyphens",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testNoMatchingOptions",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testNullInput",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testOptionWithoutLongOpt",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testOptionWithEmptyLongOpt",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    } ],
+    "status" : "NOTHING_LEFT",
+    "rounds" : 1,
+    "testsRemoved" : 9,
+    "testsLeft" : 0
+  },
+  "lastAttemptOutcome" : "SKIPPED_CONTEXT",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1089,
+  "evaluation" : {
+    "testsGenerated" : 9,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

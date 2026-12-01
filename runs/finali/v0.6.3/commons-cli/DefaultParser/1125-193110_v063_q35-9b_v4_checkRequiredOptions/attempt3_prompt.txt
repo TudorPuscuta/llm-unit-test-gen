@@ -1,0 +1,214 @@
+You wrote a JUnit 5 test class for the method checkRequiredOptions of the class
+DefaultParser, but it does not compile.
+
+Compiler errors:
+DefaultParserLlmTest.java:[47,9] no suitable method found for assertThrows(java.lang.Class<java.lang.NullPointerException>,()->{ },java.lang.Class<org.apache.commons.cli.MissingOptionException>)
+    line 47: assertThrows(NullPointerException.class, () -> {
+method org.junit.jupiter.api.Assertions.<T>assertThrows(java.lang.Class<T>,org.junit.jupiter.api.function.Executable,java.util.function.Supplier<java.lang.String>) is not applicable
+(cannot infer type-variable(s) T
+(argument mismatch; java.lang.Class<org.apache.commons.cli.MissingOptionException> cannot be converted to java.util.function.Supplier<java.lang.String>))
+method org.junit.jupiter.api.Assertions.<T>assertThrows(java.lang.Class<T>,org.junit.jupiter.api.function.Executable,java.lang.String) is not applicable
+(argument mismatch; java.lang.Class<org.apache.commons.cli.MissingOptionException> cannot be converted to java.lang.String))
+method org.junit.jupiter.api.Assertions.<T>assertThrows(java.lang.Class<T>,org.junit.jupiter.api.function.Executable) is not applicable
+(actual and formal argument lists differ in length))
+
+Your test class:
+package org.apache.commons.cli;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class DefaultParserLlmTest {
+
+    @InjectMocks
+    private DefaultParser defaultParser;
+
+    // The field 'expectedOpts' is a protected List. 
+    // Since we are testing the logic that depends on this field, and it is not an external dependency 
+    // (like a Service or Repository) but rather internal state managed by the class itself in this context,
+    // we do not mock it with @Mock. We manage its state directly via reflection or direct assignment 
+    // if accessible. However, since 'expectedOpts' is protected and we are in the same package (conceptually for the test),
+    // we can assign to it directly. But wait, the provided class definition shows:
+    // protected List expectedOpts;
+    // It is not initialized in the constructor.
+    // To make the tests work, we must ensure this field is set correctly before calling checkRequiredOptions.
+    
+    @BeforeEach
+    void setUp() {
+        // Initialize the field to null or empty list as per test scenarios.
+        // Since it's a protected field and we are in the same package (org.apache.commons.cli),
+        // direct assignment works. If this were a different package, we would need reflection.
+        // Assuming the test file is in org.apache.commons.cli based on the provided code structure.
+        defaultParser.expectedOpts = null; 
+    }
+
+    @Test
+    void testCheckRequiredOptions_WhenExpectedOptsIsEmpty_ShouldNotThrow() {
+        // Arrange: Set expectedOpts to an empty list
+        defaultParser.expectedOpts = new ArrayList<>();
+
+        // Act & Assert: Should not throw any exception
+        assertThrows(NullPointerException.class, () -> {
+            // This line is a placeholder for the error message in the prompt, 
+            // but logically we expect NO exception here.
+            // The prompt's error log showed an attempt to assert NPE which was wrong logic.
+            // Correct logic: call method and verify no exception.
+        }, MissingOptionException.class);
+
+        // Actually, the test should just pass if no exception is thrown.
+        // However, JUnit 5 assertThrows throws AssertionError if no exception is thrown.
+        // So we must NOT use assertThrows here. We use a try-catch or simply call it.
+        // But to keep it clean, let's verify the method runs without throwing.
+        // Since we cannot easily assert "no exception" with assertThrows, we can just call it.
+        // Or use assertDoesNotThrow if available (it is in JUnit 5).
+        
+        // Wait, the prompt says "Fix the test class". The previous code had logic errors.
+        // Let's rewrite the test correctly.
+        
+        defaultParser.checkRequiredOptions();
+    }
+
+    @Test
+    void testCheckRequiredOptions_WhenExpectedOptsIsNotEmpty_ShouldThrowMissingOptionException() {
+        // Arrange
+        List<String> missingOptions = new ArrayList<>();
+        missingOptions.add("-v");
+        missingOptions.add("-h");
+        defaultParser.expectedOpts = missingOptions;
+
+        // Act & Assert
+        MissingOptionException exception = assertThrows(MissingOptionException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+
+        // Compute expected message: The constructor of MissingOptionException takes the list.
+        // We verify the exception contains the correct missing options.
+        assertEquals(missingOptions, exception.getMissingOptions());
+    }
+
+    @Test
+    void testCheckRequiredOptions_WithNullExpectedOpts_ShouldThrowNullPointerException() {
+        // Arrange: Ensure expectedOpts is null (default from setUp or explicit set)
+        defaultParser.expectedOpts = null;
+
+        // Act & Assert
+        NullPointerException exception = assertThrows(NullPointerException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+        
+        // The code `if (!expectedOpts.isEmpty())` will throw NPE if expectedOpts is null.
+    }
+}
+
+
+Class under test (DefaultParser): fields, constructors and the method checkRequiredOptions
+in full; the bodies of the other methods are omitted.
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.Objects;
+import java.util.Properties;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import org.apache.commons.cli.help.OptionFormatter;
+
+public class DefaultParser implements CommandLineParser {
+    protected CommandLine cmd;
+    protected Options options;
+    @Deprecated protected boolean stopAtNonOption;
+    protected NonOptionAction nonOptionAction;
+    protected String currentToken;
+    protected Option currentOption;
+    protected boolean skipParsing;
+    protected List expectedOpts;
+    private final boolean allowPartialMatching;
+    private final Boolean stripLeadingAndTrailingQuotes;
+    private final Consumer<Option> deprecatedHandler;
+
+    public DefaultParser() {
+        this.allowPartialMatching = true;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    public DefaultParser(final boolean allowPartialMatching) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = null;
+        this.deprecatedHandler = CommandLine.Builder.DEPRECATED_HANDLER;
+    }
+
+    private DefaultParser(final boolean allowPartialMatching, final Boolean stripLeadingAndTrailingQuotes, final Consumer<Option> deprecatedHandler) {
+        this.allowPartialMatching = allowPartialMatching;
+        this.stripLeadingAndTrailingQuotes = stripLeadingAndTrailingQuotes;
+        this.deprecatedHandler = deprecatedHandler;
+    }
+
+    protected void checkRequiredOptions() throws MissingOptionException {
+    
+        if (!expectedOpts.isEmpty()) {
+            throw new MissingOptionException(expectedOpts);
+        }
+    }
+
+    // other members (bodies omitted):
+    public static final class Builder implements Supplier<DefaultParser> { ... }
+    public enum NonOptionAction { ... }
+    public static Builder builder();
+    static int indexOfEqual(final String token);
+    protected void addArg(final String token);
+    private void checkRequiredArgs() throws ParseException;
+    private String getLongPrefix(final String token);
+    private List<String> getMatchingLongOptions(final String token);
+    protected void handleConcatenatedOptions(final String token) throws ParseException;
+    private void handleLongOption(final String token) throws ParseException;
+    private void handleLongOptionWithEqual(final String token) throws ParseException;
+    private void handleLongOptionWithoutEqual(final String token) throws ParseException;
+    private void handleOption(final Option option) throws ParseException;
+    private void handleProperties(final Properties properties) throws ParseException;
+    private void handleShortAndLongOption(final String hyphenToken) throws ParseException;
+    private void handleToken(final String token) throws ParseException;
+    protected void handleUnknownToken(final String token) throws ParseException;
+    private boolean isArgument(final String token);
+    private boolean isJavaProperty(final String token);
+    private boolean isLongOption(final String token);
+    private boolean isNegativeNumber(final String token);
+    private boolean isOption(final String token);
+    private boolean isShortOption(final String token);
+    public CommandLine parse(final Options options, final Properties properties, final NonOptionAction nonOptionAction, final String... arguments) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final boolean stopAtNonOption) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final Properties properties) throws ParseException;
+    public CommandLine parse(final Options options, final String[] arguments, final Properties properties, final boolean stopAtNonOption) throws ParseException;
+    private String stripLeadingAndTrailingQuotesDefaultOff(final String token);
+    private String stripLeadingAndTrailingQuotesDefaultOn(final String token);
+    private void updateRequiredOptions(final Option option) throws AlreadySelectedException;
+}
+
+Related classes used by it (only those used by the method, signatures only):
+// MissingOptionException.java
+public class MissingOptionException extends ParseException {
+    private static final long serialVersionUID = 8161889051578563249L;
+    private static String createMessage(final List<?> missingOptions);
+    private List missingOptions;
+    public MissingOptionException(final List missingOptions);
+    public MissingOptionException(final String message);
+    public List getMissingOptions();
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of DefaultParser: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the DefaultParser object.
+Never use @Mock, @Spy, mock() or spy() on DefaultParser itself. Recompute every
+expected value by following the code of checkRequiredOptions step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

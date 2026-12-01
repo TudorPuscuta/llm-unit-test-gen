@@ -1,0 +1,254 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+hexToInt of the class Conversion shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name ConversionLlmTest.
+- hexToInt is static: call it directly as Conversion.hexToInt(...). Do not create a Conversion object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on Conversion itself: the tests must
+  call the real method hexToInt of a real Conversion object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of hexToInt actually throws.
+- Compute every expected value by following the code of hexToInt step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (Conversion): fields, constructors and the method hexToInt
+in full; the bodies of the other methods are omitted.
+import java.util.UUID;
+
+public class Conversion {
+    private static final boolean[] TTTT = { true, true, true, true };
+    private static final boolean[] FTTT = { false, true, true, true };
+    private static final boolean[] TFTT = { true, false, true, true };
+    private static final boolean[] FFTT = { false, false, true, true };
+    private static final boolean[] TTFT = { true, true, false, true };
+    private static final boolean[] FTFT = { false, true, false, true };
+    private static final boolean[] TFFT = { true, false, false, true };
+    private static final boolean[] FFFT = { false, false, false, true };
+    private static final boolean[] TTTF = { true, true, true, false };
+    private static final boolean[] FTTF = { false, true, true, false };
+    private static final boolean[] TFTF = { true, false, true, false };
+    private static final boolean[] FFTF = { false, false, true, false };
+    private static final boolean[] TTFF = { true, true, false, false };
+    private static final boolean[] FTFF = { false, true, false, false };
+    private static final boolean[] TFFF = { true, false, false, false };
+    private static final boolean[] FFFF = { false, false, false, false };
+
+    @Deprecated
+    public Conversion() {
+    
+    }
+
+    public static int hexToInt(final String src, final int srcPos, final int dstInit, final int dstPos, final int nHex) {
+        if (0 == nHex) {
+            return dstInit;
+        }
+        if (((long) nHex - 1) * 4 + dstPos >= Integer.SIZE) {
+            throw new IllegalArgumentException("(nHexs - 1) * 4 + dstPos >= 32");
+        }
+        int out = dstInit;
+        for (int i = 0; i < nHex; i++) {
+            final int shift = i * 4 + dstPos;
+            final int bits = (0xf & hexDigitToInt(src.charAt(i + srcPos))) << shift;
+            final int mask = 0xf << shift;
+            out = out & ~mask | bits;
+        }
+        return out;
+    }
+
+    // other members (bodies omitted):
+    public static char binaryBeMsb0ToHexDigit(final boolean[] src);
+    public static char binaryBeMsb0ToHexDigit(final boolean[] src, final int srcPos);
+    public static byte binaryToByte(final boolean[] src, final int srcPos, final byte dstInit, final int dstPos, final int nBools);
+    public static char binaryToHexDigit(final boolean[] src);
+    public static char binaryToHexDigit(final boolean[] src, final int srcPos);
+    public static char binaryToHexDigitMsb0_4bits(final boolean[] src);
+    public static char binaryToHexDigitMsb0_4bits(final boolean[] src, final int srcPos);
+    public static int binaryToInt(final boolean[] src, final int srcPos, final int dstInit, final int dstPos, final int nBools);
+    public static long binaryToLong(final boolean[] src, final int srcPos, final long dstInit, final int dstPos, final int nBools);
+    public static short binaryToShort(final boolean[] src, final int srcPos, final short dstInit, final int dstPos, final int nBools);
+    public static int byteArrayToInt(final byte[] src, final int srcPos, final int dstInit, final int dstPos, final int nBytes);
+    public static long byteArrayToLong(final byte[] src, final int srcPos, final long dstInit, final int dstPos, final int nBytes);
+    public static short byteArrayToShort(final byte[] src, final int srcPos, final short dstInit, final int dstPos, final int nBytes);
+    public static UUID byteArrayToUuid(final byte[] src, final int srcPos);
+    public static boolean[] byteToBinary(final byte src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static String byteToHex(final byte src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static boolean[] hexDigitMsb0ToBinary(final char hexChar);
+    public static int hexDigitMsb0ToInt(final char hexChar);
+    public static boolean[] hexDigitToBinary(final char hexChar);
+    public static int hexDigitToInt(final char hexChar);
+    public static byte hexToByte(final String src, final int srcPos, final byte dstInit, final int dstPos, final int nHex);
+    public static long hexToLong(final String src, final int srcPos, final long dstInit, final int dstPos, final int nHex);
+    public static short hexToShort(final String src, final int srcPos, final short dstInit, final int dstPos, final int nHex);
+    public static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts);
+    public static boolean[] intToBinary(final int src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static byte[] intToByteArray(final int src, final int srcPos, final byte[] dst, final int dstPos, final int nBytes);
+    public static String intToHex(final int src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static char intToHexDigit(final int nibble);
+    public static char intToHexDigitMsb0(final int nibble);
+    public static short[] intToShortArray(final int src, final int srcPos, final short[] dst, final int dstPos, final int nShorts);
+    public static boolean[] longToBinary(final long src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static byte[] longToByteArray(final long src, final int srcPos, final byte[] dst, final int dstPos, final int nBytes);
+    public static String longToHex(final long src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static int[] longToIntArray(final long src, final int srcPos, final int[] dst, final int dstPos, final int nInts);
+    public static short[] longToShortArray(final long src, final int srcPos, final short[] dst, final int dstPos, final int nShorts);
+    public static int shortArrayToInt(final short[] src, final int srcPos, final int dstInit, final int dstPos, final int nShorts);
+    public static long shortArrayToLong(final short[] src, final int srcPos, final long dstInit, final int dstPos, final int nShorts);
+    public static boolean[] shortToBinary(final short src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static byte[] shortToByteArray(final short src, final int srcPos, final byte[] dst, final int dstPos, final int nBytes);
+    public static String shortToHex(final short src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static byte[] uuidToByteArray(final UUID src, final byte[] dst, final int dstPos, final int nBytes);
+}
+
+Related classes used by it (full source):
+// CharUtils.java
+public class CharUtils {
+
+    private static final String[] CHAR_STRING_ARRAY = ArrayUtils.setAll(new String[128], i -> String.valueOf((char) i));
+
+    private static final char[] HEX_DIGITS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+
+    public static final char LF = '\n';
+
+    public static final char CR = '\r';
+
+    public static final char NUL = '\0';
+
+    public static int compare(final char x, final char y) {
+        return x - y;
+    }
+
+    public static boolean isAscii(final char ch) {
+        return ch < 128;
+    }
+
+    public static boolean isAsciiAlpha(final char ch) {
+        return isAsciiAlphaUpper(ch) || isAsciiAlphaLower(ch);
+    }
+
+    public static boolean isAsciiAlphaLower(final char ch) {
+        return ch >= 'a' && ch <= 'z';
+    }
+
+    public static boolean isAsciiAlphanumeric(final char ch) {
+        return isAsciiAlpha(ch) || isAsciiNumeric(ch);
+    }
+
+    public static boolean isAsciiAlphaUpper(final char ch) {
+        return ch >= 'A' && ch <= 'Z';
+    }
+
+    public static boolean isAsciiControl(final char ch) {
+        return ch < 32 || ch == 127;
+    }
+
+    public static boolean isAsciiNumeric(final char ch) {
+        return ch >= '0' && ch <= '9';
+    }
+
+    public static boolean isAsciiNumeric(final int ch) {
+        return ch >= '0' && ch <= '9';
+    }
+
+    public static boolean isAsciiPrintable(final char ch) {
+        return ch >= 32 && ch < 127;
+    }
+
+    public static boolean isHex(final char ch) {
+        return isAsciiNumeric(ch) || ch >= 'a' && ch <= 'f' || ch >= 'A' && ch <= 'F';
+    }
+
+    public static boolean isHex(final int ch) {
+        return isAsciiNumeric(ch) || ch >= 'a' && ch <= 'f' || ch >= 'A' && ch <= 'F';
+    }
+
+    public static boolean isOctal(final byte ch) {
+        return ch >= '0' && ch <= '7';
+    }
+
+    public static boolean isOctal(final char ch) {
+        return ch >= '0' && ch <= '7';
+    }
+
+    public static char toChar(final Character ch) {
+        return Objects.requireNonNull(ch, "ch").charValue();
+    }
+
+    public static char toChar(final Character ch, final char defaultValue) {
+        return ch != null ? ch.charValue() : defaultValue;
+    }
+
+    public static char toChar(final String str) {
+        Validate.notEmpty(str, "The String must not be empty");
+        return str.charAt(0);
+    }
+
+    public static char toChar(final String str, final char defaultValue) {
+        return StringUtils.isEmpty(str) ? defaultValue : str.charAt(0);
+    }
+
+    @Deprecated
+    public static Character toCharacterObject(final char c) {
+        return Character.valueOf(c);
+    }
+
+    public static Character toCharacterObject(final String str) {
+        return StringUtils.isEmpty(str) ? null : Character.valueOf(str.charAt(0));
+    }
+
+    public static int toIntValue(final char ch) {
+        if (!isAsciiNumeric(ch)) {
+            throw new IllegalArgumentException("The character " + ch + " is not in the range '0' - '9'");
+        }
+        return ch - 48;
+    }
+
+    public static int toIntValue(final char ch, final int defaultValue) {
+        return isAsciiNumeric(ch) ? ch - 48 : defaultValue;
+    }
+
+    public static int toIntValue(final Character ch) {
+        return toIntValue(toChar(ch));
+    }
+
+    public static int toIntValue(final Character ch, final int defaultValue) {
+        return ch != null ? toIntValue(ch.charValue(), defaultValue) : defaultValue;
+    }
+
+    public static String toString(final char ch) {
+        if (ch < CHAR_STRING_ARRAY.length) {
+            return CHAR_STRING_ARRAY[ch];
+        }
+        return String.valueOf(ch);
+    }
+
+    public static String toString(final Character ch) {
+        return ch != null ? toString(ch.charValue()) : null;
+    }
+
+    public static String unicodeEscaped(final char ch) {
+        return "\\u" +
+            HEX_DIGITS[ch >> 12 & 15] +
+            HEX_DIGITS[ch >> 8 & 15] +
+            HEX_DIGITS[ch >> 4 & 15] +
+            HEX_DIGITS[ch & 15];
+    }
+
+    public static String unicodeEscaped(final Character ch) {
+        return ch != null ? unicodeEscaped(ch.charValue()) : null;
+    }
+
+    @Deprecated
+    public CharUtils() {
+        
+    }
+}

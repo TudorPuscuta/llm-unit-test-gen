@@ -1,0 +1,173 @@
+package org.apache.commons.lang3;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ObjectUtilsLlmTest {
+
+    @Test
+    void testIsEmpty_Null() {
+        // Computation: object is null, so the first if condition (object == null) matches and returns true.
+        assertTrue(ObjectUtils.isEmpty(null));
+    }
+
+    @Test
+    void testIsEmpty_EmptyString() {
+        // Computation: object is a CharSequence (""). length() is 0, so it returns true.
+        assertTrue(ObjectUtils.isEmpty(""));
+    }
+
+    @Test
+    void testIsEmpty_NonEmptyString() {
+        // Computation: object is a CharSequence ("hello"). length() is 5 (not 0), so it returns false.
+        assertFalse(ObjectUtils.isEmpty("hello"));
+    }
+
+    @Test
+    void testIsEmpty_EmptyCharSequence() {
+        // Computation: object is a CharSequence (new StringBuilder()). length() is 0, so it returns true.
+        assertTrue(ObjectUtils.isEmpty(new StringBuilder()));
+    }
+
+    @Test
+    void testIsEmpty_EmptyArray() {
+        // Computation: object is an array ([]). Array.getLength(object) is 0, so it returns true.
+        assertTrue(ObjectUtils.isEmpty(new int[0]));
+    }
+
+    @Test
+    void testIsEmpty_NonEmptyArray() {
+        // Computation: object is an array ([1]). Array.getLength(object) is 1 (not 0), so it returns false.
+        assertFalse(ObjectUtils.isEmpty(new int[]{1}));
+    }
+
+    @Test
+    void testIsEmpty_EmptyList() {
+        // Computation: object is a Collection (ArrayList). isEmpty() returns true, so it returns true.
+        assertTrue(ObjectUtils.isEmpty(new ArrayList<>()));
+    }
+
+    @Test
+    void testIsEmpty_NonEmptyList() {
+        // Computation: object is a Collection (ArrayList with 1 element). isEmpty() returns false, so it returns false.
+        assertFalse(ObjectUtils.isEmpty(Collections.singletonList(1)));
+    }
+
+    @Test
+    void testIsEmpty_EmptyMap() {
+        // Computation: object is a Map (HashMap). isEmpty() returns true, so it returns true.
+        assertTrue(ObjectUtils.isEmpty(new HashMap<>()));
+    }
+
+    @Test
+    void testIsEmpty_NonEmptyMap() {
+        // Computation: object is a Map (HashMap with 1 entry). isEmpty() returns false, so it returns false.
+        assertFalse(ObjectUtils.isEmpty(Collections.singletonMap("key", "value")));
+    }
+
+    @Test
+    void testIsEmpty_EmptyOptional() {
+        // Computation: object is an Optional. isPresent() returns false, so !isPresent() is true, returning true.
+        assertTrue(ObjectUtils.isEmpty(Optional.empty()));
+    }
+
+    @Test
+    void testIsEmpty_NonEmptyOptional() {
+        // Computation: object is an Optional with a value. isPresent() returns true, so !isPresent() is false, returning false.
+        assertFalse(ObjectUtils.isEmpty(Optional.of("value")));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfStream() {
+        // Computation: object is a Stream (not CharSequence, not array, not Collection, not Map, not Optional).
+        // Falls through to return false. Note: Stream.isEmpty() exists but this method does not check for it.
+        assertFalse(ObjectUtils.isEmpty(Stream.of(1)));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfCollectionButNotEmpty() {
+        // Computation: object is a Collection (ArrayList). isEmpty() returns false, so it returns false.
+        List<String> list = new ArrayList<>();
+        list.add("a");
+        assertFalse(ObjectUtils.isEmpty(list));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfMapButNotEmpty() {
+        // Computation: object is a Map (HashMap). isEmpty() returns false, so it returns false.
+        Map<String, String> map = new HashMap<>();
+        map.put("a", "b");
+        assertFalse(ObjectUtils.isEmpty(map));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfOptionalButNotEmpty() {
+        // Computation: object is an Optional. isPresent() returns true, so !isPresent() is false, returning false.
+        Optional<String> opt = Optional.of("test");
+        assertFalse(ObjectUtils.isEmpty(opt));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfCharSequenceButNotEmpty() {
+        // Computation: object is a CharSequence ("a"). length() is 1 (not 0), so it returns false.
+        assertFalse(ObjectUtils.isEmpty("a"));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfArrayButNotEmpty() {
+        // Computation: object is an array ([1]). Array.getLength(object) is 1 (not 0), so it returns false.
+        int[] arr = new int[]{1};
+        assertFalse(ObjectUtils.isEmpty(arr));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfCollectionButEmpty() {
+        // Computation: object is a Collection (ArrayList). isEmpty() returns true, so it returns true.
+        List<String> list = new ArrayList<>();
+        assertTrue(ObjectUtils.isEmpty(list));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfMapButEmpty() {
+        // Computation: object is a Map (HashMap). isEmpty() returns true, so it returns true.
+        Map<String, String> map = new HashMap<>();
+        assertTrue(ObjectUtils.isEmpty(map));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfOptionalButEmpty() {
+        // Computation: object is an Optional. isPresent() returns false, so !isPresent() is true, returning true.
+        Optional<String> opt = Optional.empty();
+        assertTrue(ObjectUtils.isEmpty(opt));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfCharSequenceButEmpty() {
+        // Computation: object is a CharSequence (""). length() is 0, so it returns true.
+        assertTrue(ObjectUtils.isEmpty(""));
+    }
+
+    @Test
+    void testIsEmpty_InstanceOfArrayButEmpty() {
+        // Computation: object is an array ([]). Array.getLength(object) is 0, so it returns true.
+        int[] arr = new int[0];
+        assertTrue(ObjectUtils.isEmpty(arr));
+    }
+
+    @Test
+    void testIsEmpty_ObjectThatIsNotAnyOfTheTypes() {
+        // Computation: object is an Integer (not null, not CharSequence, not array, not Collection, not Map, not Optional).
+        // Falls through to return false.
+        assertFalse(ObjectUtils.isEmpty(123));
+    }
+}

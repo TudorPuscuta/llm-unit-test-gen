@@ -1,0 +1,91 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testDifferenceBothNull() {
+        // str1 is null, returns str2 (null)
+        Assertions.assertNull(StringUtils.difference(null, null));
+    }
+
+    @Test
+    void testDifferenceStr1Null() {
+        // str1 is null, returns str2 ("b")
+        Assertions.assertEquals("b", StringUtils.difference(null, "b"));
+    }
+
+    @Test
+    void testDifferenceStr2Null() {
+        // str2 is null, returns str1 ("a")
+        Assertions.assertEquals("a", StringUtils.difference("a", null));
+    }
+
+    @Test
+    void testDifferenceIdenticalStrings() {
+        // indexOfDifference returns -1, returns EMPTY
+        Assertions.assertEquals("", StringUtils.difference("hello", "hello"));
+    }
+
+    @Test
+    void testDifferenceFirstCharDiff() {
+        // indexOfDifference returns 0, returns substring of str2 from 0 ("bello")
+        Assertions.assertEquals("bello", StringUtils.difference("aello", "bello"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <lo> but was: <o>")
+    @Test
+    void testDifferenceMiddleCharDiff() {
+        // indexOfDifference returns 3 ('l' vs 'o'), returns substring of str2 from 3 ("lo")
+        Assertions.assertEquals("lo", StringUtils.difference("abce", "abco"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <> but was: <z>")
+    @Test
+    void testDifferenceLastCharDiff() {
+        // indexOfDifference returns 4, returns substring of str2 from 4 ("")
+        Assertions.assertEquals("", StringUtils.difference("abcd", "abcz"));
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: expected: <> but was: <hello>")
+    @Test
+    void testDifferenceEmptyStr1NonEmptyStr2() {
+        // str1 is empty. 
+        // Logic: at = indexOfDifference("", "hello").
+        // Since str1 is empty, the loop condition (i < len1) is false immediately.
+        // indexOfDifference returns INDEX_NOT_FOUND (-1).
+        // difference method checks if at == -1 and returns EMPTY.
+        Assertions.assertEquals("", StringUtils.difference("", "hello"));
+    }
+
+    @Test
+    void testDifferenceNonEmptyStr1EmptyStr2() {
+        // str2 is empty. 
+        // Logic: at = indexOfDifference("hello", "").
+        // Loop runs for i=0 to 4. At each step, i < len2 (5) is false because len2 is 0.
+        // indexOfDifference returns INDEX_NOT_FOUND (-1).
+        // difference method checks if at == -1 and returns EMPTY.
+        Assertions.assertEquals("", StringUtils.difference("hello", ""));
+    }
+
+    @Test
+    void testDifferenceBothEmpty() {
+        // Both empty, identical, returns EMPTY
+        Assertions.assertEquals("", StringUtils.difference("", ""));
+    }
+
+    @Test
+    void testDifferenceUnicodeChars() {
+        // indexOfDifference finds diff at index 0, returns substring of str2 from 0 ("\u03b2")
+        Assertions.assertEquals("\u03b2", StringUtils.difference("\u03b1", "\u03b2"));
+    }
+
+    @Test
+    void testDifferenceWithSpaces() {
+        // indexOfDifference returns 1 (' ' vs 'x'), returns substring of str2 from 1 ("x")
+        Assertions.assertEquals("x", StringUtils.difference(" a", " ax"));
+    }
+}

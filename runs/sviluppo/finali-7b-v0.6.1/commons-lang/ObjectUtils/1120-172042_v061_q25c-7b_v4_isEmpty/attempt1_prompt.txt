@@ -1,0 +1,137 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+isEmpty of the class ObjectUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name ObjectUtilsLlmTest.
+- isEmpty is static: call it directly as ObjectUtils.isEmpty(...). Do not create a ObjectUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on ObjectUtils itself: the tests must
+  call the real method isEmpty of a real ObjectUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of isEmpty actually throws.
+- Compute every expected value by following the code of isEmpty step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (ObjectUtils): fields, constructors and the method isEmpty
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+import org.apache.commons.lang3.exception.CloneFailedException;
+import org.apache.commons.lang3.function.Consumers;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.mutable.MutableInt;
+import org.apache.commons.lang3.stream.Streams;
+import org.apache.commons.lang3.text.StrBuilder;
+import org.apache.commons.lang3.time.DurationUtils;
+
+@SuppressWarnings("deprecation") public class ObjectUtils {
+    private static final char AT_SIGN = '@';
+    public static final Null NULL = new Null();
+
+    @Deprecated
+    public ObjectUtils() {
+    
+    }
+
+    public static boolean isEmpty(final Object object) {
+        if (object == null) {
+            return true;
+        }
+        if (object instanceof CharSequence) {
+            return ((CharSequence) object).length() == 0;
+        }
+        if (isArray(object)) {
+            return Array.getLength(object) == 0;
+        }
+        if (object instanceof Collection<?>) {
+            return ((Collection<?>) object).isEmpty();
+        }
+        if (object instanceof Map<?, ?>) {
+            return ((Map<?, ?>) object).isEmpty();
+        }
+        if (object instanceof Optional<?>) {
+    
+            return !((Optional<?>) object).isPresent();
+        }
+        return false;
+    }
+
+    // other members (bodies omitted):
+    public static class Null implements Serializable { ... }
+    public static boolean allNotNull(final Object... values);
+    public static boolean allNull(final Object... values);
+    public static boolean anyNotNull(final Object... values);
+    public static boolean anyNull(final Object... values);
+    public static <T> T clone(final T obj);
+    public static <T> T cloneIfPossible(final T obj);
+    public static <T extends Comparable<? super T>> int compare(final T c1, final T c2);
+    public static <T extends Comparable<? super T>> int compare(final T c1, final T c2, final boolean nullGreater);
+    public static boolean CONST(final boolean v);
+    public static byte CONST(final byte v);
+    public static char CONST(final char v);
+    public static double CONST(final double v);
+    public static float CONST(final float v);
+    public static int CONST(final int v);
+    public static long CONST(final long v);
+    public static short CONST(final short v);
+    public static <T> T CONST(final T v);
+    public static byte CONST_BYTE(final int v);
+    public static short CONST_SHORT(final int v);
+    public static <T> T defaultIfNull(final T object, final T defaultValue);
+    public static boolean equals(final Object object1, final Object object2);
+    public static <T> T firstNonNull(final T... values);
+    public static <T> Class<T> getClass(final T object);
+    public static <T> T getFirstNonNull(final Supplier<T>... suppliers);
+    public static <T> T getIfNull(final T object, final Supplier<T> defaultSupplier);
+    public static <T> T getIfNull(final T object, final T defaultValue);
+    public static int hashCode(final Object obj);
+    public static String hashCodeHex(final Object object);
+    public static int hashCodeMulti(final Object... objects);
+    public static String identityHashCodeHex(final Object object);
+    public static void identityToString(final Appendable appendable, final Object object) throws IOException;
+    public static String identityToString(final Object object);
+    public static void identityToString(final StrBuilder builder, final Object object);
+    public static void identityToString(final StringBuffer buffer, final Object object);
+    public static void identityToString(final StringBuilder builder, final Object object);
+    public static boolean isArray(final Object object);
+    public static boolean isNotEmpty(final Object object);
+    public static <T extends Comparable<? super T>> T max(final T... values);
+    public static <T> T median(final Comparator<T> comparator, final T... items);
+    public static <T extends Comparable<? super T>> T median(final T... items);
+    public static <T extends Comparable<? super T>> T min(final T... values);
+    public static <T> T mode(final T... items);
+    public static boolean notEqual(final Object object1, final Object object2);
+    public static <T> T requireNonEmpty(final T obj);
+    public static <T> T requireNonEmpty(final T obj, final String message);
+    public static String toString(final Object obj);
+    public static String toString(final Object obj, final String nullStr);
+    public static String toString(final Supplier<Object> obj, final Supplier<String> supplier);
+    public static <T> String toString(final T obj, final Supplier<String> supplier);
+    public static void wait(final Object obj, final Duration duration) throws InterruptedException;
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)

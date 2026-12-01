@@ -1,0 +1,207 @@
+You wrote a JUnit 5 test class for the method hexToInt of the class
+Conversion, but some of its tests fail.
+
+Failing tests:
+testHexToInt_BoundaryCase_DstPosZero: AssertionFailedError: expected: <61680> but was: <3855>  (at ConversionLlmTest.java:29)
+    line 29: Assertions.assertEquals(expected, result);
+testHexToInt_Exception_NHexTooLargeWithDstPos: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.StringIndexOutOfBoundsException>  (at ConversionLlmTest.java:52)
+    line 52: Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 1, 8));
+  Caused by: java.lang.StringIndexOutOfBoundsException: Index 4 out of bounds for length 4
+  ... 6 more
+testHexToInt_Exception_NegativeNHex: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at ConversionLlmTest.java:42)
+    line 42: Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 0, -1));
+testHexToInt_BoundaryCase_DstInitNonZero: AssertionFailedError: expected: <284225776> but was: <268439311>  (at ConversionLlmTest.java:37)
+    line 37: Assertions.assertEquals(expected, result);
+testHexToInt_NormalCase: AssertionFailedError: expected: <-252645136> but was: <252645135>  (at ConversionLlmTest.java:13)
+    line 13: Assertions.assertEquals(expected, result);
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class ConversionLlmTest {
+
+    @Test
+    public void testHexToInt_NormalCase() {
+        // Compute expected value: (0xf << 0) | (0xf << 4) | (0xf << 8) | (0xf << 12) = 0xf0f0f0f0
+        int expected = 0xf0f0f0f0;
+        int result = Conversion.hexToInt("f0f0f0f0", 0, 0, 0, 8);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testHexToInt_BoundaryCase_NHexZero() {
+        // Compute expected value: 0
+        int expected = 0;
+        int result = Conversion.hexToInt("0", 0, 0, 0, 0);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testHexToInt_BoundaryCase_DstPosZero() {
+        // Compute expected value: (0xf << 0) | (0xf << 4) = 0xf0f0
+        int expected = 0xf0f0;
+        int result = Conversion.hexToInt("f0f0", 0, 0, 0, 4);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testHexToInt_BoundaryCase_DstInitNonZero() {
+        // Compute expected value: (0xf << 0) | (0xf << 4) | 0x10000000 = 0x10f0f0f0
+        int expected = 0x10f0f0f0;
+        int result = Conversion.hexToInt("f0f0", 0, 0x10000000, 0, 4);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testHexToInt_Exception_NegativeNHex() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 0, -1));
+    }
+
+    @Test
+    public void testHexToInt_Exception_NHexTooLarge() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 0, 9));
+    }
+
+    @Test
+    public void testHexToInt_Exception_NHexTooLargeWithDstPos() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> Conversion.hexToInt("f0f0", 0, 0, 1, 8));
+    }
+}
+
+
+Class under test (Conversion): fields, constructors and the method hexToInt
+in full; the bodies of the other methods are omitted.
+import java.util.UUID;
+
+public class Conversion {
+    private static final boolean[] TTTT = { true, true, true, true };
+    private static final boolean[] FTTT = { false, true, true, true };
+    private static final boolean[] TFTT = { true, false, true, true };
+    private static final boolean[] FFTT = { false, false, true, true };
+    private static final boolean[] TTFT = { true, true, false, true };
+    private static final boolean[] FTFT = { false, true, false, true };
+    private static final boolean[] TFFT = { true, false, false, true };
+    private static final boolean[] FFFT = { false, false, false, true };
+    private static final boolean[] TTTF = { true, true, true, false };
+    private static final boolean[] FTTF = { false, true, true, false };
+    private static final boolean[] TFTF = { true, false, true, false };
+    private static final boolean[] FFTF = { false, false, true, false };
+    private static final boolean[] TTFF = { true, true, false, false };
+    private static final boolean[] FTFF = { false, true, false, false };
+    private static final boolean[] TFFF = { true, false, false, false };
+    private static final boolean[] FFFF = { false, false, false, false };
+
+    @Deprecated
+    public Conversion() {
+    
+    }
+
+    public static int hexToInt(final String src, final int srcPos, final int dstInit, final int dstPos, final int nHex) {
+        if (0 == nHex) {
+            return dstInit;
+        }
+        if (((long) nHex - 1) * 4 + dstPos >= Integer.SIZE) {
+            throw new IllegalArgumentException("(nHexs - 1) * 4 + dstPos >= 32");
+        }
+        int out = dstInit;
+        for (int i = 0; i < nHex; i++) {
+            final int shift = i * 4 + dstPos;
+            final int bits = (0xf & hexDigitToInt(src.charAt(i + srcPos))) << shift;
+            final int mask = 0xf << shift;
+            out = out & ~mask | bits;
+        }
+        return out;
+    }
+
+    // other members (bodies omitted):
+    public static char binaryBeMsb0ToHexDigit(final boolean[] src);
+    public static char binaryBeMsb0ToHexDigit(final boolean[] src, final int srcPos);
+    public static byte binaryToByte(final boolean[] src, final int srcPos, final byte dstInit, final int dstPos, final int nBools);
+    public static char binaryToHexDigit(final boolean[] src);
+    public static char binaryToHexDigit(final boolean[] src, final int srcPos);
+    public static char binaryToHexDigitMsb0_4bits(final boolean[] src);
+    public static char binaryToHexDigitMsb0_4bits(final boolean[] src, final int srcPos);
+    public static int binaryToInt(final boolean[] src, final int srcPos, final int dstInit, final int dstPos, final int nBools);
+    public static long binaryToLong(final boolean[] src, final int srcPos, final long dstInit, final int dstPos, final int nBools);
+    public static short binaryToShort(final boolean[] src, final int srcPos, final short dstInit, final int dstPos, final int nBools);
+    public static int byteArrayToInt(final byte[] src, final int srcPos, final int dstInit, final int dstPos, final int nBytes);
+    public static long byteArrayToLong(final byte[] src, final int srcPos, final long dstInit, final int dstPos, final int nBytes);
+    public static short byteArrayToShort(final byte[] src, final int srcPos, final short dstInit, final int dstPos, final int nBytes);
+    public static UUID byteArrayToUuid(final byte[] src, final int srcPos);
+    public static boolean[] byteToBinary(final byte src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static String byteToHex(final byte src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static boolean[] hexDigitMsb0ToBinary(final char hexChar);
+    public static int hexDigitMsb0ToInt(final char hexChar);
+    public static boolean[] hexDigitToBinary(final char hexChar);
+    public static int hexDigitToInt(final char hexChar);
+    public static byte hexToByte(final String src, final int srcPos, final byte dstInit, final int dstPos, final int nHex);
+    public static long hexToLong(final String src, final int srcPos, final long dstInit, final int dstPos, final int nHex);
+    public static short hexToShort(final String src, final int srcPos, final short dstInit, final int dstPos, final int nHex);
+    public static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts);
+    public static boolean[] intToBinary(final int src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static byte[] intToByteArray(final int src, final int srcPos, final byte[] dst, final int dstPos, final int nBytes);
+    public static String intToHex(final int src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static char intToHexDigit(final int nibble);
+    public static char intToHexDigitMsb0(final int nibble);
+    public static short[] intToShortArray(final int src, final int srcPos, final short[] dst, final int dstPos, final int nShorts);
+    public static boolean[] longToBinary(final long src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static byte[] longToByteArray(final long src, final int srcPos, final byte[] dst, final int dstPos, final int nBytes);
+    public static String longToHex(final long src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static int[] longToIntArray(final long src, final int srcPos, final int[] dst, final int dstPos, final int nInts);
+    public static short[] longToShortArray(final long src, final int srcPos, final short[] dst, final int dstPos, final int nShorts);
+    public static int shortArrayToInt(final short[] src, final int srcPos, final int dstInit, final int dstPos, final int nShorts);
+    public static long shortArrayToLong(final short[] src, final int srcPos, final long dstInit, final int dstPos, final int nShorts);
+    public static boolean[] shortToBinary(final short src, final int srcPos, final boolean[] dst, final int dstPos, final int nBools);
+    public static byte[] shortToByteArray(final short src, final int srcPos, final byte[] dst, final int dstPos, final int nBytes);
+    public static String shortToHex(final short src, final int srcPos, final String dstInit, final int dstPos, final int nHexs);
+    public static byte[] uuidToByteArray(final UUID src, final byte[] dst, final int dstPos, final int nBytes);
+}
+
+Related classes used by it (signatures only):
+// CharUtils.java
+public class CharUtils {
+    private static final String[] CHAR_STRING_ARRAY = ArrayUtils.setAll(new String[128], i -> String.valueOf((char) i));
+    private static final char[] HEX_DIGITS = ...;
+    public static final char LF = '\n';
+    public static final char CR = '\r';
+    public static final char NUL = '\0';
+    public static int compare(final char x, final char y);
+    public static boolean isAscii(final char ch);
+    public static boolean isAsciiAlpha(final char ch);
+    public static boolean isAsciiAlphaLower(final char ch);
+    public static boolean isAsciiAlphanumeric(final char ch);
+    public static boolean isAsciiAlphaUpper(final char ch);
+    public static boolean isAsciiControl(final char ch);
+    public static boolean isAsciiNumeric(final char ch);
+    public static boolean isAsciiNumeric(final int ch);
+    public static boolean isAsciiPrintable(final char ch);
+    public static boolean isHex(final char ch);
+    public static boolean isHex(final int ch);
+    public static boolean isOctal(final byte ch);
+    public static boolean isOctal(final char ch);
+    public static char toChar(final Character ch);
+    public static char toChar(final Character ch, final char defaultValue);
+    public static char toChar(final String str);
+    public static char toChar(final String str, final char defaultValue);
+    public static Character toCharacterObject(final char c);
+    public static Character toCharacterObject(final String str);
+    public static int toIntValue(final char ch);
+    public static int toIntValue(final char ch, final int defaultValue);
+    public static int toIntValue(final Character ch);
+    public static int toIntValue(final Character ch, final int defaultValue);
+    public static String toString(final char ch);
+    public static String toString(final Character ch);
+    public static String unicodeEscaped(final char ch);
+    public static String unicodeEscaped(final Character ch);
+    public CharUtils();
+}
+
+Fix the test class. Do not change the class under test. hexToInt is static: call it directly as Conversion.hexToInt(...). Do not create a Conversion object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on Conversion itself. Recompute every
+expected value by following the code of hexToInt step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

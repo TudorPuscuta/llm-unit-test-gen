@@ -1,0 +1,61 @@
+package org.apache.commons.lang3.time;
+
+import java.time.temporal.ChronoUnit;
+import java.util.concurrent.TimeUnit;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+
+public class DurationUtilsLlmTest {
+
+    @Test
+    void testToChronoUnitNanos() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.NANOSECONDS);
+        Assertions.assertEquals(ChronoUnit.NANOS, result);
+    }
+
+    @Test
+    void testToChronoUnitMicros() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MICROSECONDS);
+        Assertions.assertEquals(ChronoUnit.MICROS, result);
+    }
+
+    @Test
+    void testToChronoUnitMillis() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MILLISECONDS);
+        Assertions.assertEquals(ChronoUnit.MILLIS, result);
+    }
+
+    @Test
+    void testToChronoUnitSeconds() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.SECONDS);
+        Assertions.assertEquals(ChronoUnit.SECONDS, result);
+    }
+
+    @Test
+    void testToChronoUnitMinutes() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.MINUTES);
+        Assertions.assertEquals(ChronoUnit.MINUTES, result);
+    }
+
+    @Test
+    void testToChronoUnitHours() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.HOURS);
+        Assertions.assertEquals(ChronoUnit.HOURS, result);
+    }
+
+    @Test
+    void testToChronoUnitDays() {
+        ChronoUnit result = DurationUtils.toChronoUnit(TimeUnit.DAYS);
+        Assertions.assertEquals(ChronoUnit.DAYS, result);
+    }
+
+    @Disabled("Fallisce sul codice attuale: AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullP...")
+    @Test
+    void testToChronoUnitNullThrowsIllegalArgumentException() {
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            DurationUtils.toChronoUnit(null);
+        });
+        Assertions.assertEquals("timeUnit", exception.getMessage());
+    }
+}

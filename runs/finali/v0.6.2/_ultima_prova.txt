@@ -1,0 +1,17 @@
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\Options\1121-215444_v062_q35-9b_v4_getMatchingOptions
+      aggiunta mockito-junit-jupiter ${commons.mockito.version} al pom della copia di lavoro
+      contesto livello 2, stima 2343 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,60 tok/s, 609 s
+      risposta arrivata al limite di token (3072): la scarto e riparto dal prompt iniziale
+      contesto livello 2, stima 2376 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2546 token, 5,68 tok/s, 484 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su OptionsLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4366 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      valutazione: il test non compila, 0 test su 9 utilizzabili
+ESITO FINALE: SKIPPED_CONTEXT dopo 3 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|3|1104|9|0|NOT_APPLICABLE|0|-|-|0|-

@@ -1,0 +1,45 @@
+package org.apache.commons.cli;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class OptionsLlmTest {
+
+    @InjectMocks
+    private Options options;
+
+    @Mock
+    private OptionGroup optionGroup;
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @BeforeEach
+    public void setUp() {
+        when(optionGroup.getOptions()).thenReturn(List.of(option1, option2));
+    }
+
+    @Test
+    public void testAddOptionGroup_Exception() {
+        // Compute expected value by following the code of addOptionGroup step by step
+        // Expected: exception is thrown when option1 or option2 has an error
+        when(option1.addValue("value")).thenThrow(new IllegalArgumentException("Invalid value"));
+        assertThrows(IllegalArgumentException.class, () -> options.addOptionGroup(optionGroup));
+    }
+}

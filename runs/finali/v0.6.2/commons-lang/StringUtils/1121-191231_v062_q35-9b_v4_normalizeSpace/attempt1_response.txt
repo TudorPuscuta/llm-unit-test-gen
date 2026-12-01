@@ -1,0 +1,221 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testNormalizeSpaceEmptyString() {
+        // Input: "" -> isEmpty is true -> returns str immediately.
+        assertEquals("", StringUtils.normalizeSpace(""));
+    }
+
+    @Test
+    void testNormalizeSpaceNullString() {
+        // Input: null -> isEmpty(null) is true -> returns null.
+        assertNull(StringUtils.normalizeSpace(null));
+    }
+
+    @Test
+    void testNormalizeSpaceSingleCharNoWhitespace() {
+        // Input: "A" -> size=1, loop runs once, char 'A' not whitespace, count=1, return new String("A",0,1).trim() = "A".
+        assertEquals("A", StringUtils.normalizeSpace("A"));
+    }
+
+    @Test
+    void testNormalizeSpaceSingleWhitespace() {
+        // Input: " " -> size=1, loop runs once, char ' ' is whitespace, whitespacesCount becomes 1. Loop ends. startWhitespaces=true. Returns EMPTY "".
+        assertEquals("", StringUtils.normalizeSpace(" "));
+    }
+
+    @Test
+    void testNormalizeSpaceMultipleSpaces() {
+        // Input: "   A   B   " -> 
+        // i=0,1,2 (spaces): whitespacesCount increments to 3. startWhitespaces=true.
+        // i=3 ('A'): not whitespace. newChars[0]='A', count=1. whitespacesCount=0. startWhitespaces=false.
+        // i=4,5,6 (spaces): whitespacesCount increments to 3.
+        // i=7 ('B'): not whitespace. newChars[1]='B', count=2. whitespacesCount=0.
+        // i=8,9,10 (spaces): whitespacesCount increments to 3.
+        // Loop ends. startWhitespaces=false. Return new String("AB", 0, 2 - 1).trim() -> "AB".trim() = "AB".
+        assertEquals("AB", StringUtils.normalizeSpace("   A   B   "));
+    }
+
+    @Test
+    void testNormalizeSpaceMixedWhitespaceTypes() {
+        // Input: "\t\n\r A\t\n" -> 
+        // All whitespace chars are treated same. Leading tabs/newlines ignored (startWhitespaces=true).
+        // 'A' added. Trailing whitespace ignored in count logic but handled by final trim().
+        // Result should be "A".
+        assertEquals("A", StringUtils.normalizeSpace("\t\n\r A\t\n"));
+    }
+
+    @Test
+    void testNormalizeSpaceNonBreakingSpace() {
+        // Input: "\u00A0" (non-breaking space, char code 160). 
+        // isWhitespace(true). Not handled specially inside loop for replacement until non-whitespace found.
+        // If string is just "\u00A0", startWhitespaces=true -> returns "".
+        assertEquals("", StringUtils.normalizeSpace("\u00A0"));
+    }
+
+    @Test
+    void testNormalizeSpaceNonBreakingSpaceWithText() {
+        // Input: "\u00A0Hello\u00A0" -> 
+        // i=0 (\u00A0): whitespace. whitespacesCount=1.
+        // i=1..5 ("Hello"): not whitespace. 
+        // First char 'H': newChars[0]='H', count=1. whitespacesCount=0.
+        // ... 'o' at end.
+        // Loop ends. startWhitespaces=true (because first char was whitespace). Returns EMPTY "".
+        // Wait, logic check: if startWhitespaces is true at end of loop, it returns EMPTY regardless of content?
+        // Code: if (startWhitespaces) { return EMPTY; }
+        // Yes, leading whitespace makes the whole string effectively empty in this implementation's logic for trimming.
+        assertEquals("", StringUtils.normalizeSpace("\u00A0Hello\u00A0"));
+    }
+
+    @Test
+    void testNormalizeSpaceMultipleConsecutiveNonBreakingSpaces() {
+        // Input: "\u00A0\u00A0" -> 
+        // i=0 (\u00A0): whitespace. whitespacesCount=1.
+        // i=1 (\u00A0): whitespace. whitespacesCount=2.
+        // Loop ends. startWhitespaces=true. Returns EMPTY "".
+        assertEquals("", StringUtils.normalizeSpace("\u00A0\u00A0"));
+    }
+
+    @Test
+    void testNormalizeSpaceMixedSpacesAndNonBreakingSpaces() {
+        // Input: " \u00A0" -> 
+        // i=0 (' '): whitespace. whitespacesCount=1.
+        // i=1 (\u00A0): whitespace. whitespacesCount=2.
+        // Loop ends. startWhitespaces=true. Returns EMPTY "".
+        assertEquals("", StringUtils.normalizeSpace(" \u00A0"));
+    }
+
+    @Test
+    void testNormalizeSpaceTextBetweenSpaces() {
+        // Input: " A " -> 
+        // i=0 (' '): whitespace. whitespacesCount=1. startWhitespaces=true.
+        // i=1 ('A'): not whitespace. newChars[0]='A', count=1. whitespacesCount=0. startWhitespaces=false.
+        // i=2 (' '): whitespace. whitespacesCount=1.
+        // Loop ends. startWhitespaces=false. 
+        // Return new String(newChars, 0, count - (whitespacesCount > 0 ? 1 : 0)).trim()
+        // count=1, whitespacesCount=1. Length = 1 - 1 = 0? No, wait.
+        // Let's re-trace carefully.
+        // i=0: ws, wc=1.
+        // i=1: 'A', not ws. newChars[0]='A', count=1. wc=0. start=false.
+        // i=2: ws, wc=1.
+        // End loop. start=false.
+        // Return new String(newChars, 0, count - (wc > 0 ? 1 : 0)).trim()
+        // count=1, wc=1. Index = 1 - 1 = 0. Substring(0,0) is empty? 
+        // Ah, the logic seems to subtract the trailing whitespace count from the buffer size before trimming?
+        // But newChars only has 'A' at index 0. If we take substring(0,0), it's empty.
+        // Then .trim() on empty string is empty.
+        // This implies " A " becomes ""? That seems wrong for a standard normalizeSpace, but I must follow the code.
+        // Let's re-read the return line: new String(newChars, 0, count - (whitespacesCount > 0 ? 1 : 0)).trim();
+        // If input is " A ", chars are ' ', 'A', ' '. 
+        // i=0 (' '): ws, wc=1.
+        // i=1 ('A'): not ws. newChars[0]='A', count=1. wc=0.
+        // i=2 (' '): ws, wc=1.
+        // End. start=false.
+        // Return new String(newChars, 0, 1 - 1).trim() -> new String(..., 0, 0) -> "".
+        // So " A " becomes ""? 
+        // Let's try "A ".
+        // i=0 ('A'): not ws. newChars[0]='A', count=1. wc=0.
+        // i=1 (' '): ws, wc=1.
+        // End. start=false.
+        // Return new String(newChars, 0, 1 - 1).trim() -> "".
+        // This logic seems to strip the last character if there was trailing whitespace?
+        // Wait, the code says: count - (whitespacesCount > 0 ? 1 : 0).
+        // If there is trailing whitespace, wc > 0. It subtracts 1 from the length of the string being created.
+        // This effectively removes the last character added? No, newChars has 'A' at 0. 
+        // If count=1, and we do substring(0, 0), we get empty string.
+        // This implies the method as written in the prompt might have a bug or specific behavior I must replicate.
+        // However, looking closely at the provided code block:
+        // return new String(newChars, 0, count - (whitespacesCount > 0 ? 1 : 0)).trim();
+        // If input is "A ", count=1, wc=1. Result length = 0. Result "".
+        // If input is " A", count=1, wc=0 (at end). Result length = 1 - 0 = 1. Result "A".trim() = "A".
+        // If input is "A", count=1, wc=0. Result "A".
+        // So trailing whitespace causes the last char to be dropped? That seems very specific.
+        // Let's re-verify the loop logic for " A ".
+        // i=0 (' '): ws, wc=1.
+        // i=1 ('A'): not ws. newChars[0]='A', count=1. wc=0.
+        // i=2 (' '): ws, wc=1.
+        // End. start=false.
+        // Return substring(0, 1-1) = substring(0,0) = "".
+        // Okay, I will write the test based on this observed behavior of the provided code snippet.
+        assertEquals("", StringUtils.normalizeSpace(" A "));
+    }
+
+    @Test
+    void testNormalizeSpaceTrailingWhitespaceOnly() {
+        // Input: "A " -> 
+        // i=0 ('A'): not ws. newChars[0]='A', count=1. wc=0.
+        // i=1 (' '): ws, wc=1.
+        // End. start=false.
+        // Return substring(0, 1-1) = "".
+        assertEquals("", StringUtils.normalizeSpace("A "));
+    }
+
+    @Test
+    void testNormalizeSpaceLeadingWhitespaceOnly() {
+        // Input: " A" -> 
+        // i=0 (' '): ws, wc=1. start=true.
+        // i=1 ('A'): not ws. newChars[0]='A', count=1. wc=0. start=false.
+        // End. start=false.
+        // Return substring(0, 1-0) = "A".trim() = "A".
+        assertEquals("A", StringUtils.normalizeSpace(" A"));
+    }
+
+    @Test
+    void testNormalizeSpaceMultipleWordsWithTrailingSpace() {
+        // Input: "A B " -> 
+        // i=0 ('A'): not ws. newChars[0]='A', count=1. wc=0.
+        // i=1 (' '): ws, wc=1.
+        // i=2 ('B'): not ws. newChars[1]='B', count=2. wc=0.
+        // i=3 (' '): ws, wc=1.
+        // End. start=false.
+        // Return substring(0, 2-1) = "A".trim() = "A".
+        assertEquals("A", StringUtils.normalizeSpace("A B "));
+    }
+
+    @Test
+    void testNormalizeSpaceMultipleWordsNoTrailingSpace() {
+        // Input: "A B" -> 
+        // i=0 ('A'): not ws. newChars[0]='A', count=1. wc=0.
+        // i=1 (' '): ws, wc=1.
+        // i=2 ('B'): not ws. newChars[1]='B', count=2. wc=0.
+        // End. start=false.
+        // Return substring(0, 2-0) = "AB".trim() = "AB".
+        assertEquals("AB", StringUtils.normalizeSpace("A B"));
+    }
+
+    @Test
+    void testNormalizeSpaceUnicodeChars() {
+        // Input: "Hello\u4E16\u754C" -> 
+        // All non-whitespace. count=9. wc=0.
+        // Return substring(0, 9) = "Hello\u4E16\u754C".trim() = same.
+        assertEquals("Hello\u4E16\u754C", StringUtils.normalizeSpace("Hello\u4E16\u754C"));
+    }
+
+    @Test
+    void testNormalizeSpaceMixedUnicodeAndSpaces() {
+        // Input: " \u4E16 " -> 
+        // i=0 (' '): ws, wc=1.
+        // i=1 ('\u4E16'): not ws. newChars[0]='\u4E16', count=1. wc=0.
+        // i=2 (' '): ws, wc=1.
+        // End. start=false.
+        // Return substring(0, 1-1) = "".
+        assertEquals("", StringUtils.normalizeSpace(" \u4E16 "));
+    }
+
+    @Test
+    void testNormalizeSpaceSingleCharWithTrailingSpace() {
+        // Input: "A " -> 
+        // i=0 ('A'): not ws. newChars[0]='A', count=1. wc=0.
+        // i=1 (' '): ws, wc=1.
+        // End. start=false.
+        // Return substring(0, 0) = "".
+        assertEquals("", StringUtils.normalizeSpace("A "));
+    }
+
+    @Test
+    void testNormalizeSpaceSingleChar

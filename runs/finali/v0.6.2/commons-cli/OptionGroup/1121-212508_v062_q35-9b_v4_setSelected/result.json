@@ -1,0 +1,76 @@
+{
+  "prototypeVersion" : "0.6.2",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "OptionGroup",
+  "method" : "setSelected",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "d74613321325f6081fa0206c4ab608ab65d80e2e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2495,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=7297", "L2=2495" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.43,
+    "llmSeconds" : 636.8,
+    "promptTokens" : 1889,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2528,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=7330", "L2=2528" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.59,
+    "llmSeconds" : 586.5,
+    "promptTokens" : 1915,
+    "outcome" : "TRUNCATED"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 2528,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=7330", "L2=2528" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.59,
+    "llmSeconds" : 550.3,
+    "promptTokens" : 1915,
+    "outcome" : "TRUNCATED"
+  } ],
+  "lastAttemptOutcome" : "TRUNCATED",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TRUNCATED",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1773,
+  "evaluation" : {
+    "testsGenerated" : 0,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

@@ -1,0 +1,54 @@
+package org.apache.commons.cli;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class DefaultParserLlmTest {
+
+    @InjectMocks
+    private DefaultParser defaultParser;
+
+    @Mock
+    private CommandLine cmd;
+
+    @Mock
+    private Options options;
+
+    @BeforeEach
+    public void setUp() {
+        defaultParser.expectedOpts = new ArrayList<>();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_NormalCase() {
+        // The method should not throw any exception if expectedOpts is empty
+        defaultParser.checkRequiredOptions();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_BoundaryCase_EmptyList() {
+        // The method should not throw any exception if expectedOpts is empty
+        defaultParser.expectedOpts.clear();
+        defaultParser.checkRequiredOptions();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_ExceptionCase() {
+        // The method should throw MissingOptionException if expectedOpts is not empty
+        defaultParser.expectedOpts.add("option1");
+        assertThrows(MissingOptionException.class, () -> {
+            defaultParser.checkRequiredOptions();
+        });
+    }
+}

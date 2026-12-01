@@ -1,0 +1,210 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24647 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< commons-cli:commons-cli >-----------------------
+[INFO] Building Apache Commons CLI 1.11.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ commons-cli ---
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.7.0-rivalutate\\commons-cli\\Util\\1120-211512_v070r_q25c-7b_v4_stripLeadingAndTrailingQuotes\\workspace\\target\\jacoco.exec -XX:+EnableDynamicAgentLoading
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ commons-cli ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.17:check (rat-check) @ commons-cli ---
+[WARNING]  Parameter 'excludes' is deprecated: Deprecated for removal since 0.17: Use <inputExclude> instead.
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.6.1:check-buildplan (check-buildplan) @ commons-cli ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ commons-cli ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (javadoc.resources) @ commons-cli ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-cli ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ commons-cli ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Executing: cmd.exe /X /C "git log -1 --no-merges "--format=format:%H %aI %aE %aN""
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\v0.7.0-rivalutate\commons-cli\Util\1120-211512_v070r_q25c-7b_v4_stripLeadingAndTrailingQuotes\workspace
+[INFO] Storing buildNumber: null at timestamp: 1795719502941
+[INFO] Executing: cmd.exe /X /C "git symbolic-ref HEAD"
+[INFO] Working directory: C:\dev\llm-unit-test-gen\runs\finali\v0.7.0-rivalutate\commons-cli\Util\1120-211512_v070r_q25c-7b_v4_stripLeadingAndTrailingQuotes\workspace
+[INFO] Storing scmBranch: main
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commons-cli ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\v0.7.0-rivalutate\commons-cli\Util\1120-211512_v070r_q25c-7b_v4_stripLeadingAndTrailingQuotes\workspace\src\main\resources
+[INFO] Copying 2 resources from  to target\classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ commons-cli ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bundle:6.0.0:manifest (bundle-manifest) @ commons-cli ---
+[INFO] Writing manifest: C:\dev\llm-unit-test-gen\runs\finali\v0.7.0-rivalutate\commons-cli\Util\1120-211512_v070r_q25c-7b_v4_stripLeadingAndTrailingQuotes\workspace\target\osgi\MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ commons-cli ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] Copying 2 resources from  to target\test-classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ commons-cli ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ commons-cli ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.cli.UtilLlmTest
+[ERROR] Tests run: 23, Failures: 8, Errors: 0, Skipped: 0, Time elapsed: 0.145 s <<< FAILURE! -- in org.apache.commons.cli.UtilLlmTest
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndFormFeeds -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <value> but was: <""value"">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndFormFeeds(UtilLlmTest.java:143)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndCarriageReturns -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <value> but was: <""value"">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndCarriageReturns(UtilLlmTest.java:137)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_MultipleQuotes -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <value> but was: <""value"">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_MultipleQuotes(UtilLlmTest.java:47)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndTabs -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <	value	> but was: <""	value	"">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndTabs(UtilLlmTest.java:125)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesInMiddle -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <value"value> but was: <"value"value>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesInMiddle(UtilLlmTest.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotes -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <value> but was: <""value"">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotes(UtilLlmTest.java:113)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndSpaces -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: < value > but was: <"" value "">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndSpaces(UtilLlmTest.java:119)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndNewLines -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <
+value
+> but was: <""
+value
+"">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.cli.UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndNewLines(UtilLlmTest.java:131)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_MultipleQuotes:47 expected: <value> but was: <""value"">
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesInMiddle:53 expected: <value"value> but was: <"value"value>
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotes:113 expected: <value> but was: <""value"">
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndCarriageReturns:137 expected: <value> but was: <""value"">
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndFormFeeds:143 expected: <value> but was: <""value"">
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndNewLines:131 expected: <
+value
+> but was: <""
+value
+"">
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndSpaces:119 expected: < value > but was: <"" value "">
+[ERROR]   UtilLlmTest.testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndTabs:125 expected: <	value	> but was: <""	value	"">
+[INFO] 
+[ERROR] Tests run: 23, Failures: 8, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+See C:\dev\llm-unit-test-gen\runs\finali\v0.7.0-rivalutate\commons-cli\Util\1120-211512_v070r_q25c-7b_v4_stripLeadingAndTrailingQuotes\workspace\target\surefire-reports for the individual test results.
+See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ commons-cli ---
+[INFO] Loading execution data file C:\dev\llm-unit-test-gen\runs\finali\v0.7.0-rivalutate\commons-cli\Util\1120-211512_v070r_q25c-7b_v4_stripLeadingAndTrailingQuotes\workspace\target\jacoco.exec
+[INFO] Analyzed bundle 'Apache Commons CLI' with 45 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.962 s
+[INFO] Finished at: 2026-11-26T19:58:26+01:00
+[INFO] ------------------------------------------------------------------------

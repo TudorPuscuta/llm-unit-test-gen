@@ -1,0 +1,91 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24597 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------< org.apache.commons:commons-lang3 >------------------
+[INFO] Building Apache Commons Lang 3.22.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-maven-version) @ commons-lang3 ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-java-version) @ commons-lang3 ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.18:check (rat-check) @ commons-lang3 ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.7.0:check-buildplan (check-buildplan) @ commons-lang3 ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.2:parse-version (parse-version) @ commons-lang3 ---
+[INFO] 
+[INFO] --- antrun:3.2.0:run (javadoc.resources) @ commons-lang3 ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-lang3 ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ commons-lang3 ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\DurationUtils\1123-203737_v063_q35-9b_v4_toChronoUnit\workspace\src\main\resources
+[INFO] Copying 2 resources from . to target\classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ commons-lang3 ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bundle:6.2.0:manifest (bundle-manifest) @ commons-lang3 ---
+[INFO] Writing manifest: C:\dev\llm-unit-test-gen\runs\finali\v0.6.3\commons-lang\DurationUtils\1123-203737_v063_q35-9b_v4_toChronoUnit\workspace\target\osgi\MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ commons-lang3 ---
+[INFO] Copying 7 resources from src\test\resources to target\test-classes
+[INFO] Copying 2 resources from . to target\test-classes\META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ commons-lang3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 373 source files with javac [debug release 17] to target\test-classes
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/FunctionsTest.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/FunctionsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/EnumUtilsTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/EnumUtilsTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/CharSetTest.java:[394,55] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[139,33] isDestroyed() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[140,32] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[316,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[340,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[366,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[382,24] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/ThreadUtilsTest.java:[433,15] destroy() in java.lang.ThreadGroup has been deprecated and marked for removal
+[INFO] 8 warnings 
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/time/DurationUtilsLlmTest.java:[64,36] enum classes may not be instantiated
+[ERROR] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/time/DurationUtilsLlmTest.java:[64,40] cannot inherit from final java.util.concurrent.TimeUnit
+[ERROR] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/time/DurationUtilsLlmTest.java:[64,51] enum classes are not extensible
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.464 s
+[INFO] Finished at: 2026-11-23T20:44:17+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project commons-lang3: Compilation failure: Compilation failure: 
+[ERROR] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/time/DurationUtilsLlmTest.java:[64,36] enum classes may not be instantiated
+[ERROR] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/time/DurationUtilsLlmTest.java:[64,40] cannot inherit from final java.util.concurrent.TimeUnit
+[ERROR] /C:/dev/llm-unit-test-gen/runs/finali/v0.6.3/commons-lang/DurationUtils/1123-203737_v063_q35-9b_v4_toChronoUnit/workspace/src/test/java/org/apache/commons/lang3/time/DurationUtilsLlmTest.java:[64,51] enum classes are not extensible
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

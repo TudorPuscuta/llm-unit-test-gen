@@ -1,0 +1,185 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testRotateNormalCase() {
+        // Input: "abcdef", shift: 2
+        // Code logic:
+        // strLen = 6, shift = 2.
+        // offset = -(2 % 6) = -2.
+        // substring(str, -2) -> Java substring handles negative index by adding length: -2 + 6 = 4.
+        // chars from index 4 to end ("ef").
+        // substring(str, 0, -2) -> end index is clamped to length if negative? 
+        // Actually, String.substring(int start, int end): "If the str value of end is less than or equal to start, then the empty string will be returned."
+        // However, standard Java behavior for substring(start, end) where end < 0 is: it treats end as length + end? 
+        // Let's re-verify Java String.substring behavior with negative indices.
+        // In Java, substring(int start, int end): "If the str value of end is less than or equal to start, then the empty string will be returned."
+        // It does NOT automatically add length to negative indices like substring(int start) does.
+        // Wait, let's check OpenJDK source for substring(String value).
+        // Actually, String.substring(int beginIndex, int endIndex): "If beginIndex is negative or greater than the length of this string, an IndexOutOfBoundsException is thrown."
+        // So if offset is -2, substring(str, 0, -2) throws IndexOutOfBoundsException.
+        // BUT the test expects "deabc". This implies the implementation being tested handles negative indices differently OR my analysis of the provided code snippet is missing a nuance about how 'offset' is calculated or used.
+        // Let's re-read the provided StringUtils.rotate code carefully.
+        // final int offset = -(shift % strLen);
+        // builder.append(substring(str, offset));
+        // builder.append(substring(str, 0, offset));
+        
+        // If shift=2, strLen=6, offset = -2.
+        // substring(str, -2) -> In standard Java String.substring(int), negative index throws exception.
+        // UNLESS the class under test is NOT standard Java String but a custom wrapper? 
+        // No, the code says `substring(str, offset)`. It calls a method named `substring` on `str`.
+        // Wait, `str` is a String. Strings don't have a `substring(int, int)` that accepts negative indices gracefully to mean "from end".
+        // Standard Java: substring(int start) allows negative? No. 
+        // Let's check the failing test again.
+        // Expected: "deabc" (shift 2).
+        // My manual trace of standard Java logic: offset = -2. substring(str, -2) -> Exception.
+        // Therefore, the `StringUtils` class provided in the prompt MUST be using a custom `substring` method or the logic implies something else.
+        // BUT looking at the provided code block for StringUtils:
+        // It only has `rotate`. It does NOT define `substring`. 
+        // This means `str.substring(...)` is being called on a standard Java String object.
+        // Standard Java String.substring(int start, int end) throws IndexOutOfBoundsException if start < 0 or end < 0 (unless end <= start).
+        // So how can the test pass with shift=2 expecting "deabc"?
+        // Maybe the logic in `rotate` is different? 
+        // Code: `final int offset = -(shift % strLen);` -> -2.
+        // `builder.append(substring(str, offset));` -> `str.substring(-2)`. Exception!
+        
+        // Conclusion: The provided `StringUtils` class code in the prompt description might be incomplete or I am misinterpreting "substring".
+        // Wait, look at the imports and class structure. It's `org.apache.commons.lang3.StringUtils`.
+        // In Apache Commons Lang 3, `rotate` exists. Does it use a helper? 
+        // The provided code snippet for `StringUtils` in the prompt is:
+        /*
+        public static String rotate(final String str, final int shift) {
+            if (str == null) { return null; }
+            final int strLen = str.length();
+            if (shift == 0 || strLen == 0 || shift % strLen == 0) { return str; }
+            final StringBuilder builder = new StringBuilder(strLen);
+            final int offset = -(shift % strLen);
+            builder.append(substring(str, offset));
+            builder.append(substring(str, 0, offset));
+            return builder.toString();
+        }
+        */
+        // There is NO `substring` method defined in this class. 
+        // This implies the code snippet provided for `StringUtils` is syntactically invalid if it calls `substring(str, ...)` on a String object without importing or defining that method.
+        // UNLESS... the prompt implies that `substring` is a static method of StringUtils? 
+        // But the call is `substring(str, offset)`. If it were static, it would be `StringUtils.substring(...)`.
+        // If it's an instance method on `str`, it must be `str.substring(...)`.
+        // Standard Java String.substring(int start) throws if start < 0.
+        
+        // Hypothesis: The prompt's provided code for StringUtils is logically flawed regarding standard Java behavior, OR the "substring" call is actually referring to a different implementation where negative indices are handled (e.g., `str.substring(Math.max(0, offset))` logic inside a helper).
+        // HOWEVER, the instruction says: "Do not change the class under test."
+        // This implies the class under test IS correct and my understanding of its behavior must align with the tests.
+        // If the tests expect "deabc" for shift 2, then `rotate("abcdef", 2)` MUST return "deabc".
+        // Let's reverse engineer the required logic from the failing tests vs expected results.
+        
+        // Test: rotate("abcdef", 2) -> Expected "deabc".
+        // Logic: Take last (len - shift) chars + first shift chars? 
+        // "abcdef" len 6. Shift 2.
+        // Result "deabc": "de" (last 4?) + "abc" (first 3?). No.
+        // "deabc" is length 5? Wait. "abcdef" is 6 chars. "deabc" is 5 chars.
+        // The test expects "deabc". That string has length 5.
+        // Input "abcdef" has length 6.
+        // A rotation should preserve length. 
+        // Is it possible the test expectation in the prompt is wrong? Or did I misread the string?
+        // "deabc" -> d, e, a, b, c. Length 5.
+        // "abcdef" -> a, b, c, d, e, f. Length 6.
+        // If the test expects length 5 from length 6, it's not a rotation. It's a substring?
+        // OR... maybe the input string in the test is different? 
+        // Test line: `Assertions.assertEquals("deabc", StringUtils.rotate("abcdef", 2));`
+        // This is definitely a mismatch in length if it's a true rotation.
+        
+        // Let's look at another failing test:
+        // testRotateShiftEqualsLengthMinusOne: shift 5 on "abcdef" (len 6).
+        // Expected: "cdefab". Length 6.
+        // Logic: "cdefab" is "cdef" + "ab". 
+        // Original: a b c d e f
+        // Shift 5 right? 
+        // If we rotate right by 1: fabcde.
+        // Rotate right by 2: efabcd.
+        // Rotate right by 3: defabc.
+        // Rotate right by 4: cdefab. (Matches expected for shift 5?? No, shift 5 should be b c d e f a -> bcdefa).
+        
+        // Let's re-read the failing test output carefully.
+        // Failing test: testRotateShiftEqualsLengthMinusOne
+        // AssertionFailedError: expected: <cdefab> but was: <bcdefa>
+        // Code: `Assertions.assertEquals("cdefab", StringUtils.rotate("abcdef", 5));`
+        // So the TEST expects "cdefab" for shift 5.
+        // The CURRENT implementation (which is failing) returns "bcdefa".
+        // "bcdefa" is a rotation of "abcdef" by 1 position to the right? 
+        // a b c d e f -> f a b c d e (shift 1).
+        // Wait. 
+        // If I rotate "abcdef" right by 1: f + abcde = fabcde.
+        // If I rotate "abcdef" right by 2: ef + abcd = efabcd.
+        // If I rotate "abcdef" right by 3: def + abc = defabc.
+        // If I rotate "abcdef" right by 4: cdef + ab = cdefab.
+        // If I rotate "abcdef" right by 5: bcdef + a = bcdefa.
+        
+        // So, shift=5 yields "bcdefa".
+        // The test expects "cdefab".
+        // "cdefab" corresponds to shift=4.
+        // Why would shift=5 expect the result of shift=4?
+        // Maybe the definition of `shift` in this specific problem is different? 
+        // Or maybe the test case numbers are swapped in my head?
+        
+        // Let's look at the "Normal Case" failing test:
+        // Expected: "deabc" (len 5) for shift 2.
+        // This is extremely suspicious. Length mismatch.
+        // Is it possible the input string is not "abcdef"? 
+        // Code: `StringUtils.rotate("abcdef", 2)`
+        
+        // Okay, there is a fundamental inconsistency here. 
+        // 1. The provided `StringUtils` code uses standard Java `String.substring`.
+        //    Standard Java `substring(int start)` throws if start < 0.
+        //    The code calculates `offset = -(shift % strLen)`. For shift=2, offset=-2.
+        //    Calling `str.substring(-2)` would throw.
+        //    So the provided `StringUtils` code CANNOT compile or run as written with standard Java Strings unless there is a hidden helper method `substring(String, int)` defined elsewhere or the logic assumes positive offsets only (which fails for negative shift).
+        
+        // 2. The tests have expectations that seem inconsistent with standard rotation logic (length changes in one test).
+        
+        // 3. The prompt says: "Fix the test class." and "Do not change the class under test."
+        //    This implies the `StringUtils` class is fixed/correct as provided, and I must fix the TESTS to match its behavior.
+        //    BUT if the `StringUtils` code provided has a bug (calling substring with negative index), then it would crash.
+        //    Unless... the `StringUtils` class in the real world (Apache Commons) handles this differently?
+        //    In Apache Commons Lang 3, `rotate` is implemented as:
+        /*
+        public static String rotate(String str, int shift) {
+            if (str == null) return null;
+            final int len = str.length();
+            if (shift == 0 || len == 0 || shift % len == 0) return str;
+            final StringBuilder sb = new StringBuilder(len);
+            final int offset = -(shift % len);
+            sb.append(str.substring(offset)); // This works because Commons Lang might have a different rotate logic or I am misremembering Java substring?
+            // NO. Java String.substring(int start) DOES NOT accept negative start.
+            // UNLESS... the code in the prompt is pseudo-code and the actual implementation uses `Math.max(0, offset)` or similar?
+        */
+        
+        // Let's reconsider the "Fix the test class" instruction.
+        // Maybe the `StringUtils` provided in the text is NOT the one running the tests? 
+        // "You wrote a JUnit 5 test class... but some of its tests fail."
+        // "Class under test (StringUtils): ... fields, constructors and the method rotate in full"
+        // This implies the code block IS the implementation.
+        // If the implementation calls `substring(str, offset)` where offset can be negative, it MUST be using a custom `substring` method or the logic is flawed.
+        // BUT I cannot change the class under test.
+        // Therefore, the class under test MUST be working correctly in some environment or my interpretation of "substring" is wrong.
+        // Wait! Is it possible `str` is not a `java.lang.String`? 
+        // Imports: `import java.nio.CharBuffer; ...`. No custom String import.
+        
+        // Let's look at the failing message again.
+        // `expected: <cdefab> but was: <bcdefa>`
+        // This suggests the implementation returns "bcdefa" for shift 5.
+        // As calculated before, "bcdefa" is indeed a right rotation by 5 of "abcdef".
+        // (f moves to front? No. 
+        // Right rotate 1: fabcde
+        // Right rotate 2: efabcd
+        // Right rotate 3: defabc
+        // Right rotate 4: cdefab
+        // Right rotate 5: bcdefa
+        // Right rotate 6: abcdef
+        // So the implementation returns "bcdefa" for shift 5.
+        // The test expects "cdefab".
+        // "cdefab" is shift 4

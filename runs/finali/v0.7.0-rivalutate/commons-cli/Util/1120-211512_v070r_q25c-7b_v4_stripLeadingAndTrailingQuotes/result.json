@@ -1,0 +1,157 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.2\\commons-cli\\Util\\1120-211512_v062_q25c-7b_v4_stripLeadingAndTrailingQuotes",
+  "originalVersion" : "0.6.2",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "Util",
+  "method" : "stripLeadingAndTrailingQuotes",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 940,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testStripLeadingAndTrailingQuotes_QuotesWithVerticalTabs",
+      "round" : 1,
+      "error" : "illegal escape character"
+    }, {
+      "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndVerticalTabs",
+      "round" : 1,
+      "error" : "illegal escape character"
+    }, {
+      "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndBackslashes",
+      "round" : 1,
+      "error" : "')' or ',' expected"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 3,
+    "testsLeft" : 23
+  },
+  "evaluation" : {
+    "testsGenerated" : 26,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 3,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndFormFeeds",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <&#12;value&#12;> but was: <\"\"&#12;value&#12;\"\">"
+      }, {
+        "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndCarriageReturns",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <"
+      }, {
+        "test" : "testStripLeadingAndTrailingQuotes_MultipleQuotes",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <value> but was: <\"\"value\"\">"
+      }, {
+        "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndTabs",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: < value > but was: <\"\" value \"\">"
+      }, {
+        "test" : "testStripLeadingAndTrailingQuotes_QuotesInMiddle",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <value\"value> but was: <\"value\"value>"
+      }, {
+        "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotes",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <value> but was: <\"\"value\"\">"
+      }, {
+        "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndSpaces",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: < value > but was: <\"\" value \"\">"
+      }, {
+        "test" : "testStripLeadingAndTrailingQuotes_QuotesWithQuotesAndNewLines",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 8,
+      "outcome" : "RESCUED_PRUNED_PASS",
+      "testsKept" : 15
+    },
+    "testsRun" : 23,
+    "testsPassed" : 15,
+    "testsFailing" : 8,
+    "passRate" : 57.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 16,
+          "pct" : 43.8
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 24,
+          "pct" : 41.7
+        },
+        "instruction" : {
+          "covered" : 47,
+          "total" : 83,
+          "pct" : 56.6
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 10,
+          "pct" : 80.0
+        },
+        "instruction" : {
+          "covered" : 36,
+          "total" : 38,
+          "pct" : 94.7
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 16,
+          "pct" : 43.8
+        },
+        "branch" : {
+          "covered" : 9,
+          "total" : 24,
+          "pct" : 37.5
+        },
+        "instruction" : {
+          "covered" : 47,
+          "total" : 83,
+          "pct" : 56.6
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 6,
+          "pct" : 83.3
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 10,
+          "pct" : 70.0
+        },
+        "instruction" : {
+          "covered" : 36,
+          "total" : 38,
+          "pct" : 94.7
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 15
+  },
+  "evaluationSeconds" : 29,
+  "workspaceKept" : false
+}

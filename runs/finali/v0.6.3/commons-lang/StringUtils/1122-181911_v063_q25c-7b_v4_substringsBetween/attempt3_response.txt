@@ -1,0 +1,81 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    public void testSubstringsBetween_NormalCase() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world"}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NoOpenDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello world foo", "]", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NoCloseDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello [world foo", "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyString() {
+        String[] result = StringUtils.substringsBetween("", "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyOpenDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo", "", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyCloseDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo", "[", "");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NullString() {
+        String[] result = StringUtils.substringsBetween(null, "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_NoMatches() {
+        String[] result = StringUtils.substringsBetween("hello world foo", "[", "]");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_MultipleMatches() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo [bar]", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world", "bar"}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_EmptyOpenAndCloseDelimiter() {
+        String[] result = StringUtils.substringsBetween("hello world foo", "", "");
+        Assertions.assertArrayEquals(new String[]{}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_OverlappingDelimiters() {
+        String[] result = StringUtils.substringsBetween("hello [world] [foo] bar", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world", "foo"}, result);
+    }
+
+    @Test
+    public void testSubstringsBetween_MixedDelimiters() {
+        String[] result = StringUtils.substringsBetween("hello [world] foo {bar}", "[", "]");
+        Assertions.assertArrayEquals(new String[]{"world"}, result);
+    }
+}
+```

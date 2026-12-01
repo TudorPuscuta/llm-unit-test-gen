@@ -1,0 +1,75 @@
+```java
+package org.apache.commons.cli.help;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class UtilLlmTest {
+
+    @Test
+    public void testIndexOfNonWhitespace_NormalCase() {
+        // The first non-whitespace character is at index 3
+        assertEquals(3, Util.indexOfNonWhitespace("   Hello", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtNonWhitespace() {
+        // The first non-whitespace character is at index 0
+        assertEquals(0, Util.indexOfNonWhitespace("Hello", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_EmptyString() {
+        // Empty string should return NOT_FOUND
+        assertEquals(-1, Util.indexOfNonWhitespace("", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_WhitespaceOnly() {
+        // String with only whitespace should return NOT_FOUND
+        assertEquals(-1, Util.indexOfNonWhitespace("   ", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAfterEnd() {
+        // Start position is after the end of the string
+        assertEquals(-1, Util.indexOfNonWhitespace("Hello", 5));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtEnd() {
+        // Start position is at the end of the string
+        assertEquals(-1, Util.indexOfNonWhitespace("Hello", 5));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtNegative() {
+        // Negative start position should be treated as 0
+        assertEquals(0, Util.indexOfNonWhitespace("Hello", -1));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_StartsAtZero() {
+        // Start position is at 0
+        assertEquals(0, Util.indexOfNonWhitespace("Hello", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_MixedWhitespace() {
+        // Mixed whitespace and non-whitespace characters
+        assertEquals(3, Util.indexOfNonWhitespace("   Hello World", 0));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_MixedWhitespaceWithStart() {
+        // Mixed whitespace and non-whitespace characters with start position
+        assertEquals(3, Util.indexOfNonWhitespace("   Hello World", 2));
+    }
+
+    @Test
+    public void testIndexOfNonWhitespace_MixedWhitespaceWithStartAfterEnd() {
+        // Mixed whitespace and non-whitespace characters with start position after end
+        assertEquals(-1, Util.indexOfNonWhitespace("Hello World", 12));
+    }
+}
+```

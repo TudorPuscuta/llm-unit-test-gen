@@ -1,0 +1,40 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class OptionValidatorLlmTest {
+
+    @Test
+    void testValidateNullOption() {
+        // Calling validate with null should return null immediately.
+        Assertions.assertNull(OptionValidator.validate(null));
+    }
+
+    @Test
+    void testValidateEmptyString() {
+        // An empty string is not allowed and must throw IllegalArgumentException.
+        Assertions.assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(""));
+    }
+
+    @Test
+    void testValidateSingleValidChar() {
+        // A single valid option character (e.g., '-') should be accepted.
+        // Logic: '-' is in ADDITIONAL_OPTION_CHARS or handled by isValidOpt.
+        Assertions.assertEquals("-", OptionValidator.validate("-"));
+    }
+
+    @Test
+    void testValidateTwoCharOption() {
+        // An option starting with '-' followed by a valid char (e.g., 'o') should be accepted.
+        Assertions.assertEquals("-o", OptionValidator.validate("-o"));
+    }
+
+    @Test
+    void testValidateLongOptionWithDashPrefix() {
+        // A long option like '--help' starts with two dashes, which are valid chars.
+        Assertions.assertEquals("--help", OptionValidator.validate("--help"));
+    }
+}
+```

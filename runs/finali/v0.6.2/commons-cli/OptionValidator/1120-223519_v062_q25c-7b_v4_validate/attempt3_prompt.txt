@@ -1,0 +1,111 @@
+You wrote a JUnit 5 test class for the method validate of the class
+OptionValidator, but some of its tests fail.
+
+Failing tests:
+testValidate_InvalidCharInOption: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:34)
+    line 34: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("A1"));
+testValidate_LongOption: IllegalArgumentException: Illegal option name '-'.  (at OptionValidatorLlmTest.java:40)
+    line 40: String result = OptionValidator.validate("--long");
+testValidate_InvalidOptionChar: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at OptionValidatorLlmTest.java:28)
+    line 28: assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("1"));
+
+Your test class:
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class OptionValidatorLlmTest {
+
+    @Test
+    public void testValidate_NormalCase() {
+        String result = OptionValidator.validate("A");
+        assertEquals("A", result); // The option is valid, so it should return the same option.
+    }
+
+    @Test
+    public void testValidate_EmptyOption() {
+        assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(""));
+        // The option is empty, so it should throw an IllegalArgumentException.
+    }
+
+    @Test
+    public void testValidate_NullOption() {
+        String result = OptionValidator.validate(null);
+        assertNull(result); // The option is null, so it should return null.
+    }
+
+    @Test
+    public void testValidate_InvalidOptionChar() {
+        assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("1"));
+        // The option starts with an invalid character, so it should throw an IllegalArgumentException.
+    }
+
+    @Test
+    public void testValidate_InvalidCharInOption() {
+        assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("A1"));
+        // The option contains an invalid character, so it should throw an IllegalArgumentException.
+    }
+
+    @Test
+    public void testValidate_LongOption() {
+        String result = OptionValidator.validate("--long");
+        assertEquals("--long", result); // The option is valid, so it should return the same option.
+    }
+
+    @Test
+    public void testValidate_LongOption_InvalidChar() {
+        assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("--lo-ng"));
+        // The option contains an invalid character, so it should throw an IllegalArgumentException.
+    }
+}
+
+
+Class under test (OptionValidator): fields, constructors and the method validate
+in full; the bodies of the other methods are omitted.
+final class OptionValidator {
+    static final char[] ADDITIONAL_OPTION_CHARS = {'?', '@'};
+    static final char[] ADDITIONAL_LONG_CHARS = {'-'};
+
+    static String validate(final String option) throws IllegalArgumentException {
+    
+        if (option == null) {
+            return null;
+        }
+        if (option.isEmpty()) {
+            throw new IllegalArgumentException("Empty option name.");
+        }
+        final char[] chars = option.toCharArray();
+        final char ch0 = chars[0];
+        if (!isValidOpt(ch0)) {
+            throw new IllegalArgumentException(String.format("Illegal option name '%s'.", ch0));
+        }
+    
+        if (option.length() > 1) {
+            for (int i = 1; i < chars.length; i++) {
+                final char ch = chars[i];
+                if (!isValidChar(ch)) {
+                    throw new IllegalArgumentException(String.format("The option '%s' contains an illegal character : '%s'.", option, ch));
+                }
+            }
+        }
+        return option;
+    }
+
+    // other members (bodies omitted):
+    private static boolean isValidChar(final char c);
+    private static boolean isValidOpt(final char c);
+    private static boolean search(final char[] chars, final char c);
+}
+
+Related classes used by it (full source):
+(none)
+
+Fix the test class. Do not change the class under test. validate is static: call it directly as OptionValidator.validate(...). Do not create a OptionValidator object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on OptionValidator itself. Recompute every
+expected value by following the code of validate step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.
+
+Important: Your previous fix did not change the code and the same errors remain. You must change the code to fix them.

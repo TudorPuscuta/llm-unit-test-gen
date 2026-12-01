@@ -1,0 +1,65 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "StringUtils",
+  "method" : "substringsBetween",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2245,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=61993", "L2=21354", "L3=16320", "L4=10353", "L5=2245" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.45,
+    "llmSeconds" : 634.1,
+    "promptTokens" : 1792,
+    "truncatedRecovered" : 39,
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 22.2,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "StringUtilsLlmTest.java:[11,54] incompatible types: java.lang.String[] cannot be converted to java.lang.String\n    line 11: String result = StringUtils.substringsBetween(\"abc[def]ghi[jkl]mno\", \"[\", \"]\");\nStringUtilsLlmTest.java:[13,19] no suitable method found for assertArrayEquals(java.lang.String[],java.lang.String)\n    line 13: Assertions.assertArrayEquals(new String[]{\"def\", \"jkl\"}, result);\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(boolean[],boolean[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to boolean[])\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(char[],char[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to char[])\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(byte[],byte[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to byte[])\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(short[],short[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to short[])\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(int[],int[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to int[])\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(long[],long[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to long[])\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(float[],float[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to float[])\nmethod org.junit.jupiter.api.Assertions.assertArrayEquals(double[],double[]) is not applicable\n(argument mismatch; java.lang.String[] cannot be converted to double[])\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 5665,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=65413", "L2=24774", "L3=19740", "L4=13773", "L5=5665" ],
+    "outcome" : "SKIPPED_CONTEXT"
+  } ],
+  "lastAttemptOutcome" : "SKIPPED_CONTEXT",
+  "evaluatedAttempt" : 2,
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 656,
+  "evaluation" : {
+    "testsGenerated" : 39,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

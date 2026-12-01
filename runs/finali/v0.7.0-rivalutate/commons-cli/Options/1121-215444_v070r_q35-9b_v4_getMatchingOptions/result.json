@@ -1,0 +1,69 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.2\\commons-cli\\Options\\1121-215444_v062_q35-9b_v4_getMatchingOptions",
+  "originalVersion" : "0.6.2",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "Options",
+  "method" : "getMatchingOptions",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1104,
+  "compileRescue" : {
+    "fromAttempt" : 2,
+    "removed" : [ {
+      "test" : "testExactLongOptionMatch",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testMultiplePrefixMatches",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testShortOptionPassed",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testEmptyInput",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testInputWithLeadingHyphens",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testNoMatchingOptions",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testNullInput",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testOptionWithoutLongOpt",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    }, {
+      "test" : "testOptionWithEmptyLongOpt",
+      "round" : 1,
+      "error" : "Builder(java.lang.String) has private access in org.apache.commons.cli.Option.Builder"
+    } ],
+    "status" : "NOTHING_LEFT",
+    "rounds" : 1,
+    "testsRemoved" : 9,
+    "testsLeft" : 0
+  },
+  "evaluation" : {
+    "testsGenerated" : 9,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

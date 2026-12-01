@@ -1,0 +1,279 @@
+You wrote a JUnit 5 test class for the method indexOfWrap of the class
+TextHelpAppendable, but some of its tests fail.
+
+Failing tests:
+testIndexOfWrap_NoBreakChar: AssertionFailedError: expected: <11> but was: <10>  (at TextHelpAppendableLlmTest.java:49)
+    line 49: Assertions.assertEquals(11, result);
+testIndexOfWrap_BreakCharAtEnd: AssertionFailedError: expected: <11> but was: <5>  (at TextHelpAppendableLlmTest.java:43)
+    line 43: Assertions.assertEquals(11, result);
+testIndexOfWrap_WhitespaceInMiddle: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:67)
+    line 67: Assertions.assertEquals(6, result);
+testIndexOfWrap_WhitespaceAtEnd: AssertionFailedError: expected: <11> but was: <12>  (at TextHelpAppendableLlmTest.java:55)
+    line 55: Assertions.assertEquals(11, result);
+testIndexOfWrap_WhitespaceAtStart: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:61)
+    line 61: Assertions.assertEquals(1, result);
+testIndexOfWrap_WhitespaceAtStartOfLineWithBreakChar: AssertionFailedError: expected: <1> but was: <12>  (at TextHelpAppendableLlmTest.java:97)
+    line 97: Assertions.assertEquals(1, result);
+testIndexOfWrap_WhitespaceInMiddleOfLine: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:85)
+    line 85: Assertions.assertEquals(6, result);
+testIndexOfWrap_WhitespaceInMiddleOfLineWithBreakChar: AssertionFailedError: expected: <6> but was: <11>  (at TextHelpAppendableLlmTest.java:103)
+    line 103: Assertions.assertEquals(6, result);
+testIndexOfWrap_BoundaryCase_StartPosBeyondEnd: AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.  (at TextHelpAppendableLlmTest.java:35)
+    line 35: Assertions.assertThrows(IllegalArgumentException.class, () -> {
+... (truncated)
+
+Your test class:
+package org.apache.commons.cli.help;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class TextHelpAppendableLlmTest {
+
+    @Test
+    public void testIndexOfWrap_NormalCase() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 0);
+        Assertions.assertEquals(10, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_EmptyString() {
+        int result = TextHelpAppendable.indexOfWrap("", 10, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_ZeroWidth() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            TextHelpAppendable.indexOfWrap("Hello", 0, 0);
+        });
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_StartPosAtEnd() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 11);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_BoundaryCase_StartPosBeyondEnd() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            TextHelpAppendable.indexOfWrap("Hello", 10, 12);
+        });
+    }
+
+    @Test
+    public void testIndexOfWrap_BreakCharAtEnd() {
+        int result = TextHelpAppendable.indexOfWrap("Hello\nWorld", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_NoBreakChar() {
+        int result = TextHelpAppendable.indexOfWrap("HelloWorld", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtEnd() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World ", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtStart() {
+        int result = TextHelpAppendable.indexOfWrap(" Hello World", 15, 0);
+        Assertions.assertEquals(1, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceInMiddle() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 5);
+        Assertions.assertEquals(6, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtEndOfLine() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World\n", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtStartOfLine() {
+        int result = TextHelpAppendable.indexOfWrap("\nHello World", 15, 1);
+        Assertions.assertEquals(1, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceInMiddleOfLine() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 5);
+        Assertions.assertEquals(6, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtEndOfLineWithBreakChar() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World\n", 15, 0);
+        Assertions.assertEquals(11, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceAtStartOfLineWithBreakChar() {
+        int result = TextHelpAppendable.indexOfWrap("\nHello World", 15, 1);
+        Assertions.assertEquals(1, result);
+    }
+
+    @Test
+    public void testIndexOfWrap_WhitespaceInMiddleOfLineWithBreakChar() {
+        int result = TextHelpAppendable.indexOfWrap("Hello World", 15, 5);
+        Assertions.assertEquals(6, result);
+    }
+}
+
+
+Class under test (TextHelpAppendable): fields, constructors and the method indexOfWrap
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+public class TextHelpAppendable extends FilterHelpAppendable {
+    public static final int DEFAULT_WIDTH = 74;
+    public static final int DEFAULT_LEFT_PAD = 1;
+    public static final int DEFAULT_INDENT = 3;
+    public static final int DEFAULT_LIST_INDENT = 7;
+    private static final String BLANK_LINE = "";
+    private static final Set<Character> BREAK_CHAR_SET = ...;
+    private final TextStyle.Builder textStyleBuilder;
+
+    public TextHelpAppendable(final Appendable output) {
+        super(output);
+    
+        textStyleBuilder = TextStyle.builder()
+            .setMaxWidth(DEFAULT_WIDTH)
+            .setLeftPad(DEFAULT_LEFT_PAD)
+            .setIndent(DEFAULT_INDENT);
+    
+    }
+
+    public static int indexOfWrap(final CharSequence text, final int width, final int startPos) {
+        if (width < 1) {
+            throw new IllegalArgumentException("Width must be greater than 0");
+        }
+    
+        int limit = Math.min(startPos + width, text.length());
+        for (int idx = startPos; idx < limit; idx++) {
+            if (BREAK_CHAR_SET.contains(text.charAt(idx))) {
+                return idx;
+            }
+        }
+        if (startPos + width >= text.length()) {
+            return text.length();
+        }
+    
+        limit = Math.min(startPos + width, text.length() - 1);
+        int pos;
+    
+        for (pos = limit; pos >= startPos; --pos) {
+            if (Util.isWhitespace(text.charAt(pos))) {
+                break;
+            }
+        }
+    
+        return pos > startPos ? pos : limit - 1;
+    }
+
+    // other members (bodies omitted):
+    protected static TextHelpAppendable systemOut();
+    protected TableDefinition adjustTableFormat(final TableDefinition table);
+    public void appendHeader(final int level, final CharSequence text) throws IOException;
+    public void appendList(final boolean ordered, final Collection<CharSequence> list) throws IOException;
+    public void appendParagraph(final CharSequence paragraph) throws IOException;
+    public void appendTable(final TableDefinition rawTable) throws IOException;
+    public void appendTitle(final CharSequence title) throws IOException;
+    public int getIndent();
+    public int getLeftPad();
+    public int getMaxWidth();
+    public TextStyle.Builder getTextStyleBuilder();
+    protected Queue<String> makeColumnQueue(final CharSequence columnData, final TextStyle style);
+    protected List<Queue<String>> makeColumnQueues(final List<String> columnData, final List<TextStyle> styles);
+    private void printQueue(final Queue<String> queue) throws IOException;
+    public void printWrapped(final String text) throws IOException;
+    public void printWrapped(final String text, final TextStyle style) throws IOException;
+    private int resize(final int orig, final double fraction);
+    protected TextStyle.Builder resize(final TextStyle.Builder builder, final double fraction);
+    public void setIndent(final int indent);
+    public void setLeftPad(final int leftPad);
+    public void setMaxWidth(final int maxWidth);
+    protected void writeColumnQueues(final List<Queue<String>> columnQueues, final List<TextStyle> styles) throws IOException;
+}
+
+Related classes used by it (signatures only):
+// FilterHelpAppendable.java
+public abstract class FilterHelpAppendable implements HelpAppendable {
+    protected final Appendable output;
+    protected FilterHelpAppendable(final Appendable output);
+    public FilterHelpAppendable append(final char ch) throws IOException;
+    public FilterHelpAppendable append(final CharSequence text) throws IOException;
+    public FilterHelpAppendable append(final CharSequence csq, final int start, final int end) throws IOException;
+}
+
+// Util.java
+final class Util {
+    private static final int NOT_FOUND = -1;
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static int indexOfNonWhitespace(final CharSequence text, final int startPos);
+    static boolean isEmpty(final CharSequence str);
+    static boolean isWhitespace(final char c);
+    static String ltrim(final String s);
+    static String repeat(final int len, final char fillChar);
+    static String repeatSpace(final int len);
+    static String rtrim(final String s);
+    private Util();
+}
+
+// TextStyle.java
+public final class TextStyle {
+    public enum Alignment { ... }
+    public static final class Builder implements Supplier<TextStyle> { ... }
+    public static final int UNSET_MAX_WIDTH = Integer.MAX_VALUE;
+    public static final TextStyle DEFAULT = builder().get();
+    public static Builder builder();
+    private final Alignment alignment;
+    private final int leftPad;
+    private final int indent;
+    private final boolean scalable;
+    private final int minWidth;
+    private final int maxWidth;
+    private TextStyle(final Builder builder);
+    public Alignment getAlignment();
+    public int getIndent();
+    public int getLeftPad();
+    public int getMaxWidth();
+    public int getMinWidth();
+    public boolean isScalable();
+    public CharSequence pad(final boolean addIndent, final CharSequence text);
+    public String toString();
+}
+
+// TableDefinition.java
+public interface TableDefinition {
+    static TableDefinition from(final String caption, final List<TextStyle> columnStyle, final List<String> headers, final Iterable<List<String>> rows);
+    String caption();
+    List<TextStyle> columnTextStyles();
+    List<String> headers();
+    Iterable<List<String>> rows();
+}
+
+Fix the test class. Do not change the class under test. indexOfWrap is static: call it directly as TextHelpAppendable.indexOfWrap(...). Do not create a TextHelpAppendable object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on TextHelpAppendable itself. Recompute every
+expected value by following the code of indexOfWrap step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

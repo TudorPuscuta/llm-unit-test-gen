@@ -1,0 +1,34 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\Option\\1123-211053_v063_q35-9b_v4_processValue",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "Option",
+  "method" : "processValue",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1432,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ ],
+    "linesOutsideTests" : [ 15 ],
+    "status" : "ERRORS_OUTSIDE_TESTS",
+    "rounds" : 1,
+    "testsRemoved" : 0,
+    "testsLeft" : 0
+  },
+  "evaluation" : {
+    "testsGenerated" : 9,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

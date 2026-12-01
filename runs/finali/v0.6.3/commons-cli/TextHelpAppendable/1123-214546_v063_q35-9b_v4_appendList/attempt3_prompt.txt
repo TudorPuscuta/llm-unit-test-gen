@@ -1,0 +1,457 @@
+You wrote a JUnit 5 test class for the method appendList of the class
+TextHelpAppendable, but it does not compile.
+
+Compiler errors:
+TextHelpAppendableLlmTest.java:[65,45] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 65: textHelpAppendable.appendList(true, list);
+TextHelpAppendableLlmTest.java:[72,46] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 72: textHelpAppendable.appendList(false, list);
+TextHelpAppendableLlmTest.java:[79,45] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 79: textHelpAppendable.appendList(true, list);
+TextHelpAppendableLlmTest.java:[92,45] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 92: textHelpAppendable.appendList(true, list);
+TextHelpAppendableLlmTest.java:[99,46] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 99: textHelpAppendable.appendList(false, list);
+TextHelpAppendableLlmTest.java:[106,45] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 106: textHelpAppendable.appendList(true, list);
+TextHelpAppendableLlmTest.java:[113,45] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 113: textHelpAppendable.appendList(true, list);
+TextHelpAppendableLlmTest.java:[124,107] incompatible types: java.util.List<java.lang.String> cannot be converted to java.util.Collection<java.lang.CharSequence>
+    line 124: IOException exception = assertThrows(IOException.class, () -> textHelpAppendable.appendList(true, list));
+... (truncated)
+
+Your test class:
+package org.apache.commons.cli.help;
+
+import static org.mockito.Mockito.never;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.io.IOException;
+import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class TextHelpAppendableLlmTest {
+
+    @Mock
+    private Appendable mockOutput;
+
+    @Mock
+    private Queue<String> mockQueue;
+
+    @Mock
+    private TextStyle.Builder mockTextBuilder;
+
+    @InjectMocks
+    private TextHelpAppendable textHelpAppendable;
+
+    private static final String BLANK_LINE = "";
+    private static final int DEFAULT_WIDTH = 74;
+    private static final int DEFAULT_LEFT_PAD = 1;
+    private static final int DEFAULT_INDENT = 3;
+    private static final int DEFAULT_LIST_INDENT = 7;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        when(mockOutput.append(anyString())).thenReturn(mockOutput);
+        when(mockTextBuilder.getLeftPad()).thenReturn(DEFAULT_LEFT_PAD);
+        when(mockTextBuilder.getMaxWidth()).thenReturn(DEFAULT_WIDTH);
+        when(mockTextBuilder.getIndent()).thenReturn(DEFAULT_INDENT);
+        when(mockQueue.toString()).thenReturn(""); // Not strictly used but good practice if toString is called
+    }
+
+    @Test
+    void testAppendListNormalCaseOrdered() throws IOException {
+        List<String> list = Arrays.asList("Item 1", "Item 2");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListNormalCaseUnordered() throws IOException {
+        List<String> list = Arrays.asList("Item 1", "Item 2");
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListEmptyList() throws IOException {
+        List<String> list = Collections.emptyList();
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput, never()).append(anyString());
+    }
+
+    @Test
+    void testAppendListNullList() throws IOException {
+        textHelpAppendable.appendList(true, null);
+        verify(mockOutput, never()).append(anyString());
+    }
+
+    @Test
+    void testAppendListSingleItemOrdered() throws IOException {
+        List<String> list = Arrays.asList("Single");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListSingleItemUnordered() throws IOException {
+        List<String> list = Arrays.asList("Single");
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithEmptyStringInListOrdered() throws IOException {
+        List<String> list = Arrays.asList("", "Item 2");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithNullStringInListOrdered() throws IOException {
+        List<String> list = Arrays.asList(null, "Item 2");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListThrowsIOExceptionOnPrintQueue() throws IOException {
+        doThrow(new IOException("Simulated IO error"))
+                .when(mockOutput)
+                .append(anyString());
+
+        List<String> list = Arrays.asList("Item 1");
+        IOException exception = assertThrows(IOException.class, () -> textHelpAppendable.appendList(true, list));
+        assertEquals("Simulated IO error", exception.getMessage());
+    }
+
+    @Test
+    void testAppendListWithVeryLongEntry() throws IOException {
+        String longEntry = "A".repeat(DEFAULT_WIDTH + 10);
+        List<String> list = Arrays.asList(longEntry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithVeryShortEntry() throws IOException {
+        String shortEntry = "A";
+        List<String> list = Arrays.asList(shortEntry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithMixedLengthEntries() throws IOException {
+        List<String> list = Arrays.asList("Short", "Medium Length Entry", "Very Long Entry That Exceeds Default Width");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSpecialCharacters() throws IOException {
+        List<String> list = Arrays.asList("Item with spaces", "Item\twith\ttabs", "Item\nwith\nnewlines");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithUnicodeCharacters() throws IOException {
+        List<String> list = Arrays.asList("Item with unicode: \u4f60\u597d\u4e16\u754c", "Item with emoji: \ud83d\ude80");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithNumbers() throws IOException {
+        List<String> list = Arrays.asList("123", "4567890");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSpecialCharsInOrderedMode() throws IOException {
+        List<String> list = Arrays.asList("Item 1", "Item 2");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSpecialCharsInUnorderedMode() throws IOException {
+        List<String> list = Arrays.asList("Item 1", "Item 2");
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithExactlyDefaultWidthEntry() throws IOException {
+        String entry = "A".repeat(DEFAULT_WIDTH);
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithExactlyDefaultWidthEntryUnordered() throws IOException {
+        String entry = "A".repeat(DEFAULT_WIDTH);
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithEntryLongerThanDefaultWidth() throws IOException {
+        String entry = "A".repeat(DEFAULT_WIDTH + 100);
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithEntryLongerThanDefaultWidthUnordered() throws IOException {
+        String entry = "A".repeat(DEFAULT_WIDTH + 100);
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithEmptyStringInUnorderedMode() throws IOException {
+        List<String> list = Arrays.asList("", "Item 2");
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithNullStringInUnorderedMode() throws IOException {
+        List<String> list = Arrays.asList(null, "Item 2");
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithOnlyEmptyStrings() throws IOException {
+        List<String> list = Arrays.asList("", "");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithOnlyNullStrings() throws IOException {
+        List<String> list = Arrays.asList(null, null);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithMixedEmptyAndNullStrings() throws IOException {
+        List<String> list = Arrays.asList("", null, "Item");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleEmptyString() throws IOException {
+        List<String> list = Arrays.asList("");
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleNullString() throws IOException {
+        List<String> list = Arrays.asList(null);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleLongEntryOrdered() throws IOException {
+        String entry = "A".repeat(DEFAULT_WIDTH + 100);
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleLongEntryUnordered() throws IOException {
+        String entry = "A".repeat(DEFAULT_WIDTH + 100);
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleShortEntryOrdered() throws IOException {
+        String entry = "A";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleShortEntryUnordered() throws IOException {
+        String entry = "A";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleMediumEntryOrdered() throws IOException {
+        String entry = "Medium Length Entry";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleMediumEntryUnordered() throws IOException {
+        String entry = "Medium Length Entry";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleEntryContainingSpacesOrdered() throws IOException {
+        String entry = "Item with spaces";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleEntryContainingSpacesUnordered() throws IOException {
+        String entry = "Item with spaces";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleEntryContainingTabsOrdered() throws IOException {
+        String entry = "Item\twith\ttabs";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleEntryContainingTabsUnordered() throws IOException {
+        String entry = "Item\twith\ttabs";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleEntryContainingNewlinesOrdered() throws IOException {
+        String entry = "Item\nwith\nnewlines";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(true, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+
+    @Test
+    void testAppendListWithSingleEntryContainingNewlinesUnordered() throws IOException {
+        String entry = "Item\nwith\nnewlines";
+        List<String> list = Arrays.asList(entry);
+        textHelpAppendable.appendList(false, list);
+        verify(mockOutput).append(System.lineSeparator());
+    }
+}
+
+
+Class under test (TextHelpAppendable): fields, constructors and the method appendList
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+
+public class TextHelpAppendable extends FilterHelpAppendable {
+    public static final int DEFAULT_WIDTH = 74;
+    public static final int DEFAULT_LEFT_PAD = 1;
+    public static final int DEFAULT_INDENT = 3;
+    public static final int DEFAULT_LIST_INDENT = 7;
+    private static final String BLANK_LINE = "";
+    private static final Set<Character> BREAK_CHAR_SET = ...;
+    private final TextStyle.Builder textStyleBuilder;
+
+    public TextHelpAppendable(final Appendable output) {
+        super(output);
+    
+        textStyleBuilder = TextStyle.builder()
+            .setMaxWidth(DEFAULT_WIDTH)
+            .setLeftPad(DEFAULT_LEFT_PAD)
+            .setIndent(DEFAULT_INDENT);
+    
+    }
+
+    @Override
+    public void appendList(final boolean ordered, final Collection<CharSequence> list) throws IOException {
+        if (list != null && !list.isEmpty()) {
+            final TextStyle.Builder builder = TextStyle.builder().setLeftPad(textStyleBuilder.getLeftPad()).setIndent(DEFAULT_LIST_INDENT);
+            int i = 1;
+            for (final CharSequence line : list) {
+                final String entry = ordered ? String.format(" %s. %s", i++, Util.defaultValue(line, BLANK_LINE))
+                        : String.format(" * %s", Util.defaultValue(line, BLANK_LINE));
+                builder.setMaxWidth(Math.min(textStyleBuilder.getMaxWidth(), entry.length()));
+                printQueue(makeColumnQueue(entry, builder.get()));
+            }
+            output.append(System.lineSeparator());
+        }
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// Util.java
+final class Util {
+    static <T extends CharSequence> T defaultValue(final T str, final T defaultValue);
+    static boolean isEmpty(final CharSequence str);
+    // other members omitted
+}
+
+// TextStyle.java
+public final class TextStyle {
+    public static Builder builder();
+    public int getLeftPad();
+    public int getMaxWidth();
+    // other members omitted
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of TextHelpAppendable: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the TextHelpAppendable object.
+Never use @Mock, @Spy, mock() or spy() on TextHelpAppendable itself. Recompute every
+expected value by following the code of appendList step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

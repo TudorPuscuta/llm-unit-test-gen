@@ -1,0 +1,111 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testIsMixedCase_EmptyString() {
+        assertFalse(StringUtils.isMixedCase(""));
+    }
+
+    @Test
+    void testIsMixedCase_NullString() {
+        assertFalse(StringUtils.isMixedCase(null));
+    }
+
+    @Test
+    void testIsMixedCase_SingleCharacter() {
+        assertFalse(StringUtils.isMixedCase("A"));
+        assertFalse(StringUtils.isMixedCase("a"));
+    }
+
+    @Test
+    void testIsMixedCase_AllUppercase() {
+        assertFalse(StringUtils.isMixedCase("ABC"));
+    }
+
+    @Test
+    void testIsMixedCase_AllLowercase() {
+        assertFalse(StringUtils.isMixedCase("abc"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCase() {
+        assertTrue(StringUtils.isMixedCase("Abc"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseAtEnd() {
+        // String: "ABCD"
+        // i=0, codePoint='A' (Upper) -> containsUppercase=true
+        // i=1, codePoint='B' (Upper) -> containsLowercase=false. Condition false.
+        // i=2, codePoint='C' (Upper) -> containsLowercase=false. Condition false.
+        // i=3, codePoint='D' (Upper) -> containsLowercase=false. Condition false.
+        // Loop ends. Returns false.
+        assertFalse(StringUtils.isMixedCase("ABCD"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithEmoji() {
+        assertTrue(StringUtils.isMixedCase("A\ud83d\udc4db"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSurrogatePair() {
+        assertTrue(StringUtils.isMixedCase("A\u20acb"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithNewline() {
+        assertTrue(StringUtils.isMixedCase("A\nb"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithTab() {
+        assertTrue(StringUtils.isMixedCase("A\tb"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSpace() {
+        assertTrue(StringUtils.isMixedCase("A b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithDigit() {
+        assertTrue(StringUtils.isMixedCase("A1b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSymbol() {
+        assertTrue(StringUtils.isMixedCase("A@b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithSpecialChars() {
+        assertTrue(StringUtils.isMixedCase("A!b"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleUppercase() {
+        assertTrue(StringUtils.isMixedCase("ABc"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleLowercase() {
+        assertTrue(StringUtils.isMixedCase("AbC"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixed() {
+        assertTrue(StringUtils.isMixedCase("AbCdEfGhIjKlMnOpQrStUvWxYz"));
+    }
+
+    @Test
+    void testIsMixedCase_MixedCaseWithMultipleMixedReverse() {
+        assertTrue(StringUtils.isMixedCase("ZyXwVuTsRqPoNmLkJiHgFeDcBa"));
+    }
+}
+```

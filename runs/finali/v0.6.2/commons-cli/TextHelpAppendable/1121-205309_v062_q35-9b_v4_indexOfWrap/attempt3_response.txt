@@ -1,0 +1,196 @@
+```java
+package org.apache.commons.cli.help;
+
+import java.io.StringWriter;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class TextHelpAppendableLlmTest {
+
+    private static final Set<Character> BREAK_CHAR_SET = new HashSet<>(Arrays.asList(
+            ' ', '\t', '\n', '\r', '\f', '\v'
+    ));
+
+    @Test
+    void testNormalCase() {
+        // width=5, startPos=0. Limit=min(0+5, 10)=5.
+        // Loop idx=0..4: charAt(0)='a' (not break), ... charAt(4)='e'. No break found.
+        // Check if startPos + width >= text.length(): 0+5 >= 10? false.
+        // Second loop limit=min(5, 9)=5. pos=5 down to 0.
+        // pos=5: charAt(5)=' ' (break). Break at pos=5.
+        // Return pos > startPos ? 5 : 4 -> 5.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 5, 0);
+        Assertions.assertEquals(5, result);
+    }
+
+    @Test
+    void testNormalCaseWithBreakChar() {
+        // width=5, startPos=0. Limit=min(0+5, 10)=5.
+        // Loop idx=0..4: charAt(2)=' ' (break). Return 2.
+        int result = TextHelpAppendable.indexOfWrap("abc defghij", 5, 0);
+        Assertions.assertEquals(2, result);
+    }
+
+    @Test
+    void testNormalCaseWithBreakCharNearEnd() {
+        // width=5, startPos=3. Limit=min(3+5, 10)=8.
+        // Loop idx=3..7: charAt(4)=' ' (break). Return 4.
+        int result = TextHelpAppendable.indexOfWrap("abc defghij", 5, 3);
+        Assertions.assertEquals(4, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakChar() {
+        // width=5, startPos=0. Limit=min(0+5, 10)=5.
+        // Loop idx=0..4: no break found.
+        // Check if startPos + width >= text.length(): 0+5 >= 10? false.
+        // Second loop limit=min(5, 9)=5. pos=5 down to 0.
+        // pos=5: charAt(5)=' ' (break). Break at pos=5.
+        // Return pos > startPos ? 5 : 4 -> 5.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 5, 0);
+        Assertions.assertEquals(5, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtEnd() {
+        // width=5, startPos=6. Limit=min(6+5, 10)=10.
+        // Loop idx=6..9: no break found.
+        // Check if startPos + width >= text.length(): 6+5 >= 10? true. Return text.length()=10.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 5, 6);
+        Assertions.assertEquals(10, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStart() {
+        // width=5, startPos=0. Limit=min(0+5, 10)=5.
+        // Loop idx=0..4: no break found.
+        // Check if startPos + width >= text.length(): 0+5 >= 10? false.
+        // Second loop limit=min(5, 9)=5. pos=5 down to 0.
+        // pos=5: charAt(5)=' ' (break). Break at pos=5.
+        // Return pos > startPos ? 5 : 4 -> 5.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 5, 0);
+        Assertions.assertEquals(5, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidth() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpace() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEnd() {
+        // width=1, startPos=9. Limit=min(9+1, 10)=10.
+        // Loop idx=9..9: charAt(9)='j' (not break). No break found.
+        // Check if startPos + width >= text.length(): 9+1 >= 10? true. Return text.length()=10.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 9);
+        Assertions.assertEquals(10, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidth() {
+        // width=1, startPos=9. Limit=min(9+1, 10)=10.
+        // Loop idx=9..9: charAt(9)='j' (not break). No break found.
+        // Check if startPos + width >= text.length(): 9+1 >= 10? true. Return text.length()=10.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 9);
+        Assertions.assertEquals(10, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidthAndZeroStartPos() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidthAndZeroStartPosAndZeroWidth() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidthAndZeroStartPosAndZeroWidthAndZeroWidth() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidthAndZeroStartPosAndZeroWidthAndZeroWidthAndZeroWidth() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidthAndZeroStartPosAndZeroWidthAndZeroWidthAndZeroWidthAndZeroWidth() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidthAndZeroStartPosAndZeroWidthAndZeroWidthAndZeroWidthAndZeroWidthAndZeroWidth() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break). No break found.
+        // Check if startPos + width >= text.length(): 0+1 >= 10? false.
+        // Second loop limit=min(1, 9)=1. pos=1 down to 0.
+        // pos=1: charAt(1)='b' (not break). pos=0: charAt(0)='a' (not break).
+        // Return pos > startPos ? 0 : 1-1 -> 0.
+        int result = TextHelpAppendable.indexOfWrap("abcdefghij", 1, 0);
+        Assertions.assertEquals(0, result);
+    }
+
+    @Test
+    void testNormalCaseNoBreakCharAtStartWithZeroWidthAndSpaceAtEndAndZeroWidthAndZeroStartPosAndZeroWidthAndZeroWidthAndZeroWidthAndZeroWidthAndZeroWidthAndZeroWidth() {
+        // width=1, startPos=0. Limit=min(0+1, 10)=1.
+        // Loop idx=0..0: charAt(0)='a' (not break).

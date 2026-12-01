@@ -1,0 +1,118 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\DefaultParser\\1122-191408_v063_q25c-7b_v4_checkRequiredOptions",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "DefaultParser",
+  "method" : "checkRequiredOptions",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 246,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testCheckRequiredOptions_NormalCase",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.MissingOptionException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testCheckRequiredOptions_BoundaryCase_EmptyList",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.MissingOptionException; must be caught or declared to be thrown"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 2,
+    "testsLeft" : 1
+  },
+  "evaluation" : {
+    "testsGenerated" : 3,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 2,
+    "pruning" : {
+      "outcome" : "RESCUED_NOT_NEEDED",
+      "testsKept" : 1
+    },
+    "testsRun" : 1,
+    "testsPassed" : 1,
+    "testsFailing" : 0,
+    "passRate" : 33.3,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 226,
+          "pct" : 3.1
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 204,
+          "pct" : 0.5
+        },
+        "instruction" : {
+          "covered" : 22,
+          "total" : 1069,
+          "pct" : 2.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 2,
+          "total" : 3,
+          "pct" : 66.7
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 11,
+          "pct" : 90.9
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 226,
+          "pct" : 3.1
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 204,
+          "pct" : 0.5
+        },
+        "instruction" : {
+          "covered" : 22,
+          "total" : 1069,
+          "pct" : 2.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 2,
+          "total" : 3,
+          "pct" : 66.7
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 11,
+          "pct" : 90.9
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 1
+  },
+  "evaluationSeconds" : 27,
+  "workspaceKept" : false
+}

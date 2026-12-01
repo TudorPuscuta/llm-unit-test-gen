@@ -1,0 +1,98 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.2\\commons-cli\\OptionGroup\\1120-214423_v062_q25c-7b_v4_setSelected",
+  "originalVersion" : "0.6.2",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "OptionGroup",
+  "method" : "setSelected",
+  "promptVersion" : "v4",
+  "finalOutcome" : "COMPILE_ERROR",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 361,
+  "compileRescue" : {
+    "fromAttempt" : 3,
+    "removed" : [ {
+      "test" : "testSetSelected_NormalCase",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_NullOption",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    }, {
+      "test" : "testSetSelected_AlreadySelectedException",
+      "round" : 1,
+      "error" : "unreported exception org.apache.commons.cli.AlreadySelectedException; must be caught or declared to be thrown"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 3,
+    "testsLeft" : 2
+  },
+  "evaluation" : {
+    "testsGenerated" : 5,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 3,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testSetSelected_EmptyOption",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "testSetSelected_NullKeyOption",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 2,
+      "outcome" : "RESCUED_NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 2,
+    "testsPassed" : 0,
+    "testsFailing" : 2,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 37,
+          "pct" : 18.9
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 16,
+          "pct" : 12.5
+        },
+        "instruction" : {
+          "covered" : 18,
+          "total" : 136,
+          "pct" : 13.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 4,
+          "total" : 7,
+          "pct" : 57.1
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 6,
+          "pct" : 33.3
+        },
+        "instruction" : {
+          "covered" : 10,
+          "total" : 26,
+          "pct" : 38.5
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 19,
+  "workspaceKept" : false
+}

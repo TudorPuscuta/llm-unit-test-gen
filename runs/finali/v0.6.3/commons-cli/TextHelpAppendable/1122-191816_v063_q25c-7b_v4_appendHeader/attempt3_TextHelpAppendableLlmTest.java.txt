@@ -1,0 +1,84 @@
+package org.apache.commons.cli.help;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class TextHelpAppendableLlmTest {
+
+    @InjectMocks
+    private TextHelpAppendable textHelpAppendable;
+
+    @Mock
+    private Appendable output;
+
+    @BeforeEach
+    public void setUp() {
+        textHelpAppendable = new TextHelpAppendable(output);
+    }
+
+    @Test
+    public void testAppendHeader_NormalCase() throws IOException {
+        // Arrange
+        String text = "Test Header";
+        int level = 2;
+        String expected = "  == Test Header ==\n";
+
+        // Act
+        textHelpAppendable.appendHeader(level, text);
+
+        // Assert
+        verify(output).append(expected);
+    }
+
+    @Test
+    public void testAppendHeader_BoundaryCase_EmptyText() throws IOException {
+        // Arrange
+        String text = "";
+        int level = 2;
+        String expected = "  ==  ==\n";
+
+        // Act
+        textHelpAppendable.appendHeader(level, text);
+
+        // Assert
+        verify(output).append(expected);
+    }
+
+    @Test
+    public void testAppendHeader_BoundaryCase_ZeroLevel() {
+        // Arrange
+        String text = "Test Header";
+        int level = 0;
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> {
+            textHelpAppendable.appendHeader(level, text);
+        });
+    }
+
+    @Test
+    public void testAppendHeader_ExceptionCase() throws IOException {
+        // Arrange
+        String text = "Test Header";
+        int level = 2;
+        when(output.append(anyChar())).thenThrow(new IOException("Mocked IOException"));
+
+        // Act & Assert
+        assertThrows(IOException.class, () -> {
+            textHelpAppendable.appendHeader(level, text);
+        });
+    }
+}

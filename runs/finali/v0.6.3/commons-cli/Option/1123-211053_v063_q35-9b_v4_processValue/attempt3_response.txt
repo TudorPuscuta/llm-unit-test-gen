@@ -1,0 +1,193 @@
+```java
+package org.apache.commons.cli;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+import org.apache.commons.cli.Option.Converter;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class OptionLlmTest {
+
+    @Mock
+    private Converter<String, RuntimeException> mockConverter;
+
+    @InjectMocks
+    private Option option;
+
+    @BeforeEach
+    void setUp() {
+        // Initialize the Option object with a valid configuration to avoid UNINITIALIZED argCount issues
+        this.option = new Option("o", true, "Test Option");
+    }
+
+    @Test
+    void testProcessValueNormalCase() {
+        // Given: An option expecting 1 argument and no separator
+        // When: processValue is called with a simple string
+        // Then: The value should be added to the internal list
+        this.option.processValue("testValue");
+
+        assertEquals(1, this.option.getValues().length);
+        assertEquals("testValue", this.option.getValue());
+    }
+
+    @Test
+    void testProcessValueWithSeparatorSingleArg() {
+        // Given: An option expecting 1 argument but with a separator '='
+        // Setup: Configure the option to have a value separator and argCount=1
+        this.option.setValueSeparator('=');
+        this.option.setArgs(1);
+
+        // When: processValue is called with "key=value"
+        // Logic trace:
+        // 1. hasValueSeparator() -> true, sep='='
+        // 2. index = "key=value".indexOf('=') -> 3
+        // 3. values.size() (0) == argCount - 1 (0)? TRUE. Break loop.
+        // 4. add("key=value")
+        // Result: one value "key=value"
+        this.option.processValue("key=value");
+
+        assertEquals(1, this.option.getValues().length);
+        assertEquals("key=value", this.option.getValue());
+    }
+
+    @Test
+    void testProcessValueWithSeparatorMultipleArgs() {
+        // Given: An option expecting 2 arguments with a separator '='
+        // Setup: Configure the option to have a value separator and argCount=2
+        this.option.setValueSeparator('=');
+        this.option.setArgs(2);
+
+        // When: processValue is called with "a=b=c"
+        // Logic trace:
+        // 1. hasValueSeparator() -> true, sep='='
+        // 2. index = "a=b=c".indexOf('=') -> 1
+        // 3. values.size() (0) == argCount - 1 (1)? FALSE.
+        //    add("a") -> size becomes 1.
+        //    add = "b=c"
+        //    index = "b=c".indexOf('=') -> 1
+        // 4. Loop continues. values.size() (1) == argCount - 1 (1)? TRUE. Break loop.
+        // 5. add("b=c")
+        // Result: ["a", "b=c"]
+        this.option.processValue("a=b=c");
+
+        assertEquals(2, this.option.getValues().length);
+        assertEquals("a", this.option.getValue(0));
+        assertEquals("b=c", this.option.getValue(1));
+    }
+
+    @Test
+    void testProcessValueEmptyString() {
+        // Given: An option expecting 1 argument
+        // When: processValue is called with an empty string
+        // Then: It should add the empty string as a value.
+        this.option.processValue("");
+
+        assertEquals(1, this.option.getValues().length);
+        assertEquals("", this.option.getValue());
+    }
+
+    @Test
+    void testProcessValueNullValueThrowsException() {
+        // Given: An option expecting arguments
+        // When: processValue is called with null
+        // Then: It should throw IllegalArgumentException (via Objects.requireNonNull)
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> this.option.processValue(null));
+        assertEquals("value", exception.getMessage());
+    }
+
+    @Test
+    void testProcessValueUninitializedArgCountThrowsException() {
+        // Given: An Option created with default constructor or builder where argCount is UNINITIALIZED
+        Option uninitializedOption = new Option("x", false, "No Arg");
+        
+        // When: processValue is called on an option that does not accept arguments (argCount == UNINITIALIZED)
+        // Then: It should throw IllegalStateException with message "NO_ARGS_ALLOWED"
+        assertThrows(IllegalStateException.class, () -> uninitializedOption.processValue("test"));
+    }
+
+    @Test
+    void testProcessValueExactArgCountReached() {
+        // Given: An option expecting 2 arguments with separator '='
+        this.option.setValueSeparator('=');
+        this.option.setArgs(2);
+        
+        // Fill one argument first
+        this.option.processValue("first=part");
+
+        // When: processValue is called again with "second=part"
+        // Logic trace:
+        // 1. hasValueSeparator() -> true, sep='='
+        // 2. index = "second=part".indexOf('=') -> 6
+        // 3. values.size() (1) == argCount - 1 (1)? TRUE. Break loop immediately.
+        // 4. add("second=part")
+        // Result: ["first=part", "second=part"]
+        this.option.processValue("second=part");
+
+        assertEquals(2, this.option.getValues().length);
+        assertEquals("first=part", this.option.getValue(0));
+        assertEquals("second=part", this.option.getValue(1));
+    }
+
+    @Test
+    void testProcessValueWithConverter() {
+        // Given: An option with a converter set
+        // Setup: Set a mock converter that does nothing but allows verification
+        this.option.setConverter(mockConverter);
+        
+        // When: processValue is called
+        // Then: The real method logic runs. No exception is thrown for a valid string.
+        this.option.processValue("convertedValue");
+        
+        // Verify that the option state changed
+        assertEquals(1, this.option.getValues().length);
+    }
+
+    @Test
+    void testProcessValueMultipleSeparators() {
+        // Given: An option expecting 3 arguments with separator ','
+        Option multiArgOption = new Option("m", true, "Multi");
+        multiArgOption.setValueSeparator(',');
+        multiArgOption.setArgs(3);
+
+        // When: processValue is called with "1,2,3,4"
+        // Logic trace:
+        // 1. hasValueSeparator() -> true, sep=','
+        // 2. index = "1,2,3,4".indexOf(',') -> 1
+        // 3. values.size() (0) == argCount - 1 (2)? FALSE.
+        //    add("1") -> size becomes 1.
+        //    add = "2,3,4"
+        //    index = "2,3,4".indexOf(',') -> 1
+        // 4. Loop continues. values.size() (1) == argCount - 1 (2)? FALSE.
+        //    add("2") -> size becomes 2.
+        //    add = "3,4"
+        //    index = "3,4".indexOf(',') -> 1
+        // 5. Loop continues. values.size() (2) == argCount - 1 (2)? TRUE. Break loop.
+        // 6. add("3,4")
+        // Result: ["1", "2", "3,4"]
+        
+        multiArgOption.processValue("1,2,3,4");
+
+        assertEquals(3, multiArgOption.getValues().length);
+        assertEquals("1", multiArgOption.getValue(0));
+        assertEquals("2", multiArgOption.getValue(1));
+        assertEquals("3,4", multiArgOption.getValue(2));
+    }
+}
+```

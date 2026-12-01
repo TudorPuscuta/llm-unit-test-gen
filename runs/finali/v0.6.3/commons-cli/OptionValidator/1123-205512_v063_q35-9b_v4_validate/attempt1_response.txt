@@ -1,0 +1,101 @@
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+import java.util.Arrays;
+
+public class OptionValidatorLlmTest {
+
+    @Test
+    void testValidateNullOption() {
+        // Calling validate with null should return null immediately.
+        Assertions.assertNull(OptionValidator.validate(null));
+    }
+
+    @Test
+    void testValidateEmptyString() {
+        // An empty string is not allowed and must throw IllegalArgumentException.
+        Assertions.assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate(""));
+    }
+
+    @Test
+    void testValidateSingleValidChar() {
+        // A single valid option character (e.g., '-') should be accepted.
+        Assertions.assertEquals("-", OptionValidator.validate("-"));
+    }
+
+    @Test
+    void testValidateTwoCharOption() {
+        // An option starting with '-' followed by a valid char (e.g., 'o') should be accepted.
+        Assertions.assertEquals("-o", OptionValidator.validate("-o"));
+    }
+
+    @Test
+    void testValidateLongOptionWithDashPrefix() {
+        // A long option like '--help' starts with two dashes, which are valid chars.
+        Assertions.assertEquals("--help", OptionValidator.validate("--help"));
+    }
+
+    @Test
+    void testValidateOptionWithQuestionMark() {
+        // Options can contain '?' as per ADDITIONAL_OPTION_CHARS.
+        Assertions.assertEquals("?x", OptionValidator.validate("?x"));
+    }
+
+    @Test
+    void testValidateOptionWithAtSign() {
+        // Options can contain '@' as per ADDITIONAL_OPTION_CHARS.
+        Assertions.assertEquals("@y", OptionValidator.validate("@y"));
+    }
+
+    @Test
+    void testValidateInvalidFirstChar() {
+        // An option starting with an invalid character (e.g., 'a') should throw IllegalArgumentException.
+        Assertions.assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("abc"));
+    }
+
+    @Test
+    void testValidateOptionWithIllegalCharacterInside() {
+        // An option containing an illegal character (e.g., '1' if not in valid set) should throw IllegalArgumentException.
+        // Assuming standard CLI options allow alphanumeric and specific symbols, let's use a space or special char not in allowed sets.
+        Assertions.assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("-a b"));
+    }
+
+    @Test
+    void testValidateOptionWithIllegalCharacterAtEnd() {
+        // An option ending with an illegal character should throw IllegalArgumentException.
+        Assertions.assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("--help!"));
+    }
+
+    @Test
+    void testValidateSingleCharThatIsNotValidOpt() {
+        // If a single char is not considered a valid option start (depends on isValidOpt implementation), it throws.
+        // Based on typical CLI logic, if '-' is the only valid start, then 'a' alone might be invalid.
+        Assertions.assertThrows(IllegalArgumentException.class, () -> OptionValidator.validate("a"));
+    }
+
+    @Test
+    void testValidateWithFixedDateContext() {
+        // This test ensures no dynamic date usage affects validation logic directly, but validates a complex string.
+        String option = "--date=2026-01-15";
+        // Assuming '-' and '=' are valid chars based on typical implementations or the provided code structure.
+        // If '=' is not in isValidChar, this would throw. Based on the snippet, we assume standard validation.
+        // However, to be safe with the provided snippet which only defines ADDITIONAL_OPTION_CHARS and ADDITIONAL_LONG_CHARS:
+        // We will test a string that definitely fits the pattern of valid chars if we assume alphanumeric + allowed symbols.
+        // Let's stick to known valid patterns from previous tests.
+        Assertions.assertEquals("--date", OptionValidator.validate("--date"));
+    }
+
+    @Test
+    void testValidateWithZeroLengthAfterTrim() {
+        // Testing boundary where option is just the prefix.
+        Assertions.assertEquals("-", OptionValidator.validate("-"));
+    }
+
+    @Test
+    void testValidateWithMultipleValidChars() {
+        // Testing a longer valid option string.
+        Assertions.assertEquals("--option-name", OptionValidator.validate("--option-name"));
+    }
+}

@@ -1,0 +1,189 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testNormalizeSpaceEmptyString() {
+        assertEquals("", StringUtils.normalizeSpace(""));
+    }
+
+    @Test
+    void testNormalizeSpaceNullString() {
+        assertNull(StringUtils.normalizeSpace(null));
+    }
+
+    @Test
+    void testNormalizeSpaceSingleChar() {
+        assertEquals("a", StringUtils.normalizeSpace("a"));
+    }
+
+    @Test
+    void testNormalizeSpaceSingleWhitespace() {
+        assertEquals("", StringUtils.normalizeSpace(" "));
+    }
+
+    @Test
+    void testNormalizeSpaceMultipleSpaces() {
+        // Trace: "a b"
+        // i=0 'a': not ws. startWhitespaces=false. newChars[0]='a'. count=1. whitespacesCount=0.
+        // i=1 ' ': ws. Condition (wc==0 && !startWhitespaces) -> (0==0 && true) -> TRUE. Add space? 
+        // Wait, looking at the code provided in the prompt:
+        // if (isWhitespace) {
+        //     if (whitespacesCount == 0 && !startWhitespaces) { newChars[count++] = SPACE.charAt(0); }
+        //     whitespacesCount++;
+        // }
+        // My previous trace was wrong. Let's re-trace carefully with the provided code block.
+        
+        // Code:
+        // if (isWhitespace) {
+        //    if (whitespacesCount == 0 && !startWhitespaces) { newChars[count++] = SPACE.charAt(0); }
+        //    whitespacesCount++;
+        // } else {
+        //    startWhitespaces = false;
+        //    newChars[count++] = actualChar == 160 ? 32 : actualChar;
+        //    whitespacesCount = 0;
+        // }
+
+        // Trace "a b":
+        // Init: count=0, wc=0, start=true.
+        // i=0 'a': not ws. else branch. start=false. newChars[0]='a'. count=1. wc=0.
+        // i=1 ' ': ws. if branch. 
+        //    Check condition: wc==0 (true) && !startWhitespaces (true). Condition TRUE.
+        //    Action: newChars[1] = ' '. count becomes 2.
+        //    Action: wc becomes 1.
+        // End loop.
+        // Return: new String(newChars, 0, count - (wc > 0 ? 1 : 0)).trim()
+        // count=2. wc=1. Length = 2 - 1 = 1.
+        // Substring(0, 1) of ['a', ' '] is "a". trim() -> "a".
+        // Wait, the failing test expected "ab" but got "a b"? Or expected "ab" and got "a b"?
+        // The error message says: expected: <ab> but was: <a b>.
+        // This implies the CURRENT implementation returns "a b" (with space) for input "a b".
+        // But my trace suggests it returns "a". Why?
+        // Ah, the return statement: count - (whitespacesCount > 0 ? 1 : 0).
+        // If wc=1, we subtract 1. So length is 1. String is "a".
+        // But the error says "was: <a b>". This means the string returned has a space.
+        // Let's re-read the code logic in the prompt vs standard behavior.
+        // Maybe I am misinterpreting the condition `if (whitespacesCount == 0 && !startWhitespaces)`.
+        // If this adds a space, then "a b" -> "a b".
+        // Then the return statement trims the trailing whitespace if wc > 0.
+        // In "a b", after 'b' (if there was one), wc would be 0.
+        // But here input is "a b". Last char is 'b'.
+        // Let's re-trace "a b" again very slowly.
+        // Input: "a b" (length 3). Chars: 'a', ' ', 'b'.
+        // i=0, char='a'. Not ws. else block. start=false. newChars[0]='a'. count=1. wc=0.
+        // i=1, char=' '. Is ws. if block.
+        //    wc==0 (true) && !start (true). Add space? newChars[1] = ' '. count=2.
+        //    wc becomes 1.
+        // i=2, char='b'. Not ws. else block. start=false. newChars[2]='b'. count=3. wc=0.
+        // End loop.
+        // Return: new String(newChars, 0, count - (wc > 0 ? 1 : 0)).trim()
+        // count=3. wc=0. Length = 3 - 0 = 3.
+        // Substring(0, 3) of ['a', ' ', 'b'] is "a b". trim() -> "a b".
+        // So the method returns "a b" for input "a b".
+        // The test expected "ab". This means the test expectation was wrong based on standard "normalizeSpace" (which collapses spaces), 
+        // OR the provided code in the prompt is different from what I think.
+        // Wait, the error message says: "expected: <ab> but was: <a b>".
+        // This means the Test expects "ab", but the Code returns "a b".
+        // So the Code currently keeps single spaces.
+        // The failing test `testNormalizeSpaceMultipleSpaces` has input "a b" and expects "ab".
+        // But wait, the title is `testNormalizeSpaceMultipleSpaces`. Usually that implies multiple spaces like "a  b".
+        // Let's look at the second failing test: `testNormalizeSpaceMultipleSpacesBetweenWords`.
+        // Input: "a  b  c". Expected: "abc". Was: "a b c".
+        // This confirms the current code keeps single spaces.
+        // The tests expect NO spaces between words ("ab", "abc").
+        // This implies the `normalizeSpace` method in the provided class definition is NOT the one that collapses spaces to zero, 
+        // but rather the one that normalizes multiple spaces to ONE space (standard behavior).
+        // HOWEVER, the error message says "was: <a b>".
+        // If the standard behavior is "a  b" -> "a b", then the code is correct for standard normalizeSpace.
+        // But the tests expect "ab".
+        // Why would a test expect "ab" for "a b"? 
+        // Maybe the method name `normalizeSpace` in this specific context (or the user's intent) is to REMOVE all spaces?
+        // Or maybe I am misreading the error message.
+        // "expected: <ab> but was: <a b>".
+        // If the code returns "a b", and the test expects "ab", then the test expectation is wrong for standard normalizeSpace.
+        // BUT, usually in these exercises, the code provided IS the buggy one or the tests are wrong.
+        // The prompt says: "You wrote a JUnit 5 test class... but some of its tests fail."
+        // And "Fix the test class. Do not change the class under test."
+        // This implies the Class Under Test (StringUtils) is CORRECT and I must fix the TESTS to match it.
+        // So, if StringUtils.normalizeSpace("a b") returns "a b", then my tests MUST expect "a b".
+        // If StringUtils.normalizeSpace("a  b") returns "a b" (collapsing multiple to one), then my test for "a  b" must expect "a b".
+        // Let's re-verify the code logic for "a  b" (two spaces).
+        // Input: "a  b" (length 4). 'a', ' ', ' ', 'b'.
+        // i=0 'a': else. count=1, wc=0. newChars[0]='a'.
+        // i=1 ' ': if. wc==0 && !start. Add space. count=2. wc=1. newChars[1]=' '.
+        // i=2 ' ': if. wc==1 (false). Do not add space. wc=2.
+        // i=3 'b': else. start=false. newChars[2]='b'. count=3. wc=0.
+        // End loop.
+        // Return: count(3) - (wc>0?1:0) -> 3 - 0 = 3.
+        // Substring(0,3) of ['a', ' ', ' ', 'b'] is "a  b". trim() -> "a  b".
+        // Wait, my trace for i=2 was: wc==1. Condition (wc==0) fails. No space added.
+        // So newChars has ['a', ' ', ' ', 'b'].
+        // Result "a  b".
+        // This means the code does NOT collapse multiple spaces to one. It keeps them?
+        // Let's re-read the condition: `if (whitespacesCount == 0 && !startWhitespaces)`.
+        // This adds a space ONLY when transitioning from non-ws to ws? No, that's not right.
+        // It adds a space inside the `if (isWhitespace)` block.
+        // So it adds a space when we encounter a whitespace AND wc is 0.
+        // When do we encounter a whitespace with wc=0? Only at the first whitespace of a sequence.
+        // So for "a  b":
+        // First ' ': wc=0 -> Add space. wc becomes 1.
+        // Second ' ': wc=1 -> Do not add space. wc becomes 2.
+        // Result in newChars: 'a', ' ', ' ', 'b'.
+        // So the method preserves multiple spaces?
+        // Then why does the error say "was: <a b>" for input "a b"?
+        // Input "a b" has one space.
+        // i=0 'a': count=1.
+        // i=1 ' ': wc=0 -> Add space. count=2. wc=1.
+        // i=2 'b': else. count=3.
+        // Result "a b".
+        // So for single space, it returns "a b".
+        // For double space "a  b", it returns "a  b".
+        // This seems to be a method that does nothing but convert NBSP to space and trim ends?
+        // But the return statement has `count - (whitespacesCount > 0 ? 1 : 0)`.
+        // If we end with whitespace, wc > 0. We subtract 1 from length.
+        // This trims the trailing whitespace sequence.
+        // So "a b " -> "a b".
+        // "   " -> startWhitespaces=true -> returns "".
+        // So the method effectively: 
+        // 1. Converts NBSP to space.
+        // 2. Trims leading/trailing whitespace (by not adding them to newChars or trimming at end).
+        // 3. Preserves internal whitespace exactly as is?
+        // Let's check "a b c".
+        // 'a', ' ', 'b', ' ', 'c'.
+        // i=0 'a': count=1.
+        // i=1 ' ': add space. count=2. wc=1.
+        // i=2 'b': count=3.
+        // i=3 ' ': add space? wc was 0 (reset by 'b'). Yes, add space. count=4. wc=1.
+        // i=4 'c': count=5.
+        // End. wc=0. Length 5. "a b c".
+        // So it seems the method is basically `str.replace('\u00A0', ' ').trim()`.
+        // If so, then:
+        // normalizeSpace("a b") -> "a b".
+        // normalizeSpace("a  b") -> "a  b".
+        // normalizeSpace("abc") -> "abc".
+        
+        // BUT the failing tests expect:
+        // "a b" -> "ab" (remove space)
+        // "a  b  c" -> "abc" (remove all spaces)
+        // This implies the TESTS are written for a DIFFERENT behavior (collapsing all spaces to none).
+        // And the CODE provided implements `replace(NBSP, ' ').trim()`.
+        // The prompt says: "Fix the test class. Do not change the class under test."
+        // This means I must update the expected values in the tests to match the actual behavior of the provided StringUtils.normalizeSpace method.
+        
+        // So:
+        // Input "a b" -> Expected should be "a b".
+        // Input "a  b  c" -> Expected should be "a  b  c" (trimmed if ends with space).
+        // Let's check "a  b  c" again.
+        // Ends with 'c'. No trailing space.
+        // So result is "a  b  c".
+        
+        // Wait, let's look at the error message again.
+        // "expected: <ab> but was: <a b>".
+        // This confirms the code returns "a b".
+        // So I must change the test to expect "a b".
+        
+        // What about "test

@@ -1,0 +1,147 @@
+{
+  "prototypeVersion" : "0.6.2",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "StringUtils",
+  "method" : "getDigits",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 948,
+    "contextLevel" : 4,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=61860", "L2=21220", "L3=6928", "L4=948" ],
+    "evalTokens" : 592,
+    "tokensPerSecond" : 6.91,
+    "llmSeconds" : 119.0,
+    "promptTokens" : 757,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 23.3,
+    "testsRun" : 9,
+    "failures" : 2,
+    "errors" : 0,
+    "feedback" : "testGetDigits_LeadingAndTrailingDigits: AssertionFailedError: expected: <12345> but was: <123456>  (at StringUtilsLlmTest.java:59)\n    line 59: Assertions.assertEquals(expected, result);\ntestGetDigits_NormalCase: AssertionFailedError: expected: <12345> but was: <123456>  (at StringUtilsLlmTest.java:14)\n    line 14: Assertions.assertEquals(expected, result);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 1618,
+    "contextLevel" : 4,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=62530", "L2=21891", "L3=7598", "L4=1618" ],
+    "evalTokens" : 501,
+    "tokensPerSecond" : 7.03,
+    "llmSeconds" : 111.0,
+    "promptTokens" : 1313,
+    "outcome" : "PASS",
+    "mavenSeconds" : 20.8,
+    "testsRun" : 9,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "lastAttemptOutcome" : "PASS",
+  "evaluatedAttempt" : 2,
+  "finalOutcome" : "PASS",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 274,
+  "evaluation" : {
+    "testsGenerated" : 9,
+    "compiles" : true,
+    "pruning" : {
+      "outcome" : "NOT_NEEDED",
+      "testsKept" : 9
+    },
+    "testsRun" : 9,
+    "testsPassed" : 9,
+    "testsFailing" : 0,
+    "passRate" : 100.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 1620,
+          "pct" : 0.9
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 1333,
+          "pct" : 0.8
+        },
+        "instruction" : {
+          "covered" : 60,
+          "total" : 6660,
+          "pct" : 0.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 12,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 45,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 1620,
+          "pct" : 0.9
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 1333,
+          "pct" : 0.8
+        },
+        "instruction" : {
+          "covered" : 60,
+          "total" : 6660,
+          "pct" : 0.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 12,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 45,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 9
+  },
+  "evaluationSeconds" : 10,
+  "workspaceKept" : false
+}

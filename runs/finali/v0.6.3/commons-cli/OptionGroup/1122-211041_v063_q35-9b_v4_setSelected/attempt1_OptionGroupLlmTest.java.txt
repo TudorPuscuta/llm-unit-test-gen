@@ -1,0 +1,284 @@
+package org.apache.commons.cli;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.commons.cli.Option;
+import org.apache.commons.cli.OptionGroup;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class OptionGroupLlmTest {
+
+    @Mock
+    private Option option1;
+
+    @Mock
+    private Option option2;
+
+    @InjectMocks
+    private OptionGroup optionGroup;
+
+    @BeforeEach
+    void setUp() {
+        // Initialize the mock options to avoid null pointer issues if getKey is called
+        when(option1.getKey()).thenReturn("-o");
+        when(option2.getKey()).thenReturn("-p");
+    }
+
+    @Test
+    void testSetSelected_NullOption() {
+        // Arrange: optionGroup starts with selected = null (default field value)
+        // Action: setSelected(null)
+        // Computation: 
+        // 1. Check if option == null -> true.
+        // 2. Set selected = null.
+        // 3. Return.
+        // Expected Result: No exception, selected remains null.
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_ValidOption() {
+        // Arrange: optionGroup starts with selected = null.
+        // Action: setSelected(option1) where option1.getKey() is "-o".
+        // Computation: 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> false (since selected is null).
+        // 3. Set selected = option.getKey() ("-o").
+        // Expected Result: No exception, selected becomes "-o".
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_SameOptionAgain() {
+        // Arrange: 
+        // 1. Call setSelected(option1) first. selected becomes "-o".
+        // 2. Call setSelected(option1) again.
+        // Computation (Step 2): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> true && !"-o".equals("-o") -> true && false -> false.
+        // 3. Set selected = option.getKey() ("-o").
+        // Expected Result: No exception, selected remains "-o".
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_DifferentOption_ThrowsException() {
+        // Arrange: 
+        // 1. Call setSelected(option1) first. selected becomes "-o".
+        // 2. Attempt to call setSelected(option2) where option2.getKey() is "-p".
+        // Computation (Step 2): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> true && !"-o".equals("-p") -> true && true -> true.
+        // 3. Throw new AlreadySelectedException(this, option).
+        // Expected Result: Throws AlreadySelectedException.
+        optionGroup.setSelected(option1);
+        assertThrows(AlreadySelectedException.class, () -> optionGroup.setSelected(option2));
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterSelection() {
+        // Arrange: 
+        // 1. Call setSelected(option1). selected becomes "-o".
+        // 2. Attempt to call setSelected(null).
+        // Computation (Step 2): 
+        // 1. Check if option == null -> true.
+        // 2. Set selected = null.
+        // 3. Return.
+        // Expected Result: No exception, selected becomes null.
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterNullSelection() {
+        // Arrange: 
+        // 1. Call setSelected(null). selected becomes null.
+        // 2. Attempt to call setSelected(option1).
+        // Computation (Step 2): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> false && ... -> false.
+        // 3. Set selected = option.getKey() ("-o").
+        // Expected Result: No exception, selected becomes "-o".
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterDifferentSelection() {
+        // Arrange: 
+        // 1. Call setSelected(option2). selected becomes "-p".
+        // 2. Attempt to call setSelected(null).
+        // Computation (Step 2): 
+        // 1. Check if option == null -> true.
+        // 2. Set selected = null.
+        // 3. Return.
+        // Expected Result: No exception, selected becomes null.
+        optionGroup.setSelected(option2);
+        assertEquals("-p", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterNullSelectionThenDifferentOption() {
+        // Arrange: 
+        // 1. Call setSelected(null). selected becomes null.
+        // 2. Attempt to call setSelected(option2).
+        // Computation (Step 2): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> false && ... -> false.
+        // 3. Set selected = option.getKey() ("-p").
+        // Expected Result: No exception, selected becomes "-p".
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option2);
+        assertEquals("-p", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOption() {
+        // Arrange: 
+        // 1. Call setSelected(option1). selected becomes "-o".
+        // 2. Call setSelected(null). selected becomes null.
+        // 3. Attempt to call setSelected(option1).
+        // Computation (Step 3): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> false && ... -> false.
+        // 3. Set selected = option.getKey() ("-o").
+        // Expected Result: No exception, selected becomes "-o".
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterDifferentSelectionThenNullThenDifferentOption() {
+        // Arrange: 
+        // 1. Call setSelected(option1). selected becomes "-o".
+        // 2. Call setSelected(null). selected becomes null.
+        // 3. Attempt to call setSelected(option2).
+        // Computation (Step 3): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> false && ... -> false.
+        // 3. Set selected = option.getKey() ("-p").
+        // Expected Result: No exception, selected becomes "-p".
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option2);
+        assertEquals("-p", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgain() {
+        // Arrange: 
+        // 1. Call setSelected(option1). selected becomes "-o".
+        // 2. Call setSelected(null). selected becomes null.
+        // 3. Attempt to call setSelected(option1).
+        // Computation (Step 3): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> false && ... -> false.
+        // 3. Set selected = option.getKey() ("-o").
+        // Expected Result: No exception, selected becomes "-o".
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgainThenDifferentOption() {
+        // Arrange: 
+        // 1. Call setSelected(option1). selected becomes "-o".
+        // 2. Call setSelected(null). selected becomes null.
+        // 3. Attempt to call setSelected(option1). selected becomes "-o".
+        // 4. Attempt to call setSelected(option2).
+        // Computation (Step 4): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> true && !"-o".equals("-p") -> true && true -> true.
+        // 3. Throw new AlreadySelectedException(this, option).
+        // Expected Result: Throws AlreadySelectedException.
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        assertThrows(AlreadySelectedException.class, () -> optionGroup.setSelected(option2));
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgainThenDifferentOptionThenNull() {
+        // Arrange: 
+        // 1. Call setSelected(option1). selected becomes "-o".
+        // 2. Call setSelected(null). selected becomes null.
+        // 3. Attempt to call setSelected(option1). selected becomes "-o".
+        // 4. Attempt to call setSelected(option2). Throws AlreadySelectedException.
+        // 5. Call setSelected(null).
+        // Computation (Step 5): 
+        // 1. Check if option == null -> true.
+        // 2. Set selected = null.
+        // 3. Return.
+        // Expected Result: No exception, selected becomes null.
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        assertThrows(AlreadySelectedException.class, () -> optionGroup.setSelected(option2));
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    void testSetSelected_NullOption_AfterDifferentSelectionThenNullThenSameOptionAgainThenDifferentOptionThenNullThenSameOption() {
+        // Arrange: 
+        // 1. Call setSelected(option1). selected becomes "-o".
+        // 2. Call setSelected(null). selected becomes null.
+        // 3. Attempt to call setSelected(option1). selected becomes "-o".
+        // 4. Attempt to call setSelected(option2). Throws AlreadySelectedException.
+        // 5. Call setSelected(null). selected becomes null.
+        // 6. Attempt to call setSelected(option1).
+        // Computation (Step 6): 
+        // 1. Check if option == null -> false.
+        // 2. Check if selected != null && !selected.equals(option.getKey()) -> false && ... -> false.
+        // 3. Set selected = option.getKey() ("-o").
+        // Expected Result: No exception, selected becomes "-o".
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+        assertThrows(AlreadySelectedException.class, () -> optionGroup.setSelected(option2));
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+        optionGroup.setSelected(option1);
+        assertEquals("-o", optionGroup.getSelected());
+    }
+}

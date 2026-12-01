@@ -1,0 +1,105 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+mode of the class ObjectUtils shown below.
+
+Requirements:
+- Use the package declaration "package org.apache.commons.lang3;", class name ObjectUtilsLlmTest.
+- mode is static: call it directly as ObjectUtils.mode(...). Do not create a ObjectUtils object (its constructor may be private) and do not use Mockito.
+- Never use @Mock, @Spy, mock() or spy() on ObjectUtils itself: the tests must
+  call the real method mode of a real ObjectUtils object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of mode actually throws.
+- Compute every expected value by following the code of mode step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (ObjectUtils): fields, constructors and the method mode
+in full; the bodies of the other methods are omitted.
+import java.io.IOException;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+import org.apache.commons.lang3.exception.CloneFailedException;
+import org.apache.commons.lang3.function.Consumers;
+import org.apache.commons.lang3.function.Suppliers;
+import org.apache.commons.lang3.mutable.MutableInt;
+import org.apache.commons.lang3.stream.Streams;
+import org.apache.commons.lang3.text.StrBuilder;
+import org.apache.commons.lang3.time.DurationUtils;
+
+@SuppressWarnings("deprecation") public class ObjectUtils {
+    private static final char AT_SIGN = '@';
+    public static final Null NULL = new Null();
+
+    @Deprecated
+    public ObjectUtils() {
+    
+    }
+
+    @SafeVarargs
+    public static <T> T mode(final T... items) {
+        if (ArrayUtils.isNotEmpty(items)) {
+            final HashMap<T, MutableInt> occurrences = new HashMap<>(items.length);
+            for (final T t : items) {
+                ArrayUtils.increment(occurrences, t);
+            }
+            T result = null;
+            int max = 0;
+            for (final Map.Entry<T, MutableInt> e : occurrences.entrySet()) {
+                final int cmp = e.getValue().intValue();
+                if (cmp == max) {
+                    result = null;
+                } else if (cmp > max) {
+                    max = cmp;
+                    result = e.getKey();
+                }
+            }
+            return result;
+        }
+        return null;
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// MutableInt.java
+public class MutableInt extends Number implements Comparable<MutableInt>, Mutable<Number> {
+    public Integer getValue();
+    public void increment();
+    public int intValue();
+    // other members omitted
+}
+
+// ArrayUtils.java
+public class ArrayUtils {
+    static <K> void increment(final Map<K, MutableInt> occurrences, final K boxed);
+    public static boolean isNotEmpty(final boolean[] array);
+    public static boolean isNotEmpty(final byte[] array);
+    public static boolean isNotEmpty(final char[] array);
+    public static boolean isNotEmpty(final double[] array);
+    public static boolean isNotEmpty(final float[] array);
+    public static boolean isNotEmpty(final int[] array);
+    public static boolean isNotEmpty(final long[] array);
+    public static boolean isNotEmpty(final short[] array);
+    public static <T> boolean isNotEmpty(final T[] array);
+    // other members omitted
+}

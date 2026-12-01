@@ -1,0 +1,210 @@
+You wrote a JUnit 5 test class for the method toMap of the class
+ArrayUtils, but some of its tests fail.
+
+Failing tests:
+testToMapWithValidEntryObjects: AssertionFailedError: expected: <k1> but was: <v1>  (at ArrayUtilsLlmTest.java:34)
+    line 34: assertEquals("k1", result.get("k1"));
+
+Your test class:
+package org.apache.commons.lang3;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ArrayUtilsLlmTest {
+
+    @Test
+    void testToMapWithNullArray() {
+        // When array is null, the method should return null immediately.
+        assertNull(ArrayUtils.toMap(null));
+    }
+
+    @Test
+    void testToMapWithEmptyArray() {
+        // Empty array results in an empty map.
+        Object[] emptyArray = new Object[0];
+        Map<Object, Object> result = ArrayUtils.toMap(emptyArray);
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void testToMapWithValidEntryObjects() {
+        // Valid Map.Entry objects are converted to key-value pairs.
+        java.util.Map.Entry<String, String> entry1 = new HashMap.SimpleEntry<>("k1", "v1");
+        java.util.Map.Entry<Integer, Integer> entry2 = new HashMap.SimpleEntry<>(2, 4);
+        Object[] array = {entry1, entry2};
+
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        assertEquals("k1", result.get("k1"));
+        assertEquals(4, result.get(2));
+    }
+
+    @Test
+    void testToMapWithValidArrayEntries() {
+        // Valid Object[] arrays with length >= 2 are treated as key-value pairs.
+        Object[] entry1 = new Object[]{"keyA", "valueA"};
+        Object[] entry2 = new Object[]{10, 20};
+        Object[] array = {entry1, entry2};
+
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        assertEquals("valueA", result.get("keyA"));
+        assertEquals(20, result.get(10));
+    }
+
+    @Test
+    void testToMapWithMixedValidEntries() {
+        // Mix of Map.Entry and Object[] entries.
+        java.util.Map.Entry<String, String> entry = new HashMap.SimpleEntry<>("x", "y");
+        Object[] arrayEntry = new Object[]{"a", "b"};
+        Object[] mixedArray = {entry, arrayEntry};
+
+        Map<Object, Object> result = ArrayUtils.toMap(mixedArray);
+        assertEquals("y", result.get("x"));
+        assertEquals("b", result.get("a"));
+    }
+
+    @Test
+    void testToMapWithEmptyObjectArrayThrowsException() {
+        // An Object[] with length < 2 is invalid and must throw IllegalArgumentException.
+        Object[] invalidEntry = new Object[]{"onlyOne"};
+        Object[] array = {invalidEntry};
+
+        assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    void testToMapWithNullElementInArray() {
+        // Null elements are not Map.Entry nor Object[], so they must throw IllegalArgumentException.
+        Object[] array = {null};
+
+        assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    void testToMapWithSingleElementObject() {
+        // A single non-array, non-Entry object is invalid.
+        Object[] array = {"singleString"};
+
+        assertThrows(IllegalArgumentException.class, () -> ArrayUtils.toMap(array));
+    }
+
+    @Test
+    void testToMapWithLargeArray() {
+        // Ensure capacity calculation works for larger arrays (no overflow).
+        int size = 1000;
+        Object[] array = new Object[size];
+        for (int i = 0; i < size; i++) {
+            array[i] = new Object[]{i, i * 2};
+        }
+
+        Map<Object, Object> result = ArrayUtils.toMap(array);
+        assertEquals(size, result.size());
+        for (int i = 0; i < size; i++) {
+            assertEquals(i * 2, result.get(i));
+        }
+    }
+}
+
+
+Class under test (ArrayUtils): fields, constructors and the method toMap
+in full; the bodies of the other methods are omitted.
+import java.lang.reflect.Array;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Type;
+import java.security.SecureRandom;
+import java.util.Arrays;
+import java.util.BitSet;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Function;
+import java.util.function.IntFunction;
+import java.util.function.Supplier;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import org.apache.commons.lang3.function.FailableFunction;
+import org.apache.commons.lang3.mutable.MutableInt;
+import org.apache.commons.lang3.stream.IntStreams;
+import org.apache.commons.lang3.stream.Streams;
+
+public class ArrayUtils {
+    public static final boolean[] EMPTY_BOOLEAN_ARRAY = {};
+    public static final Boolean[] EMPTY_BOOLEAN_OBJECT_ARRAY = {};
+    public static final byte[] EMPTY_BYTE_ARRAY = {};
+    public static final Byte[] EMPTY_BYTE_OBJECT_ARRAY = {};
+    public static final char[] EMPTY_CHAR_ARRAY = {};
+    public static final Character[] EMPTY_CHARACTER_OBJECT_ARRAY = {};
+    public static final Class<?>[] EMPTY_CLASS_ARRAY = {};
+    public static final double[] EMPTY_DOUBLE_ARRAY = {};
+    public static final Double[] EMPTY_DOUBLE_OBJECT_ARRAY = {};
+    public static final Field[] EMPTY_FIELD_ARRAY = {};
+    public static final float[] EMPTY_FLOAT_ARRAY = {};
+    public static final Float[] EMPTY_FLOAT_OBJECT_ARRAY = {};
+    public static final int[] EMPTY_INT_ARRAY = {};
+    public static final Integer[] EMPTY_INTEGER_OBJECT_ARRAY = {};
+    public static final long[] EMPTY_LONG_ARRAY = {};
+    public static final Long[] EMPTY_LONG_OBJECT_ARRAY = {};
+    public static final Method[] EMPTY_METHOD_ARRAY = {};
+    public static final Object[] EMPTY_OBJECT_ARRAY = {};
+    public static final short[] EMPTY_SHORT_ARRAY = {};
+    public static final Short[] EMPTY_SHORT_OBJECT_ARRAY = {};
+    public static final String[] EMPTY_STRING_ARRAY = {};
+    public static final Throwable[] EMPTY_THROWABLE_ARRAY = {};
+    public static final Type[] EMPTY_TYPE_ARRAY = {};
+    public static final int INDEX_NOT_FOUND = -1;
+    @Deprecated public static int SOFT_MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+    public static final int SAFE_MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+
+    @Deprecated
+    public ArrayUtils() {
+    
+    }
+
+    public static Map<Object, Object> toMap(final Object[] array) {
+        if (array == null) {
+            return null;
+        }
+        final Map<Object, Object> map = new HashMap<>((int) (array.length * 1.5));
+        for (int i = 0; i < array.length; i++) {
+            final Object object = array[i];
+            if (object instanceof Map.Entry<?, ?>) {
+                final Map.Entry<?, ?> entry = (Map.Entry<?, ?>) object;
+                map.put(entry.getKey(), entry.getValue());
+            } else if (object instanceof Object[]) {
+                final Object[] entry = (Object[]) object;
+                if (entry.length < 2) {
+                    throw new IllegalArgumentException("Array element " + i + ", '"
+                        + object
+                        + "', has a length less than 2");
+                }
+                map.put(entry[0], entry[1]);
+            } else {
+                throw new IllegalArgumentException("Array element " + i + ", '"
+                        + object
+                        + "', is neither of type Map.Entry nor an Array");
+            }
+        }
+        return map;
+    }
+}
+
+Related classes used by it (only those used by the method, signatures only):
+(none)
+
+Fix the test class. Do not change the class under test. toMap is static: call it directly as ArrayUtils.toMap(...). Do not create a ArrayUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on ArrayUtils itself. Recompute every
+expected value by following the code of toMap step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

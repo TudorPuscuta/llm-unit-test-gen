@@ -1,0 +1,98 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "commons-cli",
+  "class" : "org.apache.commons.cli.OptionGroup",
+  "methods" : [ "setSelected" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.apache.commons.cli.Option" ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-cli\\org.apache.commons.cli.OptionGroup\\1127-150558_v080_randoop60_OptionGroup\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.cli.OptionGroup --testclass=org.apache.commons.cli.Option --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-cli\\org.apache.commons.cli.OptionGroup\\1127-150558_v080_randoop60_OptionGroup\\randoop_out --junit-package-name=org.apache.commons.cli --regression-test-basename=OptionGroupRandoopTest",
+  "randoopSeconds" : 63,
+  "testFiles" : 3,
+  "testsGenerated" : 1270,
+  "coverageBefore" : {
+    "setSelected" : {
+      "class" : {
+        "line" : {
+          "covered" : 24,
+          "total" : 37,
+          "pct" : 64.9
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 16,
+          "pct" : 37.5
+        },
+        "instruction" : {
+          "covered" : 78,
+          "total" : 136,
+          "pct" : 57.4
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 7,
+          "pct" : 85.7
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 14,
+          "total" : 26,
+          "pct" : 53.8
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 1270,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 1270,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "setSelected" : {
+      "class" : {
+        "line" : {
+          "covered" : 24,
+          "total" : 37,
+          "pct" : 64.9
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 16,
+          "pct" : 37.5
+        },
+        "instruction" : {
+          "covered" : 78,
+          "total" : 136,
+          "pct" : 57.4
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 7,
+          "pct" : 85.7
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 14,
+          "total" : 26,
+          "pct" : 53.8
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 85,
+  "workspaceKept" : false
+}

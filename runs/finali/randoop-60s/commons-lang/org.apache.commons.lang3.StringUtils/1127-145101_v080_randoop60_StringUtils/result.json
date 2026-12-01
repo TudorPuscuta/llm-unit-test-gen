@@ -1,0 +1,602 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "commons-lang",
+  "class" : "org.apache.commons.lang3.StringUtils",
+  "methods" : [ "difference", "normalizeSpace", "isMixedCase", "getDigits", "overlay", "rotate", "substringsBetween", "abbreviateMiddle" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.apache.commons.lang3.CharUtils" ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.StringUtils\\1127-145101_v080_randoop60_StringUtils\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.lang3.StringUtils --testclass=org.apache.commons.lang3.CharUtils --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.StringUtils\\1127-145101_v080_randoop60_StringUtils\\randoop_out --junit-package-name=org.apache.commons.lang3 --regression-test-basename=StringUtilsRandoopTest",
+  "randoopSeconds" : 67,
+  "testFiles" : 4,
+  "testsGenerated" : 1807,
+  "coverageBefore" : {
+    "difference" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 8,
+          "pct" : 62.5
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 15,
+          "total" : 21,
+          "pct" : 71.4
+        }
+      }
+    },
+    "normalizeSpace" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 19,
+          "total" : 20,
+          "pct" : 95.0
+        },
+        "branch" : {
+          "covered" : 14,
+          "total" : 16,
+          "pct" : 87.5
+        },
+        "instruction" : {
+          "covered" : 74,
+          "total" : 78,
+          "pct" : 94.9
+        }
+      }
+    },
+    "isMixedCase" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 16,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 13,
+          "total" : 14,
+          "pct" : 92.9
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 50,
+          "pct" : 100.0
+        }
+      }
+    },
+    "getDigits" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 12,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 45,
+          "pct" : 100.0
+        }
+      }
+    },
+    "overlay" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 18,
+          "total" : 22,
+          "pct" : 81.8
+        },
+        "branch" : {
+          "covered" : 14,
+          "total" : 18,
+          "pct" : 77.8
+        },
+        "instruction" : {
+          "covered" : 58,
+          "total" : 64,
+          "pct" : 90.6
+        }
+      }
+    },
+    "rotate" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 10,
+          "pct" : 90.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 8,
+          "pct" : 75.0
+        },
+        "instruction" : {
+          "covered" : 41,
+          "total" : 43,
+          "pct" : 95.3
+        }
+      }
+    },
+    "substringsBetween" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 18,
+          "total" : 23,
+          "pct" : 78.3
+        },
+        "branch" : {
+          "covered" : 11,
+          "total" : 16,
+          "pct" : 68.8
+        },
+        "instruction" : {
+          "covered" : 57,
+          "total" : 76,
+          "pct" : 75.0
+        }
+      }
+    },
+    "abbreviateMiddle" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 10,
+          "pct" : 80.0
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 10,
+          "pct" : 70.0
+        },
+        "instruction" : {
+          "covered" : 68,
+          "total" : 70,
+          "pct" : 97.1
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 1807,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 1807,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "difference" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 8,
+          "pct" : 62.5
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 15,
+          "total" : 21,
+          "pct" : 71.4
+        }
+      }
+    },
+    "normalizeSpace" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 19,
+          "total" : 20,
+          "pct" : 95.0
+        },
+        "branch" : {
+          "covered" : 14,
+          "total" : 16,
+          "pct" : 87.5
+        },
+        "instruction" : {
+          "covered" : 74,
+          "total" : 78,
+          "pct" : 94.9
+        }
+      }
+    },
+    "isMixedCase" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 16,
+          "total" : 16,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 13,
+          "total" : 14,
+          "pct" : 92.9
+        },
+        "instruction" : {
+          "covered" : 50,
+          "total" : 50,
+          "pct" : 100.0
+        }
+      }
+    },
+    "getDigits" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 12,
+          "total" : 12,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 45,
+          "pct" : 100.0
+        }
+      }
+    },
+    "overlay" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 18,
+          "total" : 22,
+          "pct" : 81.8
+        },
+        "branch" : {
+          "covered" : 14,
+          "total" : 18,
+          "pct" : 77.8
+        },
+        "instruction" : {
+          "covered" : 58,
+          "total" : 64,
+          "pct" : 90.6
+        }
+      }
+    },
+    "rotate" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 10,
+          "pct" : 90.0
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 8,
+          "pct" : 75.0
+        },
+        "instruction" : {
+          "covered" : 41,
+          "total" : 43,
+          "pct" : 95.3
+        }
+      }
+    },
+    "substringsBetween" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 18,
+          "total" : 23,
+          "pct" : 78.3
+        },
+        "branch" : {
+          "covered" : 11,
+          "total" : 16,
+          "pct" : 68.8
+        },
+        "instruction" : {
+          "covered" : 57,
+          "total" : 76,
+          "pct" : 75.0
+        }
+      }
+    },
+    "abbreviateMiddle" : {
+      "class" : {
+        "line" : {
+          "covered" : 1344,
+          "total" : 1620,
+          "pct" : 83.0
+        },
+        "branch" : {
+          "covered" : 931,
+          "total" : 1333,
+          "pct" : 69.8
+        },
+        "instruction" : {
+          "covered" : 5575,
+          "total" : 6660,
+          "pct" : 83.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 10,
+          "pct" : 80.0
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 10,
+          "pct" : 70.0
+        },
+        "instruction" : {
+          "covered" : 68,
+          "total" : 70,
+          "pct" : 97.1
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 124,
+  "workspaceKept" : false
+}

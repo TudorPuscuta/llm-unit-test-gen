@@ -1,0 +1,262 @@
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class StringUtilsLlmTest {
+
+    @Test
+    void testRotateNormalCase() {
+        // Input: "abcdef", shift: 2
+        // Logic: offset = -(2 % 6) = -2.
+        // substring(str, -2) -> chars from index -2 to end ("de")
+        // substring(str, 0, -2) -> chars from 0 to -2 ("abc")
+        // Result: "de" + "abc" = "deabc"
+        Assertions.assertEquals("deabc", StringUtils.rotate("abcdef", 2));
+    }
+
+    @Test
+    void testRotateNegativeShift() {
+        // Input: "abcdef", shift: -2
+        // Logic: offset = -(-2 % 6) = -(-2) = 2.
+        // substring(str, 2) -> chars from index 2 to end ("cdef")
+        // substring(str, 0, 2) -> chars from 0 to 2 ("ab")
+        // Result: "cdef" + "ab" = "cdefab"
+        Assertions.assertEquals("cdefab", StringUtils.rotate("abcdef", -2));
+    }
+
+    @Test
+    void testRotateShiftEqualsLength() {
+        // Input: "abcdef", shift: 6
+        // Logic: offset = -(6 % 6) = 0.
+        // substring(str, 0) -> entire string ("abcdef")
+        // substring(str, 0, 0) -> empty string ("")
+        // Result: "abcdef" + "" = "abcdef" (original string returned via early exit logic too)
+        Assertions.assertEquals("abcdef", StringUtils.rotate("abcdef", 6));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLength() {
+        // Input: "abcdef", shift: -6
+        // Logic: offset = -(-6 % 6) = -(0) = 0.
+        // substring(str, 0) -> entire string ("abcdef")
+        // substring(str, 0, 0) -> empty string ("")
+        // Result: "abcdef" + "" = "abcdef" (original string returned via early exit logic too)
+        Assertions.assertEquals("abcdef", StringUtils.rotate("abcdef", -6));
+    }
+
+    @Test
+    void testRotateEmptyString() {
+        // Input: "", shift: 5
+        // Logic: strLen == 0 triggers early return.
+        // Result: ""
+        Assertions.assertEquals("", StringUtils.rotate("", 5));
+    }
+
+    @Test
+    void testRotateNullString() {
+        // Input: null, shift: 5
+        // Logic: str == null triggers early return.
+        // Result: null
+        Assertions.assertNull(StringUtils.rotate(null, 5));
+    }
+
+    @Test
+    void testRotateShiftZero() {
+        // Input: "abcdef", shift: 0
+        // Logic: shift == 0 triggers early return.
+        // Result: "abcdef"
+        Assertions.assertEquals("abcdef", StringUtils.rotate("abcdef", 0));
+    }
+
+    @Test
+    void testRotateLargeShift() {
+        // Input: "abc", shift: 10
+        // Logic: offset = -(10 % 3) = -(1) = -1.
+        // substring(str, -1) -> chars from index -1 to end ("c")
+        // substring(str, 0, -1) -> chars from 0 to -1 ("ab")
+        // Result: "c" + "ab" = "cab"
+        Assertions.assertEquals("cab", StringUtils.rotate("abc", 10));
+    }
+
+    @Test
+    void testRotateLargeNegativeShift() {
+        // Input: "abc", shift: -10
+        // Logic: offset = -(-10 % 3) = -(-1) = 1.
+        // substring(str, 1) -> chars from index 1 to end ("bc")
+        // substring(str, 0, 1) -> chars from 0 to 1 ("a")
+        // Result: "bc" + "a" = "bca"
+        Assertions.assertEquals("bca", StringUtils.rotate("abc", -10));
+    }
+
+    @Test
+    void testRotateSingleChar() {
+        // Input: "a", shift: 5
+        // Logic: offset = -(5 % 1) = 0.
+        // substring(str, 0) -> "a"
+        // substring(str, 0, 0) -> ""
+        // Result: "a" + "" = "a"
+        Assertions.assertEquals("a", StringUtils.rotate("a", 5));
+    }
+
+    @Test
+    void testRotateSingleCharNegativeShift() {
+        // Input: "a", shift: -5
+        // Logic: offset = -(-5 % 1) = -(0) = 0.
+        // substring(str, 0) -> "a"
+        // substring(str, 0, 0) -> ""
+        // Result: "a" + "" = "a"
+        Assertions.assertEquals("a", StringUtils.rotate("a", -5));
+    }
+
+    @Test
+    void testRotateShiftOne() {
+        // Input: "abc", shift: 1
+        // Logic: offset = -(1 % 3) = -1.
+        // substring(str, -1) -> chars from index -1 to end ("c")
+        // substring(str, 0, -1) -> chars from 0 to -1 ("ab")
+        // Result: "c" + "ab" = "cab"
+        Assertions.assertEquals("cab", StringUtils.rotate("abc", 1));
+    }
+
+    @Test
+    void testRotateShiftMinusOne() {
+        // Input: "abc", shift: -1
+        // Logic: offset = -(-1 % 3) = -(-1) = 1.
+        // substring(str, 1) -> chars from index 1 to end ("bc")
+        // substring(str, 0, 1) -> chars from 0 to 1 ("a")
+        // Result: "bc" + "a" = "bca"
+        Assertions.assertEquals("bca", StringUtils.rotate("abc", -1));
+    }
+
+    @Test
+    void testRotateShiftEqualsLengthMinusOne() {
+        // Input: "abcdef", shift: 5
+        // Logic: offset = -(5 % 6) = -5.
+        // substring(str, -5) -> chars from index -5 to end ("cdef")
+        // substring(str, 0, -5) -> chars from 0 to -5 ("ab")
+        // Result: "cdef" + "ab" = "cdefab"
+        Assertions.assertEquals("cdefab", StringUtils.rotate("abcdef", 5));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLengthMinusOne() {
+        // Input: "abcdef", shift: -5
+        // Logic: offset = -(-5 % 6) = -(-5) = 5.
+        // substring(str, 5) -> chars from index 5 to end ("f")
+        // substring(str, 0, 5) -> chars from 0 to 5 ("abcde")
+        // Result: "f" + "abcde" = "fabcde"
+        Assertions.assertEquals("fabcde", StringUtils.rotate("abcdef", -5));
+    }
+
+    @Test
+    void testRotateShiftEqualsLengthPlusOne() {
+        // Input: "abcdef", shift: 7
+        // Logic: offset = -(7 % 6) = -(1) = -1.
+        // substring(str, -1) -> chars from index -1 to end ("f")
+        // substring(str, 0, -1) -> chars from 0 to -1 ("abcde")
+        // Result: "f" + "abcde" = "fabcde"
+        Assertions.assertEquals("fabcde", StringUtils.rotate("abcdef", 7));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLengthPlusOne() {
+        // Input: "abcdef", shift: -7
+        // Logic: offset = -(-7 % 6) = -(-1) = 1.
+        // substring(str, 1) -> chars from index 1 to end ("bcdef")
+        // substring(str, 0, 1) -> chars from 0 to 1 ("a")
+        // Result: "bcdef" + "a" = "bcdefa"
+        Assertions.assertEquals("bcdefa", StringUtils.rotate("abcdef", -7));
+    }
+
+    @Test
+    void testRotateShiftEqualsLengthMinusTwo() {
+        // Input: "abcdef", shift: 4
+        // Logic: offset = -(4 % 6) = -4.
+        // substring(str, -4) -> chars from index -4 to end ("def")
+        // substring(str, 0, -4) -> chars from 0 to -4 ("abc")
+        // Result: "def" + "abc" = "defabc"
+        Assertions.assertEquals("defabc", StringUtils.rotate("abcdef", 4));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLengthMinusTwo() {
+        // Input: "abcdef", shift: -4
+        // Logic: offset = -(-4 % 6) = -(-4) = 4.
+        // substring(str, 4) -> chars from index 4 to end ("ef")
+        // substring(str, 0, 4) -> chars from 0 to 4 ("abcd")
+        // Result: "ef" + "abcd" = "efabcd"
+        Assertions.assertEquals("efabcd", StringUtils.rotate("abcdef", -4));
+    }
+
+    @Test
+    void testRotateShiftEqualsLengthMinusThree() {
+        // Input: "abcdef", shift: 3
+        // Logic: offset = -(3 % 6) = -3.
+        // substring(str, -3) -> chars from index -3 to end ("def")
+        // substring(str, 0, -3) -> chars from 0 to -3 ("abc")
+        // Result: "def" + "abc" = "defabc"
+        Assertions.assertEquals("defabc", StringUtils.rotate("abcdef", 3));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLengthMinusThree() {
+        // Input: "abcdef", shift: -3
+        // Logic: offset = -(-3 % 6) = -(-3) = 3.
+        // substring(str, 3) -> chars from index 3 to end ("def")
+        // substring(str, 0, 3) -> chars from 0 to 3 ("abc")
+        // Result: "def" + "abc" = "defabc"
+        Assertions.assertEquals("defabc", StringUtils.rotate("abcdef", -3));
+    }
+
+    @Test
+    void testRotateShiftEqualsLengthMinusFour() {
+        // Input: "abcdef", shift: 2
+        // Logic: offset = -(2 % 6) = -2.
+        // substring(str, -2) -> chars from index -2 to end ("ef")
+        // substring(str, 0, -2) -> chars from 0 to -2 ("abcd")
+        // Result: "ef" + "abcd" = "efabcd"
+        Assertions.assertEquals("efabcd", StringUtils.rotate("abcdef", 2));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLengthMinusFour() {
+        // Input: "abcdef", shift: -2
+        // Logic: offset = -(-2 % 6) = -(-2) = 2.
+        // substring(str, 2) -> chars from index 2 to end ("cdef")
+        // substring(str, 0, 2) -> chars from 0 to 2 ("ab")
+        // Result: "cdef" + "ab" = "cdefab"
+        Assertions.assertEquals("cdefab", StringUtils.rotate("abcdef", -2));
+    }
+
+    @Test
+    void testRotateShiftEqualsLengthMinusFive() {
+        // Input: "abcdef", shift: 1
+        // Logic: offset = -(1 % 6) = -1.
+        // substring(str, -1) -> chars from index -1 to end ("f")
+        // substring(str, 0, -1) -> chars from 0 to -1 ("abcde")
+        // Result: "f" + "abcde" = "fabcde"
+        Assertions.assertEquals("fabcde", StringUtils.rotate("abcdef", 1));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLengthMinusFive() {
+        // Input: "abcdef", shift: -1
+        // Logic: offset = -(-1 % 6) = -(-1) = 1.
+        // substring(str, 1) -> chars from index 1 to end ("bcdef")
+        // substring(str, 0, 1) -> chars from 0 to 1 ("a")
+        // Result: "bcdef" + "a" = "bcdefa"
+        Assertions.assertEquals("bcdefa", StringUtils.rotate("abcdef", -1));
+    }
+
+    @Test
+    void testRotateShiftEqualsLengthMinusSix() {
+        // Input: "abcdef", shift: 0
+        // Logic: shift == 0 triggers early return.
+        // Result: "abcdef"
+        Assertions.assertEquals("abcdef", StringUtils.rotate("abcdef", 0));
+    }
+
+    @Test
+    void testRotateShiftEqualsNegativeLengthMinusSix() {
+        // Input: "abcdef", shift: -6

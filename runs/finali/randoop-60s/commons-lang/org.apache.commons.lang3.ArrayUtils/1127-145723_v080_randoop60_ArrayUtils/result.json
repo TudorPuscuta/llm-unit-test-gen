@@ -1,0 +1,170 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "commons-lang",
+  "class" : "org.apache.commons.lang3.ArrayUtils",
+  "methods" : [ "toMap", "startsWith" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.apache.commons.lang3.mutable.MutableInt" ],
+  "randoopCommand" : "java -classpath C:\\tools\\randoop-4.3.4\\randoop-all-4.3.4.jar;C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.ArrayUtils\\1127-145723_v080_randoop60_ArrayUtils\\workspace\\target\\classes randoop.main.Main gentests --testclass=org.apache.commons.lang3.ArrayUtils --testclass=org.apache.commons.lang3.mutable.MutableInt --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\commons-lang\\org.apache.commons.lang3.ArrayUtils\\1127-145723_v080_randoop60_ArrayUtils\\randoop_out --junit-package-name=org.apache.commons.lang3 --regression-test-basename=ArrayUtilsRandoopTest",
+  "randoopSeconds" : 75,
+  "testFiles" : 1,
+  "testsGenerated" : 335,
+  "coverageBefore" : {
+    "toMap" : {
+      "class" : {
+        "line" : {
+          "covered" : 1223,
+          "total" : 1954,
+          "pct" : 62.6
+        },
+        "branch" : {
+          "covered" : 729,
+          "total" : 1446,
+          "pct" : 50.4
+        },
+        "instruction" : {
+          "covered" : 5434,
+          "total" : 8785,
+          "pct" : 61.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 2,
+          "total" : 16,
+          "pct" : 12.5
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 10,
+          "pct" : 10.0
+        },
+        "instruction" : {
+          "covered" : 4,
+          "total" : 98,
+          "pct" : 4.1
+        }
+      }
+    },
+    "startsWith" : {
+      "class" : {
+        "line" : {
+          "covered" : 1223,
+          "total" : 1954,
+          "pct" : 62.6
+        },
+        "branch" : {
+          "covered" : 729,
+          "total" : 1446,
+          "pct" : 50.4
+        },
+        "instruction" : {
+          "covered" : 5434,
+          "total" : 8785,
+          "pct" : 61.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 13,
+          "pct" : 69.2
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 14,
+          "pct" : 57.1
+        },
+        "instruction" : {
+          "covered" : 35,
+          "total" : 47,
+          "pct" : 74.5
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 333,
+  "testsRemovedFailing" : 3,
+  "testsKept" : 332,
+  "pruning" : "PRUNED_PASS",
+  "coverage" : {
+    "toMap" : {
+      "class" : {
+        "line" : {
+          "covered" : 1222,
+          "total" : 1954,
+          "pct" : 62.5
+        },
+        "branch" : {
+          "covered" : 728,
+          "total" : 1446,
+          "pct" : 50.3
+        },
+        "instruction" : {
+          "covered" : 5432,
+          "total" : 8785,
+          "pct" : 61.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 2,
+          "total" : 16,
+          "pct" : 12.5
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 10,
+          "pct" : 10.0
+        },
+        "instruction" : {
+          "covered" : 4,
+          "total" : 98,
+          "pct" : 4.1
+        }
+      }
+    },
+    "startsWith" : {
+      "class" : {
+        "line" : {
+          "covered" : 1222,
+          "total" : 1954,
+          "pct" : 62.5
+        },
+        "branch" : {
+          "covered" : 728,
+          "total" : 1446,
+          "pct" : 50.3
+        },
+        "instruction" : {
+          "covered" : 5432,
+          "total" : 8785,
+          "pct" : 61.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 13,
+          "pct" : 69.2
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 14,
+          "pct" : 57.1
+        },
+        "instruction" : {
+          "covered" : 35,
+          "total" : 47,
+          "pct" : 74.5
+        }
+      }
+    }
+  },
+  "outcome" : "TEST_FAILURE",
+  "totalSeconds" : 276,
+  "workspaceKept" : false
+}

@@ -1,0 +1,115 @@
+You wrote a JUnit 5 test class for the method toCharArray of the class
+CharSequenceUtils, but some of its tests fail.
+
+Failing tests:
+testToCharArray_NullInput: AssertionFailedError: Expected toCharArray to throw NullPointerException for null input ==> Expected java.lang.NullPointerException to be thrown, but nothing was thrown.  (at CharSequenceUtilsLlmTest.java:42)
+    line 42: Assertions.assertThrows(NullPointerException.class, () -> {
+
+Your test class:
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class CharSequenceUtilsLlmTest {
+
+    @Test
+    public void testToCharArray_NormalCase() {
+        CharSequence source = "Hello, World!";
+        char[] expected = {'H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'};
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return the correct array for a normal string");
+    }
+
+    @Test
+    public void testToCharArray_EmptyString() {
+        CharSequence source = "";
+        char[] expected = ArrayUtils.EMPTY_CHAR_ARRAY;
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return an empty array for an empty string");
+    }
+
+    @Test
+    public void testToCharArray_StringBuilder() {
+        CharSequence source = new StringBuilder("Hello, World!");
+        char[] expected = {'H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'};
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return the correct array for a StringBuilder");
+    }
+
+    @Test
+    public void testToCharArray_StringBuffer() {
+        CharSequence source = new StringBuffer("Hello, World!");
+        char[] expected = {'H', 'e', 'l', 'l', 'o', ',', ' ', 'W', 'o', 'r', 'l', 'd', '!'};
+        char[] result = CharSequenceUtils.toCharArray(source);
+        Assertions.assertArrayEquals(expected, result, "Expected toCharArray to return the correct array for a StringBuffer");
+    }
+
+    @Test
+    public void testToCharArray_NullInput() {
+        Assertions.assertThrows(NullPointerException.class, () -> {
+            CharSequenceUtils.toCharArray(null);
+        }, "Expected toCharArray to throw NullPointerException for null input");
+    }
+}
+
+
+Class under test (CharSequenceUtils): fields, constructors and the method toCharArray
+in full; the bodies of the other methods are omitted.
+public class CharSequenceUtils {
+    private static final int NOT_FOUND = -1;
+    private static final boolean STRING_FOLDS_SUPPLEMENTARY_CASE = ...;
+    static final int TO_STRING_LIMIT = 16;
+
+    @Deprecated
+    public CharSequenceUtils() {
+    
+    }
+
+    public static char[] toCharArray(final CharSequence source) {
+    
+        final int len = StringUtils.length(source);
+        if (len == 0) {
+            return ArrayUtils.EMPTY_CHAR_ARRAY;
+        }
+        if (source instanceof String) {
+            return ((String) source).toCharArray();
+        }
+        if (source instanceof StringBuilder) {
+            final char[] array = new char[len];
+            ((StringBuilder) source).getChars(0, len, array, 0);
+            return array;
+        }
+        if (source instanceof StringBuffer) {
+            final char[] array = new char[len];
+            ((StringBuffer) source).getChars(0, len, array, 0);
+            return array;
+        }
+        final char[] array = new char[len];
+        for (int i = 0; i < len; i++) {
+            array[i] = source.charAt(i);
+        }
+        return array;
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// StringUtils.java
+public class StringUtils {
+    public static int length(final CharSequence cs);
+    // other members omitted
+}
+
+// ArrayUtils.java
+public class ArrayUtils {
+    // other members omitted
+}
+
+Fix the test class. Do not change the class under test. toCharArray is static: call it directly as CharSequenceUtils.toCharArray(...). Do not create a CharSequenceUtils object (its constructor may be private) and do not use Mockito.
+Never use @Mock, @Spy, mock() or spy() on CharSequenceUtils itself. Recompute every
+expected value by following the code of toCharArray step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.
+
+Important: Your previous fix did not change the code and the same errors remain. You must change the code to fix them.

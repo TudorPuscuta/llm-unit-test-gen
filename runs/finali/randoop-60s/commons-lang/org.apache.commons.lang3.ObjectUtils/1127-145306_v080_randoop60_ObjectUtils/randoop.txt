@@ -1,0 +1,799 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 2 classes.
+PUBLIC MEMBERS=201
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-11-27T13:53:20.793153500Z     36,2M used)
+Progress update: steps=1000, test inputs generated=896, failing inputs=0      (2026-11-27T13:53:59.374823100Z     125M used)
+Progress update: steps=1643, test inputs generated=1492, failing inputs=0      (2026-11-27T13:54:20.795256400Z     113M used)
+Normal method executions: 217533
+Exceptional method executions: 230
+
+Average method execution time (normal termination):      0,00106
+Average method execution time (exceptional termination): 0,181
+Approximate memory usage 113M
+Explorer = ForwardGenerator(steps: 1643, null steps: 151, num_sequences_generated: 1492;
+    allSequences: 1492, regresson seqs: 1442, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 50;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 194)
+
+About to look for failing assertions in 832 regression sequences.
+
+Regression test output:
+Regression test count: 832
+Writing regression JUnit tests...
+                                                                                                                                                                                                       JUnit version 4.13.2
+..........................E....................E.................................E.....................E................E.........E..E......................E.........E......E.E.......E......E...E.......E...E...E....E.E..E..E...E.............E.....E...................E.E...............................................E...............E........................E.........E......E...E...E..........E....E.........E.E..E..E......E......E..........E...........E.E.........E........E.E............E.E..............E...E.E......................................
+Time: 0,177
+There were 52 failures:
+1) test026(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test026(ObjectUtilsRandoopTest0.java:353)
+2) test046(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test046(ObjectUtilsRandoopTest0.java:760)
+3) test079(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '65e579dc' != '6344afcd' expected:<6[5e579dc]> but was:<6[344afcd]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test079(ObjectUtilsRandoopTest0.java:1393)
+4) test100(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test100(ObjectUtilsRandoopTest0.java:1943)
+5) test116(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '449b2d27' != '6c18bbf1' expected:<[449b2d27]> but was:<[6c18bbf1]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test116(ObjectUtilsRandoopTest0.java:2383)
+6) test125(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '42f30e0a' != '3a8425b1' expected:<[42f30e0a]> but was:<[3a8425b1]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test125(ObjectUtilsRandoopTest0.java:2700)
+7) test127(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '46f5f779' != '20ae2b62' expected:<[46f5f779]> but was:<[20ae2b62]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test127(ObjectUtilsRandoopTest0.java:2819)
+8) test149(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '4f4a7090' != 'd9cce07' expected:<[4f4a7090]> but was:<[d9cce07]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test149(ObjectUtilsRandoopTest0.java:3444)
+9) test158(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test158(ObjectUtilsRandoopTest0.java:3738)
+10) test164(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5d3411d' != '1aebb978' expected:<[5d3411d]> but was:<[1aebb978]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test164(ObjectUtilsRandoopTest0.java:3900)
+11) test165(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test165(ObjectUtilsRandoopTest0.java:3924)
+12) test172(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test172(ObjectUtilsRandoopTest0.java:4116)
+13) test178(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5fe5c6f' != '49302568' expected:<[5fe5c6f]> but was:<[49302568]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test178(ObjectUtilsRandoopTest0.java:4231)
+14) test181(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '6979e8cb' != '48f2458c' expected:<[6979e8cb]> but was:<[48f2458c]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test181(ObjectUtilsRandoopTest0.java:4394)
+15) test188(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5c0369c4' != '309499cd' expected:<[5c0369c4]> but was:<[309499cd]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test188(ObjectUtilsRandoopTest0.java:4622)
+16) test191(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '50675690' != '7ba366bc' expected:<[50675690]> but was:<[7ba366bc]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test191(ObjectUtilsRandoopTest0.java:4791)
+17) test194(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '2d6a9952' != '48140083' expected:<[2d6a9952]> but was:<[48140083]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test194(ObjectUtilsRandoopTest0.java:4921)
+18) test198(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '3930015a' != '501d141d' expected:<[3930015a]> but was:<[501d141d]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test198(ObjectUtilsRandoopTest0.java:5091)
+19) test199(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test199(ObjectUtilsRandoopTest0.java:5115)
+20) test201(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '629f0666' != '1d06a483' expected:<[629f0666]> but was:<[1d06a483]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test201(ObjectUtilsRandoopTest0.java:5224)
+21) test203(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '224aed64' != '50afabff' expected:<[224aed64]> but was:<[50afabff]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test203(ObjectUtilsRandoopTest0.java:5319)
+22) test206(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test206(ObjectUtilsRandoopTest0.java:5383)
+23) test219(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '2ac1fdc4' != 'c7cf8c4' expected:<[2ac1fd]c4> but was:<[c7cf8]c4>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test219(ObjectUtilsRandoopTest0.java:5850)
+24) test224(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5f150435' != '3669422e' expected:<[5f150435]> but was:<[3669422e]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test224(ObjectUtilsRandoopTest0.java:6038)
+25) test243(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'f5f2bb7' != '14a6e40d' expected:<[f5f2bb7]> but was:<[14a6e40d]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test243(ObjectUtilsRandoopTest0.java:6669)
+26) test244(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test244(ObjectUtilsRandoopTest0.java:6697)
+27) test291(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '71f2a7d5' != '6107b272' expected:<[71f2a7d5]> but was:<[6107b272]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test291(ObjectUtilsRandoopTest0.java:8163)
+28) test306(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '4b6995df' != '50cdf74a' expected:<[4b6995df]> but was:<[50cdf74a]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test306(ObjectUtilsRandoopTest0.java:8714)
+29) test330(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test330(ObjectUtilsRandoopTest0.java:9625)
+30) test339(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test339(ObjectUtilsRandoopTest0.java:9967)
+31) test345(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test345(ObjectUtilsRandoopTest0.java:10099)
+32) test348(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test348(ObjectUtilsRandoopTest0.java:10177)
+33) test351(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '61443d8f' != '1d43d060' expected:<[61443d8f]> but was:<[1d43d060]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test351(ObjectUtilsRandoopTest0.java:10323)
+34) test361(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test361(ObjectUtilsRandoopTest0.java:10583)
+35) test365(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test365(ObjectUtilsRandoopTest0.java:10667)
+36) test374(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '63d4e2ba' != '7f4a9a8b' expected:<[63d4e2ba]> but was:<[7f4a9a8b]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test374(ObjectUtilsRandoopTest0.java:10906)
+37) test375(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test375(ObjectUtilsRandoopTest0.java:10947)
+38) test377(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test377(ObjectUtilsRandoopTest0.java:11008)
+39) test379(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test379(ObjectUtilsRandoopTest0.java:11061)
+40) test385(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test385(ObjectUtilsRandoopTest0.java:11248)
+41) test391(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '7006c658' != 'fc33baa' expected:<[7006c658]> but was:<[fc33baa]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test391(ObjectUtilsRandoopTest0.java:11483)
+42) test401(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test401(ObjectUtilsRandoopTest0.java:11745)
+43) test412(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '3aa9e816' != '3629301d' expected:<3[aa9e816]> but was:<3[629301d]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test412(ObjectUtilsRandoopTest0.java:12117)
+44) test413(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test413(ObjectUtilsRandoopTest0.java:12163)
+45) test422(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '3ab39c39' != '609cdf41' expected:<[3ab39c39]> but was:<[609cdf41]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test422(ObjectUtilsRandoopTest0.java:12495)
+46) test430(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '2eee9593' != '4241c77d' expected:<[2eee9593]> but was:<[4241c77d]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test430(ObjectUtilsRandoopTest0.java:12687)
+47) test431(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test431(ObjectUtilsRandoopTest0.java:12745)
+48) test443(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '546a03af' != '2514af68' expected:<[546a03af]> but was:<[2514af68]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test443(ObjectUtilsRandoopTest0.java:13190)
+49) test444(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '6ad5c04e' != '1a02effb' expected:<[6ad5c04e]> but was:<[1a02effb]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test444(ObjectUtilsRandoopTest0.java:13236)
+50) test458(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '6833ce2c' != '210c977c' expected:<[6833ce2]c> but was:<[210c977]c>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test458(ObjectUtilsRandoopTest0.java:13697)
+51) test461(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '2aaf7cc2' != '743ff10b' expected:<[2aaf7cc2]> but was:<[743ff10b]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test461(ObjectUtilsRandoopTest0.java:13888)
+52) test462(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '6e3c1e69' != '86290e3' expected:<[6e3c1e69]> but was:<[86290e3]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test462(ObjectUtilsRandoopTest0.java:13992)
+
+FAILURES!!!
+Tests run: 500,  Failures: 52
+JUnit version 4.13.2
+...............................................................................E..............................................E........................E.......................................E...E..........E.......................E.........................................................................................................................................................E..............E........................................E............E...............E....E......................................
+Time: 0,166
+There were 13 failures:
+1) test079(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '27abe2cd' != '6344afcd' expected:<[27abe2]cd> but was:<[6344af]cd>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test079(ObjectUtilsRandoopTest0.java:1403)
+2) test125(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5b1d2887' != '570dcda4' expected:<5[b1d2887]> but was:<5[70dcda4]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test125(ObjectUtilsRandoopTest0.java:2725)
+3) test149(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '4f4a7090' != 'd9cce07' expected:<[4f4a7090]> but was:<[d9cce07]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test149(ObjectUtilsRandoopTest0.java:3454)
+4) test188(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5c0369c4' != '309499cd' expected:<[5c0369c4]> but was:<[309499cd]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test188(ObjectUtilsRandoopTest0.java:4632)
+5) test191(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '50675690' != '7ba366bc' expected:<[50675690]> but was:<[7ba366bc]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test191(ObjectUtilsRandoopTest0.java:4801)
+6) test201(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '629f0666' != '1d06a483' expected:<[629f0666]> but was:<[1d06a483]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test201(ObjectUtilsRandoopTest0.java:5234)
+7) test224(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5f150435' != '3669422e' expected:<[5f150435]> but was:<[3669422e]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test224(ObjectUtilsRandoopTest0.java:6048)
+8) test377(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+java.lang.AssertionError: '18' != '-1'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test377(ObjectUtilsRandoopTest0.java:11012)
+9) test391(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '7006c658' != 'fc33baa' expected:<[7006c658]> but was:<[fc33baa]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test391(ObjectUtilsRandoopTest0.java:11493)
+10) test431(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: 'cc3298e3' != '7c49936' expected:<[cc3298e3]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test431(ObjectUtilsRandoopTest0.java:12758)
+11) test443(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '546a03af' != '2514af68' expected:<[546a03af]> but was:<[2514af68]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test443(ObjectUtilsRandoopTest0.java:13200)
+12) test458(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '6833ce2c' != '210c977c' expected:<[6833ce2]c> but was:<[210c977]c>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test458(ObjectUtilsRandoopTest0.java:13707)
+13) test462(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '6e3c1e69' != '86290e3' expected:<[6e3c1e69]> but was:<[86290e3]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test462(ObjectUtilsRandoopTest0.java:14002)
+
+FAILURES!!!
+Tests run: 500,  Failures: 13
+JUnit version 4.13.2
+............................................................................................................................................................................................E...E........................................................................................................................................................................................................E........................................E............E.........................................................
+Time: 0,159
+There were 5 failures:
+1) test188(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+java.lang.AssertionError: '-655183746' != '1752081241'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test188(ObjectUtilsRandoopTest0.java:4636)
+2) test191(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+java.lang.AssertionError: '-655792759' != '210414397'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test191(ObjectUtilsRandoopTest0.java:4805)
+3) test391(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+java.lang.AssertionError: '728426548' != '1367086592'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test391(ObjectUtilsRandoopTest0.java:11497)
+4) test431(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+arrays first differed at element [17]; expected:<a> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test431(ObjectUtilsRandoopTest0.java:12764)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<a> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+5) test443(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+java.lang.AssertionError: '-624246126' != '1035641002'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test443(ObjectUtilsRandoopTest0.java:13204)
+
+FAILURES!!!
+Tests run: 500,  Failures: 5
+JUnit version 4.13.2
+...............................................................................................................................................................................................E.....................................................................................................................................................................................................................................................................................................................
+Time: 0,177
+There was 1 failure:
+1) test191(org.apache.commons.lang3.ObjectUtilsRandoopTest0)
+org.junit.ComparisonFailure: '5d3411d' != '356e50d' expected:<[5d3411]d> but was:<[356e50]d>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest0.test191(ObjectUtilsRandoopTest0.java:4807)
+
+FAILURES!!!
+Tests run: 500,  Failures: 1
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.ObjectUtils\1127-145306_v080_randoop60_ObjectUtils\randoop_out\org\apache\commons\lang3\ObjectUtilsRandoopTest0.java
+JUnit version 4.13.2
+......E..E..........................E...E.E....E..E.E..E...........E.E...E........E.E..E.E.E....E.E..................E........E..E.....................E...E..E..E.E...E..E..E.E..E..E..E..........E..E....E.....E.......................E............E.....E....E.....E........E................E..E.......E.E..E..................E.......E...........................E.........E...E....E..E....E.
+Time: 0,15
+There were 57 failures:
+1) test506(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '64b8f8f4' != '4161d961' expected:<[64b8f8f4]> but was:<[4161d961]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test506(ObjectUtilsRandoopTest1.java:239)
+2) test508(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test508(ObjectUtilsRandoopTest1.java:336)
+3) test534(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '27082746' != '48c2e2c0' expected:<[27082746]> but was:<[48c2e2c0]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test534(ObjectUtilsRandoopTest1.java:1242)
+4) test537(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test537(ObjectUtilsRandoopTest1.java:1347)
+5) test538(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test538(ObjectUtilsRandoopTest1.java:1388)
+6) test542(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '7bfcd12c' != '2db529cb' expected:<[7bfcd12c]> but was:<[2db529cb]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test542(ObjectUtilsRandoopTest1.java:1475)
+7) test544(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test544(ObjectUtilsRandoopTest1.java:1595)
+8) test545(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test545(ObjectUtilsRandoopTest1.java:1651)
+9) test547(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test547(ObjectUtilsRandoopTest1.java:1682)
+10) test558(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '5b1d2887' != '47954f55' expected:<[5b1d2887]> but was:<[47954f55]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test558(ObjectUtilsRandoopTest1.java:2037)
+11) test559(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test559(ObjectUtilsRandoopTest1.java:2063)
+12) test562(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test562(ObjectUtilsRandoopTest1.java:2182)
+13) test570(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test570(ObjectUtilsRandoopTest1.java:2347)
+14) test571(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test571(ObjectUtilsRandoopTest1.java:2384)
+15) test573(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test573(ObjectUtilsRandoopTest1.java:2489)
+16) test574(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '5a42bbf4' != '72c97d87' expected:<[5a42bbf4]> but was:<[72c97d87]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test574(ObjectUtilsRandoopTest1.java:2588)
+17) test575(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '18ef96' != '29db4f21' expected:<[18ef96]> but was:<[29db4f21]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test575(ObjectUtilsRandoopTest1.java:2695)
+18) test579(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test579(ObjectUtilsRandoopTest1.java:2823)
+19) test580(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '6aceb1a5' != '233975b2' expected:<[6aceb1a5]> but was:<[233975b2]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test580(ObjectUtilsRandoopTest1.java:2877)
+20) test598(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test598(ObjectUtilsRandoopTest1.java:3429)
+21) test606(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test606(ObjectUtilsRandoopTest1.java:3696)
+22) test608(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test608(ObjectUtilsRandoopTest1.java:3742)
+23) test629(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test629(ObjectUtilsRandoopTest1.java:4337)
+24) test632(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test632(ObjectUtilsRandoopTest1.java:4442)
+25) test634(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test634(ObjectUtilsRandoopTest1.java:4496)
+26) test636(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test636(ObjectUtilsRandoopTest1.java:4601)
+27) test637(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '67117f44' != '3239bf16' expected:<[67117f44]> but was:<[3239bf16]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test637(ObjectUtilsRandoopTest1.java:4693)
+28) test640(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test640(ObjectUtilsRandoopTest1.java:4771)
+29) test642(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '2471cca7' != '5a8b370' expected:<[2471cca7]> but was:<[5a8b370]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test642(ObjectUtilsRandoopTest1.java:4854)
+30) test644(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '6979e8cb' != '48f90823' expected:<[6979e8cb]> but was:<[48f90823]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test644(ObjectUtilsRandoopTest1.java:4959)
+31) test645(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '763d9750' != 'fd2defd' expected:<[763d9750]> but was:<[fd2defd]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test645(ObjectUtilsRandoopTest1.java:5044)
+32) test647(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test647(ObjectUtilsRandoopTest1.java:5128)
+33) test649(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '2be94b0f' != '717f6f1e' expected:<[2be94b0f]> but was:<[717f6f1e]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test649(ObjectUtilsRandoopTest1.java:5215)
+34) test651(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: 'd70c109' != '2eee15e' expected:<[d70c109]> but was:<[2eee15e]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test651(ObjectUtilsRandoopTest1.java:5311)
+35) test661(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test661(ObjectUtilsRandoopTest1.java:5766)
+36) test663(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '31b7dea0' != '76c81a79' expected:<[31b7dea0]> but was:<[76c81a79]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test663(ObjectUtilsRandoopTest1.java:5841)
+37) test667(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test667(ObjectUtilsRandoopTest1.java:5945)
+38) test672(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test672(ObjectUtilsRandoopTest1.java:6085)
+39) test695(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test695(ObjectUtilsRandoopTest1.java:6932)
+40) test707(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test707(ObjectUtilsRandoopTest1.java:7375)
+41) test712(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '629f0666' != '87ba7f6' expected:<[629f066]6> but was:<[87ba7f]6>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test712(ObjectUtilsRandoopTest1.java:7480)
+42) test716(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test716(ObjectUtilsRandoopTest1.java:7722)
+43) test721(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '1ff8b8f' != '331498cc' expected:<[1ff8b8f]> but was:<[331498cc]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test721(ObjectUtilsRandoopTest1.java:7893)
+44) test729(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test729(ObjectUtilsRandoopTest1.java:8109)
+45) test745(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test745(ObjectUtilsRandoopTest1.java:8678)
+46) test747(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test747(ObjectUtilsRandoopTest1.java:8760)
+47) test754(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '71e7a66b' != '27de4b37' expected:<[71e7a66b]> but was:<[27de4b37]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test754(ObjectUtilsRandoopTest1.java:9009)
+48) test755(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '5f150435' != '148d6aaa' expected:<[5f150435]> but was:<[148d6aaa]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test755(ObjectUtilsRandoopTest1.java:9071)
+49) test757(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test757(ObjectUtilsRandoopTest1.java:9151)
+50) test775(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test775(ObjectUtilsRandoopTest1.java:9742)
+51) test782(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test782(ObjectUtilsRandoopTest1.java:10051)
+52) test809(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '483bf400' != '7383ab81' expected:<[483bf400]> but was:<[7383ab81]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test809(ObjectUtilsRandoopTest1.java:11055)
+53) test818(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test818(ObjectUtilsRandoopTest1.java:11349)
+54) test821(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '21a06946' != 'e037154' expected:<[21a06946]> but was:<[e037154]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test821(ObjectUtilsRandoopTest1.java:11401)
+55) test825(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '25618e91' != '52074a7' expected:<[25618e91]> but was:<[52074a7]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test825(ObjectUtilsRandoopTest1.java:11580)
+56) test827(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '7a92922' != '29f2b79f' expected:<[7a92922]> but was:<[29f2b79f]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test827(ObjectUtilsRandoopTest1.java:11704)
+57) test831(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '168cd643' != '7c49936' expected:<[168cd643]> but was:<[7c49936]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test831(ObjectUtilsRandoopTest1.java:11847)
+
+FAILURES!!!
+Tests run: 332,  Failures: 57
+JUnit version 4.13.2
+..................................E...E.......E..................E............E.....E.............................................................E.......E.....................................................................E...............................E.......E............................E.............................................E.....
+Time: 0,137
+There were 13 failures:
+1) test534(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '60215eee' != '3d41c3fa' expected:<[60215eee]> but was:<[3d41c3fa]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test534(ObjectUtilsRandoopTest1.java:1257)
+2) test537(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+array lengths differed, expected.length=26 actual.length=24; arrays first differed at element [16]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test537(ObjectUtilsRandoopTest1.java:1353)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+3) test544(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+array lengths differed, expected.length=26 actual.length=24; arrays first differed at element [16]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test544(ObjectUtilsRandoopTest1.java:1601)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+4) test562(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+array lengths differed, expected.length=26 actual.length=24; arrays first differed at element [16]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test562(ObjectUtilsRandoopTest1.java:2188)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+5) test574(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+java.lang.AssertionError: '1611271472' != '759628859'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test574(ObjectUtilsRandoopTest1.java:2614)
+6) test579(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '6aceb1a5' != '26c1f38f' expected:<[6aceb1a5]> but was:<[26c1f38f]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test579(ObjectUtilsRandoopTest1.java:2828)
+7) test640(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+array lengths differed, expected.length=26 actual.length=24; arrays first differed at element [16]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test640(ObjectUtilsRandoopTest1.java:4777)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+8) test647(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+array lengths differed, expected.length=26 actual.length=24; arrays first differed at element [16]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test647(ObjectUtilsRandoopTest1.java:5134)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+9) test716(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+array lengths differed, expected.length=26 actual.length=24; arrays first differed at element [16]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test716(ObjectUtilsRandoopTest1.java:7728)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+10) test747(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+arrays first differed at element [17]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test747(ObjectUtilsRandoopTest1.java:8772)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+11) test754(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '5f150435' != '93b22fe' expected:<[5f150435]> but was:<[93b22fe]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test754(ObjectUtilsRandoopTest1.java:9022)
+12) test782(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+array lengths differed, expected.length=26 actual.length=24; arrays first differed at element [16]; expected:<2> but was:<3>
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:78)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)
+	at org.junit.Assert.internalArrayEquals(Assert.java:534)
+	at org.junit.Assert.assertArrayEquals(Assert.java:368)
+	at org.junit.Assert.assertArrayEquals(Assert.java:379)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test782(ObjectUtilsRandoopTest1.java:10057)
+	... 30 trimmed
+Caused by: java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)
+	at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)
+	... 36 more
+13) test827(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+java.lang.AssertionError: '-395166091' != '-162382402'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test827(ObjectUtilsRandoopTest1.java:11730)
+
+FAILURES!!!
+Tests run: 332,  Failures: 13
+JUnit version 4.13.2
+..........................................................................................................................................................................................................................................................................................E..................................................
+Time: 0,146
+There was 1 failure:
+1) test782(org.apache.commons.lang3.ObjectUtilsRandoopTest1)
+org.junit.ComparisonFailure: '1ff8b8f' != '4e47fbcf' expected:<[1ff8b8]f> but was:<[4e47fbc]f>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.apache.commons.lang3.ObjectUtilsRandoopTest1.test782(ObjectUtilsRandoopTest1.java:10058)
+
+FAILURES!!!
+Tests run: 332,  Failures: 1
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.ObjectUtils\1127-145306_v080_randoop60_ObjectUtils\randoop_out\org\apache\commons\lang3\ObjectUtilsRandoopTest1.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\commons-lang\org.apache.commons.lang3.ObjectUtils\1127-145306_v080_randoop60_ObjectUtils\randoop_out\org\apache\commons\lang3\ObjectUtilsRandoopTest.java
+Wrote regression JUnit tests.
+About to look for flaky methods.
+
+Flaky tests were generated. This means that your program contains
+methods that are nondeterministic or depend on non-local state.
+The following methods, in decreasing order of likelihood,
+are the most likely to be the problem.
+  Possibly flaky:  org.apache.commons.lang3.text.StrBuilder.appendAll(java.io.Serializable[])
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.requireNonEmpty(java.lang.StringBuilder,java.lang.String)
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.mode(java.lang.StringBuilder[])
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.mode(java.lang.Object[])
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.min(java.lang.StringBuilder[])
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.median(java.lang.StringBuilder[])
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.max(java.lang.StringBuilder[])
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.getClass(java.lang.invoke.TypeDescriptor.OfField<java.lang.Class<?>>)
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.getClass(java.lang.StringBuilder[])
+  Possibly flaky:  org.apache.commons.lang3.ObjectUtils.firstNonNull(java.io.Serializable[])
+To prevent the generation of flaky tests, see section 'Randoop generated flaky tests'
+ at https://randoop.github.io/randoop/manual/#flaky-tests .
+
+Done looking for flaky methods.
+
+Invalid tests generated: 0
+
+Uncompilable sequences generated (count: 8).
+Please report uncompilable sequences at https://github.com/randoop/randoop/issues ,
+providing the information requested at https://randoop.github.io/randoop/manual/index.html#bug-reporting .
+
+[uscita 0]

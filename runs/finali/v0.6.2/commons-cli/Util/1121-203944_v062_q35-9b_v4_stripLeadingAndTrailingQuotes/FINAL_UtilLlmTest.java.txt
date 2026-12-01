@@ -1,0 +1,70 @@
+package org.apache.commons.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+public class UtilLlmTest {
+
+    @Test
+    void testStripQuotesNormalCase() {
+        String input = "\"hello\"";
+        String expected = "hello";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesEmptyString() {
+        String input = "";
+        String expected = "";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleQuoteStart() {
+        String input = "\"hello";
+        String expected = "\"hello";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleQuoteEnd() {
+        String input = "hello\"";
+        String expected = "hello\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesNoQuotes() {
+        String input = "hello";
+        String expected = "hello";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesContainsInnerQuote() {
+        String input = "\"he\"llo\"";
+        String expected = "\"he\"llo\"";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleCharacter() {
+        String input = "\"a\"";
+        String expected = "a";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesSingleCharacterNoQuote() {
+        String input = "a";
+        String expected = "a";
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+
+    @Test
+    void testStripQuotesNullInput() {
+        String input = null;
+        String expected = null;
+        Assertions.assertEquals(expected, Util.stripLeadingAndTrailingQuotes(input));
+    }
+}

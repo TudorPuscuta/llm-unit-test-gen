@@ -1,0 +1,132 @@
+{
+  "prototypeVersion" : "0.6.3",
+  "model" : "qwen3.5:9b",
+  "class" : "ArrayUtils",
+  "method" : "startsWith",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "562de6e40e0742f471adefcf05bd4b273d995028",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1383,
+    "contextLevel" : 4,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=55867", "L2=23509", "L3=10161", "L4=1383" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.64,
+    "llmSeconds" : 585.7,
+    "promptTokens" : 1110,
+    "truncatedRecovered" : 35,
+    "outcome" : "PASS",
+    "mavenSeconds" : 27.3,
+    "testsRun" : 35,
+    "failures" : 0,
+    "errors" : 0
+  } ],
+  "lastAttemptOutcome" : "PASS",
+  "evaluatedAttempt" : 1,
+  "finalOutcome" : "PASS",
+  "attemptsUsed" : 1,
+  "totalSeconds" : 613,
+  "evaluation" : {
+    "testsGenerated" : 35,
+    "compiles" : true,
+    "pruning" : {
+      "outcome" : "NOT_NEEDED",
+      "testsKept" : 35
+    },
+    "testsRun" : 35,
+    "testsPassed" : 35,
+    "testsFailing" : 0,
+    "passRate" : 100.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 35,
+          "total" : 1954,
+          "pct" : 1.8
+        },
+        "branch" : {
+          "covered" : 11,
+          "total" : 1446,
+          "pct" : 0.8
+        },
+        "instruction" : {
+          "covered" : 108,
+          "total" : 8785,
+          "pct" : 1.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 11,
+          "total" : 13,
+          "pct" : 84.6
+        },
+        "branch" : {
+          "covered" : 11,
+          "total" : 14,
+          "pct" : 78.6
+        },
+        "instruction" : {
+          "covered" : 36,
+          "total" : 47,
+          "pct" : 76.6
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 35,
+          "total" : 1954,
+          "pct" : 1.8
+        },
+        "branch" : {
+          "covered" : 11,
+          "total" : 1446,
+          "pct" : 0.8
+        },
+        "instruction" : {
+          "covered" : 108,
+          "total" : 8785,
+          "pct" : 1.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 11,
+          "total" : 13,
+          "pct" : 84.6
+        },
+        "branch" : {
+          "covered" : 11,
+          "total" : 14,
+          "pct" : 78.6
+        },
+        "instruction" : {
+          "covered" : 36,
+          "total" : 47,
+          "pct" : 76.6
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 35
+  },
+  "evaluationSeconds" : 11,
+  "workspaceKept" : false
+}

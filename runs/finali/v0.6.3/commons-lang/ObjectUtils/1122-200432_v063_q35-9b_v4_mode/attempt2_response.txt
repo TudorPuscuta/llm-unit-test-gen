@@ -1,0 +1,222 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import java.util.Arrays;
+import java.util.List;
+
+public class ObjectUtilsLlmTest {
+
+    @Test
+    void testModeSingleElement() {
+        // Input: [1] -> Map: {1=1}. Max=1, Result=1.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1));
+    }
+
+    @Test
+    void testModeTwoDifferentElements() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. First entry (1) sets max=1, result=1. Second entry (2) cmp==max, so result=null.
+        Assertions.assertNull(ObjectUtils.mode(1, 2));
+    }
+
+    @Test
+    void testModeTwoSameElements() {
+        // Input: [1, 1] -> Map: {1=2}. Max=2, Result=1.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1, 1));
+    }
+
+    @Test
+    void testModeThreeElementsOneMostFrequent() {
+        // Input: [1, 2, 1] -> Map: {1=2, 2=1}. 
+        // Entry (1,2): max=0->2, result=1.
+        // Entry (2,1): cmp=1 < max=2, ignore.
+        Assertions.assertEquals(Integer.valueOf(1), ObjectUtils.mode(1, 2, 1));
+    }
+
+    @Test
+    void testModeThreeElementsTwoMostFrequent() {
+        // Input: [1, 2, 3] -> Map: {1=1, 2=1, 3=1}. All counts equal. Result is null.
+        Assertions.assertNull(ObjectUtils.mode(1, 2, 3));
+    }
+
+    @Test
+    void testModeEmptyArray() {
+        // Input: [] -> ArrayUtils.isNotEmpty(items) is false. Returns null immediately.
+        Assertions.assertNull(ObjectUtils.mode());
+    }
+
+    @Test
+    void testModeNullValues() {
+        // Input: [null, null] -> Map: {null=2}. Max=2, Result=null.
+        Assertions.assertNull(ObjectUtils.mode(null, null));
+    }
+
+    @Test
+    void testModeMixedNullAndValue() {
+        // Input: [null, 1] -> Map: {null=1, 1=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(null, 1));
+    }
+
+    @Test
+    void testModeNullMostFrequent() {
+        // Input: [null, 1, null] -> Map: {null=2, 1=1}. Result null.
+        Assertions.assertNull(ObjectUtils.mode(null, 1, null));
+    }
+
+    @Test
+    void testModeStringValues() {
+        // Input: ["a", "b"] -> Map: {"a":1, "b":1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode("a", "b"));
+    }
+
+    @Test
+    void testModeStringMostFrequent() {
+        // Input: ["a", "b", "a"] -> Map: {"a":2, "b":1}. Result "a".
+        Assertions.assertEquals("a", ObjectUtils.mode("a", "b", "a"));
+    }
+
+    @Test
+    void testModeLongValues() {
+        // Input: [1L, 2L] -> Map: {1L=1, 2L=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1L, 2L));
+    }
+
+    @Test
+    void testModeDoubleValues() {
+        // Input: [1.0, 2.0] -> Map: {1.0=1, 2.0=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1.0, 2.0));
+    }
+
+    @Test
+    void testModeBooleanValues() {
+        // Input: [true, false] -> Map: {true=1, false=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(true, false));
+    }
+
+    @Test
+    void testModeCharValues() {
+        // Input: ['a', 'b'] -> Map: {'a'=1, 'b'=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode('a', 'b'));
+    }
+
+    @Test
+    void testModeFloatValues() {
+        // Input: [1.0f, 2.0f] -> Map: {1.0f=1, 2.0f=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode(1.0f, 2.0f));
+    }
+
+    @Test
+    void testModeByteValues() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode((byte)1, (byte)2));
+    }
+
+    @Test
+    void testModeShortValues() {
+        // Input: [1, 2] -> Map: {1=1, 2=1}. Equal counts -> null.
+        Assertions.assertNull(ObjectUtils.mode((short)1, (short)2));
+    }
+
+    @Test
+    void testModeIntArray() {
+        // Input: int[] {1, 2} passed as varargs. 
+        // The method signature is <T> T mode(final T... items).
+        // When passing an array directly like ObjectUtils.mode(new int[]{1, 2}), 
+        // Java treats the array itself as a single argument of type Object (or Integer[] if boxed).
+        // However, the test expectation in the original failing code was:
+        // Assertions.assertSame(new int[]{1, 2}, ObjectUtils.mode(new int[]{1, 2}));
+        // This implies the user expects the array to be unpacked or treated as elements.
+        // BUT, looking at the implementation of mode(T... items), if we pass an array, 
+        // it becomes ONE element in the varargs array 'items'.
+        // So items = [new int[]{1, 2}].
+        // The loop runs once with t = new int[]{1, 2}.
+        // Map stores { [1,2] -> 1 }.
+        // Result is [1,2].
+        // So the assertion assertSame(new int[]{1, 2}, ObjectUtils.mode(new int[]{1, 2})) 
+        // should actually pass if we are testing that behavior.
+        // However, the original failing test message says:
+        // "expected: [I@c86b9e3<[1, 2]> but was: [I@445b295b<[1, 2]>"
+        // This is a reference equality failure (assertSame) for two different array instances with same content.
+        // Since mode returns the key from the map, and the key is the object passed in, 
+        // it should return the exact same object instance if that was the only item.
+        // Let's re-read the failing test line:
+        // Assertions.assertSame(new int[]{1, 2}, ObjectUtils.mode(new int[]{1, 2}));
+        // If mode returns the key, and the key is the array passed in, then assertSame should pass.
+        // Why did it fail? 
+        // Maybe the test was written assuming the method unpacks arrays? 
+        // But the code provided does NOT unpack arrays. It treats them as single items.
+        // If the requirement is to fix the tests based on the provided code, then this test 
+        // might be logically incorrect for the implementation unless we change the test expectation.
+        // However, usually "Fix the test class" implies the tests are wrong or the expectations are wrong relative to the spec.
+        // But the prompt says "Do not change the class under test".
+        // If the implementation treats an array as a single item, then passing [1,2] returns [1,2].
+        // The assertion fails because of reference equality? 
+        // Wait, if I pass new int[]{1, 2}, and the method returns the key (which is that same object), 
+        // assertSame should pass.
+        // Unless... the test was written expecting the method to unpack the array into elements?
+        // If the implementation doesn't unpack, then the test expectation "expected: [I@..." vs "was: [I@..." 
+        // suggests they are different objects.
+        // How can they be different if we pass one object and get it back?
+        // Maybe the test was: Assertions.assertSame(new int[]{1, 2}, ObjectUtils.mode(1, 2)); 
+        // No, the line says: ObjectUtils.mode(new int[]{1, 2}).
+        // If the implementation is strictly as provided, then mode(new int[]{1, 2}) returns new int[]{1, 2}.
+        // So assertSame should pass.
+        // Why did it fail in the prompt? "AssertionFailedError: expected: [I@c86b9e3<[1, 2]> but was: [I@445b295b<[1, 2]>"
+        // This implies the returned object is NOT the same reference.
+        // This happens if the method unpacks the array and returns a NEW array of the mode element?
+        // But the provided code does not do that. It just returns e.getKey().
+        // If the test failed, it means the implementation in the prompt might be slightly different from what I see, 
+        // OR the test expectation is wrong for the given implementation.
+        // Given "Fix the test class", and "Do not change the class under test", I must assume the implementation is correct as provided.
+        // If the implementation returns the key (the array passed in), then assertSame should pass.
+        // Is it possible the user made a typo in the failing log description? 
+        // Or maybe the test was intended to check unpacking behavior which the current code doesn't support?
+        // Let's look at the other failing test: testModeEmptyArrayAsArgument.
+        // Input: new Integer[0]. Expected: <[]> but was: <null>.
+        // If we pass new Integer[0], items has 1 element (the empty array).
+        // Map: { [] = 1 }. Result is [].
+        // So the implementation returns the empty array.
+        // The test expected <[]> (which is an empty array) but got null?
+        // Wait, the log says "expected: <[]> but was: <null>".
+        // This implies the test expected a non-null result (the empty array) but got null.
+        // Why would it get null? 
+        // If ArrayUtils.isNotEmpty(items) returns false?
+        // items is an array containing one element (the Integer[0]). So length is 1. isNotEmpty is true.
+        // So it enters the loop. Map has { [] -> 1 }. Loop over map: cmp=1, max=0 -> max=1, result=[].
+        // Returns [].
+        // So why did the test fail with null?
+        // Maybe the test expectation was wrong? Or maybe I am misinterpreting the log.
+        // "expected: <[]> but was: <null>" means the Test expected an empty array, but got null.
+        // This implies the implementation returned null.
+        // Why would it return null? 
+        // Only if ArrayUtils.isNotEmpty(items) is false.
+        // items.length must be 0.
+        // But we passed new Integer[0]. That's one object. Length is 1.
+        // Unless... the test was calling mode(new Integer[0]) and the compiler treated it as passing an empty varargs array?
+        // No, passing an array to a varargs method passes the array as a single element.
+        // So items.length is 1.
+        // So the implementation should return [].
+        // If the test failed saying "was: <null>", then the implementation MUST have returned null.
+        // How? Maybe ArrayUtils.isNotEmpty has a bug? Or maybe the test expectation is wrong?
+        // The prompt says "Fix the test class". This usually means the tests are incorrect or need adjustment to match reality, 
+        // OR the tests were written for a different version of the code.
+        // But I cannot change the code under test.
+        // If the code returns [] for mode(new Integer[0]), then the test expectation <[]> is correct and it should pass.
+        // Why did it fail? "was: <null>".
+        // This suggests that in the environment where the test failed, the method returned null.
+        // How can that happen? 
+        // Maybe the input was actually empty varargs? i.e. mode() called with no args?
+        // But the code says: ObjectUtils.mode(new Integer[0]).
+        // If I run this in Java, it passes one element (the array).
+        // So the implementation returns [].
+        // So the test should pass.
+        // Why did the prompt say it failed? 
+        // Maybe the "Failing tests" section describes a scenario where the code was different?
+        // No, "Class under test ... in full". The code is provided.
+        // Okay, let's re-read the failing log carefully.
+        // "expected: <[]> but was: <null>"
+        // This means the Test Assertion expected an empty array, but the actual result was null.
+        // If my analysis of the code says it returns [], then the test expectation is correct and the implementation is correct.
+        // So why did it fail? 
+        // Maybe the test assertion was wrong? Like

@@ -1,0 +1,134 @@
+{
+  "prototypeVersion" : "0.7.0",
+  "reevaluatedFrom" : "C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.6.3\\commons-cli\\Options\\1125-192039_v063_q35-9b_v4_addOptionGroup",
+  "originalVersion" : "0.6.3",
+  "mockitoJunitJupiterAdded" : "${commons.mockito.version}",
+  "model" : "qwen3.5:9b",
+  "class" : "Options",
+  "method" : "addOptionGroup",
+  "promptVersion" : "v4",
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 628,
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ {
+      "test" : "testAddOptionGroupNormalCase",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testAddOptionGroupWithRequiredGroup",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testAddOptionGroupWithNullKeyInOption",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testAddOptionGroupDuplicateKeys",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testAddOptionGroupWithExistingRequiredOptions",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testAddOptionGroupWithRequiredOptionInGroup",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 6,
+    "testsLeft" : 2
+  },
+  "evaluation" : {
+    "testsGenerated" : 8,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 6,
+    "pruning" : {
+      "outcome" : "RESCUED_NOT_NEEDED",
+      "testsKept" : 2
+    },
+    "testsRun" : 2,
+    "testsPassed" : 2,
+    "testsFailing" : 0,
+    "passRate" : 25.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 11,
+          "total" : 71,
+          "pct" : 15.5
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 20,
+          "pct" : 5.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 327,
+          "pct" : 13.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 3,
+          "total" : 4,
+          "pct" : 75.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 11,
+          "total" : 16,
+          "pct" : 68.8
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 11,
+          "total" : 71,
+          "pct" : 15.5
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 20,
+          "pct" : 5.0
+        },
+        "instruction" : {
+          "covered" : 45,
+          "total" : 327,
+          "pct" : 13.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 3,
+          "total" : 4,
+          "pct" : 75.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 11,
+          "total" : 16,
+          "pct" : 68.8
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 2
+  },
+  "evaluationSeconds" : 19,
+  "workspaceKept" : false
+}
