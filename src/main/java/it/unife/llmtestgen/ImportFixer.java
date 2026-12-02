@@ -37,6 +37,17 @@ public class ImportFixer {
         KNOWN.put("\\bCollections\\b", "java.util.Collections");
         KNOWN.put("\\bCollection\\b", "java.util.Collection");
         KNOWN.put("\\bBigInteger\\b", "java.math.BigInteger");
+        // v0.8.1: altre classi JDK comuni (pilota petclinic del 1/12: ParseException e Locale mancanti)
+        KNOWN.put("\\bLocale\\b", "java.util.Locale");
+        KNOWN.put("\\bParseException\\b", "java.text.ParseException");
+        // v0.8.1: classi di Spring usate nei test al posto dei mock (non compaiono negli import della classe testata)
+        KNOWN.put("\\bExtendedModelMap\\b", "org.springframework.ui.ExtendedModelMap");
+        KNOWN.put("\\bConcurrentModel\\b", "org.springframework.ui.ConcurrentModel");
+        KNOWN.put("\\bBeanPropertyBindingResult\\b", "org.springframework.validation.BeanPropertyBindingResult");
+        KNOWN.put("\\bMapBindingResult\\b", "org.springframework.validation.MapBindingResult");
+        KNOWN.put("\\bRedirectAttributesModelMap\\b", "org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap");
+        KNOWN.put("\\bPageImpl\\b", "org.springframework.data.domain.PageImpl");
+        KNOWN.put("\\bPageRequest\\b", "org.springframework.data.domain.PageRequest");
     }
     private static final Map<String, String> STATIC = new LinkedHashMap<>();
     static {
@@ -67,6 +78,15 @@ public class ImportFixer {
      *         (le correzioni come "vecchio -> nuovo")
      */
     public static String fix(String code, List<String> added) {
+        return fix(code, added, List.of());
+    }
+
+    /**
+     * v0.8.1: come {@link #fix(String, List)}, ma aggiunge anche gli import della classe testata e delle classi
+     * collegate (sourceImports, righe "import a.b.C;") quando il test usa quella classe senza importarla: per esempio
+     * Model, BindingResult, Page di Spring o ParseException. Sono import che il modello ha gia' visto nel prompt.
+     */
+    public static String fix(String code, List<String> added, List<String> sourceImports) {
         for (var w : WRONG.entrySet()) {
             var m = Pattern.compile("(?m)^(\\s*import\\s+)" + Pattern.quote(w.getKey()) + "(\\s*;)").matcher(code);
             if (m.find()) {
@@ -83,10 +103,10 @@ public class ImportFixer {
             dedup.append(line).append('\n');
         }
         code = dedup.substring(0, dedup.length() - 1);
-        return addMissing(code, added);
+        return addMissing(code, added, sourceImports);
     }
 
-    private static String addMissing(String code, List<String> added) {
+    private static String addMissing(String code, List<String> added, List<String> sourceImports) {
         Set<String> have = new HashSet<>();
         var im = Pattern.compile("(?m)^import\\s+(static\\s+)?([\\w.*]+)\\s*;").matcher(code);
         while (im.find()) have.add((im.group(1) != null ? "static " : "") + im.group(2));
@@ -98,6 +118,20 @@ public class ImportFixer {
             boolean imported = have.stream().anyMatch(h -> h.equals(e.getValue()) || h.endsWith("." + simple)
                     || (!h.startsWith("static ") && h.equals(e.getValue().substring(0, e.getValue().lastIndexOf('.')) + ".*")));
             if (!imported && Pattern.compile(e.getKey()).matcher(body).find()) toAdd.add(e.getValue());
+        }
+        // v0.8.1: import della classe testata e delle classi collegate
+        Set<String> simpleImported = new HashSet<>();
+        for (String h : have) if (!h.startsWith("static ")) simpleImported.add(h.substring(h.lastIndexOf('.') + 1));
+        for (String a : toAdd) simpleImported.add(a.substring(a.lastIndexOf('.') + 1));
+        for (String line : sourceImports) {
+            var sm = Pattern.compile("^\\s*import\\s+([\\w.]+\\.([A-Z]\\w*))\\s*;").matcher(line);
+            if (!sm.find()) continue; // static, con * o non valide: si saltano
+            String fqn = sm.group(1), simple = sm.group(2);
+            if (simpleImported.contains(simple)) continue;
+            if (Pattern.compile("\\b" + simple + "\\b").matcher(body).find()) {
+                toAdd.add(fqn);
+                simpleImported.add(simple);
+            }
         }
         for (var e : STATIC.entrySet()) {
             String name = e.getKey();

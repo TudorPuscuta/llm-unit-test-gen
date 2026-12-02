@@ -1,0 +1,151 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "PetController",
+  "method" : "processUpdateForm",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2872,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2872" ],
+    "evalTokens" : 911,
+    "tokensPerSecond" : 5.96,
+    "llmSeconds" : 227.6,
+    "promptTokens" : 2353,
+    "importsAdded" : [ "java.util.Optional" ],
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 15.5,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "PetControllerLlmTest.java:[83,22] cannot find symbol\n    line 83: assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);\nsymbol:   variable VIEWS_PETS_CREATE_OR_UPDATE_FORM\nlocation: class org.springframework.samples.petclinic.owner.PetControllerLlmTest\nPetControllerLlmTest.java:[106,22] cannot find symbol\n    line 106: assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);\nPetControllerLlmTest.java:[131,22] cannot find symbol\n    line 131: assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3374,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=4072", "L2=3374" ],
+    "evalTokens" : 916,
+    "tokensPerSecond" : 5.83,
+    "llmSeconds" : 238.7,
+    "promptTokens" : 2547,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 18.3,
+    "testsRun" : 4,
+    "failures" : 2,
+    "errors" : 2,
+    "feedback" : "testProcessUpdateForm_PastBirthDate: AssertionFailedError: expected: <pets/createOrUpdatePetForm> but was: <redirect:/owners/{ownerId}>  (at PetControllerLlmTest.java:105)\n    line 105: assertEquals(\"pets/createOrUpdatePetForm\", viewName);\ntestProcessUpdateForm_DataIntegrityViolationException: MissingMethodInvocationException:  (at PetControllerLlmTest.java:123)\n    line 123: when(owner.getPet(\"Buddy\", false)).thenReturn(null);\n  when() requires an argument which has to be 'a method call on a mock'.\n  For example:\n  when(mock.getArticles()).thenReturn(articles);\n  Also, this error might show up because:\n  1. you stub either of: final/private/native/equals()/hashCode() methods.\n  Those methods *cannot* be stubbed/verified.\n  Mocking methods declared on non-public parent classes is not supported.\n  2. inside when() you don't call method on mock but on some other object.\ntestProcessUpdateForm_DuplicatePetName: MissingMethodInvocationException:  (at PetControllerLlmTest.java:76)\n    line 76: when(owner.getPet(\"Buddy\", false)).thenReturn(new Pet());\ntestProcessUpdateForm_NormalCase: AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/{ownerId}>  (at PetControllerLlmTest.java:58)\n    line 58: assertEquals(\"redirect:/owners/1\", viewName);"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3590,
+    "contextLevel" : 2,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=4288", "L2=3590" ],
+    "evalTokens" : 916,
+    "tokensPerSecond" : 5.61,
+    "llmSeconds" : 250.3,
+    "promptTokens" : 2737,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 18.0,
+    "testsRun" : 4,
+    "failures" : 2,
+    "errors" : 2,
+    "feedback" : "testProcessUpdateForm_PastBirthDate: AssertionFailedError: expected: <pets/createOrUpdatePetForm> but was: <redirect:/owners/{ownerId}>  (at PetControllerLlmTest.java:105)\n    line 105: assertEquals(\"pets/createOrUpdatePetForm\", viewName);\ntestProcessUpdateForm_DataIntegrityViolationException: MissingMethodInvocationException:  (at PetControllerLlmTest.java:123)\n    line 123: when(owner.getPet(\"Buddy\", false)).thenReturn(null);\n  when() requires an argument which has to be 'a method call on a mock'.\n  For example:\n  when(mock.getArticles()).thenReturn(articles);\n  Also, this error might show up because:\n  1. you stub either of: final/private/native/equals()/hashCode() methods.\n  Those methods *cannot* be stubbed/verified.\n  Mocking methods declared on non-public parent classes is not supported.\n  2. inside when() you don't call method on mock but on some other object.\ntestProcessUpdateForm_DuplicatePetName: MissingMethodInvocationException:  (at PetControllerLlmTest.java:76)\n    line 76: when(owner.getPet(\"Buddy\", false)).thenReturn(new Pet());\ntestProcessUpdateForm_NormalCase: AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/{ownerId}>  (at PetControllerLlmTest.java:58)\n    line 58: assertEquals(\"redirect:/owners/1\", viewName);"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 768,
+  "evaluation" : {
+    "testsGenerated" : 4,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testProcessUpdateForm_PastBirthDate",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <pets/createOrUpdatePetForm> but was: <redirect:/owners/{ownerId}>"
+      }, {
+        "test" : "testProcessUpdateForm_DataIntegrityViolationException",
+        "round" : 1,
+        "reason" : "MissingMethodInvocationException: when() requires an argument which has to be 'a method call on a mock'."
+      }, {
+        "test" : "testProcessUpdateForm_DuplicatePetName",
+        "round" : 1,
+        "reason" : "MissingMethodInvocationException: when() requires an argument which has to be 'a method call on a mock'."
+      }, {
+        "test" : "testProcessUpdateForm_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/{ownerId}>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 4,
+      "outcome" : "NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 4,
+    "testsPassed" : 0,
+    "testsFailing" : 4,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 22,
+          "total" : 70,
+          "pct" : 31.4
+        },
+        "branch" : {
+          "covered" : 7,
+          "total" : 38,
+          "pct" : 18.4
+        },
+        "instruction" : {
+          "covered" : 71,
+          "total" : 291,
+          "pct" : 24.4
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 11,
+          "total" : 19,
+          "pct" : 57.9
+        },
+        "branch" : {
+          "covered" : 5,
+          "total" : 14,
+          "pct" : 35.7
+        },
+        "instruction" : {
+          "covered" : 38,
+          "total" : 69,
+          "pct" : 55.1
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 15,
+  "workspaceKept" : false
+}

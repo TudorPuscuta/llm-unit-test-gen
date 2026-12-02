@@ -1,0 +1,208 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen3.5:9b",
+  "class" : "PetTypeFormatter",
+  "method" : "parse",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 784,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=784" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.91,
+    "llmSeconds" : 542.6,
+    "promptTokens" : 658,
+    "truncatedRecovered" : 28,
+    "nonAsciiEscaped" : true,
+    "importsAdded" : [ "org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension" ],
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 13.7,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "PetTypeFormatterLlmTest.java:[190,62] cannot find symbol\n    line 190: PetType result = petTypeFormatter.parse(\"Dog\", Locale.of(\"en\", \"US\"));\nsymbol:   method of(java.lang.String,java.lang.String)\nlocation: class java.util.Locale\nPetTypeFormatterLlmTest.java:[198,62] cannot find symbol\n    line 198: PetType result = petTypeFormatter.parse(\"Dog\", Locale.of(\"en\", \"GB\"));\nPetTypeFormatterLlmTest.java:[206,62] cannot find symbol\n    line 206: PetType result = petTypeFormatter.parse(\"Dog\", Locale.of(\"en\", \"US\", \"UTF-8\"));\nsymbol:   method of(java.lang.String,java.lang.String,java.lang.String)\nPetTypeFormatterLlmTest.java:[214,62] cannot find symbol\n    line 214: PetType result = petTypeFormatter.parse(\"Dog\", Locale.of(\"en\", \"US\", \"UTF-8\", \"variant\"));\nsymbol:   method of(java.lang.String,java.lang.String,java.lang.String,java.lang.String)\nPetTypeFormatterLlmTest.java:[222,62] cannot find symbol\n    line 222: PetType result = petTypeFormatter.parse(\"Dog\", Locale.of(\"en\", \"US\", \"UTF-8\", \"variant\", \"era\"));\nsymbol:   method of(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)\nPetTypeFormatterLlmTest.java:[230,62] cannot find symbol\n    line 230: PetType result = petTypeFormatter.parse(\"Dog\", Locale.of(\"en\", \"US\", \"UTF-8\", \"variant\", \"era\", \"calendar\"));\nsymbol:   method of(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)\nPetTypeFormatterLlmTest.java:[238,62] cannot find symbol\n    line 238: PetType result = petTypeFormatter.parse(\"Dog\", Locale.of(\"en\", \"US\", \"UTF-8\", \"variant\", \"era\", \"calendar\", \"timezone\")) ...\nsymbol:   method of(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 4921,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=4936", "L2=4920", "L3=4928", "L4=4901", "L5=4921" ],
+    "outcome" : "SKIPPED_CONTEXT"
+  } ],
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ {
+      "test" : "parse_handles_locale_with_different_timezone",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_country",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_script",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_variant",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_era",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_calendar",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_timezone_id",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_daylight_saving_time",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_daylight_saving_time_rule",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_daylight_saving_time_transition",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_daylight_saving_time_offset",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_daylight_saving_time_name",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_daylight_saving_time_abbreviation",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "parse_handles_locale_with_different_daylight_saving_time_zone",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    } ],
+    "status" : "RESCUED",
+    "rounds" : 1,
+    "testsRemoved" : 14,
+    "testsLeft" : 14
+  },
+  "lastAttemptOutcome" : "SKIPPED_CONTEXT",
+  "evaluatedAttempt" : 2,
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 571,
+  "evaluation" : {
+    "testsGenerated" : 28,
+    "compiles" : true,
+    "testsRemovedNotCompiling" : 14,
+    "pruning" : {
+      "outcome" : "RESCUED_NOT_NEEDED",
+      "testsKept" : 14
+    },
+    "testsRun" : 14,
+    "testsPassed" : 14,
+    "testsFailing" : 0,
+    "passRate" : 50.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 11,
+          "pct" : 81.8
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 6,
+          "pct" : 66.7
+        },
+        "instruction" : {
+          "covered" : 35,
+          "total" : 44,
+          "pct" : 79.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 29,
+          "total" : 29,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 11,
+          "pct" : 81.8
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 6,
+          "pct" : 66.7
+        },
+        "instruction" : {
+          "covered" : 35,
+          "total" : 44,
+          "pct" : 79.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 4,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 29,
+          "total" : 29,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 14
+  },
+  "evaluationSeconds" : 14,
+  "workspaceKept" : false
+}

@@ -1,0 +1,155 @@
+package org.springframework.samples.petclinic.owner;
+
+import static org.mockito.Mockito.mock;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.ValidationException;
+
+@ExtendWith(MockitoExtension.class)
+class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    private BindingResult bindingResult;
+    private RedirectAttributes redirectAttributes;
+    private Owner validOwner;
+
+    @BeforeEach
+    void setUp() {
+        // These classes are abstract and cannot be instantiated directly.
+        // We must use Mockito to create mocks for them.
+        bindingResult = mock(BindingResult.class);
+        redirectAttributes = mock(RedirectAttributes.class);
+        
+        validOwner = new Owner();
+        validOwner.setAddress("123 Main St");
+        validOwner.setCity("Springfield");
+        validOwner.setTelephone("555-1234");
+        validOwner.setFirstName("John");
+        validOwner.setLastName("Doe");
+
+        // Configure the mock for BindingResult to return false for hasErrors() in default tests
+        when(bindingResult.hasErrors()).thenReturn(false);
+    }
+
+    @Test
+    void processCreationForm_shouldReturnRedirectWhenValid() {
+        // Arrange
+        when(owners.save(any(Owner.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        
+        // Act & Assert
+        String result = ownerController.processCreationForm(validOwner, bindingResult, redirectAttributes);
+        assertEquals("redirect:/owners/1", result);
+        verify(owners).save(validOwner);
+    }
+
+    @Test
+    void processCreationForm_shouldReturnViewWhenBindingErrorsExist() {
+        // Arrange
+        when(owners.save(any(Owner.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(bindingResult.hasErrors()).thenReturn(true);
+
+        // Act & Assert
+        String result = ownerController.processCreationForm(validOwner, bindingResult, redirectAttributes);
+        assertEquals("owners/createOrUpdateOwnerForm", result);
+    }
+
+    @Test
+    void processCreationForm_shouldThrowValidationExceptionWhenAddressIsBlank() {
+        // Arrange
+        Owner invalidOwner = new Owner();
+        invalidOwner.setAddress(""); 
+        invalidOwner.setCity("Springfield");
+        invalidOwner.setTelephone("555-1234");
+
+        // Act & Assert
+        Exception exception = assertThrows(ValidationException.class, () -> {
+            ownerController.processCreationForm(invalidOwner, bindingResult, redirectAttributes);
+        });
+        assertEquals(ConstraintViolationException.class.getName(), exception.getClass().getName());
+    }
+
+    @Test
+    void processCreationForm_shouldThrowValidationExceptionWhenCityIsBlank() {
+        // Arrange
+        Owner invalidOwner = new Owner();
+        invalidOwner.setAddress("123 Main St");
+        invalidOwner.setCity(""); 
+        invalidOwner.setTelephone("555-1234");
+
+        // Act & Assert
+        Exception exception = assertThrows(ValidationException.class, () -> {
+            ownerController.processCreationForm(invalidOwner, bindingResult, redirectAttributes);
+        });
+        assertEquals(ConstraintViolationException.class.getName(), exception.getClass().getName());
+    }
+
+    @Test
+    void processCreationForm_shouldThrowValidationExceptionWhenTelephoneIsInvalid() {
+        // Arrange
+        Owner invalidOwner = new Owner();
+        invalidOwner.setAddress("123 Main St");
+        invalidOwner.setCity("Springfield");
+        invalidOwner.setTelephone("555-12345"); 
+
+        // Act & Assert
+        Exception exception = assertThrows(ValidationException.class, () -> {
+            ownerController.processCreationForm(invalidOwner, bindingResult, redirectAttributes);
+        });
+        assertEquals(ConstraintViolationException.class.getName(), exception.getClass().getName());
+    }
+
+    @Test
+    void processCreationForm_shouldThrowValidationExceptionWhenFirstNameIsBlank() {
+        // Arrange
+        Owner invalidOwner = new Owner();
+        invalidOwner.setAddress("123 Main St");
+        invalidOwner.setCity("Springfield");
+        invalidOwner.setTelephone("555-1234");
+        invalidOwner.setFirstName(""); 
+
+        // Act & Assert
+        Exception exception = assertThrows(ValidationException.class, () -> {
+            ownerController.processCreationForm(invalidOwner, bindingResult, redirectAttributes);
+        });
+        assertEquals(ConstraintViolationException.class.getName(), exception.getClass().getName());
+    }
+
+    @Test
+    void processCreationForm_shouldThrowValidationExceptionWhenLastNameIsBlank() {
+        // Arrange
+        Owner invalidOwner = new Owner();
+        invalidOwner.setAddress("123 Main St");
+        invalidOwner.setCity("Springfield");
+        invalidOwner.setTelephone("555-1234");
+        invalidOwner.setLastName(""); 
+
+        // Act & Assert
+        Exception exception = assertThrows(ValidationException.class, () -> {
+            ownerController.processCreationForm(invalidOwner, bindingResult, redirectAttributes);
+        });
+        assertEquals(ConstraintViolationException.class.getName(), exception.getClass().getName());
+    }
+}

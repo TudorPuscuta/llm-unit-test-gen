@@ -1,0 +1,74 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen3.5:9b",
+  "class" : "OwnerController",
+  "method" : "processFindForm",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2277,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2277" ],
+    "evalTokens" : 2180,
+    "tokensPerSecond" : 5.62,
+    "llmSeconds" : 459.4,
+    "promptTokens" : 1970,
+    "importsAdded" : [ "static org.mockito.ArgumentMatchers.any" ],
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 14.7,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "OwnerControllerLlmTest.java:[45,59] package org.springframework.ui.context.support does not exist\n    line 45: model = new org.springframework.ui.context.support.DefaultContextConfiguration().createModel();\nOwnerControllerLlmTest.java:[46,18] org.springframework.validation.BindingResult is abstract; cannot be instantiated\n    line 46: result = new BindingResult();\nOwnerControllerLlmTest.java:[47,73] cannot find symbol\n    line 47: redirectAttributes = new org.springframework.web.servlet.support.DefaultRedirectAttributes();\nsymbol:   class DefaultRedirectAttributes\nlocation: package org.springframework.web.servlet.support"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 4210,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5060", "L2=4622", "L3=4631", "L4=4442", "L5=4210" ],
+    "outcome" : "SKIPPED_CONTEXT"
+  } ],
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ ],
+    "linesOutsideTests" : [ 45, 46, 47 ],
+    "status" : "ERRORS_OUTSIDE_TESTS",
+    "rounds" : 1,
+    "testsRemoved" : 0,
+    "testsLeft" : 0
+  },
+  "lastAttemptOutcome" : "SKIPPED_CONTEXT",
+  "evaluatedAttempt" : 2,
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 474,
+  "evaluation" : {
+    "testsGenerated" : 11,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}

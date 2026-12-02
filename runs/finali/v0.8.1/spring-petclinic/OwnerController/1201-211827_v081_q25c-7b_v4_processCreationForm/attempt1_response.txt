@@ -1,0 +1,101 @@
+```java
+package org.springframework.samples.petclinic.owner;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+public class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize any mocks or setup if needed
+    }
+
+    @Test
+    public void testProcessCreationForm_NormalCase() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setId(1);
+        owner.setFirstName("John");
+        owner.setLastName("Doe");
+        owner.setAddress("123 Main St");
+        owner.setCity("Springfield");
+        owner.setTelephone("1234567890");
+
+        BindingResult result = mock(BindingResult.class);
+        when(result.hasErrors()).thenReturn(false);
+
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        // Act
+        String viewName = ownerController.processCreationForm(owner, result, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/owners/1", viewName);
+        verify(owners, times(1)).save(owner);
+        verify(redirectAttributes, times(1)).addFlashAttribute("message", "New Owner Created");
+    }
+
+    @Test
+    public void testProcessCreationForm_ValidationErrors() {
+        // Arrange
+        Owner owner = new Owner();
+        BindingResult result = mock(BindingResult.class);
+        when(result.hasErrors()).thenReturn(true);
+
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        // Act
+        String viewName = ownerController.processCreationForm(owner, result, redirectAttributes);
+
+        // Assert
+        assertEquals("owners/createOrUpdateOwnerForm", viewName);
+        verify(owners, times(0)).save(owner);
+        verify(redirectAttributes, times(1)).addFlashAttribute("error", "There was an error in creating the owner.");
+    }
+
+    @Test
+    public void testProcessCreationForm_ExceptionHandling() {
+        // Arrange
+        Owner owner = new Owner();
+        BindingResult result = mock(BindingResult.class);
+        when(result.hasErrors()).thenReturn(false);
+
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        doThrow(new RuntimeException("Database error")).when(owners).save(owner);
+
+        // Act & Assert
+        assertThrows(RuntimeException.class, () -> {
+            ownerController.processCreationForm(owner, result, redirectAttributes);
+        });
+    }
+}
+```

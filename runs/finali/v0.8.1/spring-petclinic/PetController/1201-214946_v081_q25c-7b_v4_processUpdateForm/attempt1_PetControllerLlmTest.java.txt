@@ -1,0 +1,134 @@
+package org.springframework.samples.petclinic.owner;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+public class PetControllerLlmTest {
+
+    @InjectMocks
+    private PetController petController;
+
+    @Mock
+    private OwnerRepository owners;
+
+    @Mock
+    private PetTypeRepository types;
+
+    @BeforeEach
+    public void setUp() {
+        when(types.findPetTypes()).thenReturn(new ArrayList<>());
+    }
+
+    @Test
+    public void testProcessUpdateForm_NormalCase() {
+        // Arrange
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setId(1);
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findById(1)).thenReturn(Optional.of(owner));
+
+        // Act
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/owners/1", viewName);
+        verify(owners).saveAndFlush(owner);
+    }
+
+    @Test
+    public void testProcessUpdateForm_DuplicatePetName() {
+        // Arrange
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setId(1);
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findById(1)).thenReturn(Optional.of(owner));
+        when(owner.getPet("Buddy", false)).thenReturn(new Pet());
+
+        // Act
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);
+        verify(result).rejectValue("name", "duplicate", "already exists");
+    }
+
+    @Test
+    public void testProcessUpdateForm_PastBirthDate() {
+        // Arrange
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setId(1);
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.now().plusDays(1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findById(1)).thenReturn(Optional.of(owner));
+
+        // Act
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);
+        verify(result).rejectValue("birthDate", "typeMismatch.birthDate");
+    }
+
+    @Test
+    public void testProcessUpdateForm_DataIntegrityViolationException() {
+        // Arrange
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setId(1);
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findById(1)).thenReturn(Optional.of(owner));
+        when(owner.getPet("Buddy", false)).thenReturn(null);
+        doThrow(new DataIntegrityViolationException("Unique constraint violation")).when(owners).saveAndFlush(owner);
+
+        // Act
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);
+        verify(result).rejectValue("name", "duplicate", "already exists");
+    }
+}

@@ -1,0 +1,283 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+loadPetWithVisit of the class VisitController shown below.
+
+Requirements:
+- Use the package declaration "package org.springframework.samples.petclinic.owner;", class name VisitControllerLlmTest.
+- Use Mockito to isolate the dependencies of VisitController: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the VisitController object.
+- Never use @Mock, @Spy, mock() or spy() on VisitController itself: the tests must
+  call the real method loadPetWithVisit of a real VisitController object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of loadPetWithVisit actually throws.
+- Compute every expected value by following the code of loadPetWithVisit step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (VisitController): fields, constructors and the method loadPetWithVisit
+in full; the bodies of the other methods are omitted.
+import java.time.LocalDate;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import jakarta.validation.Valid;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller class VisitController {
+    private final OwnerRepository owners;
+
+    public VisitController(OwnerRepository owners) {
+    	this.owners = owners;
+    }
+
+    @ModelAttribute("visit")
+    public Visit loadPetWithVisit(@PathVariable("ownerId") int ownerId, @PathVariable("petId") int petId,
+    		Map<String, Object> model) {
+    	Optional<Owner> optionalOwner = owners.findById(ownerId);
+    	Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
+    			"Owner not found with id: " + ownerId + ". Please ensure the ID is correct "));
+    
+    	Pet pet = owner.getPet(petId);
+    	if (pet == null) {
+    		throw new IllegalArgumentException(
+    				"Pet with id " + petId + " not found for owner with id " + ownerId + ".");
+    	}
+    	model.put("pet", pet);
+    	model.put("owner", owner);
+    
+    	Visit visit = new Visit();
+    	pet.addVisit(visit);
+    	return visit;
+    }
+
+    // other members (bodies omitted):
+    public void setAllowedFields(WebDataBinder dataBinder);
+    public LocalDate minVisitDate();
+    public String initNewVisitForm();
+    public String processNewVisitForm(@ModelAttribute Owner owner, @PathVariable int petId, @Valid Visit visit, BindingResult result, RedirectAttributes redirectAttributes);
+}
+
+Related classes used by it (full source):
+// OwnerRepository.java
+public interface OwnerRepository extends JpaRepository<Owner, Integer> {
+
+	Page<Owner> findByLastNameStartingWith(String lastName, Pageable pageable);
+
+	Optional<Owner> findById(Integer id);
+
+}
+
+// Visit.java
+@Entity
+@Table(name = "visits")
+public class Visit extends BaseEntity {
+
+	@Column(name = "visit_date")
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate date;
+
+	@NotBlank
+	@Size(max = 255)
+	private String description;
+
+	public Visit() {
+		this.date = LocalDate.now().plusDays(1);
+	}
+
+	public LocalDate getDate() {
+		return this.date;
+	}
+
+	public void setDate(LocalDate date) {
+		this.date = date;
+	}
+
+	public String getDescription() {
+		return this.description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+}
+
+// Owner.java
+@Entity
+@Table(name = "owners")
+public class Owner extends Person {
+
+	@Column
+	@NotBlank
+	@Size(max = 255)
+	private String address;
+
+	@Column
+	@NotBlank
+	@Size(max = 80)
+	private String city;
+
+	@Column
+	@NotBlank
+	@Pattern(regexp = "\\d{10}", message = "{telephone.invalid}")
+	private String telephone;
+
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+	@JoinColumn(name = "owner_id")
+	@OrderBy("name")
+	private final List<Pet> pets = new ArrayList<>();
+
+	public String getAddress() {
+		return this.address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public String getCity() {
+		return this.city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getTelephone() {
+		return this.telephone;
+	}
+
+	public void setTelephone(String telephone) {
+		this.telephone = telephone;
+	}
+
+	public List<Pet> getPets() {
+		return this.pets;
+	}
+
+	public void addPet(Pet pet) {
+		if (pet == null) {
+			return;
+		}
+		if (getPets().contains(pet)) {
+			return;
+		}
+		for (Pet existingPet : getPets()) {
+			if (!existingPet.isNew() && !pet.isNew() && Objects.equals(existingPet.getId(), pet.getId())) {
+				return;
+			}
+		}
+		getPets().add(pet);
+	}
+
+	public Pet getPet(String name) {
+		return getPet(name, false);
+	}
+
+	public Pet getPet(Integer id) {
+		for (Pet pet : getPets()) {
+			if (!pet.isNew()) {
+				Integer compId = pet.getId();
+				if (Objects.equals(compId, id)) {
+					return pet;
+				}
+			}
+		}
+		return null;
+	}
+
+	public Pet getPet(String name, boolean ignoreNew) {
+		for (Pet pet : getPets()) {
+			String compName = pet.getName();
+			if (compName != null && compName.equalsIgnoreCase(name)) {
+				if (!ignoreNew || !pet.isNew()) {
+					return pet;
+				}
+			}
+		}
+		return null;
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringCreator(this).append("id", this.getId())
+			.append("new", this.isNew())
+			.append("lastName", this.getLastName())
+			.append("firstName", this.getFirstName())
+			.append("address", this.address)
+			.append("city", this.city)
+			.append("telephone", this.telephone)
+			.toString();
+	}
+
+	public void addVisit(Integer petId, Visit visit) {
+
+		Assert.notNull(petId, "Pet identifier must not be null!");
+		Assert.notNull(visit, "Visit must not be null!");
+
+		Pet pet = getPet(petId);
+
+		Assert.notNull(pet, "Invalid Pet identifier!");
+
+		pet.addVisit(visit);
+	}
+
+}
+
+// Pet.java
+@Entity
+@Table(name = "pets")
+public class Pet extends NamedEntity {
+
+	@Column
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate birthDate;
+
+	@ManyToOne
+	@JoinColumn(name = "type_id")
+	private PetType type;
+
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+	@JoinColumn(name = "pet_id")
+	@OrderBy("date ASC")
+	private final Set<Visit> visits = new LinkedHashSet<>();
+
+	public void setBirthDate(LocalDate birthDate) {
+		this.birthDate = birthDate;
+	}
+
+	public LocalDate getBirthDate() {
+		return this.birthDate;
+	}
+
+	public PetType getType() {
+		return this.type;
+	}
+
+	public void setType(PetType type) {
+		this.type = type;
+	}
+
+	public Collection<Visit> getVisits() {
+		return this.visits;
+	}
+
+	public void addVisit(Visit visit) {
+		getVisits().add(visit);
+	}
+
+}

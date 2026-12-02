@@ -1,0 +1,12 @@
+# Sessione 4: spring-petclinic (commit 6b2ad3e, 28/11/2026), metodi con dipendenze da simulare con Mockito
+# criteri: almeno una dipendenza esterna (repository o oggetti di Spring MVC), non sovraccaricati, non deprecati, non banali
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java|processCreationForm
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java|processFindForm
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java|processUpdateOwnerForm
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java|showOwner
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/PetController.java|processCreationForm
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/PetController.java|processUpdateForm
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/VisitController.java|loadPetWithVisit
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/VisitController.java|processNewVisitForm
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/vet/VetController.java|showVetList
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java|parse

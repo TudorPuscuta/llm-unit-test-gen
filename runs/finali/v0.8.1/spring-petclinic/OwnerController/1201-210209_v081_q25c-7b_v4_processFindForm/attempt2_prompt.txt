@@ -1,0 +1,386 @@
+You wrote a JUnit 5 test class for the method processFindForm of the class
+OwnerController, but some of its tests fail.
+
+Failing tests:
+testProcessFindForm_PageOutOfRange: UnnecessaryStubbingException:
+  Unnecessary stubbings detected.
+  unnecessary stubbing in testProcessFindForm_PageOutOfRange, OwnerControllerLlmTest.java:91
+    line 91: when(owners.findByLastNameStartingWith("Smith", PageRequest.of(10, 5))).thenReturn(new PageImpl<>(Collections.emptyList( ...
+  Please remove unnecessary stubbings or use 'lenient' strictness.
+testProcessFindForm_OneResult: AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:136)
+    line 136: assertEquals("redirect:/owners/1", viewName);
+testProcessFindForm_NormalCase: AssertionFailedError: expected: <owners/ownersList> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:58)
+    line 58: assertEquals("owners/ownersList", viewName);
+
+Your test class:
+package org.springframework.samples.petclinic.owner;
+
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.servlet.ModelAndView;
+
+@ExtendWith(MockitoExtension.class)
+public class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    @BeforeEach
+    public void setUp() {
+        when(owners.findByLastNameStartingWith(anyString(), any(Pageable.class))).thenReturn(new PageImpl<>(Collections.emptyList()));
+    }
+
+    @Test
+    public void testProcessFindForm_NormalCase() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        BindingResult result = mock(BindingResult.class);
+        Model model = mock(Model.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findByLastNameStartingWith("Smith", PageRequest.of(0, 5))).thenReturn(new PageImpl<>(Collections.singletonList(new Owner())));
+
+        // Act
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+
+        // Assert
+        assertEquals("owners/ownersList", viewName);
+        verify(model).addAttribute("currentPage", 1);
+        verify(model).addAttribute("totalPages", 1);
+        verify(model).addAttribute("totalItems", 1);
+        verify(model).addAttribute("listOwners", Collections.singletonList(new Owner()));
+    }
+
+    @Test
+    public void testProcessFindForm_EmptyLastName() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("");
+        BindingResult result = mock(BindingResult.class);
+        Model model = mock(Model.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        // Act
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+
+        // Assert
+        assertEquals("owners/findOwners", viewName);
+        verify(result).rejectValue("lastName", "notFound", "not found");
+    }
+
+    @Test
+    public void testProcessFindForm_PageOutOfRange() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        BindingResult result = mock(BindingResult.class);
+        Model model = mock(Model.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findByLastNameStartingWith("Smith", PageRequest.of(10, 5))).thenReturn(new PageImpl<>(Collections.emptyList()));
+
+        // Act
+        String viewName = ownerController.processFindForm(10, owner, result, model, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/owners", viewName);
+        verify(redirectAttributes).addAttribute("page", 1);
+        verify(redirectAttributes).addAttribute("lastName", "Smith");
+    }
+
+    @Test
+    public void testProcessFindForm_NoResults() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        BindingResult result = mock(BindingResult.class);
+        Model model = mock(Model.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findByLastNameStartingWith("Smith", PageRequest.of(0, 5))).thenReturn(new PageImpl<>(Collections.emptyList()));
+
+        // Act
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+
+        // Assert
+        assertEquals("owners/findOwners", viewName);
+        verify(result).rejectValue("lastName", "notFound", "not found");
+    }
+
+    @Test
+    public void testProcessFindForm_OneResult() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        BindingResult result = mock(BindingResult.class);
+        Model model = mock(Model.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.findByLastNameStartingWith("Smith", PageRequest.of(0, 5))).thenReturn(new PageImpl<>(Collections.singletonList(new Owner())));
+
+        // Act
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/owners/1", viewName);
+    }
+}
+
+
+Class under test (OwnerController): fields, constructors and the method processFindForm
+in full; the bodies of the other methods are omitted.
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+import jakarta.validation.Valid;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller class OwnerController {
+    private static final String VIEWS_OWNER_CREATE_OR_UPDATE_FORM = "owners/createOrUpdateOwnerForm";
+    private final OwnerRepository owners;
+
+    public OwnerController(OwnerRepository owners) {
+    	this.owners = owners;
+    }
+
+    @GetMapping("/owners")
+    public String processFindForm(@RequestParam(defaultValue = "1") int page, Owner owner, BindingResult result,
+    		Model model, RedirectAttributes redirectAttributes) {
+    
+    	String lastName = owner.getLastName();
+    	if (lastName == null) {
+    		lastName = "";
+    	}
+    	else {
+    		lastName = lastName.strip();
+    	}
+    
+    	Page<Owner> ownersResults = findPaginatedForOwnersLastName(page, lastName);
+    	if (page < 1 || page > Math.max(ownersResults.getTotalPages(), 1)) {
+    		redirectAttributes.addAttribute("page", 1);
+    		if (!lastName.isEmpty()) {
+    			redirectAttributes.addAttribute("lastName", lastName);
+    		}
+    		return "redirect:/owners";
+    	}
+    
+    	if (ownersResults.isEmpty()) {
+    
+    		result.rejectValue("lastName", "notFound", "not found");
+    		return "owners/findOwners";
+    	}
+    
+    	if (ownersResults.getTotalElements() == 1) {
+    
+    		owner = ownersResults.iterator().next();
+    		return "redirect:/owners/" + owner.getId();
+    	}
+    
+    	return addPaginationModel(page, model, ownersResults);
+    }
+
+    // private methods called by processFindForm (full source):
+    private String addPaginationModel(int page, Model model, Page<Owner> paginated) {
+    	List<Owner> listOwners = paginated.getContent();
+    	model.addAttribute("currentPage", page);
+    	model.addAttribute("totalPages", paginated.getTotalPages());
+    	model.addAttribute("totalItems", paginated.getTotalElements());
+    	model.addAttribute("listOwners", listOwners);
+    	return "owners/ownersList";
+    }
+    private Page<Owner> findPaginatedForOwnersLastName(int page, String lastname) {
+    	int pageSize = 5;
+    	int validatedPage = Math.max(page, 1);
+    	Pageable pageable = PageRequest.of(validatedPage - 1, pageSize);
+    	return owners.findByLastNameStartingWith(lastname, pageable);
+    }
+
+    // other members (bodies omitted):
+    public void setAllowedFields(WebDataBinder dataBinder);
+    public Owner findOwner(@PathVariable(name = "ownerId", required = false) Integer ownerId);
+    public String initCreationForm();
+    public String processCreationForm(@Valid Owner owner, BindingResult result, RedirectAttributes redirectAttributes);
+    public String initFindForm();
+    public String initUpdateOwnerForm();
+    public String processUpdateOwnerForm(@Valid Owner owner, BindingResult result, @PathVariable("ownerId") int ownerId, RedirectAttributes redirectAttributes);
+    public ModelAndView showOwner(@PathVariable("ownerId") int ownerId);
+}
+
+Related classes used by it (full source):
+// OwnerRepository.java
+public interface OwnerRepository extends JpaRepository<Owner, Integer> {
+
+	Page<Owner> findByLastNameStartingWith(String lastName, Pageable pageable);
+
+	Optional<Owner> findById(Integer id);
+
+}
+
+// Owner.java
+@Entity
+@Table(name = "owners")
+public class Owner extends Person {
+
+	@Column
+	@NotBlank
+	@Size(max = 255)
+	private String address;
+
+	@Column
+	@NotBlank
+	@Size(max = 80)
+	private String city;
+
+	@Column
+	@NotBlank
+	@Pattern(regexp = "\\d{10}", message = "{telephone.invalid}")
+	private String telephone;
+
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+	@JoinColumn(name = "owner_id")
+	@OrderBy("name")
+	private final List<Pet> pets = new ArrayList<>();
+
+	public String getAddress() {
+		return this.address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public String getCity() {
+		return this.city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getTelephone() {
+		return this.telephone;
+	}
+
+	public void setTelephone(String telephone) {
+		this.telephone = telephone;
+	}
+
+	public List<Pet> getPets() {
+		return this.pets;
+	}
+
+	public void addPet(Pet pet) {
+		if (pet == null) {
+			return;
+		}
+		if (getPets().contains(pet)) {
+			return;
+		}
+		for (Pet existingPet : getPets()) {
+			if (!existingPet.isNew() && !pet.isNew() && Objects.equals(existingPet.getId(), pet.getId())) {
+				return;
+			}
+		}
+		getPets().add(pet);
+	}
+
+	public Pet getPet(String name) {
+		return getPet(name, false);
+	}
+
+	public Pet getPet(Integer id) {
+		for (Pet pet : getPets()) {
+			if (!pet.isNew()) {
+				Integer compId = pet.getId();
+				if (Objects.equals(compId, id)) {
+					return pet;
+				}
+			}
+		}
+		return null;
+	}
+
+	public Pet getPet(String name, boolean ignoreNew) {
+		for (Pet pet : getPets()) {
+			String compName = pet.getName();
+			if (compName != null && compName.equalsIgnoreCase(name)) {
+				if (!ignoreNew || !pet.isNew()) {
+					return pet;
+				}
+			}
+		}
+		return null;
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringCreator(this).append("id", this.getId())
+			.append("new", this.isNew())
+			.append("lastName", this.getLastName())
+			.append("firstName", this.getFirstName())
+			.append("address", this.address)
+			.append("city", this.city)
+			.append("telephone", this.telephone)
+			.toString();
+	}
+
+	public void addVisit(Integer petId, Visit visit) {
+
+		Assert.notNull(petId, "Pet identifier must not be null!");
+		Assert.notNull(visit, "Visit must not be null!");
+
+		Pet pet = getPet(petId);
+
+		Assert.notNull(pet, "Invalid Pet identifier!");
+
+		pet.addVisit(visit);
+	}
+
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of OwnerController: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the OwnerController object.
+Never use @Mock, @Spy, mock() or spy() on OwnerController itself. Recompute every
+expected value by following the code of processFindForm step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

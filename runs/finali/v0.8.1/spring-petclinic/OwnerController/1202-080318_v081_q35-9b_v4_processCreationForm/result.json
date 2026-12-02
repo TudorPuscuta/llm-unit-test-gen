@@ -1,0 +1,190 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen3.5:9b",
+  "class" : "OwnerController",
+  "method" : "processCreationForm",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1954,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1954" ],
+    "evalTokens" : 1221,
+    "tokensPerSecond" : 6.04,
+    "llmSeconds" : 264.1,
+    "promptTokens" : 1678,
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 18.7,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "OwnerControllerLlmTest.java:[39,25] org.springframework.validation.BindingResult is abstract; cannot be instantiated\n    line 39: bindingResult = new BindingResult();\nOwnerControllerLlmTest.java:[40,30] org.springframework.web.servlet.mvc.support.RedirectAttributes is abstract; cannot be instantiated\n    line 40: redirectAttributes = new RedirectAttributes();"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3512,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3512" ],
+    "evalTokens" : 1237,
+    "tokensPerSecond" : 5.84,
+    "llmSeconds" : 296.9,
+    "promptTokens" : 2824,
+    "importsAdded" : [ "static org.mockito.Mockito.mock" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 16.5,
+    "testsRun" : 7,
+    "failures" : 6,
+    "errors" : 1,
+    "feedback" : "processCreationForm_shouldReturnRedirectWhenValid: AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:64)\n    line 64: assertEquals(\"redirect:/owners/1\", result);\nprocessCreationForm_shouldThrowValidationExceptionWhenAddressIsBlank: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:88)\n    line 88: Exception exception = assertThrows(ValidationException.class, () -> {\nprocessCreationForm_shouldReturnViewWhenBindingErrorsExist: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in processCreationForm_shouldReturnViewWhenBindingErrorsExist, OwnerControllerLlmTest.java:71\n    line 71: when(owners.save(any(Owner.class))).thenAnswer(invocation -> invocation.getArgument(0));\n  Please remove unnecessary stubbings or use 'lenient' strictness.\nprocessCreationForm_shouldThrowValidationExceptionWhenTelephoneIsInvalid: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:118)\n    line 118: Exception exception = assertThrows(ValidationException.class, () -> {\nprocessCreationForm_shouldThrowValidationExceptionWhenCityIsBlank: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:103)\n    line 103: Exception exception = assertThrows(ValidationException.class, () -> {\nprocessCreationForm_shouldThrowValidationExceptionWhenLastNameIsBlank: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:150)\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3948,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3948" ],
+    "evalTokens" : 1340,
+    "tokensPerSecond" : 4.49,
+    "llmSeconds" : 392.8,
+    "promptTokens" : 3174,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 23.1,
+    "testsRun" : 7,
+    "failures" : 5,
+    "errors" : 0,
+    "feedback" : "processCreationForm_shouldThrowValidationExceptionWhenAddressIsBlank: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:94)\n    line 94: Exception exception = assertThrows(ValidationException.class, () -> {\nprocessCreationForm_shouldThrowValidationExceptionWhenTelephoneIsInvalid: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:124)\n    line 124: Exception exception = assertThrows(ValidationException.class, () -> {\nprocessCreationForm_shouldThrowValidationExceptionWhenCityIsBlank: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:109)\n    line 109: Exception exception = assertThrows(ValidationException.class, () -> {\nprocessCreationForm_shouldThrowValidationExceptionWhenLastNameIsBlank: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:156)\n    line 156: Exception exception = assertThrows(ValidationException.class, () -> {\nprocessCreationForm_shouldThrowValidationExceptionWhenFirstNameIsBlank: AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown.  (at OwnerControllerLlmTest.java:140)\n    line 140: Exception exception = assertThrows(ValidationException.class, () -> {"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 1012,
+  "evaluation" : {
+    "testsGenerated" : 7,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "processCreationForm_shouldThrowValidationExceptionWhenAddressIsBlank",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "processCreationForm_shouldThrowValidationExceptionWhenTelephoneIsInvalid",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "processCreationForm_shouldThrowValidationExceptionWhenCityIsBlank",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "processCreationForm_shouldThrowValidationExceptionWhenLastNameIsBlank",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown."
+      }, {
+        "test" : "processCreationForm_shouldThrowValidationExceptionWhenFirstNameIsBlank",
+        "round" : 1,
+        "reason" : "AssertionFailedError: Expected jakarta.validation.ValidationException to be thrown, but nothing was thrown."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 5,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 2
+    },
+    "testsRun" : 7,
+    "testsPassed" : 2,
+    "testsFailing" : 5,
+    "passRate" : 28.6,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 60,
+          "pct" : 15.0
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 20,
+          "pct" : 10.0
+        },
+        "instruction" : {
+          "covered" : 30,
+          "total" : 262,
+          "pct" : 11.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 2,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 24,
+          "total" : 24,
+          "pct" : 100.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 60,
+          "pct" : 15.0
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 20,
+          "pct" : 10.0
+        },
+        "instruction" : {
+          "covered" : 30,
+          "total" : 262,
+          "pct" : 11.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 6,
+          "pct" : 100.0
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 2,
+          "pct" : 100.0
+        },
+        "instruction" : {
+          "covered" : 24,
+          "total" : 24,
+          "pct" : 100.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 2
+  },
+  "evaluationSeconds" : 34,
+  "workspaceKept" : false
+}

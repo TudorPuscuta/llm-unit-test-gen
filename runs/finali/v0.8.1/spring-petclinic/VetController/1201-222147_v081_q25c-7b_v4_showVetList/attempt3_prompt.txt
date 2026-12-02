@@ -1,0 +1,270 @@
+You wrote a JUnit 5 test class for the method showVetList of the class
+VetController, but some of its tests fail.
+
+Failing tests:
+testShowVetList_NormalCase: Argument(s) are different! Wanted:  (at VetControllerLlmTest.java:58)
+    line 58: verify(model).addAttribute("totalItems", 1);
+  model.addAttribute(
+  "totalItems",
+  (Integer) 1
+  );
+  -> at org.springframework.samples.petclinic.vet.VetControllerLlmTest.testShowVetList_NormalCase(VetControllerLlmTest.java:58)
+  Actual invocations have different arguments at position [1]:
+  "currentPage",
+  -> at org.springframework.samples.petclinic.vet.VetController.addPaginationModel(VetController.java:58)
+  "totalPages",
+  -> at org.springframework.samples.petclinic.vet.VetController.addPaginationModel(VetController.java:59)
+  (Long) 1L
+  -> at org.springframework.samples.petclinic.vet.VetController.addPaginationModel(VetController.java:60)
+  "listVets",
+  (UnmodifiableRandomAccessList) [org.springframework.samples.petclinic.vet.Vet@5a39e554]
+  -> at org.springframework.samples.petclinic.vet.VetController.addPaginationModel(VetController.java:61)
+testShowVetList_EmptyCollection: Argument(s) are different! Wanted:  (at VetControllerLlmTest.java:79)
+    line 79: verify(model).addAttribute("totalItems", 0);
+  (Integer) 0
+  -> at org.springframework.samples.petclinic.vet.VetControllerLlmTest.testShowVetList_EmptyCollection(VetControllerLlmTest.java:79)
+  model.addAttribute("totalItems", (Long) 0L);
+  (UnmodifiableRandomAccessList) []
+testShowVetList_PageOutOfRange: AssertionFailedError: expected: <redirect:/vets.html> but was: <vets/vetList>  (at VetControllerLlmTest.java:98)
+    line 98: assertEquals("redirect:/vets.html", result);
+
+Your test class:
+package org.springframework.samples.petclinic.vet;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+public class VetControllerLlmTest {
+
+    @Mock
+    private VetRepository vetRepository;
+
+    @InjectMocks
+    private VetController vetController;
+
+    private Model model;
+    private RedirectAttributes redirectAttributes;
+
+    @BeforeEach
+    public void setUp() {
+        model = mock(Model.class);
+        redirectAttributes = mock(RedirectAttributes.class);
+    }
+
+    @Test
+    public void testShowVetList_NormalCase() {
+        // Arrange
+        int page = 1;
+        Pageable pageable = PageRequest.of(page - 1, 5);
+        List<Vet> vetList = new ArrayList<>();
+        vetList.add(new Vet());
+        Page<Vet> paginated = new PageImpl<>(vetList, pageable, 1);
+
+        when(vetRepository.findAll(pageable)).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, model, redirectAttributes);
+
+        // Assert
+        assertEquals("vets/vetList", result);
+        verify(model).addAttribute("currentPage", 1);
+        verify(model).addAttribute("totalPages", 1);
+        verify(model).addAttribute("totalItems", 1);
+        verify(model).addAttribute("listVets", vetList);
+    }
+
+    @Test
+    public void testShowVetList_EmptyCollection() {
+        // Arrange
+        int page = 1;
+        Pageable pageable = PageRequest.of(page - 1, 5);
+        List<Vet> vetList = new ArrayList<>();
+        Page<Vet> paginated = new PageImpl<>(vetList, pageable, 0);
+
+        when(vetRepository.findAll(pageable)).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, model, redirectAttributes);
+
+        // Assert
+        assertEquals("vets/vetList", result);
+        verify(model).addAttribute("currentPage", 1);
+        verify(model).addAttribute("totalPages", 0);
+        verify(model).addAttribute("totalItems", 0);
+        verify(model).addAttribute("listVets", vetList);
+    }
+
+    @Test
+    public void testShowVetList_PageOutOfRange() {
+        // Arrange
+        int page = 10;
+        Pageable pageable = PageRequest.of(page - 1, 5);
+        List<Vet> vetList = new ArrayList<>();
+        vetList.add(new Vet());
+        Page<Vet> paginated = new PageImpl<>(vetList, pageable, 1);
+
+        when(vetRepository.findAll(pageable)).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, model, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/vets.html", result);
+        verify(redirectAttributes).addAttribute("page", 1);
+    }
+
+    @Test
+    public void testShowVetList_Exception() {
+        // Arrange
+        int page = 1;
+        Pageable pageable = PageRequest.of(page - 1, 5);
+
+        when(vetRepository.findAll(pageable)).thenThrow(new RuntimeException("Test exception"));
+
+        // Act & Assert
+        assertThrows(RuntimeException.class, () -> {
+            vetController.showVetList(page, model, redirectAttributes);
+        });
+    }
+}
+
+
+Class under test (VetController): fields, constructors and the method showVetList
+in full; the bodies of the other methods are omitted.
+import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller class VetController {
+    private final VetRepository vetRepository;
+
+    public VetController(VetRepository vetRepository) {
+    	this.vetRepository = vetRepository;
+    }
+
+    @GetMapping("/vets.html")
+    public String showVetList(@RequestParam(defaultValue = "1") int page, Model model,
+    		RedirectAttributes redirectAttributes) {
+    	Page<Vet> paginated = findPaginated(page);
+    	if (page < 1 || page > Math.max(paginated.getTotalPages(), 1)) {
+    		redirectAttributes.addAttribute("page", 1);
+    		return "redirect:/vets.html";
+    	}
+    	return addPaginationModel(page, paginated, model);
+    }
+
+    // private methods called by showVetList (full source):
+    private String addPaginationModel(int page, Page<Vet> paginated, Model model) {
+    	List<Vet> listVets = paginated.getContent();
+    	model.addAttribute("currentPage", page);
+    	model.addAttribute("totalPages", paginated.getTotalPages());
+    	model.addAttribute("totalItems", paginated.getTotalElements());
+    	model.addAttribute("listVets", listVets);
+    	return "vets/vetList";
+    }
+    private Page<Vet> findPaginated(int page) {
+    	int pageSize = 5;
+    	int safePage = Math.max(page, 1);
+    	Pageable pageable = PageRequest.of(safePage - 1, pageSize);
+    	return vetRepository.findAll(pageable);
+    }
+
+    // other members (bodies omitted):
+    ({ "/vets" };
+    ) public @ResponseBody Vets showResourcesVetList() { Vets vets = new Vets(); vets.getVetList().addAll(this.vetRepository.findAll()); return vets; };
+}
+
+Related classes used by it (full source):
+// VetRepository.java
+public interface VetRepository extends Repository<Vet, Integer> {
+
+	@Transactional(readOnly = true)
+	@Cacheable("vets")
+	Collection<Vet> findAll() throws DataAccessException;
+
+	@Transactional(readOnly = true)
+	@Cacheable("vets")
+	Page<Vet> findAll(Pageable pageable) throws DataAccessException;
+
+}
+
+// Vet.java
+@Entity
+@Table(name = "vets")
+public class Vet extends Person {
+
+	@ManyToMany(fetch = FetchType.EAGER)
+	@JoinTable(name = "vet_specialties", joinColumns = @JoinColumn(name = "vet_id"),
+			inverseJoinColumns = @JoinColumn(name = "specialty_id"))
+	private Set<Specialty> specialties;
+
+	protected Set<Specialty> getSpecialtiesInternal() {
+		if (this.specialties == null) {
+			this.specialties = new HashSet<>();
+		}
+		return this.specialties;
+	}
+
+	@XmlElement
+	public List<Specialty> getSpecialties() {
+		return getSpecialtiesInternal().stream()
+			.sorted(Comparator.comparing(NamedEntity::getName))
+			.collect(Collectors.toList());
+	}
+
+	public int getNrOfSpecialties() {
+		return getSpecialtiesInternal().size();
+	}
+
+	public void addSpecialty(Specialty specialty) {
+		getSpecialtiesInternal().add(specialty);
+	}
+
+}
+
+// Vets.java
+@XmlRootElement
+public class Vets {
+
+	private List<Vet> vets;
+
+	@XmlElement
+	public List<Vet> getVetList() {
+		if (vets == null) {
+			vets = new ArrayList<>();
+		}
+		return vets;
+	}
+
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of VetController: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the VetController object.
+Never use @Mock, @Spy, mock() or spy() on VetController itself. Recompute every
+expected value by following the code of showVetList step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

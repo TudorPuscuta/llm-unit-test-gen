@@ -1,0 +1,175 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "VisitController",
+  "method" : "loadPetWithVisit",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2150,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2150" ],
+    "evalTokens" : 496,
+    "tokensPerSecond" : 6.61,
+    "llmSeconds" : 130.7,
+    "promptTokens" : 1787,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 19.6,
+    "testsRun" : 3,
+    "failures" : 0,
+    "errors" : 1,
+    "feedback" : "testLoadPetWithVisit_NormalCase: IllegalArgumentException: Pet with id 1 not found for owner with id 1.  (at VisitControllerLlmTest.java:47)\n    line 47: Visit result = visitController.loadPetWithVisit(ownerId, petId, model);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 2682,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2682" ],
+    "evalTokens" : 496,
+    "tokensPerSecond" : 6.25,
+    "llmSeconds" : 148.4,
+    "promptTokens" : 2188,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 17.7,
+    "testsRun" : 3,
+    "failures" : 0,
+    "errors" : 1,
+    "feedback" : "testLoadPetWithVisit_NormalCase: IllegalArgumentException: Pet with id 1 not found for owner with id 1.  (at VisitControllerLlmTest.java:47)\n    line 47: Visit result = visitController.loadPetWithVisit(ownerId, petId, model);"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 2716,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2716" ],
+    "evalTokens" : 496,
+    "tokensPerSecond" : 6.23,
+    "llmSeconds" : 81.7,
+    "promptTokens" : 2213,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 17.7,
+    "testsRun" : 3,
+    "failures" : 0,
+    "errors" : 1,
+    "feedback" : "testLoadPetWithVisit_NormalCase: IllegalArgumentException: Pet with id 1 not found for owner with id 1.  (at VisitControllerLlmTest.java:47)\n    line 47: Visit result = visitController.loadPetWithVisit(ownerId, petId, model);",
+    "stopReason" : "same code twice in a row"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 415,
+  "evaluation" : {
+    "testsGenerated" : 3,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testLoadPetWithVisit_NormalCase",
+        "round" : 1,
+        "reason" : "IllegalArgumentException: Pet with id 1 not found for owner with id 1."
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 1,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 2
+    },
+    "testsRun" : 3,
+    "testsPassed" : 2,
+    "testsFailing" : 1,
+    "passRate" : 66.7,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 25,
+          "pct" : 32.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 8,
+          "pct" : 12.5
+        },
+        "instruction" : {
+          "covered" : 38,
+          "total" : 110,
+          "pct" : 34.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 10,
+          "pct" : 50.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 26,
+          "total" : 45,
+          "pct" : 57.8
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 25,
+          "pct" : 32.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 8,
+          "pct" : 12.5
+        },
+        "instruction" : {
+          "covered" : 38,
+          "total" : 110,
+          "pct" : 34.5
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 10,
+          "pct" : 50.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 2,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 26,
+          "total" : 45,
+          "pct" : 57.8
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 2
+  },
+  "evaluationSeconds" : 33,
+  "workspaceKept" : false
+}

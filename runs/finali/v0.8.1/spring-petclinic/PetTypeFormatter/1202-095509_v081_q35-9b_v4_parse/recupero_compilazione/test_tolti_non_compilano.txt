@@ -1,0 +1,17 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 1
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt1_*.java.txt)
+
+- parse_handles_locale_with_different_timezone (giro 1): cannot find symbol
+- parse_handles_locale_with_different_country (giro 1): cannot find symbol
+- parse_handles_locale_with_different_script (giro 1): cannot find symbol
+- parse_handles_locale_with_different_variant (giro 1): cannot find symbol
+- parse_handles_locale_with_different_era (giro 1): cannot find symbol
+- parse_handles_locale_with_different_calendar (giro 1): cannot find symbol
+- parse_handles_locale_with_different_timezone_id (giro 1): cannot find symbol
+- parse_handles_locale_with_different_daylight_saving_time (giro 1): cannot find symbol
+- parse_handles_locale_with_different_daylight_saving_time_rule (giro 1): cannot find symbol
+- parse_handles_locale_with_different_daylight_saving_time_transition (giro 1): cannot find symbol
+- parse_handles_locale_with_different_daylight_saving_time_offset (giro 1): cannot find symbol
+- parse_handles_locale_with_different_daylight_saving_time_name (giro 1): cannot find symbol
+- parse_handles_locale_with_different_daylight_saving_time_abbreviation (giro 1): cannot find symbol
+- parse_handles_locale_with_different_daylight_saving_time_zone (giro 1): cannot find symbol

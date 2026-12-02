@@ -1,0 +1,119 @@
+```java
+package org.springframework.samples.petclinic.owner;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Valid;
+
+@ExtendWith(MockitoExtension.class)
+class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    private BindingResult bindingResult;
+    private RedirectAttributes redirectAttributes;
+    private int ownerId;
+    private Owner owner;
+
+    @BeforeEach
+    void setUp() {
+        // Initialize mocks with default behavior (doNothing/doReturn)
+        when(owners.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+        
+        bindingResult = new BindingResult();
+        redirectAttributes = new RedirectAttributes();
+        ownerId = 1;
+        owner = new Owner();
+        owner.setId(ownerId);
+    }
+
+    @Test
+    void processUpdateOwnerForm_success() {
+        // Arrange
+        when(owners.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Act & Assert
+        String result = ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        
+        assertEquals("redirect:/owners/1", result);
+        
+        verify(owners).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_validationError() {
+        // Arrange
+        bindingResult.rejectValue("address", "error.address", "Address is required");
+
+        // Act & Assert
+        String result = ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        
+        assertEquals("owners/createOrUpdateOwnerForm", result);
+        
+        verify(owners, never()).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_idMismatch() {
+        // Arrange
+        owner.setId(99); // Set ID to something different from ownerId (1)
+
+        // Act & Assert
+        String result = ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        
+        assertEquals("redirect:/owners/1", result);
+        
+        verify(owners, never()).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_saveException() {
+        // Arrange
+        doThrow(new RuntimeException("Database connection failed"))
+            .when(owners).save(any());
+
+        // Act & Assert
+        assertThrows(RuntimeException.class, () -> {
+            ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        });
+        
+        verify(owners).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_validationConstraintViolation() {
+        // Arrange
+        doThrow(new org.springframework.dao.DataIntegrityViolationException("Duplicate key"))
+            .when(owners).save(any());
+
+        assertThrows(org.springframework.dao.DataIntegrityViolationException.class, () -> {
+            ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        });
+    }
+}
+```

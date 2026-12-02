@@ -1,0 +1,108 @@
+package org.springframework.samples.petclinic.owner;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+import jakarta.validation.Valid;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    @BeforeEach
+    void setUp() {
+        // No need to reset mocks here as we configure them per test case.
+    }
+
+    @Test
+    void showOwner_WithValidId_ReturnsModelAndView_WithOwner() {
+        int ownerId = 1;
+        Owner expectedOwner = new Owner();
+        expectedOwner.setId(ownerId);
+        expectedOwner.setLastName("Smith");
+        expectedOwner.setFirstName("John");
+        expectedOwner.setAddress("123 Main St");
+        expectedOwner.setCity("Springfield");
+        expectedOwner.setTelephone("555-1234");
+
+        when(owners.findById(ownerId)).thenReturn(Optional.of(expectedOwner));
+
+        ModelAndView result = ownerController.showOwner(ownerId);
+
+        assertEquals("owners/ownerDetails", result.getViewName());
+        assertEquals(expectedOwner, result.getModel().get("owner"));
+    }
+
+    @Test
+    void showOwner_WithInvalidId_ThrowsIllegalArgumentException() {
+        int ownerId = 999;
+        when(owners.findById(ownerId)).thenReturn(Optional.empty());
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> ownerController.showOwner(ownerId));
+        assertEquals("Owner not found with id: " + ownerId + ". Please ensure the ID is correct ", exception.getMessage());
+    }
+
+    @Test
+    void showOwner_WithZeroId_ReturnsModelAndView_WithOwner() {
+        int ownerId = 0;
+        Owner expectedOwner = new Owner();
+        expectedOwner.setId(ownerId);
+        expectedOwner.setLastName("Doe");
+        expectedOwner.setFirstName("Jane");
+        expectedOwner.setAddress("456 Oak Ave");
+        expectedOwner.setCity("Shelbyville");
+        expectedOwner.setTelephone("555-9876");
+
+        when(owners.findById(ownerId)).thenReturn(Optional.of(expectedOwner));
+
+        ModelAndView result = ownerController.showOwner(ownerId);
+
+        assertEquals("owners/ownerDetails", result.getViewName());
+        assertEquals(expectedOwner, result.getModel().get("owner"));
+    }
+
+    @Test
+    void showOwner_WithNegativeId_ReturnsModelAndView_WithOwner() {
+        int ownerId = -1;
+        Owner expectedOwner = new Owner();
+        expectedOwner.setId(ownerId);
+        expectedOwner.setLastName("Brown");
+        expectedOwner.setFirstName("Alice");
+        expectedOwner.setAddress("789 Pine Rd");
+        expectedOwner.setCity("Riverside");
+        expectedOwner.setTelephone("555-4321");
+
+        when(owners.findById(ownerId)).thenReturn(Optional.of(expectedOwner));
+
+        ModelAndView result = ownerController.showOwner(ownerId);
+
+        assertEquals("owners/ownerDetails", result.getViewName());
+        assertEquals(expectedOwner, result.getModel().get("owner"));
+    }
+}

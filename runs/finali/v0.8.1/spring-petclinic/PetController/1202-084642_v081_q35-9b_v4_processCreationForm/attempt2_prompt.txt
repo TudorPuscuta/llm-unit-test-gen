@@ -1,0 +1,460 @@
+You wrote a JUnit 5 test class for the method processCreationForm of the class
+PetController, but it does not compile.
+
+Compiler errors:
+PetControllerLlmTest.java:[48,25] org.springframework.validation.BindingResult is abstract; cannot be instantiated
+    line 48: bindingResult = new BindingResult();
+PetControllerLlmTest.java:[49,30] org.springframework.web.servlet.mvc.support.RedirectAttributes is abstract; cannot be instantiated
+    line 49: redirectAttributes = new RedirectAttributes();
+PetControllerLlmTest.java:[55,12] method setType in class org.springframework.samples.petclinic.owner.Pet cannot be applied to given types;
+    line 55: pet.setType().setName("Dog");
+required: org.springframework.samples.petclinic.owner.PetType
+found:    no arguments
+reason: actual and formal argument lists differ in length
+
+Your test class:
+package org.springframework.samples.petclinic.owner;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import jakarta.validation.Valid;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class PetControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @Mock
+    private PetTypeRepository types;
+
+    @InjectMocks
+    private PetController petController;
+
+    private BindingResult bindingResult;
+    private RedirectAttributes redirectAttributes;
+    private Owner owner;
+    private Pet pet;
+    private String expectedViewName = "pets/createOrUpdatePetForm";
+    private String redirectUrl = "/owners/1";
+
+    @BeforeEach
+    void setUp() {
+        bindingResult = new BindingResult();
+        redirectAttributes = new RedirectAttributes();
+        owner = new Owner();
+        pet = new Pet();
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2026, 1, 15));
+        pet.setType(new PetType());
+        pet.setType().setName("Dog");
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnRedirect_WhenValidPetAdded() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenReturn(owner);
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(redirectUrl, result);
+        verify(owners).saveAndFlush(any());
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameAlreadyExists() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name"));
+        pet.setName("Buddy");
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(expectedViewName, result);
+        verify(owners).saveAndFlush(any());
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenBirthDateIsInFuture() {
+        // Arrange
+        owner.addPet(pet);
+        pet.setBirthDate(LocalDate.now().plusDays(1));
+        when(owners.saveAndFlush(any())).thenReturn(owner);
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(expectedViewName, result);
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenBindingHasErrors() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenReturn(owner);
+        bindingResult.rejectValue("name", "duplicate", "already exists");
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(expectedViewName, result);
+    }
+
+    @Test
+    void processCreationForm_ShouldThrowDataIntegrityViolationException_WhenNonDuplicateErrorOccurs() {
+        // Arrange
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("some other error"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnRedirect_WhenPetAddedSuccessfully() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenReturn(owner);
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(redirectUrl, result);
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccurs() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name"));
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(expectedViewName, result);
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnRedirect_WhenPetAddedSuccessfullyWithValidDate() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenReturn(owner);
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(redirectUrl, result);
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithDifferentMessage() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("some other error"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithNullMessage() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException(null));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithEmptyMessage() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException(""));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithLowercaseMessage() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name"));
+
+        // Act
+        String result = petController.processCreationForm(owner, pet, bindingResult, redirectAttributes);
+
+        // Assert
+        assertEquals(expectedViewName, result);
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithUppercaseMessage() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("UNIQUE_OWNER_PET_NAME"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithMixedCaseMessage() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("Unique_Owner_Pet_Name"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessage() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageAtEnd() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("some unique_owner_pet_name"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageAtStart() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name some"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddle() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentence() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentenceAtEnd() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentenceAtStart() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentenceInMiddle() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentenceInMiddleAtEnd() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentenceInMiddleAtStart() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentenceInMiddleInMiddle() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+
+    @Test
+    void processCreationForm_ShouldReturnView_WhenPetNameIsDuplicateAndErrorOccursWithSubstringMessageInMiddleOfSentenceInMiddleInMiddleAtEnd() {
+        // Arrange
+        owner.addPet(pet);
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name is unique"));
+
+        // Act & Assert
+        assertThrows(DataIntegrityViolationException.class, () -> petController.processCreationForm(owner, pet, bindingResult, redirectAttributes));
+    }
+}
+
+
+Class under test (PetController): fields, constructors and the method processCreationForm
+in full; the bodies of the other methods are omitted.
+import java.time.LocalDate;
+import java.util.Collection;
+import java.util.Objects;
+import java.util.Optional;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.util.Assert;
+import org.springframework.util.StringUtils;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import jakarta.validation.Valid;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller @RequestMapping("/owners/{ownerId}") class PetController {
+    private static final String VIEWS_PETS_CREATE_OR_UPDATE_FORM = "pets/createOrUpdatePetForm";
+    private final OwnerRepository owners;
+    private final PetTypeRepository types;
+
+    public PetController(OwnerRepository owners, PetTypeRepository types) {
+    	this.owners = owners;
+    	this.types = types;
+    }
+
+    @PostMapping("/pets/new")
+    public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result,
+    		RedirectAttributes redirectAttributes) {
+    
+    	if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null) {
+    		result.rejectValue("name", "duplicate", "already exists");
+    	}
+    
+    	LocalDate currentDate = LocalDate.now();
+    	if (pet.getBirthDate() != null && pet.getBirthDate().isAfter(currentDate)) {
+    		result.rejectValue("birthDate", "typeMismatch.birthDate");
+    	}
+    
+    	if (result.hasErrors()) {
+    		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+    	}
+    
+    	try {
+    		owner.addPet(pet);
+    		this.owners.saveAndFlush(owner);
+    	}
+    	catch (DataIntegrityViolationException ex) {
+    		if (!isDuplicatePetNameViolation(ex)) {
+    			throw ex;
+    		}
+    		result.rejectValue("name", "duplicate", "already exists");
+    		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+    	}
+    	redirectAttributes.addFlashAttribute("message", "New Pet has been Added");
+    	return "redirect:/owners/{ownerId}";
+    }
+
+    // private methods called by processCreationForm (full source):
+    private boolean isDuplicatePetNameViolation(DataIntegrityViolationException ex) {
+    	String message = ex.getMessage();
+    	return message != null && message.toLowerCase().contains("unique_owner_pet_name");
+    }
+}
+
+Related classes used by it (only those used by the method, and only the members it calls):
+// OwnerRepository.java
+public interface OwnerRepository extends JpaRepository<Owner, Integer> {
+    // other members omitted
+}
+
+// Owner.java
+@Entity @Table(name = "owners") public class Owner extends Person {
+    public void addPet(Pet pet);
+    public Pet getPet(String name);
+    public Pet getPet(Integer id);
+    public Pet getPet(String name, boolean ignoreNew);
+    // other members omitted
+}
+
+// Pet.java
+@Entity @Table(name = "pets") public class Pet extends NamedEntity {
+    public LocalDate getBirthDate();
+    // other members omitted
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of PetController: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the PetController object.
+Never use @Mock, @Spy, mock() or spy() on PetController itself. Recompute every
+expected value by following the code of processCreationForm step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

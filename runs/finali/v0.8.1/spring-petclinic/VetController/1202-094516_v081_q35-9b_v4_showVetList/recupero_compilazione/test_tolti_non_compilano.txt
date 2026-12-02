@@ -1,0 +1,24 @@
+Test tolti perche' non compilano (v0.7.0), dal tentativo 1
+(con @Disabled la classe non compilerebbe lo stesso; il codice originale e' in attempt1_*.java.txt)
+
+- testShowVetListPage1WithData (giro 1): cannot find symbol
+- testShowVetListPage2WithData (giro 1): cannot find symbol
+- testShowVetListPage0Redirects (giro 1): cannot find symbol
+- testShowVetListPage100Redirects (giro 1): cannot find symbol
+- testShowVetListEmptyCollection (giro 1): cannot find symbol
+- testShowVetListTotalPagesOne (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPages (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesPlusOne (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesPlusTwo (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusOne (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusTwo (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusThree (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusFour (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusFive (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusSix (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusSeven (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusEight (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusNine (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusTen (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusEleven (giro 1): cannot find symbol
+- testShowVetListPageEqualsTotalPagesMinusTwelve (giro 1): cannot find symbol

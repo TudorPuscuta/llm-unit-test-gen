@@ -1,0 +1,26 @@
+progetto  classe  metodo  modello  versione  test-validi  usa-mock  tipi-simulati  test-con-stub  test-con-verify  stub-nel-setup  cartella
+spring-petclinic  OwnerController  processFindForm  qwen2.5-coder:7b  0.8.1  2  si  BindingResult,Model,OwnerRepository,RedirectAttributes  1  2  si  1201-210209_v081_q25c-7b_v4_processFindForm
+spring-petclinic  OwnerController  processCreationForm  qwen2.5-coder:7b  0.8.1  3  si  BindingResult,OwnerRepository,RedirectAttributes  3  2  no  1201-211827_v081_q25c-7b_v4_processCreationForm
+spring-petclinic  OwnerController  processUpdateOwnerForm  qwen2.5-coder:7b  0.8.1  0  no  -  0  0  no  1201-212127_v081_q25c-7b_v4_processUpdateOwnerForm
+spring-petclinic  OwnerController  showOwner  qwen2.5-coder:7b  0.8.1  2  si  OwnerRepository  2  0  no  1201-213313_v081_q25c-7b_v4_showOwner
+spring-petclinic  OwnerController  processCreationForm  qwen3.5:9b  0.8.1  2  si  BindingResult,OwnerRepository,RedirectAttributes  2  1  si  1202-080318_v081_q35-9b_v4_processCreationForm
+spring-petclinic  OwnerController  processFindForm  qwen3.5:9b  0.8.1  0  no  -  0  0  no  1202-082047_v081_q35-9b_v4_processFindForm
+spring-petclinic  OwnerController  processUpdateOwnerForm  qwen3.5:9b  0.8.1  0  no  -  0  0  no  1202-082844_v081_q35-9b_v4_processUpdateOwnerForm
+spring-petclinic  OwnerController  showOwner  qwen3.5:9b  0.8.1  4  si  OwnerRepository  4  0  no  1202-084252_v081_q35-9b_v4_showOwner
+spring-petclinic  PetController  processCreationForm  qwen2.5-coder:7b  0.8.1  0  no  -  0  0  no  1201-213528_v081_q25c-7b_v4_processCreationForm
+spring-petclinic  PetController  processUpdateForm  qwen2.5-coder:7b  0.8.1  0  no  -  0  0  no  1201-214946_v081_q25c-7b_v4_processUpdateForm
+spring-petclinic  PetController  processCreationForm  qwen3.5:9b  0.8.1  0  no  -  0  0  no  1202-084642_v081_q35-9b_v4_processCreationForm
+spring-petclinic  PetController  processUpdateForm  qwen3.5:9b  0.8.1  0  no  -  0  0  no  1202-085732_v081_q35-9b_v4_processUpdateForm
+spring-petclinic  PetTypeFormatter  parse  qwen2.5-coder:7b  0.8.1  3  si  PetTypeRepository  3  0  si  1201-210016_v081_q25c-7b_v4_parse
+spring-petclinic  PetTypeFormatter  parse  qwen3.5:9b  0.8.1  14  si  PetTypeRepository  2  0  si  1202-095509_v081_q35-9b_v4_parse
+spring-petclinic  VetController  showVetList  qwen2.5-coder:7b  0.8.1  0  no  -  0  0  no  1201-222147_v081_q25c-7b_v4_showVetList
+spring-petclinic  VetController  showVetList  qwen3.5:9b  0.8.1  0  no  -  0  0  no  1202-094516_v081_q35-9b_v4_showVetList
+spring-petclinic  VisitController  loadPetWithVisit  qwen2.5-coder:7b  0.8.1  2  si  OwnerRepository  2  0  no  1201-220252_v081_q25c-7b_v4_loadPetWithVisit
+spring-petclinic  VisitController  processNewVisitForm  qwen2.5-coder:7b  0.8.1  1  si  BindingResult,OwnerRepository,RedirectAttributes  1  1  no  1201-221024_v081_q25c-7b_v4_processNewVisitForm
+spring-petclinic  VisitController  loadPetWithVisit  qwen3.5:9b  0.8.1  3  si  OwnerRepository  3  0  no  1202-090531_v081_q35-9b_v4_loadPetWithVisit
+spring-petclinic  VisitController  processNewVisitForm  qwen3.5:9b  0.8.1  2  si  BindingResult,OwnerRepository,RedirectAttributes  0  0  no  1202-092024_v081_q35-9b_v4_processNewVisitForm
+
+Riepilogo per progetto e modello (solo le prove con test validi):
+progetto  modello  prove  prove-con-mock  test-validi  test-con-stub  test-con-verify
+spring-petclinic  qwen2.5-coder:7b  6  6  13  12 (92.3%)  5 (38.5%)
+spring-petclinic  qwen3.5:9b  5  5  25  11 (44.0%)  1 (4.0%)

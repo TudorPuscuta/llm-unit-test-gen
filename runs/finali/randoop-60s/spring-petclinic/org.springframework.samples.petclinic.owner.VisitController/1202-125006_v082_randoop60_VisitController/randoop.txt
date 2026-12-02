@@ -1,0 +1,38 @@
+Randoop for Java version "4.3.4, local changes, branch master, commit 96e7279, 2025-06-06".
+
+Will try to generate tests for 4 classes.
+PUBLIC MEMBERS=66
+Explorer = ForwardGenerator(steps: 0, null steps: 0, num_sequences_generated: 0;
+    allSequences: 0, regresson seqs: 0, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 0;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 38)
+
+Progress update: steps=1, test inputs generated=0, failing inputs=0      (2026-12-02T11:50:26.716925600Z     52,4M used)
+Progress update: steps=1000, test inputs generated=417, failing inputs=0      (2026-12-02T11:50:51.738469900Z     189M used)
+Progress update: steps=2000, test inputs generated=859, failing inputs=0      (2026-12-02T11:51:12.792978400Z     105M used)
+Progress update: steps=2692, test inputs generated=1161, failing inputs=0      (2026-12-02T11:51:26.732343400Z     199M used)
+Progress update: steps=2692, test inputs generated=1161, failing inputs=0      (2026-12-02T11:51:26.752760700Z     210M used)
+Normal method executions: 70392
+Exceptional method executions: 158
+
+Average method execution time (normal termination):      0,00126
+Average method execution time (exceptional termination): 0,183
+Approximate memory usage 210M
+Explorer = ForwardGenerator(steps: 2692, null steps: 1531, num_sequences_generated: 1161;
+    allSequences: 1161, regresson seqs: 1160, error seqs: 0=0=0, invalid seqs: 0, subsumed_sequences: 0, num_failed_output_test: 1;
+    sideEffectFreeMethods: 1113, runtimePrimitivesSeen: 39)
+
+About to look for failing assertions in 617 regression sequences.
+
+Regression test output:
+Regression test count: 617
+Writing regression JUnit tests...
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\spring-petclinic\org.springframework.samples.petclinic.owner.VisitController\1202-125006_v082_randoop60_VisitController\randoop_out\org\springframework\samples\petclinic\owner\VisitControllerRandoopTest0.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\spring-petclinic\org.springframework.samples.petclinic.owner.VisitController\1202-125006_v082_randoop60_VisitController\randoop_out\org\springframework\samples\petclinic\owner\VisitControllerRandoopTest1.java
+Created file C:\dev\llm-unit-test-gen\runs\finali\randoop-60s\spring-petclinic\org.springframework.samples.petclinic.owner.VisitController\1202-125006_v082_randoop60_VisitController\randoop_out\org\springframework\samples\petclinic\owner\VisitControllerRandoopTest.java
+Wrote regression JUnit tests.
+About to look for flaky methods.
+Done looking for flaky methods.
+
+Invalid tests generated: 0
+
+[uscita 0]

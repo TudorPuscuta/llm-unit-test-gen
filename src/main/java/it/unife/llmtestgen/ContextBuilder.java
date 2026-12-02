@@ -12,7 +12,10 @@ import java.util.regex.*;
  *  L4 come L3, senza le firme degli altri metodi della classe
  *  L5 (v0.6.2) come L4, ma delle classi collegate solo i membri chiamati dal metodo (prove del 20/11: le firme intere
  *     di ArrayUtils e StringUtils facevano saltare ObjectUtils.mode e CharSetUtils.keep)
- * Il metodo da testare non viene mai tolto.
+ * Il metodo da testare non viene mai tolto. v0.8.1: nemmeno i metodi privati della classe che chiama (anche
+ * indirettamente), che restano interi a tutti i livelli: un test non li puo' chiamare, ma decidono il comportamento
+ * del metodo (pilota petclinic del 1/12: senza il corpo di findPaginatedForOwnersLastName il 7B ha indovinato una
+ * pagina da 10 invece che da 5, e tutti i test sono falliti).
  */
 public final class ContextBuilder {
 
@@ -59,10 +62,15 @@ public final class ContextBuilder {
         for (var f : cls.of(JavaOutline.Kind.FIELD)) sb.append("    ").append(JavaOutline.shortField(f.text())).append('\n');
         for (var c : cls.of(JavaOutline.Kind.CONSTRUCTOR)) sb.append('\n').append(c.text()).append('\n');
         sb.append('\n').append(focal.text()).append('\n');
+        List<JavaOutline.Member> helpers = privateHelpers();
+        if (!helpers.isEmpty()) {
+            sb.append("\n    // private methods called by ").append(focal.name()).append(" (full source):\n");
+            for (var h : helpers) sb.append(h.text()).append('\n');
+        }
         if (level < 4) {
             List<String> others = new ArrayList<>();
             for (var m : cls.members()) {
-                if (m == focal) continue;
+                if (m == focal || helpers.contains(m)) continue;
                 if (m.kind() == JavaOutline.Kind.METHOD) others.add("    " + m.signature() + ";");
                 else if (m.kind() == JavaOutline.Kind.TYPE) others.add("    " + m.signature() + " { ... }");
             }
@@ -102,6 +110,25 @@ public final class ContextBuilder {
                 sb.append("    ").append(m.signature()).append(";\n");
         }
         return sb.append("    // other members omitted\n}").toString();
+    }
+
+    /** v0.8.1: metodi privati della classe chiamati dal metodo da testare, anche attraverso altri metodi privati. */
+    List<JavaOutline.Member> privateHelpers() {
+        List<JavaOutline.Member> out = new ArrayList<>();
+        Deque<String> todo = new ArrayDeque<>();
+        todo.push(JavaOutline.maskLiterals(focal.text()));
+        while (!todo.isEmpty()) {
+            String body = todo.pop();
+            for (var m : cls.members()) {
+                if (m.kind() != JavaOutline.Kind.METHOD || m == focal || out.contains(m)) continue;
+                if (!m.signature().matches("(?s).*\\bprivate\\b.*")) continue;
+                if (Pattern.compile("\\b" + Pattern.quote(m.name()) + "\\s*\\(").matcher(body).find()) {
+                    out.add(m);
+                    todo.push(JavaOutline.maskLiterals(m.text()));
+                }
+            }
+        }
+        return out;
     }
 
     public Set<String> usedByMethod() { return usedByMethod; }

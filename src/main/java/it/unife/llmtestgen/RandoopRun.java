@@ -176,8 +176,19 @@ public final class RandoopRun {
         Path gen = runDir.resolve("randoop_out");
         Files.createDirectories(gen);
         String base = simple + "RandoopTest";
-        List<String> cmd = new ArrayList<>(List.of("java", "-classpath",
-                randoopJar + File.pathSeparator + ws.resolve("target").resolve("classes"),
+        // v0.8.2: classpath con le dipendenze del progetto (petclinic usa Spring, JPA...; Lang e CLI non ne hanno),
+        // passato in un file di argomenti (java @file) perche' su Windows la riga di comando ha un limite di lunghezza
+        Path cpFile = runDir.resolve("classpath_dipendenze.txt");
+        MavenRunner.Run dc = mvn.goals(ws, List.of("-B", "-q", "dependency:build-classpath",
+                "-Dmdep.outputFile=" + cpFile, "-Dmdep.includeScope=runtime"));
+        String deps = Files.exists(cpFile) ? Files.readString(cpFile).strip() : "";
+        if (!Files.exists(cpFile)) Files.writeString(runDir.resolve("maven_classpath.txt"), dc.output());
+        res.put("dependencyJars", deps.isEmpty() ? 0 : deps.split(Pattern.quote(File.pathSeparator)).length);
+        String classpath = randoopJar + File.pathSeparator + ws.resolve("target").resolve("classes")
+                + (deps.isEmpty() ? "" : File.pathSeparator + deps);
+        Path argFile = runDir.resolve("randoop_classpath.args");
+        Files.writeString(argFile, "-classpath \"" + classpath.replace("\\", "\\\\") + "\"\n");
+        List<String> cmd = new ArrayList<>(List.of("java", "@" + argFile,
                 "randoop.main.Main", "gentests", "--testclass=" + fqn));
         for (String h : helpers) cmd.add("--testclass=" + h);
         cmd.addAll(List.of("--time-limit=" + timeLimit, "--randomseed=" + seed, "--no-error-revealing-tests=true",

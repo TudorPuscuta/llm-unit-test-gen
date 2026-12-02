@@ -1,0 +1,171 @@
+{
+  "prototypeVersion" : "0.8.2",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "spring-petclinic",
+  "class" : "org.springframework.samples.petclinic.owner.PetController",
+  "methods" : [ "processCreationForm", "processUpdateForm" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.springframework.samples.petclinic.owner.OwnerRepository", "org.springframework.samples.petclinic.owner.PetTypeRepository", "org.springframework.samples.petclinic.owner.Owner", "org.springframework.samples.petclinic.owner.Pet" ],
+  "dependencyJars" : 162,
+  "randoopCommand" : "java @C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\spring-petclinic\\org.springframework.samples.petclinic.owner.PetController\\1202-124821_v082_randoop60_PetController\\randoop_classpath.args randoop.main.Main gentests --testclass=org.springframework.samples.petclinic.owner.PetController --testclass=org.springframework.samples.petclinic.owner.OwnerRepository --testclass=org.springframework.samples.petclinic.owner.PetTypeRepository --testclass=org.springframework.samples.petclinic.owner.Owner --testclass=org.springframework.samples.petclinic.owner.Pet --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\spring-petclinic\\org.springframework.samples.petclinic.owner.PetController\\1202-124821_v082_randoop60_PetController\\randoop_out --junit-package-name=org.springframework.samples.petclinic.owner --regression-test-basename=PetControllerRandoopTest",
+  "randoopSeconds" : 64,
+  "testFiles" : 2,
+  "testsGenerated" : 608,
+  "coverageBefore" : {
+    "processCreationForm" : {
+      "class" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 70,
+          "pct" : 24.3
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 38,
+          "pct" : 26.3
+        },
+        "instruction" : {
+          "covered" : 56,
+          "total" : 291,
+          "pct" : 19.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 3,
+          "total" : 17,
+          "pct" : 17.6
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 14,
+          "pct" : 42.9
+        },
+        "instruction" : {
+          "covered" : 18,
+          "total" : 67,
+          "pct" : 26.9
+        }
+      }
+    },
+    "processUpdateForm" : {
+      "class" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 70,
+          "pct" : 24.3
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 38,
+          "pct" : 26.3
+        },
+        "instruction" : {
+          "covered" : 56,
+          "total" : 291,
+          "pct" : 19.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 19,
+          "pct" : 31.6
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 14,
+          "pct" : 28.6
+        },
+        "instruction" : {
+          "covered" : 18,
+          "total" : 69,
+          "pct" : 26.1
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 608,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 608,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "processCreationForm" : {
+      "class" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 70,
+          "pct" : 24.3
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 38,
+          "pct" : 26.3
+        },
+        "instruction" : {
+          "covered" : 56,
+          "total" : 291,
+          "pct" : 19.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 3,
+          "total" : 17,
+          "pct" : 17.6
+        },
+        "branch" : {
+          "covered" : 6,
+          "total" : 14,
+          "pct" : 42.9
+        },
+        "instruction" : {
+          "covered" : 18,
+          "total" : 67,
+          "pct" : 26.9
+        }
+      }
+    },
+    "processUpdateForm" : {
+      "class" : {
+        "line" : {
+          "covered" : 17,
+          "total" : 70,
+          "pct" : 24.3
+        },
+        "branch" : {
+          "covered" : 10,
+          "total" : 38,
+          "pct" : 26.3
+        },
+        "instruction" : {
+          "covered" : 56,
+          "total" : 291,
+          "pct" : 19.2
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 6,
+          "total" : 19,
+          "pct" : 31.6
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 14,
+          "pct" : 28.6
+        },
+        "instruction" : {
+          "covered" : 18,
+          "total" : 69,
+          "pct" : 26.1
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 104,
+  "workspaceKept" : false
+}

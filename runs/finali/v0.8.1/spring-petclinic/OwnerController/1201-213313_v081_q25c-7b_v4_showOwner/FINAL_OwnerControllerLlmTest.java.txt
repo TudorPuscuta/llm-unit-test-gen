@@ -1,0 +1,62 @@
+package org.springframework.samples.petclinic.owner;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.ui.Model;
+import org.springframework.web.servlet.ModelAndView;
+
+@ExtendWith(MockitoExtension.class)
+public class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize any necessary setup here if needed
+    }
+
+    @Test
+    public void testShowOwner_NormalCase() {
+        // Arrange
+        int ownerId = 1;
+        Owner owner = new Owner();
+        owner.setId(ownerId);
+        owner.setFirstName("John");
+        owner.setLastName("Doe");
+        when(owners.findById(ownerId)).thenReturn(Optional.of(owner));
+
+        // Act
+        ModelAndView modelAndView = ownerController.showOwner(ownerId);
+
+        // Assert
+        assertEquals("owners/ownerDetails", modelAndView.getViewName());
+        assertEquals(owner, modelAndView.getModel().get("owner"));
+    }
+
+    @Test
+    public void testShowOwner_OwnerNotFound() {
+        // Arrange
+        int ownerId = 1;
+        when(owners.findById(ownerId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> ownerController.showOwner(ownerId));
+    }
+}
