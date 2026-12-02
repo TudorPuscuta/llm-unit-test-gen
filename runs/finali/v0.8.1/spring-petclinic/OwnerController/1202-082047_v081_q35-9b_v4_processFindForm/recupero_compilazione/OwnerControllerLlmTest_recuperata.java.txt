@@ -1,0 +1,248 @@
+package org.springframework.samples.petclinic.owner;
+
+import static org.mockito.ArgumentMatchers.any;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.when;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.validation.BindingResult;
+import org.springframework.ui.Model;
+import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    private Model model;
+    private BindingResult result;
+    private RedirectAttributes redirectAttributes;
+
+    @BeforeEach
+    void setUp() {
+        model = new org.springframework.ui.context.support.DefaultContextConfiguration().createModel();
+        result = new BindingResult();
+        redirectAttributes = new org.springframework.web.servlet.support.DefaultRedirectAttributes();
+    }
+
+    @Test
+    void processFindForm_withEmptyOwner_shouldReturnCreateOrUpdateForm() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("");
+        
+        Page<Owner> emptyPage = new PageImpl<>(new ArrayList<>());
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(emptyPage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("owners/createOrUpdateOwnerForm", viewName);
+    }
+
+    @Test
+    void processFindForm_withNullLastName_shouldReturnCreateOrUpdateForm() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName(null);
+        
+        Page<Owner> emptyPage = new PageImpl<>(new ArrayList<>());
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(emptyPage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("owners/createOrUpdateOwnerForm", viewName);
+    }
+
+    @Test
+    void processFindForm_withEmptyLastName_shouldReturnCreateOrUpdateForm() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("   ");
+        
+        Page<Owner> emptyPage = new PageImpl<>(new ArrayList<>());
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(emptyPage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("owners/createOrUpdateOwnerForm", viewName);
+    }
+
+    @Test
+    void processFindForm_withValidLastNameAndEmptyResults_shouldReturnFindOwners() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        
+        Page<Owner> emptyPage = new PageImpl<>(new ArrayList<>());
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(emptyPage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("owners/findOwners", viewName);
+        
+        // Verify rejection attribute was added
+        assertInstanceOf(org.springframework.validation.Errors.class, result);
+    }
+
+    @Test
+    void processFindForm_withValidLastNameAndSingleResult_shouldReturnRedirectToOwner() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        owner.setId(123);
+        
+        List<Owner> content = new ArrayList<>();
+        content.add(owner);
+        Page<Owner> singlePage = new PageImpl<>(content);
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(singlePage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("redirect:/owners/123", viewName);
+    }
+
+    @Test
+    void processFindForm_withValidLastNameAndMultipleResults_shouldReturnOwnersList() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        
+        List<Owner> content = new ArrayList<>();
+        Owner o1 = new Owner(); o1.setId(1); o1.setLastName("Smith"); content.add(o1);
+        Owner o2 = new Owner(); o2.setId(2); o2.setLastName("Smithson"); content.add(o2);
+        Page<Owner> multiPage = new PageImpl<>(content, PageRequest.of(0, 5), 2);
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(multiPage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("owners/ownersList", viewName);
+        
+        // Verify model attributes
+        assertEquals(1, model.getAttribute("currentPage"));
+        assertEquals(2, model.getAttribute("totalPages"));
+        assertEquals(2, model.getAttribute("totalItems"));
+    }
+
+    @Test
+    void processFindForm_withPageZero_shouldRedirectToPageOne() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        
+        List<Owner> content = new ArrayList<>();
+        Owner o1 = new Owner(); o1.setId(1); o1.setLastName("Smith"); content.add(o1);
+        Page<Owner> page = new PageImpl<>(content, PageRequest.of(0, 5), 1);
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(page);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(0, owner, result, model, redirectAttributes);
+        assertEquals("redirect:/owners", viewName);
+        
+        // Verify redirect attributes
+        assertEquals("1", redirectAttributes.getAttribute("page"));
+        assertEquals("Smith", redirectAttributes.getAttribute("lastName"));
+    }
+
+    @Test
+    void processFindForm_withPageExceedingTotalPages_shouldRedirectToLastPage() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        
+        List<Owner> content = new ArrayList<>();
+        Owner o1 = new Owner(); o1.setId(1); o1.setLastName("Smith"); content.add(o1);
+        Page<Owner> page = new PageImpl<>(content, PageRequest.of(0, 5), 2); // Total pages = 2
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(page);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(3, owner, result, model, redirectAttributes);
+        assertEquals("redirect:/owners", viewName);
+        
+        // Verify redirect attributes
+        assertEquals("2", redirectAttributes.getAttribute("page"));
+        assertEquals("Smith", redirectAttributes.getAttribute("lastName"));
+    }
+
+    @Test
+    void processFindForm_withPageOneAndEmptyResults_shouldReturnFindOwners() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        
+        Page<Owner> emptyPage = new PageImpl<>(new ArrayList<>());
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(emptyPage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("owners/findOwners", viewName);
+    }
+
+    @Test
+    void processFindForm_withNegativePage_shouldRedirectToPageOne() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        
+        List<Owner> content = new ArrayList<>();
+        Owner o1 = new Owner(); o1.setId(1); o1.setLastName("Smith"); content.add(o1);
+        Page<Owner> page = new PageImpl<>(content, PageRequest.of(0, 5), 1);
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(page);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(-5, owner, result, model, redirectAttributes);
+        assertEquals("redirect:/owners", viewName);
+        
+        // Verify redirect attributes
+        assertEquals("1", redirectAttributes.getAttribute("page"));
+        assertEquals("Smith", redirectAttributes.getAttribute("lastName"));
+    }
+
+    @Test
+    void processFindForm_withPageOneAndSingleResult_shouldReturnRedirectToOwner() {
+        // Arrange
+        Owner owner = new Owner();
+        owner.setLastName("Smith");
+        
+        List<Owner> content = new ArrayList<>();
+        Owner o1 = new Owner(); o1.setId(456); o1.setLastName("Smith"); content.add(o1);
+        Page<Owner> singlePage = new PageImpl<>(content, PageRequest.of(0, 5), 1);
+        when(owners.findByLastNameStartingWith(anyString(), any(PageRequest.class)))
+            .thenReturn(singlePage);
+
+        // Act & Assert
+        String viewName = ownerController.processFindForm(1, owner, result, model, redirectAttributes);
+        assertEquals("redirect:/owners/456", viewName);
+    }
+}

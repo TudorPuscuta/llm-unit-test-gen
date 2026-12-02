@@ -1,0 +1,138 @@
+You are an expert Java developer. Write a JUnit 5 test class for the method
+showVetList of the class VetController shown below.
+
+Requirements:
+- Use the package declaration "package org.springframework.samples.petclinic.vet;", class name VetControllerLlmTest.
+- Use Mockito to isolate the dependencies of VetController: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the VetController object.
+- Never use @Mock, @Spy, mock() or spy() on VetController itself: the tests must
+  call the real method showVetList of a real VetController object.
+- Cover the normal case, the boundary cases (for example empty collections or
+  zero values) and every exception the method can throw. Expect only
+  exceptions that the code of showVetList actually throws.
+- Compute every expected value by following the code of showVetList step by
+  step, and write the computation as a short comment above the assertion.
+- Never use LocalDate.now() or other current-time values: use fixed values
+  such as LocalDate.of(2026, 1, 15).
+- Use assertions from org.junit.jupiter.api.Assertions only (for example
+  assertEquals and assertThrows).
+- Use only JUnit 5 (org.junit.jupiter.api), Mockito and the Java standard
+  library. Do not use any other library or JUnit module (for example, no
+  @ParameterizedTest).
+- Output only the complete Java file in a single code block, with no
+  explanations.
+
+Class under test (VetController): fields, constructors and the method showVetList
+in full; the bodies of the other methods are omitted.
+import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller class VetController {
+    private final VetRepository vetRepository;
+
+    public VetController(VetRepository vetRepository) {
+    	this.vetRepository = vetRepository;
+    }
+
+    @GetMapping("/vets.html")
+    public String showVetList(@RequestParam(defaultValue = "1") int page, Model model,
+    		RedirectAttributes redirectAttributes) {
+    	Page<Vet> paginated = findPaginated(page);
+    	if (page < 1 || page > Math.max(paginated.getTotalPages(), 1)) {
+    		redirectAttributes.addAttribute("page", 1);
+    		return "redirect:/vets.html";
+    	}
+    	return addPaginationModel(page, paginated, model);
+    }
+
+    // private methods called by showVetList (full source):
+    private String addPaginationModel(int page, Page<Vet> paginated, Model model) {
+    	List<Vet> listVets = paginated.getContent();
+    	model.addAttribute("currentPage", page);
+    	model.addAttribute("totalPages", paginated.getTotalPages());
+    	model.addAttribute("totalItems", paginated.getTotalElements());
+    	model.addAttribute("listVets", listVets);
+    	return "vets/vetList";
+    }
+    private Page<Vet> findPaginated(int page) {
+    	int pageSize = 5;
+    	int safePage = Math.max(page, 1);
+    	Pageable pageable = PageRequest.of(safePage - 1, pageSize);
+    	return vetRepository.findAll(pageable);
+    }
+
+    // other members (bodies omitted):
+    ({ "/vets" };
+    ) public @ResponseBody Vets showResourcesVetList() { Vets vets = new Vets(); vets.getVetList().addAll(this.vetRepository.findAll()); return vets; };
+}
+
+Related classes used by it (full source):
+// VetRepository.java
+public interface VetRepository extends Repository<Vet, Integer> {
+
+	@Transactional(readOnly = true)
+	@Cacheable("vets")
+	Collection<Vet> findAll() throws DataAccessException;
+
+	@Transactional(readOnly = true)
+	@Cacheable("vets")
+	Page<Vet> findAll(Pageable pageable) throws DataAccessException;
+
+}
+
+// Vet.java
+@Entity
+@Table(name = "vets")
+public class Vet extends Person {
+
+	@ManyToMany(fetch = FetchType.EAGER)
+	@JoinTable(name = "vet_specialties", joinColumns = @JoinColumn(name = "vet_id"),
+			inverseJoinColumns = @JoinColumn(name = "specialty_id"))
+	private Set<Specialty> specialties;
+
+	protected Set<Specialty> getSpecialtiesInternal() {
+		if (this.specialties == null) {
+			this.specialties = new HashSet<>();
+		}
+		return this.specialties;
+	}
+
+	@XmlElement
+	public List<Specialty> getSpecialties() {
+		return getSpecialtiesInternal().stream()
+			.sorted(Comparator.comparing(NamedEntity::getName))
+			.collect(Collectors.toList());
+	}
+
+	public int getNrOfSpecialties() {
+		return getSpecialtiesInternal().size();
+	}
+
+	public void addSpecialty(Specialty specialty) {
+		getSpecialtiesInternal().add(specialty);
+	}
+
+}
+
+// Vets.java
+@XmlRootElement
+public class Vets {
+
+	private List<Vet> vets;
+
+	@XmlElement
+	public List<Vet> getVetList() {
+		if (vets == null) {
+			vets = new ArrayList<>();
+		}
+		return vets;
+	}
+
+}

@@ -139,7 +139,7 @@ public class GenerationRun {
             }
             code = forcePackage(code, target.packageName());
             List<String> added = new ArrayList<>();
-            code = ImportFixer.fix(code, added);
+            code = ImportFixer.fix(code, added, sourceImports(target));
             String escaped = escapeNonAscii(code);
             if (!escaped.equals(code)) {
                 att.put("nonAsciiEscaped", true);
@@ -382,6 +382,21 @@ public class GenerationRun {
         }
         if (kept > 0 && after != null && after.methodLine().total() > 0 && after.methodLine().covered() == 0)
             out.add("METODO_NON_ESEGUITO");
+        return out;
+    }
+
+    /** v0.8.1: righe "import ..." della classe testata e delle classi collegate, per ImportFixer. */
+    static List<String> sourceImports(SourceReader.Target t) {
+        List<String> out = new ArrayList<>();
+        List<String> sources = new ArrayList<>();
+        sources.add(t.classSource());
+        if (t.related() != null) sources.addAll(t.related().values());
+        java.util.regex.Pattern p = java.util.regex.Pattern.compile("(?m)^\\s*import\\s+[\\w.]+\\s*;");
+        for (String src : sources) {
+            if (src == null) continue;
+            java.util.regex.Matcher m = p.matcher(src);
+            while (m.find()) if (!out.contains(m.group().strip())) out.add(m.group().strip());
+        }
         return out;
     }
 

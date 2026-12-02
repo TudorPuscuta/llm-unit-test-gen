@@ -1,0 +1,137 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24707 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Loaded 24707 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[INFO] 
+[INFO] ------------< org.springframework.samples:spring-petclinic >------------
+[INFO] Building petclinic 4.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-java) @ spring-petclinic ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (default) @ spring-petclinic ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (nohttp-checkstyle-validation) @ spring-petclinic ---
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to jvnet-nexus-releases (https://maven.java.net/content/repositories/releases/): (certificate_expired) PKIX path validation failed: java.security.cert.CertPathValidatorException: validity check failed
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default) @ spring-petclinic ---
+[INFO] argLine set to -javaagent:C:\\Users\\tudor\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\dev\\llm-unit-test-gen\\runs\\finali\\v0.8.1\\spring-petclinic\\PetTypeFormatter\\1201-210016_v081_q25c-7b_v4_parse\\workspace\\target\\jacoco.exec
+[INFO] 
+[INFO] --- git-commit-id:9.2.0:revision (default) @ spring-petclinic ---
+[INFO] dotGitDirectory 'C:\dev\llm-unit-test-gen\.git'
+[INFO] Collected git.build.user.name with value TudorPuscuta
+[INFO] Collected git.build.user.email with value tudorionut.puscuta@edu.unife.it
+[INFO] Collected git.branch with value main
+[INFO] Collected git.commit.id.describe with value 5110620-dirty
+[INFO] Collected git.commit.id.describe-short with value 5110620-dirty
+[INFO] Collected git.commit.id with value 51106208a9f0bb03f8c99857646f6834b7bf76f9
+[INFO] Collected git.commit.id.abbrev with value 5110620
+[INFO] Collected git.dirty with value true
+[INFO] Collected git.commit.user.name with value TudorPuscuta
+[INFO] Collected git.commit.user.email with value tudorionut.puscuta@edu.unife.it
+[INFO] Collected git.commit.message.full with value v0.8.0: prove finali dei modelli, recupero test (v0.7.0), confronto con Randoop
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+[INFO] Collected git.commit.message.short with value v0.8.0: prove finali dei modelli, recupero test (v0.7.0), confronto con Randoop
+[INFO] Collected git.commit.time with value 2026-12-01T20:19:54+01:00
+[INFO] Collected git.commit.author.time with value 2026-12-01T20:19:54+01:00
+[INFO] Collected git.commit.committer.time with value 2026-12-01T20:19:54+01:00
+[INFO] Collected git.remote.origin.url with value https://github.com/TudorPuscuta/llm-unit-test-gen.git
+[INFO] Collected git.tags with value v0.8.0
+[INFO] Collected git.tag with value v0.8.0
+[INFO] Collected git.closest.tag.name with value 
+[INFO] Collected git.closest.tag.commit.count with value 
+[INFO] Collected git.total.commit.count with value 11
+[INFO] Collected git.local.branch.ahead with value 0
+[INFO] Collected git.local.branch.behind with value 0
+[INFO] Collected git.build.time with value 2026-11-28T01:00:00+01:00
+[INFO] Collected git.build.version with value 4.0.0-SNAPSHOT
+[INFO] Collected git.build.host with value Tuborg
+[INFO] including property 'git.tags' in results
+[INFO] including property 'git.build.version' in results
+[INFO] including property 'git.branch' in results
+[INFO] including property 'git.build.host' in results
+[INFO] including property 'git.commit.id' in results
+[INFO] including property 'git.commit.user.email' in results
+[INFO] including property 'git.local.branch.behind' in results
+[INFO] including property 'git.commit.author.time' in results
+[INFO] including property 'git.build.user.name' in results
+[INFO] including property 'git.dirty' in results
+[INFO] including property 'git.closest.tag.commit.count' in results
+[INFO] including property 'git.commit.user.name' in results
+[INFO] including property 'git.commit.id.abbrev' in results
+[INFO] including property 'git.commit.id.describe-short' in results
+[INFO] including property 'git.total.commit.count' in results
+[INFO] including property 'git.commit.id.describe' in results
+[INFO] including property 'git.build.user.email' in results
+[INFO] including property 'git.commit.message.short' in results
+[INFO] including property 'git.commit.committer.time' in results
+[INFO] including property 'git.tag' in results
+[INFO] including property 'git.closest.tag.name' in results
+[INFO] including property 'git.local.branch.ahead' in results
+[INFO] including property 'git.commit.time' in results
+[INFO] including property 'git.build.time' in results
+[INFO] including property 'git.commit.message.full' in results
+[INFO] including property 'git.remote.origin.url' in results
+[INFO] Writing properties file [C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetTypeFormatter\1201-210016_v081_q25c-7b_v4_parse\workspace\target\classes\git.properties] (for project petclinic)...
+[INFO] 
+[INFO] --- spring-boot:4.2.0:build-info (default) @ spring-petclinic ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (default) @ spring-petclinic ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 107 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetTypeFormatter\1201-210016_v081_q25c-7b_v4_parse\workspace\target\classes\META-INF\sbom\application.cdx.json
+[WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[INFO]            attaching as spring-petclinic-4.0.0-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ spring-petclinic ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 47 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ spring-petclinic ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 30 source files with javac [debug parameters release 17] to target\classes
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.8.1/spring-petclinic/PetTypeFormatter/1201-210016_v081_q25c-7b_v4_parse/workspace/src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java:[61,27] [removal] setDisallowedFields(java.lang.String @org.jspecify.annotations.Nullable ...) in org.springframework.validation.DataBinder has been deprecated and marked for removal
+		dataBinder.setDisallowedFields("id", "*.id");
+		          ^
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.8.1/spring-petclinic/PetTypeFormatter/1201-210016_v081_q25c-7b_v4_parse/workspace/src/main/java/org/springframework/samples/petclinic/owner/PetController.java:[91,27] setDisallowedFields(java.lang.String @org.jspecify.annotations.Nullable ...) in org.springframework.validation.DataBinder has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.8.1/spring-petclinic/PetTypeFormatter/1201-210016_v081_q25c-7b_v4_parse/workspace/src/main/java/org/springframework/samples/petclinic/owner/PetController.java:[97,27] setDisallowedFields(java.lang.String @org.jspecify.annotations.Nullable ...) in org.springframework.validation.DataBinder has been deprecated and marked for removal
+[WARNING] /C:/dev/llm-unit-test-gen/runs/finali/v0.8.1/spring-petclinic/PetTypeFormatter/1201-210016_v081_q25c-7b_v4_parse/workspace/src/main/java/org/springframework/samples/petclinic/owner/VisitController.java:[53,27] setDisallowedFields(java.lang.String @org.jspecify.annotations.Nullable ...) in org.springframework.validation.DataBinder has been deprecated and marked for removal
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ spring-petclinic ---
+[INFO] skip non existing resourceDirectory C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetTypeFormatter\1201-210016_v081_q25c-7b_v4_parse\workspace\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ spring-petclinic ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 21 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ spring-petclinic ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.springframework.samples.petclinic.owner.PetTypeFormatterLlmTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\tudor\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.827 s -- in org.springframework.samples.petclinic.owner.PetTypeFormatterLlmTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.817 s
+[INFO] Finished at: 2026-12-01T21:01:52+01:00
+[INFO] ------------------------------------------------------------------------

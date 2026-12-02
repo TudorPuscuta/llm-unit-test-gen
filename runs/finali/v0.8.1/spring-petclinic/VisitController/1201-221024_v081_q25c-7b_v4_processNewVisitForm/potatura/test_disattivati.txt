@@ -1,0 +1,6 @@
+Test disattivati con @Disabled perche' falliscono sul codice attuale
+(restano nella classe di test; da controllare: su codice con un bug potrebbero essere quelli giusti)
+
+- testProcessNewVisitForm_DateInPast (giro 1): IllegalArgumentException: Invalid Pet identifier!
+- testProcessNewVisitForm_OwnerNotFound (giro 1): IllegalArgumentException: Invalid Pet identifier!
+- testProcessNewVisitForm_NormalCase (giro 1): IllegalArgumentException: Invalid Pet identifier!

@@ -1,0 +1,3 @@
+# Pilota spring-petclinic: un metodo facile e uno difficile
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java|parse
+C:\dev\progetti-input\spring-petclinic|src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java|processFindForm

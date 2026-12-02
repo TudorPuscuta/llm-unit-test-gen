@@ -1,0 +1,283 @@
+You wrote a JUnit 5 test class for the method processUpdateOwnerForm of the class
+OwnerController, but it does not compile.
+
+Compiler errors:
+OwnerControllerLlmTest.java:[43,25] org.springframework.validation.BindingResult is abstract; cannot be instantiated
+    line 43: bindingResult = new BindingResult();
+OwnerControllerLlmTest.java:[44,30] org.springframework.web.servlet.mvc.support.RedirectAttributes is abstract; cannot be instantiated
+    line 44: redirectAttributes = new RedirectAttributes();
+
+Your test class:
+package org.springframework.samples.petclinic.owner;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Valid;
+
+@ExtendWith(MockitoExtension.class)
+class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    private BindingResult bindingResult;
+    private RedirectAttributes redirectAttributes;
+    private int ownerId;
+    private Owner owner;
+
+    @BeforeEach
+    void setUp() {
+        bindingResult = new BindingResult();
+        redirectAttributes = new RedirectAttributes();
+        ownerId = 1;
+        owner = new Owner();
+        owner.setId(ownerId);
+    }
+
+    @Test
+    void processUpdateOwnerForm_success() {
+        // Arrange
+        when(owners.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Act & Assert
+        String result = ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        
+        // Computation: 
+        // 1. result.hasErrors() is false (default empty BindingResult).
+        // 2. Objects.equals(owner.getId(), ownerId) is true (both are 1).
+        // 3. owner.setId(ownerId) sets id to 1.
+        // 4. owners.save(owner) saves the owner.
+        // 5. redirectAttributes.addFlashAttribute("message", "Owner Values Updated") adds message.
+        // 6. Returns "redirect:/owners/{ownerId}".
+        assertEquals("redirect:/owners/1", result);
+        
+        verify(owners).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_validationError() {
+        // Arrange
+        bindingResult.rejectValue("address", "error.address", "Address is required");
+
+        // Act & Assert
+        String result = ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        
+        // Computation: 
+        // 1. result.hasErrors() is true.
+        // 2. Adds flash attribute "error" with message "There was an error in updating the owner.".
+        // 3. Returns VIEWS_OWNER_CREATE_OR_UPDATE_FORM ("owners/createOrUpdateOwnerForm").
+        assertEquals("owners/createOrUpdateOwnerForm", result);
+        
+        verify(owners, org.mockito.Mockito.never()).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_idMismatch() {
+        // Arrange
+        owner.setId(99); // Set ID to something different from ownerId (1)
+
+        // Act & Assert
+        String result = ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        
+        // Computation: 
+        // 1. result.hasErrors() is false.
+        // 2. Objects.equals(owner.getId(), ownerId) -> Objects.equals(99, 1) is false.
+        // 3. Adds flash attribute "error" with message "Owner ID mismatch. Please try again.".
+        // 4. Returns "redirect:/owners/{ownerId}" (which resolves to redirect:/owners/1).
+        assertEquals("redirect:/owners/1", result);
+        
+        verify(owners, org.mockito.Mockito.never()).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_saveException() {
+        // Arrange
+        doThrow(new RuntimeException("Database connection failed"))
+            .when(owners).save(any());
+
+        // Act & Assert
+        assertThrows(RuntimeException.class, () -> {
+            ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        });
+        
+        verify(owners).save(any());
+    }
+
+    @Test
+    void processUpdateOwnerForm_validationConstraintViolation() {
+        // Arrange
+        // Simulate a validation exception that might occur if the Owner object is not fully valid
+        // Note: In real Spring MVC, @Valid triggers ConstraintViolationException. 
+        // Since we are mocking the repository and controller logic, we need to simulate the scenario 
+        // where the validation fails before reaching the repository save or during the process.
+        // However, the provided code snippet for processUpdateOwnerForm does not explicitly catch 
+        // ConstraintViolationException inside the method body shown. It relies on Spring's default 
+        // handling which usually results in a 400 response if @Valid fails.
+        // But to test the specific flow of exceptions thrown BY the method logic provided:
+        // The provided code does NOT throw exceptions internally except for what save() throws.
+        // However, if we assume the question implies testing the interaction with validation:
+        // We cannot easily simulate a ConstraintViolationException being thrown by the controller 
+        // itself without mocking the internal validation mechanism or using @Valid on a mock that throws.
+        // Given the strict requirement "Expect only exceptions that the code of processUpdateOwnerForm actually throws",
+        // and looking at the provided code:
+        // - It calls result.hasErrors() (no exception)
+        // - It calls Objects.equals (no exception)
+        // - It calls owner.setId (no exception)
+        // - It calls this.owners.save(owner) -> Can throw RuntimeException or DataAccessException
+        // - It calls redirectAttributes.addFlashAttribute (no exception)
+        // Therefore, the only exception expected from the code logic itself is from owners.save().
+        
+        // To be thorough about "every exception the method can throw", we must consider if 
+        // the @Valid annotation could trigger an exception that propagates. In Spring MVC, 
+        // validation exceptions are typically handled by a handler to return 400. 
+        // However, if we want to test the raw exception thrown by the logic:
+        // We can't easily force a ConstraintViolationException to propagate from @Valid in a unit test 
+        // without specific setup of the validator or mocking the validation result.
+        // But wait, the requirement says "Expect only exceptions that the code ... actually throws".
+        // The code does not catch or re-throw validation exceptions; it relies on Spring's default behavior 
+        // which converts them to errors in BindingResult. So no ConstraintViolationException is thrown 
+        // by the method logic itself unless the underlying save fails.
+        
+        // Let's stick to the exceptions explicitly thrown by the code lines:
+        // 1. owners.save() -> RuntimeException (tested above)
+        // Are there any others? No.
+        
+        // Wait, let's re-read carefully: "Expect only exceptions that the code of processUpdateOwnerForm actually throws."
+        // The code calls `this.owners.save(owner)`. If `owners` is a mock, we can make it throw anything.
+        // We already tested RuntimeException.
+        // Is there any other exception? No.
+        
+        // However, to be safe regarding "every exception", let's consider if the input parameters 
+        // could cause issues. ownerId is int. owner is Owner.
+        // If we want to test a specific DataAccessException:
+        
+        doThrow(new org.springframework.dao.DataIntegrityViolationException("Duplicate key"))
+            .when(owners).save(any());
+
+        assertThrows(org.springframework.dao.DataIntegrityViolationException.class, () -> {
+            ownerController.processUpdateOwnerForm(owner, bindingResult, ownerId, redirectAttributes);
+        });
+    }
+}
+
+
+Class under test (OwnerController): fields, constructors and the method processUpdateOwnerForm
+in full; the bodies of the other methods are omitted.
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+import jakarta.validation.Valid;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller class OwnerController {
+    private static final String VIEWS_OWNER_CREATE_OR_UPDATE_FORM = "owners/createOrUpdateOwnerForm";
+    private final OwnerRepository owners;
+
+    public OwnerController(OwnerRepository owners) {
+    	this.owners = owners;
+    }
+
+    @PostMapping("/owners/{ownerId}/edit")
+    public String processUpdateOwnerForm(@Valid Owner owner, BindingResult result, @PathVariable("ownerId") int ownerId,
+    		RedirectAttributes redirectAttributes) {
+    	if (result.hasErrors()) {
+    		redirectAttributes.addFlashAttribute("error", "There was an error in updating the owner.");
+    		return VIEWS_OWNER_CREATE_OR_UPDATE_FORM;
+    	}
+    
+    	if (!Objects.equals(owner.getId(), ownerId)) {
+    		result.rejectValue("id", "mismatch", "The owner ID in the form does not match the URL.");
+    		redirectAttributes.addFlashAttribute("error", "Owner ID mismatch. Please try again.");
+    		return "redirect:/owners/{ownerId}/edit";
+    	}
+    
+    	owner.setId(ownerId);
+    	this.owners.save(owner);
+    	redirectAttributes.addFlashAttribute("message", "Owner Values Updated");
+    	return "redirect:/owners/{ownerId}";
+    }
+
+    // other members (bodies omitted):
+    public void setAllowedFields(WebDataBinder dataBinder);
+    public Owner findOwner(@PathVariable(name = "ownerId", required = false) Integer ownerId);
+    public String initCreationForm();
+    public String processCreationForm(@Valid Owner owner, BindingResult result, RedirectAttributes redirectAttributes);
+    public String initFindForm();
+    public String processFindForm(@RequestParam(defaultValue = "1") int page, Owner owner, BindingResult result, Model model, RedirectAttributes redirectAttributes);
+    private String addPaginationModel(int page, Model model, Page<Owner> paginated);
+    private Page<Owner> findPaginatedForOwnersLastName(int page, String lastname);
+    public String initUpdateOwnerForm();
+    public ModelAndView showOwner(@PathVariable("ownerId") int ownerId);
+}
+
+Related classes used by it (signatures only):
+// OwnerRepository.java
+public interface OwnerRepository extends JpaRepository<Owner, Integer> {
+    Page<Owner> findByLastNameStartingWith(String lastName, Pageable pageable);
+    Optional<Owner> findById(Integer id);
+}
+
+// Owner.java
+@Entity @Table(name = "owners") public class Owner extends Person {
+    @Column @NotBlank @Size(max = 255) private String address;
+    @Column @NotBlank @Size(max = 80) private String city;
+    @Column @NotBlank @Pattern(regexp = "\\d{10}", message = "{telephone.invalid}") private String telephone;
+    @OneToMany(cascade = ...;
+    public String getAddress();
+    public void setAddress(String address);
+    public String getCity();
+    public void setCity(String city);
+    public String getTelephone();
+    public void setTelephone(String telephone);
+    public List<Pet> getPets();
+    public void addPet(Pet pet);
+    public Pet getPet(String name);
+    public Pet getPet(Integer id);
+    public Pet getPet(String name, boolean ignoreNew);
+    public String toString();
+    public void addVisit(Integer petId, Visit visit);
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of OwnerController: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the OwnerController object.
+Never use @Mock, @Spy, mock() or spy() on OwnerController itself. Recompute every
+expected value by following the code of processUpdateOwnerForm step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

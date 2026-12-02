@@ -1,0 +1,99 @@
+{
+  "prototypeVersion" : "0.8.2",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "spring-petclinic",
+  "class" : "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+  "methods" : [ "parse" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.springframework.samples.petclinic.owner.PetTypeRepository", "org.springframework.samples.petclinic.owner.PetType" ],
+  "dependencyJars" : 162,
+  "randoopCommand" : "java @C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\spring-petclinic\\org.springframework.samples.petclinic.owner.PetTypeFormatter\\1202-125334_v082_randoop60_PetTypeFormatter\\randoop_classpath.args randoop.main.Main gentests --testclass=org.springframework.samples.petclinic.owner.PetTypeFormatter --testclass=org.springframework.samples.petclinic.owner.PetTypeRepository --testclass=org.springframework.samples.petclinic.owner.PetType --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\spring-petclinic\\org.springframework.samples.petclinic.owner.PetTypeFormatter\\1202-125334_v082_randoop60_PetTypeFormatter\\randoop_out --junit-package-name=org.springframework.samples.petclinic.owner --regression-test-basename=PetTypeFormatterRandoopTest",
+  "randoopSeconds" : 66,
+  "testFiles" : 1,
+  "testsGenerated" : 196,
+  "coverageBefore" : {
+    "parse" : {
+      "class" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 11,
+          "pct" : 45.5
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 6,
+          "pct" : 33.3
+        },
+        "instruction" : {
+          "covered" : 15,
+          "total" : 44,
+          "pct" : 34.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 6,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 29,
+          "pct" : 0.0
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 196,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 196,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "parse" : {
+      "class" : {
+        "line" : {
+          "covered" : 5,
+          "total" : 11,
+          "pct" : 45.5
+        },
+        "branch" : {
+          "covered" : 2,
+          "total" : 6,
+          "pct" : 33.3
+        },
+        "instruction" : {
+          "covered" : 15,
+          "total" : 44,
+          "pct" : 34.1
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 6,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 29,
+          "pct" : 0.0
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 147,
+  "workspaceKept" : false
+}

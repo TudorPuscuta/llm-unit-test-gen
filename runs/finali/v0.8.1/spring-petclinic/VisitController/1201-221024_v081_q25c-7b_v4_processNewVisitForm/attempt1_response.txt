@@ -1,0 +1,97 @@
+```java
+package org.springframework.samples.petclinic.owner;
+
+import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+public class VisitControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private VisitController visitController;
+
+    private Owner owner;
+    private Visit visit;
+    private BindingResult result;
+    private RedirectAttributes redirectAttributes;
+
+    @BeforeEach
+    public void setUp() {
+        owner = new Owner();
+        owner.setId(1);
+        owner.setLastName("Doe");
+        owner.setFirstName("John");
+        owner.setAddress("123 Main St");
+        owner.setCity("Anytown");
+        owner.setTelephone("1234567890");
+
+        visit = new Visit();
+        visit.setId(1);
+        visit.setDate(LocalDate.of(2026, 1, 15));
+        visit.setDescription("Check-up");
+
+        result = mock(BindingResult.class);
+        redirectAttributes = mock(RedirectAttributes.class);
+    }
+
+    @Test
+    public void testProcessNewVisitForm_NormalCase() {
+        when(owners.findById(1)).thenReturn(Optional.of(owner));
+
+        String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);
+
+        assertEquals("redirect:/owners/1", resultView);
+        verify(owners, times(1)).save(owner);
+        verify(redirectAttributes, times(1)).addFlashAttribute("message", "Your visit has been booked");
+    }
+
+    @Test
+    public void testProcessNewVisitForm_DateInPast() {
+        visit.setDate(LocalDate.of(2025, 12, 31));
+        when(owners.findById(1)).thenReturn(Optional.of(owner));
+
+        String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);
+
+        assertEquals("pets/createOrUpdateVisitForm", resultView);
+        verify(result, times(1)).rejectValue("date", "typeMismatch.visitDate");
+        verify(owners, times(0)).save(owner);
+        verify(redirectAttributes, times(0)).addFlashAttribute("message", "Your visit has been booked");
+    }
+
+    @Test
+    public void testProcessNewVisitForm_OwnerNotFound() {
+        when(owners.findById(1)).thenReturn(Optional.empty());
+
+        String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);
+
+        assertEquals("redirect:/owners/1", resultView);
+        verify(owners, times(0)).save(owner);
+        verify(redirectAttributes, times(0)).addFlashAttribute("message", "Your visit has been booked");
+    }
+
+    @Test
+    public void testProcessNewVisitForm_BindingResultHasErrors() {
+        when(result.hasErrors()).thenReturn(true);
+
+        String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);
+
+        assertEquals("pets/createOrUpdateVisitForm", resultView);
+        verify(owners, times(0)).save(owner);
+        verify(redirectAttributes, times(0)).addFlashAttribute("message", "Your visit has been booked");
+    }
+}
+```

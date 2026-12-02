@@ -1,0 +1,48 @@
+===== [01/12/2026 20:33:38] pilota_petclinic  v080  qwen2.5-coder:7b  prompt v4  spring-petclinic  PetTypeFormatter.parse =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.0\spring-petclinic\PetTypeFormatter\1201-203339_v080_q25c-7b_v4_parse
+      contesto livello 1, stima 784 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      367 token, 6,50 tok/s, 94 s
+      lancio Maven su PetTypeFormatterLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 1344 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      367 token, 6,22 tok/s, 98 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su PetTypeFormatterLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 1378 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      367 token, 6,34 tok/s, 60 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su PetTypeFormatterLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 3)
+      recupero non riuscito: NOTHING_LEFT
+      valutazione: il test non compila, 0 test su 3 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|344|3|0|NOT_APPLICABLE|0|-|-|0|-
+===== [01/12/2026 20:39:26] pilota_petclinic  v080  qwen2.5-coder:7b  prompt v4  spring-petclinic  OwnerController.processFindForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.0\spring-petclinic\OwnerController\1201-203928_v080_q25c-7b_v4_processFindForm
+      contesto livello 1, stima 2105 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      861 token, 5,47 tok/s, 232 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 0, errori 5)
+      contesto livello 1, stima 3612 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      856 token, 5,53 tok/s, 268 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 0, errori 5)
+      contesto livello 1, stima 3604 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      856 token, 5,48 tok/s, 245 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 0, errori 5)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 0 test su 5 passano; copertura del metodo: righe 17.6%, branch 8.3%
+      potatura: NOTHING_LEFT, test tenuti 0; copertura del metodo dopo: righe -, branch -
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|800|5|0|NOTHING_LEFT|0|-|-|0|-

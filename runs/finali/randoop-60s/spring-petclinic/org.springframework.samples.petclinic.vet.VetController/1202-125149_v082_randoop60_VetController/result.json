@@ -1,0 +1,99 @@
+{
+  "prototypeVersion" : "0.8.2",
+  "tool" : "randoop-all-4.3.4.jar",
+  "timeLimitSeconds" : 60,
+  "seed" : 42,
+  "project" : "spring-petclinic",
+  "class" : "org.springframework.samples.petclinic.vet.VetController",
+  "methods" : [ "showVetList" ],
+  "junit4Added" : "junit-vintage-engine, junit 4.13.2",
+  "helperClasses" : [ "org.springframework.samples.petclinic.vet.VetRepository" ],
+  "dependencyJars" : 162,
+  "randoopCommand" : "java @C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\spring-petclinic\\org.springframework.samples.petclinic.vet.VetController\\1202-125149_v082_randoop60_VetController\\randoop_classpath.args randoop.main.Main gentests --testclass=org.springframework.samples.petclinic.vet.VetController --testclass=org.springframework.samples.petclinic.vet.VetRepository --time-limit=60 --randomseed=42 --no-error-revealing-tests=true --junit-output-dir=C:\\dev\\llm-unit-test-gen\\runs\\finali\\randoop-60s\\spring-petclinic\\org.springframework.samples.petclinic.vet.VetController\\1202-125149_v082_randoop60_VetController\\randoop_out --junit-package-name=org.springframework.samples.petclinic.vet --regression-test-basename=VetControllerRandoopTest",
+  "randoopSeconds" : 62,
+  "testFiles" : 1,
+  "testsGenerated" : 22,
+  "coverageBefore" : {
+    "showVetList" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 21,
+          "pct" : 33.3
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 22,
+          "total" : 93,
+          "pct" : 23.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 5,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 27,
+          "pct" : 0.0
+        }
+      }
+    }
+  },
+  "testsPassedBefore" : 22,
+  "testsRemovedFailing" : 0,
+  "testsKept" : 22,
+  "pruning" : "NOT_NEEDED",
+  "coverage" : {
+    "showVetList" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 21,
+          "pct" : 33.3
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 22,
+          "total" : 93,
+          "pct" : 23.7
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 0,
+          "total" : 5,
+          "pct" : 0.0
+        },
+        "branch" : {
+          "covered" : 0,
+          "total" : 4,
+          "pct" : 0.0
+        },
+        "instruction" : {
+          "covered" : 0,
+          "total" : 27,
+          "pct" : 0.0
+        }
+      }
+    }
+  },
+  "outcome" : "PASS",
+  "totalSeconds" : 104,
+  "workspaceKept" : false
+}

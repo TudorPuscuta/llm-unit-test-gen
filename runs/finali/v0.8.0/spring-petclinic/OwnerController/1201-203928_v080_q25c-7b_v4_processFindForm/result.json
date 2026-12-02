@@ -1,0 +1,154 @@
+{
+  "prototypeVersion" : "0.8.0",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "OwnerController",
+  "method" : "processFindForm",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2105,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2105" ],
+    "evalTokens" : 861,
+    "tokensPerSecond" : 5.47,
+    "llmSeconds" : 232.1,
+    "promptTokens" : 1673,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 22.7,
+    "testsRun" : 5,
+    "failures" : 0,
+    "errors" : 5,
+    "feedback" : "testProcessFindForm_PageOutOfRange: PotentialStubbingProblem:  (at OwnerControllerLlmTest.java:79)\n    line 79: String viewName = ownerController.processFindForm(100, owner, result, model, redirectAttributes);\n  Strict stubbing argument mismatch. Please check:\n  - this invocation of 'findByLastNameStartingWith' method:\n  owners.findByLastNameStartingWith(\n  \"Smith\",\n  Page request [number: 99, size 5, sort: UNSORTED]\n  );\n  -> at org.springframework.samples.petclinic.owner.OwnerController.findPaginatedForOwnersLastName(OwnerController.java:145)\n  - has following stubbing(s) with different arguments:\n  1. owners.findByLastNameStartingWith(\n  Page request [number: 1, size 10, sort: UNSORTED]\n  ); stubbed with: [Returns: Page 2 of 2 containing org.springframework.samples.petclinic.owner.Owner instances]\n  -> at org.springframework.samples.petclinic.owner.OwnerControllerLlmTest.testProcessFindForm_PageOutOfRange(OwnerControllerLlmTest.java:77)\n    line 77: when(owners.findByLastNameStartingWith(\"Smith\", pageable)).thenReturn(ownersResults);\n  Typically, stubbing argument mismatch indicates user mistake when writing tests.\n  Mockito fails early so that you can debug potential problem easily.\n  However, there are legit scenarios when this exception generates false negative signal:\n  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API\n  Please use 'will().given()' or 'doReturn().when()' API for stubbing.\n  - stubbed method is intentionally invoked with different arguments by code under test\n  Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).\n  For more information see javadoc for PotentialStubbingProblem class.\ntestProcessFindForm_NormalCase: PotentialStubbingProblem:  (at OwnerControllerLlmTest.java:55)\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3612,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3612" ],
+    "evalTokens" : 856,
+    "tokensPerSecond" : 5.53,
+    "llmSeconds" : 268.1,
+    "promptTokens" : 2805,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 15.7,
+    "testsRun" : 5,
+    "failures" : 0,
+    "errors" : 5,
+    "feedback" : "testProcessFindForm_PageOutOfRange: PotentialStubbingProblem:  (at OwnerControllerLlmTest.java:78)\n    line 78: String viewName = ownerController.processFindForm(100, owner, result, model, redirectAttributes);\n  Strict stubbing argument mismatch. Please check:\n  - this invocation of 'findByLastNameStartingWith' method:\n  owners.findByLastNameStartingWith(\n  \"Smith\",\n  Page request [number: 99, size 5, sort: UNSORTED]\n  );\n  -> at org.springframework.samples.petclinic.owner.OwnerController.findPaginatedForOwnersLastName(OwnerController.java:145)\n  - has following stubbing(s) with different arguments:\n  1. owners.findByLastNameStartingWith(\n  Page request [number: 1, size 10, sort: UNSORTED]\n  ); stubbed with: [Returns: Page 2 of 2 containing org.springframework.samples.petclinic.owner.Owner instances]\n  -> at org.springframework.samples.petclinic.owner.OwnerControllerLlmTest.testProcessFindForm_PageOutOfRange(OwnerControllerLlmTest.java:76)\n    line 76: when(owners.findByLastNameStartingWith(\"Smith\", pageable)).thenReturn(ownersResults);\n  Typically, stubbing argument mismatch indicates user mistake when writing tests.\n  Mockito fails early so that you can debug potential problem easily.\n  However, there are legit scenarios when this exception generates false negative signal:\n  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API\n  Please use 'will().given()' or 'doReturn().when()' API for stubbing.\n  - stubbed method is intentionally invoked with different arguments by code under test\n  Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).\n  For more information see javadoc for PotentialStubbingProblem class.\ntestProcessFindForm_NormalCase: PotentialStubbingProblem:  (at OwnerControllerLlmTest.java:54)\n... (truncated)"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3604,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3604" ],
+    "evalTokens" : 856,
+    "tokensPerSecond" : 5.48,
+    "llmSeconds" : 245.4,
+    "promptTokens" : 2800,
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 16.2,
+    "testsRun" : 5,
+    "failures" : 0,
+    "errors" : 5,
+    "feedback" : "testProcessFindForm_PageOutOfRange: PotentialStubbingProblem:  (at OwnerControllerLlmTest.java:78)\n    line 78: String viewName = ownerController.processFindForm(100, owner, result, model, redirectAttributes);\n  Strict stubbing argument mismatch. Please check:\n  - this invocation of 'findByLastNameStartingWith' method:\n  owners.findByLastNameStartingWith(\n  \"Smith\",\n  Page request [number: 99, size 5, sort: UNSORTED]\n  );\n  -> at org.springframework.samples.petclinic.owner.OwnerController.findPaginatedForOwnersLastName(OwnerController.java:145)\n  - has following stubbing(s) with different arguments:\n  1. owners.findByLastNameStartingWith(\n  Page request [number: 1, size 10, sort: UNSORTED]\n  ); stubbed with: [Returns: Page 2 of 2 containing org.springframework.samples.petclinic.owner.Owner instances]\n  -> at org.springframework.samples.petclinic.owner.OwnerControllerLlmTest.testProcessFindForm_PageOutOfRange(OwnerControllerLlmTest.java:76)\n    line 76: when(owners.findByLastNameStartingWith(\"Smith\", pageable)).thenReturn(ownersResults);\n  Typically, stubbing argument mismatch indicates user mistake when writing tests.\n  Mockito fails early so that you can debug potential problem easily.\n  However, there are legit scenarios when this exception generates false negative signal:\n  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API\n  Please use 'will().given()' or 'doReturn().when()' API for stubbing.\n  - stubbed method is intentionally invoked with different arguments by code under test\n  Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).\n  For more information see javadoc for PotentialStubbingProblem class.\ntestProcessFindForm_NormalCase: PotentialStubbingProblem:  (at OwnerControllerLlmTest.java:54)\n... (truncated)"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 800,
+  "evaluation" : {
+    "testsGenerated" : 5,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testProcessFindForm_PageOutOfRange",
+        "round" : 1,
+        "reason" : "PotentialStubbingProblem: Strict stubbing argument mismatch. Please check:"
+      }, {
+        "test" : "testProcessFindForm_NormalCase",
+        "round" : 1,
+        "reason" : "PotentialStubbingProblem: Strict stubbing argument mismatch. Please check:"
+      }, {
+        "test" : "testProcessFindForm_EmptyLastName",
+        "round" : 1,
+        "reason" : "PotentialStubbingProblem: Strict stubbing argument mismatch. Please check:"
+      }, {
+        "test" : "testProcessFindForm_OneOwnerFound",
+        "round" : 1,
+        "reason" : "PotentialStubbingProblem: Strict stubbing argument mismatch. Please check:"
+      }, {
+        "test" : "testProcessFindForm_NoOwnersFound",
+        "round" : 1,
+        "reason" : "PotentialStubbingProblem: Strict stubbing argument mismatch. Please check:"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 5,
+      "outcome" : "NOTHING_LEFT",
+      "testsKept" : 0
+    },
+    "testsRun" : 5,
+    "testsPassed" : 0,
+    "testsFailing" : 5,
+    "passRate" : 0.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 9,
+          "total" : 60,
+          "pct" : 15.0
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 20,
+          "pct" : 5.0
+        },
+        "instruction" : {
+          "covered" : 26,
+          "total" : 262,
+          "pct" : 9.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 3,
+          "total" : 17,
+          "pct" : 17.6
+        },
+        "branch" : {
+          "covered" : 1,
+          "total" : 12,
+          "pct" : 8.3
+        },
+        "instruction" : {
+          "covered" : 8,
+          "total" : 71,
+          "pct" : 11.3
+        }
+      }
+    },
+    "coverageAfter" : null,
+    "suspicious" : [ ],
+    "testsValid" : 0
+  },
+  "evaluationSeconds" : 13,
+  "workspaceKept" : false
+}

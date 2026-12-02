@@ -1,0 +1,19 @@
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetTypeFormatter\1202-095509_v081_q35-9b_v4_parse
+      contesto livello 1, stima 784 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,91 tok/s, 543 s
+      risposta arrivata al limite di token (3072): recuperati 28 metodi @Test completi, scartato il pezzo incompleto
+      caratteri non ASCII convertiti in \uXXXX
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su PetTypeFormatterLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4921 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 1)
+      recupero, giro 1: tolti 14 test che non compilano, ne restano 14; rilancio Maven ...
+      recupero riuscito: tolti 14 test, la classe compila (PASS)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 14 test su 28 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: RESCUED_NOT_NEEDED, test tenuti 14; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: SKIPPED_CONTEXT dopo 2 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|2|571|28|14|RESCUED_NOT_NEEDED|14|100.0%|100.0%|14|-

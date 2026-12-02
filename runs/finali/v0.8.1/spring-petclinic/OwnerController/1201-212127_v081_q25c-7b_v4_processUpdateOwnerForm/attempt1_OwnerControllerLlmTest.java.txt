@@ -1,0 +1,119 @@
+package org.springframework.samples.petclinic.owner;
+
+import static org.mockito.ArgumentMatchers.any;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+public class OwnerControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @InjectMocks
+    private OwnerController ownerController;
+
+    @BeforeEach
+    public void setUp() {
+        when(owners.findById(1)).thenReturn(Optional.of(new Owner()));
+        when(owners.save(any(Owner.class))).thenReturn(new Owner());
+    }
+
+    @Test
+    public void testProcessUpdateOwnerForm_NormalCase() {
+        Owner owner = new Owner();
+        owner.setId(1);
+        owner.setFirstName("John");
+        owner.setLastName("Doe");
+        owner.setAddress("123 Main St");
+        owner.setCity("Springfield");
+        owner.setTelephone("1234567890");
+
+        BindingResult result = mock(BindingResult.class);
+        when(result.hasErrors()).thenReturn(false);
+
+        String viewName = ownerController.processUpdateOwnerForm(owner, result, 1, mock(RedirectAttributes.class));
+
+        assertEquals("redirect:/owners/1", viewName);
+        verify(owners, times(1)).save(owner);
+    }
+
+    @Test
+    public void testProcessUpdateOwnerForm_IdMismatch() {
+        Owner owner = new Owner();
+        owner.setId(2);
+        owner.setFirstName("John");
+        owner.setLastName("Doe");
+        owner.setAddress("123 Main St");
+        owner.setCity("Springfield");
+        owner.setTelephone("1234567890");
+
+        BindingResult result = mock(BindingResult.class);
+        when(result.hasErrors()).thenReturn(false);
+
+        String viewName = ownerController.processUpdateOwnerForm(owner, result, 1, mock(RedirectAttributes.class));
+
+        assertEquals("redirect:/owners/1/edit", viewName);
+        verify(owners, never()).save(owner);
+    }
+
+    @Test
+    public void testProcessUpdateOwnerForm_ValidationErrors() {
+        Owner owner = new Owner();
+        owner.setId(1);
+        owner.setFirstName("John");
+        owner.setLastName("Doe");
+        owner.setAddress("123 Main St");
+        owner.setCity("Springfield");
+        owner.setTelephone("1234567890");
+
+        BindingResult result = mock(BindingResult.class);
+        when(result.hasErrors()).thenReturn(true);
+
+        String viewName = ownerController.processUpdateOwnerForm(owner, result, 1, mock(RedirectAttributes.class));
+
+        assertEquals("owners/createOrUpdateOwnerForm", viewName);
+        verify(owners, never()).save(owner);
+    }
+
+    @Test
+    public void testProcessUpdateOwnerForm_Exception() {
+        Owner owner = new Owner();
+        owner.setId(1);
+        owner.setFirstName("John");
+        owner.setLastName("Doe");
+        owner.setAddress("123 Main St");
+        owner.setCity("Springfield");
+        owner.setTelephone("1234567890");
+
+        BindingResult result = mock(BindingResult.class);
+        when(result.hasErrors()).thenReturn(false);
+
+        doThrow(new RuntimeException("Test exception")).when(owners).save(any(Owner.class));
+
+        String viewName = ownerController.processUpdateOwnerForm(owner, result, 1, mock(RedirectAttributes.class));
+
+        assertEquals("redirect:/owners/1/edit", viewName);
+        verify(owners, times(1)).save(owner);
+    }
+}

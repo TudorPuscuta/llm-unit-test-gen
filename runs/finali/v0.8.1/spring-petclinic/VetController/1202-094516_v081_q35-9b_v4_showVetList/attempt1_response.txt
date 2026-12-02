@@ -1,0 +1,388 @@
+package org.springframework.samples.petclinic.vet;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class VetControllerLlmTest {
+
+    @Mock
+    private VetRepository vetRepository;
+
+    @InjectMocks
+    private VetController vetController;
+
+    @Test
+    @DisplayName("Normal case: page 1 with data")
+    void testShowVetListPage1WithData() throws Exception {
+        // Arrange
+        int page = 1;
+        int pageSize = 5;
+        List<Vet> vets = new ArrayList<>();
+        vets.add(new Vet());
+        Page<Vet> paginated = mockPaginated(page, vets);
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("vets/vetList", result);
+    }
+
+    @Test
+    @DisplayName("Normal case: page 2 with data")
+    void testShowVetListPage2WithData() throws Exception {
+        // Arrange
+        int page = 2;
+        int pageSize = 5;
+        List<Vet> vets = new ArrayList<>();
+        vets.add(new Vet());
+        Page<Vet> paginated = mockPaginated(page, vets);
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("vets/vetList", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page 0 redirects to page 1")
+    void testShowVetListPage0Redirects() throws Exception {
+        // Arrange
+        int page = 0;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page 100 redirects to page 1")
+    void testShowVetListPage100Redirects() throws Exception {
+        // Arrange
+        int page = 100;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: empty collection")
+    void testShowVetListEmptyCollection() throws Exception {
+        // Arrange
+        int page = 1;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("vets/vetList", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: totalPages equals 1")
+    void testShowVetListTotalPagesOne() throws Exception {
+        // Arrange
+        int page = 1;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("vets/vetList", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages")
+    void testShowVetListPageEqualsTotalPages() throws Exception {
+        // Arrange
+        int page = 1;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("vets/vetList", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages + 1")
+    void testShowVetListPageEqualsTotalPagesPlusOne() throws Exception {
+        // Arrange
+        int page = 2;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages + 2")
+    void testShowVetListPageEqualsTotalPagesPlusTwo() throws Exception {
+        // Arrange
+        int page = 3;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 1")
+    void testShowVetListPageEqualsTotalPagesMinusOne() throws Exception {
+        // Arrange
+        int page = 0;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 2")
+    void testShowVetListPageEqualsTotalPagesMinusTwo() throws Exception {
+        // Arrange
+        int page = -1;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 3")
+    void testShowVetListPageEqualsTotalPagesMinusThree() throws Exception {
+        // Arrange
+        int page = -2;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 4")
+    void testShowVetListPageEqualsTotalPagesMinusFour() throws Exception {
+        // Arrange
+        int page = -3;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 5")
+    void testShowVetListPageEqualsTotalPagesMinusFive() throws Exception {
+        // Arrange
+        int page = -4;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 6")
+    void testShowVetListPageEqualsTotalPagesMinusSix() throws Exception {
+        // Arrange
+        int page = -5;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 7")
+    void testShowVetListPageEqualsTotalPagesMinusSeven() throws Exception {
+        // Arrange
+        int page = -6;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 8")
+    void testShowVetListPageEqualsTotalPagesMinusEight() throws Exception {
+        // Arrange
+        int page = -7;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 9")
+    void testShowVetListPageEqualsTotalPagesMinusNine() throws Exception {
+        // Arrange
+        int page = -8;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 10")
+    void testShowVetListPageEqualsTotalPagesMinusTen() throws Exception {
+        // Arrange
+        int page = -9;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 11")
+    void testShowVetListPageEqualsTotalPagesMinusEleven() throws Exception {
+        // Arrange
+        int page = -10;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 12")
+    void testShowVetListPageEqualsTotalPagesMinusTwelve() throws Exception {
+        // Arrange
+        int page = -11;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());
+
+        // Assert
+        Assertions.assertEquals("redirect:/vets.html", result);
+    }
+
+    @Test
+    @DisplayName("Boundary case: page equals totalPages - 13")
+    void testShowVetListPageEqualsTotalPagesMinusThirteen() throws Exception {
+        // Arrange
+        int page = -12;
+        Page<Vet> paginated = mockPaginated(1, new ArrayList<>());
+
+        when(vetRepository.findAll(any(Pageable.class))).thenReturn(paginated);
+
+        // Act
+        String result = vetController.showVetList(page, new Model(), new RedirectAttributes());

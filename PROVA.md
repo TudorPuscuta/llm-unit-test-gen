@@ -1231,3 +1231,159 @@ Prove Randoop 300 s (27/11/2026, 15:29-17:04, ~1 h 35 min, scripts\prove_randoop
     startsWith 69,2 -> 84,6%, setSelected/getMatchingOptions/processValue/checkRequiredOptions -> 100%.
     Non migliorano: toCharArray 29,4%, createBigInteger 46,2%, toChronoUnit 0%, difference 62,5%.
     9B contro Randoop 300 s: 9B meglio su 14, Randoop su 7, pari 9; migliore dei due 91,2%.
+
+## Terzo progetto: spring-petclinic (01/12/2026)
+
+Perche': i 30 metodi di Lang e CLI sono quasi tutti statici, quindi il criterio "isolano le dipendenze tramite mock" della
+mail del 2/11 e' poco verificato; la mail parla di progetti Java/Spring Boot e di 30-50 metodi da 2-3 progetti. Il professore
+non ha risposto (mail del 30/11), decisione presa da noi. Citato in letteratura: ASTER (Pan et al., arXiv 2409.03093) usa
+Commons CLI e PetClinic e si confronta con EvoSuite.
+Progetto: spring-petclinic, commit 6b2ad3e (28/11/2026), Spring Boot 4.2, Java 17, licenza Apache 2.0; Mockito gia' presente
+(spring-boot-starter-webmvc-test). Clone e build:
+    cd C:\dev\progetti-input
+    git clone https://github.com/spring-projects/spring-petclinic.git
+    cd spring-petclinic
+    git checkout 6b2ad3e
+    mvn -B -DskipTests -Dspring-javaformat.skip=true -Dcheckstyle.skip=true package
+  (sorgenti zippati per la lettura da remoto: powershell Compress-Archive -Path src\main\java\* -DestinationPath ..\sorgenti-petclinic.zip)
+prove_finali.bat: aggiunto -Dspring-javaformat.skip=true (il plugin di formattazione rifiuterebbe i test generati).
+Criteri di scelta dei metodi: almeno una dipendenza esterna da simulare (repository o oggetti di Spring MVC: Model,
+BindingResult, RedirectAttributes), non sovraccaricati, non deprecati, non banali (no metodi che restituiscono solo il nome di
+una vista), preferiti quelli con piu' rami. 10 metodi in sessioni\sessione4.txt:
+    OwnerController: processCreationForm, processFindForm, processUpdateOwnerForm, showOwner
+    PetController: processCreationForm, processUpdateForm
+    VisitController: loadPetWithVisit, processNewVisitForm
+    VetController: showVetList;  PetTypeFormatter: parse
+  Totale 40 metodi da 3 progetti. Pilota (sessioni\pilota_petclinic.txt): PetTypeFormatter.parse, OwnerController.processFindForm.
+Comandi (dalla cartella del prototipo):
+    scripts\prove_finali.bat sessioni\pilota_petclinic.txt 7b      (pilota, ~15 min)
+    scripts\prove_finali.bat sessioni\sessione4.txt 7b             (~1 h 15)
+    scripts\prove_finali.bat sessioni\sessione4.txt 9b             (~3 h, di giorno)
+  Randoop sullo stesso progetto: da adattare prove_randoop.bat (oggi legge le sessioni 1-3).
+Dopo le prove: misura dell'uso di Mockito (@Mock, when, verify) dai test salvati.
+
+Pilota petclinic con la v0.8.0 (01/12/2026, 20:33-20:53, sessioni\pilota_petclinic.txt 7b, runs\finali\v0.8.0):
+    PetTypeFormatter.parse: COMPILE_ERROR. I 3 test del 7B erano corretti (@Mock PetTypeRepository, @InjectMocks, when):
+      mancavano solo gli import java.text.ParseException e java.util.Locale, che ImportFixer non conosceva; nelle
+      riparazioni il modello ha restituito lo stesso codice; recupero v0.7.0 NOTHING_LEFT (errore in tutti i test).
+    OwnerController.processFindForm: TEST_FAILURE, 0 test su 5 (PotentialStubbingProblem di Mockito in tutti):
+      il modello ha preparato il mock con PageRequest.of(1, 10), il codice usa PageRequest.of(0, 5). Il calcolo sta nel
+      metodo privato findPaginatedForOwnersLastName, il cui corpo NON era nel prompt (i metodi diversi da quello testato
+      compaiono solo come firme); idem l'attributo "listOwners" (in addPaginationModel).
+    Osservazioni per la tesi: la riparazione non corregge ne' import mancanti ne' argomenti dei mock (il 7B ripete il
+    codice); la modalita' rigida di Mockito (strict stubs) fa fallire i test se gli argomenti di un mock non coincidono.
+
+## v0.8.1 (01/12/2026): import della classe testata e metodi privati nel contesto
+1. ImportFixer aggiunge gli import della classe testata e delle classi collegate quando il test usa una di quelle
+   classi senza importarla (gli import sono gia' nel prompt); in piu' Locale, ParseException e classi di Spring usate
+   nei test al posto dei mock (ExtendedModelMap, ConcurrentModel, BeanPropertyBindingResult, MapBindingResult,
+   RedirectAttributesModelMap, PageImpl, PageRequest).
+2. ContextBuilder: i metodi privati della classe chiamati dal metodo testato (anche indirettamente) compaiono per
+   intero nel prompt, a tutti i livelli ("// private methods called by ... (full source)").
+3. prove_finali.bat: VER=v081, risultati in runs\finali\v0.8.1.
+Conseguenza su Lang e CLI: la correzione 2 cambierebbe il prompt di 8 dei 30 metodi gia' provati (overlay, keep,
+validate, processValue, handleConcatenatedOptions, appendList, abbreviateMiddle, appendHeader), tra cui alcuni su
+cui i modelli fallivano. NON si rifanno ora: i risultati di Lang e CLI restano quelli della v0.7.0/v0.8.0; nella tesi
+va scritto che il contesto con i metodi privati e' stato introdotto per petclinic. Possibile esperimento dopo gli esami:
+rifare quegli 8 metodi con la v0.8.1 e misurare l'effetto della correzione.
+Comandi:
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    scripts\prove_finali.bat sessioni\pilota_petclinic.txt 7b
+Pilota petclinic con la v0.8.1 (01/12/2026, 21:00-21:16, runs\finali\v0.8.1):
+    PetTypeFormatter.parse: PASS al primo tentativo, 3 test, righe e branch 100% (import aggiunti da ImportFixer).
+    OwnerController.processFindForm: TEST_FAILURE, 2 test su 5 tenuti, righe 47,1%, branch 33,3%. Ora il modello usa
+      PageRequest.of(0, 5) (contesto con i metodi privati); i 3 test disattivati sono errori di oracolo del modello:
+      un solo proprietario dove ne servono almeno 2, id null atteso come 1, pagina 10 invece di 9 nello stub
+      (UnnecessaryStubbingException). Prototipo pronto per la sessione 4:
+    scripts\prove_finali.bat sessioni\sessione4.txt 7b
+
+Sessione 4 (petclinic) con il 7B, v0.8.1 (01/12/2026, 21:18-22:33; parse e processFindForm dalla pilota v0.8.1):
+    Metodi con test validi 6/10 (parse 3 test 100%, OwnerController.processCreationForm 3 100%, showOwner 2 100%,
+    processFindForm 2 47,1%, loadPetWithVisit 2 50%, processNewVisitForm 1 50%); test validi 13; copertura media righe
+    sui 10 metodi 44,7%. showVetList: 1 test tenuto ma sospetto (METODO_NON_ESEGUITO). NOTHING_LEFT:
+    processUpdateOwnerForm, PetController.processCreationForm, PetController.processUpdateForm.
+    Prima della potatura la copertura era spesso alta (100%, 70,6%, 57,9%): i test eseguono il codice, sbagliano gli oracoli.
+    Errori tipici di Spring e dei mock (dai motivi della potatura):
+      1. redirect con variabile: il codice restituisce letteralmente "redirect:/owners/{ownerId}", il modello si aspetta
+         "redirect:/owners/1" (7 test);
+      2. BindingResult simulato: rejectValue(...) sul mock non cambia hasErrors() (sempre false), il modello si aspetta
+         il form di errore;
+      3. entita' senza id (new Pet() senza setId) -> "Pet not found";
+      4. Mockito rigido: UnnecessaryStubbingException, argomenti diversi, when() su oggetti che non sono mock.
+    Riparazione quasi inutile: in 6 metodi su 8 il 7B ha restituito lo stesso codice.
+    Possibile sviluppo futuro (non ora): regole specifiche per Spring nel prompt.
+Prossimo: scripts\prove_finali.bat sessioni\sessione4.txt 9b (~3 h, di giorno; fa tutti e 10 i metodi),
+    poi Randoop su petclinic (prove_randoop.bat da adattare alla sessione 4), poi misura dell'uso di Mockito.
+
+Sessione 4 (petclinic) con il 9B, v0.8.1 (02/12/2026, 08:03-10:05, ~2 h):
+    Metodi con test validi 5/10: showOwner 4 test 100%, parse 14 100% (recupero v0.7.0, RESCUED_NOT_NEEDED),
+    loadPetWithVisit 3 100%, OwnerController.processCreationForm 2 100%, processNewVisitForm 2 25%.
+    Test validi 25; copertura media righe sui 10 metodi 42,5% (7B: 6/10, 13 test, 44,7%).
+    Persi: processFindForm, PetController.processCreationForm, PetController.processUpdateForm, showVetList
+    (SKIPPED_CONTEXT: risposte lunghe, la riparazione non sta nel budget), processUpdateOwnerForm (COMPILE_ERROR).
+    Causa (errori di javac): il 9B istanzia con new le interfacce di Spring (new BindingResult(), new RedirectAttributes(),
+    new Model()) invece di usare mock(...) come il 7B, e inventa classi inesistenti (DefaultRedirectAttributes,
+    pacchetto org.springframework.ui.context.support). Gli errori stanno nei campi e nel setup della classe di test,
+    quindi il recupero v0.7.0 non si applica (ERRORS_OUTSIDE_TESTS in 4 casi).
+    Differenza tra i modelli sui mock: il 7B usa bene Mockito e sbaglia gli oracoli; il 9B a volte non usa i mock dove
+    servono e prova a istanziare le interfacce.
+    Totale 40 metodi con test validi: 7B 32/40, 9B 29/40.
+Prossimo: v0.8.2 (Randoop su petclinic, diff gia' mostrato) poi misura dell'uso di Mockito.
+
+## v0.8.2 (02/12/2026): Randoop su petclinic
+Cambia solo la parte di Randoop (la generazione con i modelli e' identica alla v0.8.1; i risultati dei modelli su
+petclinic restano "v0.8.1").
+1. RandoopRun: il classpath di Randoop include le dipendenze del progetto (mvn dependency:build-classpath, scope runtime),
+   passato con un file di argomenti (java @file, randoop_classpath.args) per il limite di lunghezza della riga di comando
+   di Windows. Per Lang e CLI la lista e' vuota. Lista salvata in classpath_dipendenze.txt nella cartella della prova.
+2. prove_randoop.bat: secondo argomento facoltativo con le sessioni (separate da ;); senza, sessioni 1-3.
+   Aggiunto -Dspring-javaformat.skip=true alle opzioni Maven.
+Comandi:
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    scripts\prove_randoop.bat 60 sessioni\sessione4.txt       (5 classi, ~10 min; risultati in runs\finali\randoop-60s)
+Atteso: pochi o nessun test per i controller (OwnerRepository e' un'interfaccia, Randoop non sa crearla senza mock).
+
+Randoop 60 s su petclinic, v0.8.2 (02/12/2026, 12:46-12:56, scripts\prove_randoop.bat 60 sessioni\sessione4.txt):
+    5 classi (OwnerController 4 metodi, PetController 2, VisitController 2, VetController 1, PetTypeFormatter 1),
+    10 metodi misurati; tutti i test passano (2.088 test). Copertura righe media 10,5% (7B 44,7%, 9B 42,5%);
+    6 metodi a 0%: processCreationForm (Owner), processUpdateOwnerForm, loadPetWithVisit, showVetList, parse.
+    Causa: i controller vogliono un repository (interfaccia) nel costruttore; Randoop passa null, il metodo si ferma
+    alla prima chiamata al repository con NullPointerException, registrata come comportamento atteso. Si coprono solo
+    le righe prima di quella chiamata (processFindForm 23,5%: gestione del cognome). Stesso limite visto l'11/11.
+Quadro sui 40 metodi (copertura media righe):
+                         7B       9B       Randoop 60 s
+    Commons Lang (18)    85,0%    91,4%    67,4%
+    Commons CLI (12)     37,4%    49,3%    80,7%
+    petclinic (10)       44,7%    42,5%    10,5%
+    Totale (40)          60,6%    66,5%    57,2%
+  Randoop vince dove serve esplorare stati di oggetti autonomi (CLI); i modelli dove servono input specifici (Lang)
+  e soprattutto dove ci sono dipendenze da simulare (petclinic).
+Prossimo: misura dell'uso di Mockito.
+
+## v0.8.3 (02/12/2026): analisi dell'uso di Mockito
+Criterio della mail del 2/11: i test "isolano le dipendenze tramite mock dove necessario". MockitoAnalysis legge il
+testo della classe di test finale di ogni prova (potatura/<classe>_con_disabled, altrimenti
+recupero_compilazione/<classe>_recuperata, altrimenti il tentativo valutato) e conta, solo sui test validi:
+usa-mock (@Mock, @InjectMocks, @Spy, mock(...), spy(...)), tipi simulati, test con stub (when, doReturn, doThrow,
+doNothing, doAnswer, given), test con verify, stub nel @BeforeEach. Non usa il modello ne' Maven.
+Comandi:
+    cd C:\dev\llm-unit-test-gen
+    mvn -q -DskipTests package
+    scripts\analisi_mockito.bat
+Risultati: runs\finali\v0.8.1\mockito.txt (petclinic) e runs\finali\mockito_lang_cli.txt (conteggio veloce su Lang
+e CLI: tutte le prove finali con test validi, un metodo rifatto in versioni diverse puo' contare due volte).
+
+Analisi Mockito (02/12/2026, scripts\analisi_mockito.bat; runs\finali\v0.8.1\mockito.txt e runs\finali\mockito_lang_cli.txt):
+    Petclinic: metodi con test validi che usano i mock 7B 6/6, 9B 5/5; test con stub 7B 12/13 (92%), 9B 11/25 (44%,
+    sottostimato: in parse lo stub e' nel @BeforeEach); test con verify 7B 5/13 (38%), 9B 1/25 (4%). Tipi simulati:
+    OwnerRepository, PetTypeRepository, BindingResult, Model, RedirectAttributes. Il 7B scrive test di interazione,
+    il 9B controlla soprattutto il valore restituito.
+    Lang: nessun mock (0 prove su 37): corretto, metodi statici senza dipendenze.
+    CLI: mock in 7 prove su 16, dove hanno senso (Appendable per TextHelpAppendable, Options e CommandLine per
+    DefaultParser); un caso discutibile (9B simula Option e OptionGroup, oggetti di dati). Conteggio su tutte le prove
+    finali con test validi: un metodo rifatto in due versioni puo' contare due volte.
+    Conclusione: Mockito usato "dove necessario"; i modelli sanno quando e cosa simulare, a volte sbagliano come si
+    comportano i mock (vedi analisi del 7B su petclinic).
+PARTE SPERIMENTALE COMPLETA: 3 progetti, 40 metodi, 7B e 9B, Randoop 60 s (e 300 s su Lang e CLI), analisi Mockito.

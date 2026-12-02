@@ -1,0 +1,184 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "OwnerController",
+  "method" : "processFindForm",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2277,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2277" ],
+    "evalTokens" : 990,
+    "tokensPerSecond" : 6.43,
+    "llmSeconds" : 209.4,
+    "promptTokens" : 1802,
+    "importsAdded" : [ "org.springframework.web.servlet.mvc.support.RedirectAttributes", "static org.mockito.ArgumentMatchers.any", "static org.mockito.ArgumentMatchers.anyString" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 19.0,
+    "testsRun" : 5,
+    "failures" : 2,
+    "errors" : 1,
+    "feedback" : "testProcessFindForm_PageOutOfRange: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testProcessFindForm_PageOutOfRange, OwnerControllerLlmTest.java:91\n    line 91: when(owners.findByLastNameStartingWith(\"Smith\", PageRequest.of(10, 5))).thenReturn(new PageImpl<>(Collections.emptyList( ...\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestProcessFindForm_OneResult: AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:136)\n    line 136: assertEquals(\"redirect:/owners/1\", viewName);\ntestProcessFindForm_NormalCase: AssertionFailedError: expected: <owners/ownersList> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:58)\n    line 58: assertEquals(\"owners/ownersList\", viewName);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3774,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3774" ],
+    "evalTokens" : 980,
+    "tokensPerSecond" : 5.45,
+    "llmSeconds" : 272.8,
+    "promptTokens" : 2878,
+    "importsAdded" : [ "org.springframework.web.servlet.mvc.support.RedirectAttributes", "static org.mockito.ArgumentMatchers.any", "static org.mockito.ArgumentMatchers.anyString" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 18.4,
+    "testsRun" : 5,
+    "failures" : 2,
+    "errors" : 1,
+    "feedback" : "testProcessFindForm_PageOutOfRange: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testProcessFindForm_PageOutOfRange, OwnerControllerLlmTest.java:89\n    line 89: when(owners.findByLastNameStartingWith(\"Smith\", PageRequest.of(10, 5))).thenReturn(new PageImpl<>(Collections.emptyList( ...\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestProcessFindForm_OneResult: AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:134)\n    line 134: assertEquals(\"redirect:/owners/1\", viewName);\ntestProcessFindForm_NormalCase: AssertionFailedError: expected: <owners/ownersList> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:56)\n    line 56: assertEquals(\"owners/ownersList\", viewName);"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3758,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3758" ],
+    "evalTokens" : 980,
+    "tokensPerSecond" : 5.53,
+    "llmSeconds" : 267.0,
+    "promptTokens" : 2868,
+    "importsAdded" : [ "org.springframework.web.servlet.mvc.support.RedirectAttributes", "static org.mockito.ArgumentMatchers.any", "static org.mockito.ArgumentMatchers.anyString" ],
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 16.7,
+    "testsRun" : 5,
+    "failures" : 2,
+    "errors" : 1,
+    "feedback" : "testProcessFindForm_PageOutOfRange: UnnecessaryStubbingException:\n  Unnecessary stubbings detected.\n  unnecessary stubbing in testProcessFindForm_PageOutOfRange, OwnerControllerLlmTest.java:89\n    line 89: when(owners.findByLastNameStartingWith(\"Smith\", PageRequest.of(10, 5))).thenReturn(new PageImpl<>(Collections.emptyList( ...\n  Please remove unnecessary stubbings or use 'lenient' strictness.\ntestProcessFindForm_OneResult: AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:134)\n    line 134: assertEquals(\"redirect:/owners/1\", viewName);\ntestProcessFindForm_NormalCase: AssertionFailedError: expected: <owners/ownersList> but was: <redirect:/owners/null>  (at OwnerControllerLlmTest.java:56)\n    line 56: assertEquals(\"owners/ownersList\", viewName);"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 803,
+  "evaluation" : {
+    "testsGenerated" : 5,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testProcessFindForm_PageOutOfRange",
+        "round" : 1,
+        "reason" : "UnnecessaryStubbingException: Unnecessary stubbings detected."
+      }, {
+        "test" : "testProcessFindForm_OneResult",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <redirect:/owners/1> but was: <redirect:/owners/null>"
+      }, {
+        "test" : "testProcessFindForm_NormalCase",
+        "round" : 1,
+        "reason" : "AssertionFailedError: expected: <owners/ownersList> but was: <redirect:/owners/null>"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 3,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 2
+    },
+    "testsRun" : 5,
+    "testsPassed" : 2,
+    "testsFailing" : 3,
+    "passRate" : 40.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 22,
+          "total" : 60,
+          "pct" : 36.7
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 20,
+          "pct" : 40.0
+        },
+        "instruction" : {
+          "covered" : 86,
+          "total" : 262,
+          "pct" : 32.8
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 17,
+          "pct" : 88.2
+        },
+        "branch" : {
+          "covered" : 8,
+          "total" : 12,
+          "pct" : 66.7
+        },
+        "instruction" : {
+          "covered" : 62,
+          "total" : 71,
+          "pct" : 87.3
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 15,
+          "total" : 60,
+          "pct" : 25.0
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 20,
+          "pct" : 20.0
+        },
+        "instruction" : {
+          "covered" : 56,
+          "total" : 262,
+          "pct" : 21.4
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 8,
+          "total" : 17,
+          "pct" : 47.1
+        },
+        "branch" : {
+          "covered" : 4,
+          "total" : 12,
+          "pct" : 33.3
+        },
+        "instruction" : {
+          "covered" : 32,
+          "total" : 71,
+          "pct" : 45.1
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 2
+  },
+  "evaluationSeconds" : 30,
+  "workspaceKept" : false
+}

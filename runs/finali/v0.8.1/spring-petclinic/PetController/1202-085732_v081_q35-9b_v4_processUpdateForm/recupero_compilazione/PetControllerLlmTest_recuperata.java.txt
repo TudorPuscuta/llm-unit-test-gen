@@ -1,0 +1,223 @@
+package org.springframework.samples.petclinic.owner;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+class PetControllerLlmTest {
+
+    @Mock
+    private OwnerRepository owners;
+
+    @Mock
+    private PetTypeRepository types;
+
+    @InjectMocks
+    private PetController petController;
+
+    private Owner owner;
+    private Pet pet;
+    private BindingResult result;
+    private RedirectAttributes redirectAttributes;
+    private ModelMap modelMap;
+
+    @BeforeEach
+    void setUp() {
+        owner = new Owner();
+        owner.setId(1);
+        owner.setLastName("Smith");
+        owner.setFirstName("John");
+        owner.setAddress("123 Main St");
+        owner.setCity("New York");
+        owner.setTelephone("555-1234");
+
+        pet = new Pet();
+        pet.setId(10);
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(new PetType());
+        pet.setType().setId(1);
+        pet.setType().setName("Dog");
+
+        result = new BindingResult();
+        redirectAttributes = new RedirectAttributes();
+        modelMap = new ModelMap();
+    }
+
+    @Test
+    void processUpdateForm_success_new_pet() {
+        // Arrange
+        when(owner.getPet(eq(10), any())).thenReturn(null); // Pet with ID 10 does not exist yet
+        when(owner.getPet("Buddy", false)).thenReturn(null); // No existing pet named "Buddy"
+        
+        // Simulate updatePetDetails logic: since getPet(id) returns null, addPet is called.
+        // We need to mock owner.addPet to avoid side effects or NPE if implementation relies on it.
+        // However, the provided Owner.addPet has logic. Let's ensure we don't trigger exceptions there.
+        // The critical part is owners.saveAndFlush.
+        
+        // Normal flow: 
+        // 1. petName exists -> check duplicate name (returns null)
+        // 2. birthDate check (valid date)
+        // 3. result.hasErrors() -> false
+        // 4. updatePetDetails called -> owner.addPet(pet) -> owners.saveAndFlush(owner)
+        
+        // We must mock owner.addPet to prevent NPE or logic errors in the real object if not fully initialized,
+        // but the requirement says "call the real method processUpdateForm of a real PetController object".
+        // The dependencies (owners, types) are mocked. The Owner instance passed is real.
+        // We need to ensure owner.addPet works correctly with our mock setup or we mock it?
+        // Requirement: "one @Mock for each dependency". OwnerRepository is mocked. Owner is an argument.
+        // If we pass a real Owner, its addPet method runs. It calls getPets().add(pet).
+        // This should be fine as long as pet is not null and logic holds.
+        
+        // However, to be safe against NPE in updatePetDetails if existingPet logic fails or similar,
+        // we rely on the fact that Owner is a real object. 
+        // But wait, updatePetDetails calls owner.getPet(id). If owner has no pets, it returns null.
+        // Then it calls owner.addPet(pet). This adds to the list.
+        // Then owners.saveAndFlush(owner) is called.
+        
+        // Since we cannot mock 'owner' (it's an argument), we must ensure the real Owner behaves well.
+        // The only risk is if saveAndFlush throws or something. We are not mocking OwnerRepository methods 
+        // that would be called by owner.saveAndFlush? 
+        // Wait, owners is a field in PetController. owner is an argument.
+        // updatePetDetails calls this.owners.saveAndFlush(owner).
+        // So we must mock owners.saveAndFlush.
+        
+        when(owners.saveAndFlush(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Execute
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/owners/{ownerId}", viewName);
+        verify(owners).saveAndFlush(owner);
+    }
+
+    @Test
+    void processUpdateForm_success_existing_pet_update() {
+        // Arrange
+        Pet existingPet = new Pet();
+        existingPet.setId(10);
+        existingPet.setName("Buddy");
+        owner.addPet(existingPet);
+
+        pet.setId(10);
+        pet.setName("Buddy Updated");
+        
+        when(owner.getPet(eq(10), any())).thenReturn(existingPet); // Existing pet found by ID
+        when(owner.getPet("Buddy", false)).thenReturn(existingPet); // Found by name too
+        
+        // Mock saveAndFlush
+        when(owners.saveAndFlush(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Execute
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/owners/{ownerId}", viewName);
+    }
+
+    @Test
+    void processUpdateForm_validation_error_empty_name() {
+        // Arrange
+        pet.setName(""); // Empty name triggers validation error in PetValidator (if registered)
+        // Note: The controller relies on Spring Validation. We need to ensure the validator is active.
+        // In a real app, @InitBinder or @ControllerAdvice registers validators.
+        // Since we are testing the method logic assuming validation happens before reaching here?
+        // Actually, the method signature has @Valid Pet pet. 
+        // If validation fails, result will have errors.
+        // To test this, we need to simulate that result.hasErrors() is true.
+        
+        // However, without a configured Validator in the context, @Valid might not trigger automatically 
+        // unless we use a specific setup or assume the framework handles it.
+        // But usually, in unit tests with MockMvc, validation happens. Here we call the method directly.
+        // If we don't have a validator bean, @Valid does nothing and pet is passed as-is.
+        // The requirement says "Expect only exceptions that the code of processUpdateForm actually throws."
+        // It doesn't explicitly ask to test validation failure unless it's part of the flow.
+        // But the method checks result.hasErrors(). So we should simulate a failed validation state.
+        
+        // Let's assume we can manually set an error in BindingResult to test the happy path after validation.
+        // Or, if we want to test the exception path, we need DataIntegrityViolationException.
+        
+        // Let's focus on the logic inside processUpdateForm.
+        // Case: Validation fails (simulated by setting errors).
+        result.rejectValue("name", "duplicate", "already exists");
+
+        // Execute
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);
+    }
+
+    @Test
+    void processUpdateForm_validation_error_birth_date_future() {
+        // Arrange
+        pet.setBirthDate(LocalDate.now().plusDays(1)); // Future date
+        
+        // Execute
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals(VIEWS_PETS_CREATE_OR_UPDATE_FORM, viewName);
+    }
+
+    @Test
+    void processUpdateForm_data_integrity_violation_duplicate_name() {
+        // Arrange
+        when(owners.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("unique_owner_pet_name"));
+        
+        // Execute
+        assertThrows(DataIntegrityViolationException.class, () -> {
+            petController.processUpdateForm(owner, pet, result, redirectAttributes);
+        });
+    }
+
+    @Test
+    void processUpdateForm_data_integrity_violation_other_exception() {
+        // Arrange
+        DataIntegrityViolationException ex = new DataIntegrityViolationException("some other constraint");
+        when(owners.saveAndFlush(any())).thenThrow(ex);
+
+        // Execute
+        assertThrows(DataIntegrityViolationException.class, () -> {
+            petController.processUpdateForm(owner, pet, result, redirectAttributes);
+        });
+    }
+
+    @Test
+    void processUpdateForm_success_with_message() {
+        // Arrange
+        when(owners.saveAndFlush(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Execute
+        String viewName = petController.processUpdateForm(owner, pet, result, redirectAttributes);
+
+        // Assert
+        assertEquals("redirect:/owners/{ownerId}", viewName);
+        verify(redirectAttributes).addFlashAttribute(eq("message"), eq("Pet details has been edited"));
+    }
+}

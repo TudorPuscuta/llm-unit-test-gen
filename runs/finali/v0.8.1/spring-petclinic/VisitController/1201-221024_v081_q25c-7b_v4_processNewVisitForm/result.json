@@ -1,0 +1,184 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen2.5-coder:7b",
+  "class" : "VisitController",
+  "method" : "processNewVisitForm",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 2124,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=2124" ],
+    "evalTokens" : 721,
+    "tokensPerSecond" : 5.95,
+    "llmSeconds" : 189.6,
+    "promptTokens" : 1763,
+    "importsAdded" : [ "java.util.Optional", "org.springframework.validation.BindingResult", "org.springframework.web.servlet.mvc.support.RedirectAttributes" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 18.8,
+    "testsRun" : 4,
+    "failures" : 0,
+    "errors" : 3,
+    "feedback" : "testProcessNewVisitForm_DateInPast: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:70)\n    line 70: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);\ntestProcessNewVisitForm_OwnerNotFound: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:82)\n    line 82: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);\ntestProcessNewVisitForm_NormalCase: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:58)\n    line 58: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 3113,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3113" ],
+    "evalTokens" : 721,
+    "tokensPerSecond" : 5.87,
+    "llmSeconds" : 203.4,
+    "promptTokens" : 2518,
+    "importsAdded" : [ "java.util.Optional", "org.springframework.validation.BindingResult", "org.springframework.web.servlet.mvc.support.RedirectAttributes" ],
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 18.0,
+    "testsRun" : 4,
+    "failures" : 0,
+    "errors" : 3,
+    "feedback" : "testProcessNewVisitForm_DateInPast: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:70)\n    line 70: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);\ntestProcessNewVisitForm_OwnerNotFound: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:82)\n    line 82: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);\ntestProcessNewVisitForm_NormalCase: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:58)\n    line 58: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);"
+  }, {
+    "attempt" : 3,
+    "kind" : "repair",
+    "estimatedTokens" : 3113,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=3113" ],
+    "evalTokens" : 721,
+    "tokensPerSecond" : 5.89,
+    "llmSeconds" : 197.5,
+    "promptTokens" : 2518,
+    "importsAdded" : [ "java.util.Optional", "org.springframework.validation.BindingResult", "org.springframework.web.servlet.mvc.support.RedirectAttributes" ],
+    "sameCodeAsPrevious" : true,
+    "outcome" : "TEST_FAILURE",
+    "mavenSeconds" : 18.1,
+    "testsRun" : 4,
+    "failures" : 0,
+    "errors" : 3,
+    "feedback" : "testProcessNewVisitForm_DateInPast: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:70)\n    line 70: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);\ntestProcessNewVisitForm_OwnerNotFound: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:82)\n    line 82: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);\ntestProcessNewVisitForm_NormalCase: IllegalArgumentException: Invalid Pet identifier!  (at VisitControllerLlmTest.java:58)\n    line 58: String resultView = visitController.processNewVisitForm(owner, 1, visit, result, redirectAttributes);"
+  } ],
+  "lastAttemptOutcome" : "TEST_FAILURE",
+  "evaluatedAttempt" : 3,
+  "finalOutcome" : "TEST_FAILURE",
+  "attemptsUsed" : 3,
+  "totalSeconds" : 645,
+  "evaluation" : {
+    "testsGenerated" : 4,
+    "compiles" : true,
+    "pruning" : {
+      "disabled" : [ {
+        "test" : "testProcessNewVisitForm_DateInPast",
+        "round" : 1,
+        "reason" : "IllegalArgumentException: Invalid Pet identifier!"
+      }, {
+        "test" : "testProcessNewVisitForm_OwnerNotFound",
+        "round" : 1,
+        "reason" : "IllegalArgumentException: Invalid Pet identifier!"
+      }, {
+        "test" : "testProcessNewVisitForm_NormalCase",
+        "round" : 1,
+        "reason" : "IllegalArgumentException: Invalid Pet identifier!"
+      } ],
+      "rounds" : 1,
+      "testsDisabled" : 3,
+      "outcome" : "PRUNED_PASS",
+      "testsKept" : 1
+    },
+    "testsRun" : 4,
+    "testsPassed" : 1,
+    "testsFailing" : 3,
+    "passRate" : 25.0,
+    "coverageBefore" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 25,
+          "pct" : 28.0
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 8,
+          "pct" : 37.5
+        },
+        "instruction" : {
+          "covered" : 23,
+          "total" : 110,
+          "pct" : 20.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 4,
+          "total" : 8,
+          "pct" : 50.0
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 17,
+          "total" : 34,
+          "pct" : 50.0
+        }
+      }
+    },
+    "coverageAfter" : {
+      "class" : {
+        "line" : {
+          "covered" : 7,
+          "total" : 25,
+          "pct" : 28.0
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 8,
+          "pct" : 37.5
+        },
+        "instruction" : {
+          "covered" : 23,
+          "total" : 110,
+          "pct" : 20.9
+        }
+      },
+      "method" : {
+        "line" : {
+          "covered" : 4,
+          "total" : 8,
+          "pct" : 50.0
+        },
+        "branch" : {
+          "covered" : 3,
+          "total" : 6,
+          "pct" : 50.0
+        },
+        "instruction" : {
+          "covered" : 17,
+          "total" : 34,
+          "pct" : 50.0
+        }
+      }
+    },
+    "suspicious" : [ ],
+    "testsValid" : 1
+  },
+  "evaluationSeconds" : 35,
+  "workspaceKept" : false
+}

@@ -1,0 +1,404 @@
+===== [01/12/2026 21:00:16] pilota_petclinic  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  PetTypeFormatter.parse =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetTypeFormatter\1201-210016_v081_q25c-7b_v4_parse
+      contesto livello 1, stima 784 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      367 token, 7,32 tok/s, 75 s
+      import aggiunti automaticamente: [java.util.Locale, java.text.ParseException]
+      lancio Maven su PetTypeFormatterLlmTest ...
+      esito: PASS (test eseguiti 3, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 3 test su 3 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 3; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|95|3|3|NOT_NEEDED|3|100.0%|100.0%|3|-
+===== [01/12/2026 21:02:08] pilota_petclinic  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  OwnerController.processFindForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1201-210209_v081_q25c-7b_v4_processFindForm
+      contesto livello 1, stima 2277 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      990 token, 6,43 tok/s, 209 s
+      import aggiunti automaticamente: [org.springframework.web.servlet.mvc.support.RedirectAttributes, static org.mockito.ArgumentMatchers.any, static org.mockito.ArgumentMatchers.anyString]
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 2, errori 1)
+      contesto livello 1, stima 3774 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      980 token, 5,45 tok/s, 273 s
+      import aggiunti automaticamente: [org.springframework.web.servlet.mvc.support.RedirectAttributes, static org.mockito.ArgumentMatchers.any, static org.mockito.ArgumentMatchers.anyString]
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 2, errori 1)
+      contesto livello 1, stima 3758 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      980 token, 5,53 tok/s, 267 s
+      import aggiunti automaticamente: [org.springframework.web.servlet.mvc.support.RedirectAttributes, static org.mockito.ArgumentMatchers.any, static org.mockito.ArgumentMatchers.anyString]
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 5, falliti 2, errori 1)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 2 test su 5 passano; copertura del metodo: righe 88.2%, branch 66.7%
+      potatura, giro 1: disattivati con @Disabled 3 test, ne restano attivi 2; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 2; copertura del metodo dopo: righe 47.1%, branch 33.3%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|803|5|2|PRUNED_PASS|2|47.1%|33.3%|2|-
+===== [01/12/2026 21:18:27] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  OwnerController.processCreationForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1201-211827_v081_q25c-7b_v4_processCreationForm
+      contesto livello 1, stima 1954 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      646 token, 6,78 tok/s, 141 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: PASS (test eseguiti 3, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 3 test su 3 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOT_NEEDED, test tenuti 3; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|161|3|3|NOT_NEEDED|3|100.0%|100.0%|3|-
+===== [01/12/2026 21:21:26] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  OwnerController.processUpdateOwnerForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1201-212127_v081_q25c-7b_v4_processUpdateOwnerForm
+      contesto livello 1, stima 2055 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      839 token, 6,60 tok/s, 177 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension, static org.mockito.ArgumentMatchers.any]
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 2, errori 2)
+      contesto livello 1, stima 3326 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      836 token, 5,80 tok/s, 229 s
+      import aggiunti automaticamente: [static org.junit.jupiter.api.Assertions.assertEquals]
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 2, errori 2)
+      contesto livello 1, stima 3321 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      845 token, 5,78 tok/s, 228 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 2, errori 2)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 0 test su 4 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: NOTHING_LEFT, test tenuti 0; copertura del metodo dopo: righe -, branch -
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|689|4|0|NOTHING_LEFT|0|-|-|0|-
+===== [01/12/2026 21:33:13] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  OwnerController.showOwner =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1201-213313_v081_q25c-7b_v4_showOwner
+      contesto livello 1, stima 1941 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      357 token, 6,87 tok/s, 99 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: PASS (test eseguiti 2, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 2 test su 2 passano; copertura del metodo: righe 100.0%, branch n/a
+      potatura: NOT_NEEDED, test tenuti 2; copertura del metodo dopo: righe 100.0%, branch n/a
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|117|2|2|NOT_NEEDED|2|100.0%|n/a|2|-
+===== [01/12/2026 21:35:27] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  PetController.processCreationForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetController\1201-213528_v081_q25c-7b_v4_processCreationForm
+      contesto livello 1, stima 2728 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      1038 token, 6,00 tok/s, 243 s
+      lancio Maven su PetControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3452 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      1050 token, 5,72 tok/s, 268 s
+      lancio Maven su PetControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 6, falliti 5, errori 1)
+      contesto livello 2, stima 3667 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      1050 token, 5,57 tok/s, 278 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su PetControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 6, falliti 5, errori 1)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 0 test su 6 passano; copertura del metodo: righe 70.6%, branch 64.3%
+      potatura: NOTHING_LEFT, test tenuti 0; copertura del metodo dopo: righe -, branch -
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|840|6|0|NOTHING_LEFT|0|-|-|0|-
+===== [01/12/2026 21:49:45] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  PetController.processUpdateForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetController\1201-214946_v081_q25c-7b_v4_processUpdateForm
+      contesto livello 1, stima 2872 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      911 token, 5,96 tok/s, 228 s
+      import aggiunti automaticamente: [java.util.Optional]
+      lancio Maven su PetControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3374 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      916 token, 5,83 tok/s, 239 s
+      lancio Maven su PetControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 2, errori 2)
+      contesto livello 2, stima 3590 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      916 token, 5,61 tok/s, 250 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su PetControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 2, errori 2)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 0 test su 4 passano; copertura del metodo: righe 57.9%, branch 35.7%
+      potatura: NOTHING_LEFT, test tenuti 0; copertura del metodo dopo: righe -, branch -
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|768|4|0|NOTHING_LEFT|0|-|-|0|-
+===== [01/12/2026 22:02:52] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  VisitController.loadPetWithVisit =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\VisitController\1201-220252_v081_q25c-7b_v4_loadPetWithVisit
+      contesto livello 1, stima 2150 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      496 token, 6,61 tok/s, 131 s
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 3, falliti 0, errori 1)
+      contesto livello 1, stima 2682 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      496 token, 6,25 tok/s, 148 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 3, falliti 0, errori 1)
+      contesto livello 1, stima 2716 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      496 token, 6,23 tok/s, 82 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 3, falliti 0, errori 1)
+      il modello ha restituito lo stesso codice due volte di fila, anche dopo l'avviso: mi fermo.
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 2 test su 3 passano; copertura del metodo: righe 50.0%, branch 50.0%
+      potatura, giro 1: disattivati con @Disabled 1 test, ne restano attivi 2; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 2; copertura del metodo dopo: righe 50.0%, branch 50.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|415|3|2|PRUNED_PASS|2|50.0%|50.0%|2|-
+===== [01/12/2026 22:10:24] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  VisitController.processNewVisitForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\VisitController\1201-221024_v081_q25c-7b_v4_processNewVisitForm
+      contesto livello 1, stima 2124 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      721 token, 5,95 tok/s, 190 s
+      import aggiunti automaticamente: [java.util.Optional, org.springframework.validation.BindingResult, org.springframework.web.servlet.mvc.support.RedirectAttributes]
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 0, errori 3)
+      contesto livello 1, stima 3113 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      721 token, 5,87 tok/s, 203 s
+      import aggiunti automaticamente: [java.util.Optional, org.springframework.validation.BindingResult, org.springframework.web.servlet.mvc.support.RedirectAttributes]
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 0, errori 3)
+      contesto livello 1, stima 3113 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      721 token, 5,89 tok/s, 198 s
+      import aggiunti automaticamente: [java.util.Optional, org.springframework.validation.BindingResult, org.springframework.web.servlet.mvc.support.RedirectAttributes]
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 0, errori 3)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 1 test su 4 passano; copertura del metodo: righe 50.0%, branch 50.0%
+      potatura, giro 1: disattivati con @Disabled 3 test, ne restano attivi 1; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 1; copertura del metodo dopo: righe 50.0%, branch 50.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|645|4|1|PRUNED_PASS|1|50.0%|50.0%|1|-
+===== [01/12/2026 22:21:46] sessione4  v081  qwen2.5-coder:7b  prompt v4  spring-petclinic  VetController.showVetList =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\VetController\1201-222147_v081_q25c-7b_v4_showVetList
+      contesto livello 1, stima 1420 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen2.5-coder:7b ...
+      831 token, 6,43 tok/s, 172 s
+      lancio Maven su VetControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 3, errori 0)
+      contesto livello 1, stima 2746 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      816 token, 6,06 tok/s, 207 s
+      lancio Maven su VetControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 3, errori 0)
+      contesto livello 1, stima 2724 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen2.5-coder:7b ...
+      816 token, 5,96 tok/s, 206 s
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su VetControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 3, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 1 test su 4 passano; copertura del metodo: righe 60.0%, branch 50.0%
+      potatura, giro 1: disattivati con @Disabled 3 test, ne restano attivi 1; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 1; copertura del metodo dopo: righe 0.0%, branch 0.0%
+      ATTENZIONE, test sospetti: [METODO_NON_ESEGUITO] -> i 1 test tenuti NON contano come validi
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|641|4|1|PRUNED_PASS|1|0.0%|0.0%|0|METODO_NON_ESEGUITO
+===== [02/12/2026  8:03:17] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  OwnerController.processCreationForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1202-080318_v081_q35-9b_v4_processCreationForm
+      contesto livello 1, stima 1954 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      1221 token, 6,04 tok/s, 264 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 3512 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1237 token, 5,84 tok/s, 297 s
+      import aggiunti automaticamente: [static org.mockito.Mockito.mock]
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 6, errori 1)
+      contesto livello 1, stima 3948 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1340 token, 4,49 tok/s, 393 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 7, falliti 5, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 2 test su 7 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 5 test, ne restano attivi 2; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 2; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|1012|7|2|PRUNED_PASS|2|100.0%|100.0%|2|-
+===== [02/12/2026  8:20:47] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  OwnerController.processFindForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1202-082047_v081_q35-9b_v4_processFindForm
+      contesto livello 1, stima 2277 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      2180 token, 5,62 tok/s, 459 s
+      import aggiunti automaticamente: [static org.mockito.ArgumentMatchers.any]
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4210 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 1)
+      recupero non riuscito: ERRORS_OUTSIDE_TESTS
+      valutazione: il test non compila, 0 test su 11 utilizzabili
+ESITO FINALE: SKIPPED_CONTEXT dopo 2 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|2|474|11|0|NOT_APPLICABLE|0|-|-|0|-
+===== [02/12/2026  8:28:43] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  OwnerController.processUpdateOwnerForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1202-082844_v081_q35-9b_v4_processUpdateOwnerForm
+      contesto livello 1, stima 2055 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      1736 token, 5,97 tok/s, 350 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 2, stima 3858 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      809 token, 5,83 tok/s, 237 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 3066 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      799 token, 5,98 tok/s, 218 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 3)
+      recupero non riuscito: ERRORS_OUTSIDE_TESTS
+      valutazione: il test non compila, 0 test su 5 utilizzabili
+ESITO FINALE: COMPILE_ERROR dopo 3 tentativo/i
+RIEPILOGO|COMPILE_ERROR|3|846|5|0|NOT_APPLICABLE|0|-|-|0|-
+===== [02/12/2026  8:42:52] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  OwnerController.showOwner =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\OwnerController\1202-084252_v081_q35-9b_v4_showOwner
+      contesto livello 1, stima 1941 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      856 token, 6,15 tok/s, 194 s
+      lancio Maven su OwnerControllerLlmTest ...
+      esito: PASS (test eseguiti 4, falliti 0, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 4 test su 4 passano; copertura del metodo: righe 100.0%, branch n/a
+      potatura: NOT_NEEDED, test tenuti 4; copertura del metodo dopo: righe 100.0%, branch n/a
+ESITO FINALE: PASS dopo 1 tentativo/i
+RIEPILOGO|PASS|1|212|4|4|NOT_NEEDED|4|100.0%|n/a|4|-
+===== [02/12/2026  8:46:41] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  PetController.processCreationForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetController\1202-084642_v081_q35-9b_v4_processCreationForm
+      contesto livello 1, stima 2728 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,57 tok/s, 632 s
+      risposta arrivata al limite di token (3072): recuperati 26 metodi @Test completi, scartato il pezzo incompleto
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su PetControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 5351 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 1)
+      recupero non riuscito: ERRORS_OUTSIDE_TESTS
+      valutazione: il test non compila, 0 test su 26 utilizzabili
+ESITO FINALE: SKIPPED_CONTEXT dopo 2 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|2|647|26|0|NOT_APPLICABLE|0|-|-|0|-
+===== [02/12/2026  8:57:31] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  PetController.processUpdateForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetController\1202-085732_v081_q35-9b_v4_processUpdateForm
+      contesto livello 1, stima 2872 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      2124 token, 5,66 tok/s, 461 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su PetControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4550 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 1)
+      recupero non riuscito: ERRORS_OUTSIDE_TESTS
+      valutazione: il test non compila, 0 test su 7 utilizzabili
+ESITO FINALE: SKIPPED_CONTEXT dopo 2 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|2|477|7|0|NOT_APPLICABLE|0|-|-|0|-
+===== [02/12/2026  9:05:30] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  VisitController.loadPetWithVisit =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\VisitController\1202-090531_v081_q35-9b_v4_loadPetWithVisit
+      contesto livello 1, stima 2150 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      993 token, 6,00 tok/s, 231 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension, java.time.LocalDate, java.util.HashMap]
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 2, errori 0)
+      contesto livello 1, stima 3402 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1082 token, 5,77 tok/s, 287 s
+      lancio Maven su VisitControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 1, stima 3407 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      1094 token, 5,77 tok/s, 290 s
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 4, falliti 1, errori 0)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 3 test su 4 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura, giro 1: disattivati con @Disabled 1 test, ne restano attivi 3; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 3; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|858|4|3|PRUNED_PASS|3|100.0%|100.0%|3|-
+===== [02/12/2026  9:20:24] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  VisitController.processNewVisitForm =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\VisitController\1202-092024_v081_q35-9b_v4_processNewVisitForm
+      contesto livello 1, stima 2124 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      2113 token, 5,53 tok/s, 461 s
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension, static org.mockito.Mockito.never]
+      lancio Maven su VisitControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 4, stima 3954 token (budget 4032)
+[2/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2043 token, 5,49 tok/s, 477 s
+      import aggiunti automaticamente: [static org.mockito.Mockito.mock]
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 2, errori 5)
+      contesto livello 5, stima 3949 token (budget 4032)
+[3/3] riparazione: chiedo al modello qwen3.5:9b ...
+      2043 token, 5,50 tok/s, 477 s
+      import aggiunti automaticamente: [static org.mockito.Mockito.mock]
+      ATTENZIONE: il codice e' identico al tentativo precedente
+      lancio Maven su VisitControllerLlmTest ...
+      esito: TEST_FAILURE (test eseguiti 9, falliti 2, errori 5)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 2 test su 9 passano; copertura del metodo: righe 25.0%, branch 50.0%
+      potatura, giro 1: disattivati con @Disabled 7 test, ne restano attivi 2; rilancio Maven ...
+      potatura: PRUNED_PASS, test tenuti 2; copertura del metodo dopo: righe 25.0%, branch 33.3%
+ESITO FINALE: TEST_FAILURE dopo 3 tentativo/i
+RIEPILOGO|TEST_FAILURE|3|1460|9|2|PRUNED_PASS|2|25.0%|33.3%|2|-
+===== [02/12/2026  9:45:16] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  VetController.showVetList =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\VetController\1202-094516_v081_q35-9b_v4_showVetList
+      contesto livello 1, stima 1420 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,77 tok/s, 577 s
+      risposta arrivata al limite di token (3072): recuperati 21 metodi @Test completi, scartato il pezzo incompleto
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension, static org.mockito.ArgumentMatchers.any]
+      lancio Maven su VetControllerLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4876 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 1)
+      recupero non riuscito: NOTHING_LEFT
+      valutazione: il test non compila, 0 test su 21 utilizzabili
+ESITO FINALE: SKIPPED_CONTEXT dopo 2 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|2|590|21|0|NOT_APPLICABLE|0|-|-|0|-
+===== [02/12/2026  9:55:08] sessione4  v081  qwen3.5:9b  prompt v4  spring-petclinic  PetTypeFormatter.parse =====
+Cartella della prova: C:\dev\llm-unit-test-gen\runs\finali\v0.8.1\spring-petclinic\PetTypeFormatter\1202-095509_v081_q35-9b_v4_parse
+      contesto livello 1, stima 784 token (budget 4032)
+[1/3] generazione: chiedo al modello qwen3.5:9b ...
+      3072 token, 5,91 tok/s, 543 s
+      risposta arrivata al limite di token (3072): recuperati 28 metodi @Test completi, scartato il pezzo incompleto
+      caratteri non ASCII convertiti in \uXXXX
+      import aggiunti automaticamente: [org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension]
+      lancio Maven su PetTypeFormatterLlmTest ...
+      esito: COMPILE_ERROR (test eseguiti 0, falliti 0, errori 0)
+      contesto livello 5, stima 4921 token (budget 4032)
+      il prompt non sta nel budget nemmeno al livello 5: metodo saltato, il modello non viene chiamato
+      nessun tentativo compila: provo a togliere i test che non compilano (tentativo 1)
+      recupero, giro 1: tolti 14 test che non compilano, ne restano 14; rilancio Maven ...
+      recupero riuscito: tolti 14 test, la classe compila (PASS)
+      misuro la copertura (JaCoCo) con tutti i test ...
+      prima: 14 test su 28 passano; copertura del metodo: righe 100.0%, branch 100.0%
+      potatura: RESCUED_NOT_NEEDED, test tenuti 14; copertura del metodo dopo: righe 100.0%, branch 100.0%
+ESITO FINALE: SKIPPED_CONTEXT dopo 2 tentativo/i
+RIEPILOGO|SKIPPED_CONTEXT|2|571|28|14|RESCUED_NOT_NEEDED|14|100.0%|100.0%|14|-

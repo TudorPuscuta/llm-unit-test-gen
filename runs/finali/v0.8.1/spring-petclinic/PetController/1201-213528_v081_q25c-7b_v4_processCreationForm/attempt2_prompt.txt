@@ -1,0 +1,306 @@
+You wrote a JUnit 5 test class for the method processCreationForm of the class
+PetController, but it does not compile.
+
+Compiler errors:
+PetControllerLlmTest.java:[105,54] cannot find symbol
+    line 105: verify(result, times(1)).rejectValue("name", REQUIRED, REQUIRED);
+symbol:   variable REQUIRED
+location: class org.springframework.samples.petclinic.owner.PetControllerLlmTest
+PetControllerLlmTest.java:[105,64] cannot find symbol
+PetControllerLlmTest.java:[122,54] cannot find symbol
+    line 122: verify(result, times(1)).rejectValue("type", REQUIRED, REQUIRED);
+PetControllerLlmTest.java:[122,64] cannot find symbol
+PetControllerLlmTest.java:[139,59] cannot find symbol
+    line 139: verify(result, times(1)).rejectValue("birthDate", REQUIRED, REQUIRED);
+PetControllerLlmTest.java:[139,69] cannot find symbol
+
+Your test class:
+package org.springframework.samples.petclinic.owner;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@ExtendWith(MockitoExtension.class)
+public class PetControllerLlmTest {
+
+    @InjectMocks
+    private PetController petController;
+
+    @Mock
+    private OwnerRepository owners;
+
+    @Mock
+    private PetTypeRepository types;
+
+    @BeforeEach
+    public void setUp() {
+        when(types.findPetTypes()).thenReturn(new ArrayList<>());
+    }
+
+    @Test
+    public void testProcessCreationForm_NormalCase() {
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        String viewName = petController.processCreationForm(owner, pet, result, redirectAttributes);
+
+        assertEquals("redirect:/owners/1", viewName);
+        verify(owners, times(1)).saveAndFlush(owner);
+        verify(redirectAttributes, times(1)).addFlashAttribute("message", "New Pet has been Added");
+    }
+
+    @Test
+    public void testProcessCreationForm_DuplicatePetName() {
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        when(owners.saveAndFlush(owner)).thenThrow(new DataIntegrityViolationException("Unique constraint violation"));
+
+        String viewName = petController.processCreationForm(owner, pet, result, redirectAttributes);
+
+        assertEquals("pets/createOrUpdatePetForm", viewName);
+        verify(result, times(1)).rejectValue("name", "duplicate", "already exists");
+    }
+
+    @Test
+    public void testProcessCreationForm_PastBirthDate() {
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.now().plusDays(1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        String viewName = petController.processCreationForm(owner, pet, result, redirectAttributes);
+
+        assertEquals("pets/createOrUpdatePetForm", viewName);
+        verify(result, times(1)).rejectValue("birthDate", "typeMismatch.birthDate");
+    }
+
+    @Test
+    public void testProcessCreationForm_EmptyName() {
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        String viewName = petController.processCreationForm(owner, pet, result, redirectAttributes);
+
+        assertEquals("pets/createOrUpdatePetForm", viewName);
+        verify(result, times(1)).rejectValue("name", REQUIRED, REQUIRED);
+    }
+
+    @Test
+    public void testProcessCreationForm_NullType() {
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setName("Buddy");
+        pet.setBirthDate(LocalDate.of(2020, 1, 1));
+        pet.setType(null);
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        String viewName = petController.processCreationForm(owner, pet, result, redirectAttributes);
+
+        assertEquals("pets/createOrUpdatePetForm", viewName);
+        verify(result, times(1)).rejectValue("type", REQUIRED, REQUIRED);
+    }
+
+    @Test
+    public void testProcessCreationForm_NullBirthDate() {
+        Owner owner = new Owner();
+        Pet pet = new Pet();
+        pet.setName("Buddy");
+        pet.setBirthDate(null);
+        pet.setType(new PetType());
+
+        BindingResult result = mock(BindingResult.class);
+        RedirectAttributes redirectAttributes = mock(RedirectAttributes.class);
+
+        String viewName = petController.processCreationForm(owner, pet, result, redirectAttributes);
+
+        assertEquals("pets/createOrUpdatePetForm", viewName);
+        verify(result, times(1)).rejectValue("birthDate", REQUIRED, REQUIRED);
+    }
+}
+
+
+Class under test (PetController): fields, constructors and the method processCreationForm
+in full; the bodies of the other methods are omitted.
+import java.time.LocalDate;
+import java.util.Collection;
+import java.util.Objects;
+import java.util.Optional;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.util.Assert;
+import org.springframework.util.StringUtils;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import jakarta.validation.Valid;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller @RequestMapping("/owners/{ownerId}") class PetController {
+    private static final String VIEWS_PETS_CREATE_OR_UPDATE_FORM = "pets/createOrUpdatePetForm";
+    private final OwnerRepository owners;
+    private final PetTypeRepository types;
+
+    public PetController(OwnerRepository owners, PetTypeRepository types) {
+    	this.owners = owners;
+    	this.types = types;
+    }
+
+    @PostMapping("/pets/new")
+    public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result,
+    		RedirectAttributes redirectAttributes) {
+    
+    	if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null) {
+    		result.rejectValue("name", "duplicate", "already exists");
+    	}
+    
+    	LocalDate currentDate = LocalDate.now();
+    	if (pet.getBirthDate() != null && pet.getBirthDate().isAfter(currentDate)) {
+    		result.rejectValue("birthDate", "typeMismatch.birthDate");
+    	}
+    
+    	if (result.hasErrors()) {
+    		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+    	}
+    
+    	try {
+    		owner.addPet(pet);
+    		this.owners.saveAndFlush(owner);
+    	}
+    	catch (DataIntegrityViolationException ex) {
+    		if (!isDuplicatePetNameViolation(ex)) {
+    			throw ex;
+    		}
+    		result.rejectValue("name", "duplicate", "already exists");
+    		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+    	}
+    	redirectAttributes.addFlashAttribute("message", "New Pet has been Added");
+    	return "redirect:/owners/{ownerId}";
+    }
+
+    // private methods called by processCreationForm (full source):
+    private boolean isDuplicatePetNameViolation(DataIntegrityViolationException ex) {
+    	String message = ex.getMessage();
+    	return message != null && message.toLowerCase().contains("unique_owner_pet_name");
+    }
+
+    // other members (bodies omitted):
+    public Collection<PetType> populatePetTypes();
+    public Owner findOwner(@PathVariable("ownerId") int ownerId);
+    public Pet findPet(@PathVariable("ownerId") int ownerId, @PathVariable(name = "petId", required = false) Integer petId);
+    public void initOwnerBinder(WebDataBinder dataBinder);
+    public void initPetBinder(WebDataBinder dataBinder);
+    public String initCreationForm(Owner owner, ModelMap model);
+    public String initUpdateForm();
+    public String processUpdateForm(Owner owner, @Valid Pet pet, BindingResult result, RedirectAttributes redirectAttributes);
+    private void updatePetDetails(Owner owner, Pet pet);
+}
+
+Related classes used by it (signatures only):
+// OwnerRepository.java
+public interface OwnerRepository extends JpaRepository<Owner, Integer> {
+    Page<Owner> findByLastNameStartingWith(String lastName, Pageable pageable);
+    Optional<Owner> findById(Integer id);
+}
+
+// PetTypeRepository.java
+public interface PetTypeRepository extends JpaRepository<PetType, Integer> {
+    List<PetType> findPetTypes();
+}
+
+// PetType.java
+@Entity @Table(name = "types") public class PetType extends NamedEntity {
+}
+
+// Owner.java
+@Entity @Table(name = "owners") public class Owner extends Person {
+    @Column @NotBlank @Size(max = 255) private String address;
+    @Column @NotBlank @Size(max = 80) private String city;
+    @Column @NotBlank @Pattern(regexp = "\\d{10}", message = "{telephone.invalid}") private String telephone;
+    @OneToMany(cascade = ...;
+    public String getAddress();
+    public void setAddress(String address);
+    public String getCity();
+    public void setCity(String city);
+    public String getTelephone();
+    public void setTelephone(String telephone);
+    public List<Pet> getPets();
+    public void addPet(Pet pet);
+    public Pet getPet(String name);
+    public Pet getPet(Integer id);
+    public Pet getPet(String name, boolean ignoreNew);
+    public String toString();
+    public void addVisit(Integer petId, Visit visit);
+}
+
+// Pet.java
+@Entity @Table(name = "pets") public class Pet extends NamedEntity {
+    @Column @DateTimeFormat(pattern = "yyyy-MM-dd") private LocalDate birthDate;
+    @ManyToOne @JoinColumn(name = "type_id") private PetType type;
+    @OneToMany(cascade = ...;
+    public void setBirthDate(LocalDate birthDate);
+    public LocalDate getBirthDate();
+    public PetType getType();
+    public void setType(PetType type);
+    public Collection<Visit> getVisits();
+    public void addVisit(Visit visit);
+}
+
+// PetValidator.java
+public class PetValidator implements Validator {
+    private static final String REQUIRED = "required";
+    private static final int MAX_NAME_LENGTH = 30;
+    public void validate(Object obj, Errors errors);
+    public boolean supports(Class<?> clazz);
+}
+
+Fix the test class. Do not change the class under test. Use Mockito to isolate the dependencies of PetController: @ExtendWith(MockitoExtension.class), one @Mock for each dependency and @InjectMocks for the PetController object.
+Never use @Mock, @Spy, mock() or spy() on PetController itself. Recompute every
+expected value by following the code of processCreationForm step by step. Never use
+LocalDate.now(); use fixed dates. Use only JUnit 5 (org.junit.jupiter.api),
+Mockito and the Java standard library. Output only the complete fixed Java
+file in a single code block, with no explanations.

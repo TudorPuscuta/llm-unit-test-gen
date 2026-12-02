@@ -1,0 +1,158 @@
+{
+  "prototypeVersion" : "0.8.1",
+  "model" : "qwen3.5:9b",
+  "class" : "VetController",
+  "method" : "showVetList",
+  "temperature" : 0.0,
+  "seed" : 42,
+  "numCtx" : 7168,
+  "maxAttempts" : 3,
+  "promptVersion" : "v4",
+  "think" : false,
+  "environment" : {
+    "ollamaVersion" : "0.40.15",
+    "modelDigest" : "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "javaVersion" : "25.0.3 (Eclipse Adoptium)",
+    "mavenVersion" : "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+    "os" : "Windows 11 10.0",
+    "projectCommit" : "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "projectHasUncommittedChanges" : false
+  },
+  "attempts" : [ {
+    "attempt" : 1,
+    "kind" : "generate",
+    "estimatedTokens" : 1420,
+    "contextLevel" : 1,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=1420" ],
+    "evalTokens" : 3072,
+    "tokensPerSecond" : 5.77,
+    "llmSeconds" : 576.6,
+    "promptTokens" : 1245,
+    "truncatedRecovered" : 21,
+    "importsAdded" : [ "org.mockito.MockitoExtension -> org.mockito.junit.jupiter.MockitoExtension", "static org.mockito.ArgumentMatchers.any" ],
+    "outcome" : "COMPILE_ERROR",
+    "mavenSeconds" : 13.3,
+    "testsRun" : 0,
+    "failures" : 0,
+    "errors" : 0,
+    "feedback" : "VetControllerLlmTest.java:[46,31] cannot find symbol\n    line 46: Page<Vet> paginated = mockPaginated(page, vets);\nsymbol:   method mockPaginated(int,java.util.List<org.springframework.samples.petclinic.vet.Vet>)\nlocation: class org.springframework.samples.petclinic.vet.VetControllerLlmTest\nVetControllerLlmTest.java:[51,57] org.springframework.ui.Model is abstract; cannot be instantiated\n    line 51: String result = vetController.showVetList(page, new Model(), new RedirectAttributes());\nVetControllerLlmTest.java:[51,70] org.springframework.web.servlet.mvc.support.RedirectAttributes is abstract; cannot be instantiated\nVetControllerLlmTest.java:[65,31] cannot find symbol\n    line 65: Page<Vet> paginated = mockPaginated(page, vets);\nVetControllerLlmTest.java:[70,57] org.springframework.ui.Model is abstract; cannot be instantiated\n    line 70: String result = vetController.showVetList(page, new Model(), new RedirectAttributes());\nVetControllerLlmTest.java:[70,70] org.springframework.web.servlet.mvc.support.RedirectAttributes is abstract; cannot be instantiated\nVetControllerLlmTest.java:[81,31] cannot find symbol\n    line 81: Page<Vet> paginated = mockPaginated(1, new ArrayList<>());\nsymbol:   method mockPaginated(int,java.util.ArrayList<java.lang.Object>)\nVetControllerLlmTest.java:[86,57] org.springframework.ui.Model is abstract; cannot be instantiated\n    line 86: String result = vetController.showVetList(page, new Model(), new RedirectAttributes());\nVetControllerLlmTest.java:[86,70] org.springframework.web.servlet.mvc.support.RedirectAttributes is abstract; cannot be instantiated\nVetControllerLlmTest.java:[97,31] cannot find symbol\n    line 97: Page<Vet> paginated = mockPaginated(1, new ArrayList<>());\n... (truncated)"
+  }, {
+    "attempt" : 2,
+    "kind" : "repair",
+    "estimatedTokens" : 4876,
+    "contextLevel" : 5,
+    "budget" : 4032,
+    "levelsTried" : [ "L1=5277", "L2=5072", "L3=4986", "L4=4926", "L5=4876" ],
+    "outcome" : "SKIPPED_CONTEXT"
+  } ],
+  "compileRescue" : {
+    "fromAttempt" : 1,
+    "removed" : [ {
+      "test" : "testShowVetListPage1WithData",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPage2WithData",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPage0Redirects",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPage100Redirects",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListEmptyCollection",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListTotalPagesOne",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPages",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesPlusOne",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesPlusTwo",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusOne",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusTwo",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusThree",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusFour",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusFive",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusSix",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusSeven",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusEight",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusNine",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusTen",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusEleven",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    }, {
+      "test" : "testShowVetListPageEqualsTotalPagesMinusTwelve",
+      "round" : 1,
+      "error" : "cannot find symbol"
+    } ],
+    "status" : "NOTHING_LEFT",
+    "rounds" : 1,
+    "testsRemoved" : 21,
+    "testsLeft" : 0
+  },
+  "lastAttemptOutcome" : "SKIPPED_CONTEXT",
+  "evaluatedAttempt" : 2,
+  "finalOutcome" : "SKIPPED_CONTEXT",
+  "attemptsUsed" : 2,
+  "totalSeconds" : 590,
+  "evaluation" : {
+    "testsGenerated" : 21,
+    "compiles" : false,
+    "pruning" : {
+      "outcome" : "NOT_APPLICABLE"
+    },
+    "testsPassed" : 0,
+    "testsValid" : 0,
+    "suspicious" : [ ]
+  },
+  "evaluationSeconds" : 0,
+  "workspaceKept" : false
+}
