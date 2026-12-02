@@ -3,12 +3,13 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>it.unife.tirocinio</groupId>
     <artifactId>llm-unit-test-gen</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.8.3</version>
     <name>llm-unit-test-gen</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <jackson.version>2.17.2</jackson.version>
+        <junit.version>5.11.4</junit.version>
     </properties>
     <dependencies>
         <dependency>
@@ -16,9 +17,21 @@
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
+        <!-- test del prototipo stesso (src/test/java) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>

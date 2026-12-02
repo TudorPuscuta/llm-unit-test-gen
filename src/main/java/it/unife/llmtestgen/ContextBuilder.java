@@ -131,8 +131,6 @@ public final class ContextBuilder {
         return out;
     }
 
-    public Set<String> usedByMethod() { return usedByMethod; }
-
     /** v4: la classe ha dipendenze se ha campi non statici o costruttori con parametri. */
     public boolean hasDependencies() {
         for (var f : cls.of(JavaOutline.Kind.FIELD))
