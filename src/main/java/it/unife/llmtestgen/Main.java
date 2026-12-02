@@ -1,5 +1,8 @@
 package it.unife.llmtestgen;
 
+import java.io.IOException;
+import java.util.Arrays;
+
 public class Main {
 
     /** Versione del programma: entra nel nome delle cartelle delle prove e in result.json. */
@@ -12,7 +15,7 @@ public class Main {
             return;
         }
         // v0.8.0: confronto con Randoop, opzioni proprie (non usa il modello)
-        if (java.util.Arrays.asList(args).contains("--randoop")) {
+        if (Arrays.asList(args).contains("--randoop")) {
             try {
                 System.exit(RandoopRun.main(args));
             } catch (IllegalArgumentException e) {
@@ -22,7 +25,7 @@ public class Main {
             return;
         }
         // v0.8.3: analisi dell'uso di Mockito nei test gia' generati (non usa il modello ne' Maven)
-        if (java.util.Arrays.asList(args).contains("--analisi-mockito")) {
+        if (Arrays.asList(args).contains("--analisi-mockito")) {
             try {
                 System.exit(MockitoAnalysis.main(args));
             } catch (IllegalArgumentException e) {
@@ -50,7 +53,7 @@ public class Main {
             }
             Outcome o = new GenerationRun(cfg).run();
             System.exit(o == Outcome.PASS ? 0 : 1);
-        } catch (java.io.IOException e) {
+        } catch (IOException e) {
             System.err.println("Errore: " + e.getMessage());
             System.exit(3);
         }

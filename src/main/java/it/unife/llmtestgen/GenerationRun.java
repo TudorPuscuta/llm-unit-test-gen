@@ -1,5 +1,6 @@
 package it.unife.llmtestgen;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -10,9 +11,12 @@ import java.nio.file.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Ciclo genera -> compila/esegui -> riparazione, con salvataggio di tutto cio' che succede. */
 public class GenerationRun {
@@ -375,9 +379,9 @@ public class GenerationRun {
         List<String> out = new ArrayList<>();
         if (code != null) {
             String c = Pruner.maskCommentsAndLiterals(code);
-            String q = java.util.regex.Pattern.quote(cls);
-            boolean annotated = java.util.regex.Pattern.compile("@(Mock|Spy)\\b[^;{]*?\\b" + q + "\\s+\\w+\\s*[;=]").matcher(c).find();
-            boolean call = java.util.regex.Pattern.compile("\\b(mock|spy)\\s*\\(\\s*" + q + "\\.class").matcher(c).find();
+            String q = Pattern.quote(cls);
+            boolean annotated = Pattern.compile("@(Mock|Spy)\\b[^;{]*?\\b" + q + "\\s+\\w+\\s*[;=]").matcher(c).find();
+            boolean call = Pattern.compile("\\b(mock|spy)\\s*\\(\\s*" + q + "\\.class").matcher(c).find();
             if (annotated || call) out.add("MOCK_CLASSE_TESTATA");
         }
         if (kept > 0 && after != null && after.methodLine().total() > 0 && after.methodLine().covered() == 0)
@@ -391,10 +395,10 @@ public class GenerationRun {
         List<String> sources = new ArrayList<>();
         sources.add(t.classSource());
         if (t.related() != null) sources.addAll(t.related().values());
-        java.util.regex.Pattern p = java.util.regex.Pattern.compile("(?m)^\\s*import\\s+[\\w.]+\\s*;");
+        Pattern p = Pattern.compile("(?m)^\\s*import\\s+[\\w.]+\\s*;");
         for (String src : sources) {
             if (src == null) continue;
-            java.util.regex.Matcher m = p.matcher(src);
+            Matcher m = p.matcher(src);
             while (m.find()) if (!out.contains(m.group().strip())) out.add(m.group().strip());
         }
         return out;
@@ -505,11 +509,11 @@ public class GenerationRun {
 
     /** Rivaluta una prova; null se non serve (compilava gia', nessun COMPILE_ERROR) o se e' gia' stata rivalutata. */
     private String reevaluate(Path old) throws IOException, InterruptedException {
-        com.fasterxml.jackson.databind.JsonNode res = json.readTree(old.resolve("result.json").toFile());
+        JsonNode res = json.readTree(old.resolve("result.json").toFile());
         String oldName = old.getFileName().toString();
         if (res.path("evaluation").path("compiles").asBoolean(false)) return null;
         int ce = -1;
-        for (com.fasterxml.jackson.databind.JsonNode a : res.path("attempts"))
+        for (JsonNode a : res.path("attempts"))
             if ("COMPILE_ERROR".equals(a.path("outcome").asText())) ce = a.path("attempt").asInt();
         if (ce < 0) return null;
         Path codeFile = null;
@@ -534,7 +538,7 @@ public class GenerationRun {
             return null;
         }
         String code = Files.readString(codeFile);
-        java.util.regex.Matcher pm = java.util.regex.Pattern.compile("(?m)^\\s*package\\s+([\\w.]+)\\s*;").matcher(code);
+        Matcher pm = Pattern.compile("(?m)^\\s*package\\s+([\\w.]+)\\s*;").matcher(code);
         String pkg = pm.find() ? pm.group(1) : "";
         String source = "src/main/java/" + (pkg.isEmpty() ? "" : pkg.replace('.', '/') + "/") + cls + ".java";
         String method = res.path("method").asText();
@@ -625,7 +629,7 @@ public class GenerationRun {
         if (!Files.exists(root)) return true;
         boolean ok = true;
         try (var s = Files.walk(root)) {
-            for (Path p : s.sorted(java.util.Comparator.reverseOrder()).toList()) {
+            for (Path p : s.sorted(Comparator.reverseOrder()).toList()) {
                 try { Files.delete(p); } catch (IOException e) { ok = false; }
             }
         } catch (IOException e) {

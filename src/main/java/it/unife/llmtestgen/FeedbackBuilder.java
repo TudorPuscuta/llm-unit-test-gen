@@ -20,11 +20,6 @@ public class FeedbackBuilder {
     /** Riga di Mockito con lo stub inutile: "  1. -> at pkg.Test.setUp(Test.java:41)". */
     private static final Pattern MOCKITO_REF = Pattern.compile("^\\s*\\d+\\. -> at (?:[\\w$]+\\.)*([\\w$<>]+)\\(([\\w$]+\\.java:\\d+)\\)");
 
-    /** Come prima di F1 (senza il testo delle righe citate). */
-    public static String build(Outcome outcome, String mavenOutput) {
-        return build(outcome, mavenOutput, null);
-    }
-
     /**
      * @param testCode codice del test appena provato: serve ad aggiungere il testo delle righe citate
      *                 (il modello non vede i numeri di riga). Puo' essere null.

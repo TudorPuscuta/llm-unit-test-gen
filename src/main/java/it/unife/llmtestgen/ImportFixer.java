@@ -74,17 +74,11 @@ public class ImportFixer {
     }
 
     /**
-     * @return codice con gli import sbagliati corretti e quelli mancanti aggiunti; le modifiche vanno in {@code added}
-     *         (le correzioni come "vecchio -> nuovo")
-     */
-    public static String fix(String code, List<String> added) {
-        return fix(code, added, List.of());
-    }
-
-    /**
-     * v0.8.1: come {@link #fix(String, List)}, ma aggiunge anche gli import della classe testata e delle classi
-     * collegate (sourceImports, righe "import a.b.C;") quando il test usa quella classe senza importarla: per esempio
-     * Model, BindingResult, Page di Spring o ParseException. Sono import che il modello ha gia' visto nel prompt.
+     * Corregge gli import sbagliati e aggiunge quelli mancanti; le modifiche vanno in {@code added}
+     * (le correzioni come "vecchio -> nuovo").
+     * v0.8.1: aggiunge anche gli import della classe testata e delle classi collegate (sourceImports, righe
+     * "import a.b.C;") quando il test usa quella classe senza importarla: per esempio Model, BindingResult, Page di
+     * Spring o ParseException. Sono import che il modello ha gia' visto nel prompt.
      */
     public static String fix(String code, List<String> added, List<String> sourceImports) {
         for (var w : WRONG.entrySet()) {
