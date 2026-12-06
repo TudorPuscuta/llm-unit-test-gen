@@ -2,12 +2,10 @@ package it.unife.llmtestgen;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 /** v0.3.0: versioni degli strumenti, per poter ripetere la prova (regola del corso: risultati ripetibili). */
 public final class EnvInfo {
@@ -41,19 +39,10 @@ public final class EnvInfo {
     /** Lancia un comando (su Windows tramite cmd /c) e ne restituisce l'output, null se fallisce. */
     private static String run(Path dir, List<String> exe, String... args) {
         try {
-            List<String> cmd = new ArrayList<>();
-            if (System.getProperty("os.name").toLowerCase().contains("win")) { cmd.add("cmd"); cmd.add("/c"); }
-            cmd.addAll(exe);
+            List<String> cmd = new ArrayList<>(exe);
             cmd.addAll(List.of(args));
-            ProcessBuilder pb = new ProcessBuilder(cmd).redirectErrorStream(true);
-            if (dir != null) pb.directory(dir.toFile());
-            Process p = pb.start();
-            var buf = new java.io.ByteArrayOutputStream();
-            Thread t = new Thread(() -> { try { p.getInputStream().transferTo(buf); } catch (Exception ignored) {} });
-            t.start();
-            if (!p.waitFor(60, TimeUnit.SECONDS)) { p.destroyForcibly(); return null; }
-            t.join(2000);
-            return p.exitValue() == 0 ? buf.toString(StandardCharsets.UTF_8) : null;
+            Processes.Result r = Processes.run(Processes.withShell(cmd), dir, 60);
+            return !r.timedOut() && r.exitCode() == 0 ? r.output() : null;
         } catch (Exception e) {
             return null;
         }

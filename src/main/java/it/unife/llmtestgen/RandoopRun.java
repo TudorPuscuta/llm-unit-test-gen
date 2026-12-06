@@ -7,12 +7,10 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -269,7 +267,7 @@ public final class RandoopRun {
         long total = (System.currentTimeMillis() - t0) / 1000;
         res.put("outcome", outcome);
         res.put("totalSeconds", total);
-        res.put("workspaceKept", keepWorkspace || !GenerationRun.deleteTree(ws));
+        res.put("workspaceKept", keepWorkspace || !FileUtils.deleteTree(ws));
         JSON.writeValue(runDir.resolve("result.json").toFile(), res);
         List<String> rows = new ArrayList<>();
         for (String method : methods) {
@@ -293,9 +291,7 @@ public final class RandoopRun {
     private Measure measure(Path ws, String base, boolean pomHasJacoco, String internal, List<String> methods,
                             Path log, Path jacocoCopy) throws IOException, InterruptedException {
         Path target = ws.resolve("target");
-        GenerationRun.deleteTree(target.resolve("surefire-reports"));
-        GenerationRun.deleteTree(target.resolve("site").resolve("jacoco"));
-        Files.deleteIfExists(target.resolve("jacoco.exec"));
+        FileUtils.cleanReports(target);
         MavenRunner.Run r = mvn.testWithCoverage(ws, base + "*", pomHasJacoco);
         Files.writeString(log, r.output());
         if (r.timedOut() || r.output().contains("COMPILATION ERROR")) return new Measure(false, 0, Map.of(), Map.of());
@@ -396,15 +392,7 @@ public final class RandoopRun {
 
     /** Lancia un processo, raccoglie l'output; lo ferma dopo timeoutSec. */
     private static String runProcess(List<String> cmd, Path dir, int timeoutSec) throws IOException, InterruptedException {
-        ProcessBuilder pb = new ProcessBuilder(cmd).directory(dir.toFile()).redirectErrorStream(true);
-        Process p = pb.start();
-        var buf = new java.io.ByteArrayOutputStream();
-        Thread reader = new Thread(() -> { try { p.getInputStream().transferTo(buf); } catch (IOException ignored) {} });
-        reader.start();
-        boolean done = p.waitFor(timeoutSec, TimeUnit.SECONDS);
-        if (!done) p.destroyForcibly().waitFor();
-        reader.join(5000);
-        String out = buf.toString(StandardCharsets.UTF_8);
-        return done ? out + "\n[uscita " + p.exitValue() + "]\n" : out + "\n[FERMATO dopo " + timeoutSec + " s]\n";
+        Processes.Result r = Processes.run(cmd, dir, timeoutSec);
+        return r.timedOut() ? r.output() + "\n[FERMATO dopo " + timeoutSec + " s]\n" : r.output() + "\n[uscita " + r.exitCode() + "]\n";
     }
 }

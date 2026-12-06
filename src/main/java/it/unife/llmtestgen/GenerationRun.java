@@ -11,7 +11,6 @@ import java.nio.file.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -235,7 +234,7 @@ public class GenerationRun {
         String line = evaluate(summary.putObject("evaluation"), outcome, lastTestFile, ws, runDir, target, cfg.method(), rescue);
         summary.put("evaluationSeconds", (System.currentTimeMillis() - e0) / 1000);
         if (!cfg.keepWorkspace()) {
-            boolean removed = deleteTree(ws);
+            boolean removed = FileUtils.deleteTree(ws); // F3: i file utili sono gia' salvati nella cartella della prova
             summary.put("workspaceKept", !removed);
             if (!removed) System.out.println("      non sono riuscito a cancellare tutta la cartella workspace (file in uso?): cancellala a mano");
         } else summary.put("workspaceKept", true);
@@ -573,7 +572,7 @@ public class GenerationRun {
         Rescue rescue = rescueCompile(summary.putObject("compileRescue"), code, Files.readString(mavenFile), ce, testFile, ws, dir);
         String line = evaluate(summary.putObject("evaluation"), Outcome.COMPILE_ERROR, testFile, ws, dir, target, method, rescue);
         summary.put("evaluationSeconds", (System.currentTimeMillis() - e0) / 1000);
-        if (!cfg.keepWorkspace()) summary.put("workspaceKept", !deleteTree(ws));
+        if (!cfg.keepWorkspace()) summary.put("workspaceKept", !FileUtils.deleteTree(ws));
         else summary.put("workspaceKept", true);
         json.writeValue(dir.resolve("result.json").toFile(), summary);
         // stesse colonne di riepilogo.txt degli script: esito, tentativi e durata sono quelli della prova originale
@@ -597,9 +596,7 @@ public class GenerationRun {
     private Measure measure(Path ws, String testClass, boolean pomHasJacoco, String classInternalName, String method,
                             Path jacocoCopy, Path mavenLog) throws IOException, InterruptedException {
         Path target = ws.resolve("target");
-        deleteTree(target.resolve("surefire-reports"));
-        deleteTree(target.resolve("site").resolve("jacoco"));
-        Files.deleteIfExists(target.resolve("jacoco.exec"));
+        FileUtils.cleanReports(target);
         MavenRunner.Run r = mvn.testWithCoverage(ws, testClass, pomHasJacoco);
         Files.writeString(mavenLog, r.output());
         if (r.timedOut() || r.output().contains("COMPILATION ERROR")) return new Measure(false, List.of(), null);
@@ -622,20 +619,6 @@ public class GenerationRun {
         return model.toLowerCase()
                 .replace("qwen", "q").replace("-coder", "c").replace(".", "")
                 .replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
-    }
-
-    /** F3: cancella la copia del progetto a fine prova (i file utili sono gia' salvati nella cartella della prova). */
-    static boolean deleteTree(Path root) {
-        if (!Files.exists(root)) return true;
-        boolean ok = true;
-        try (var s = Files.walk(root)) {
-            for (Path p : s.sorted(Comparator.reverseOrder()).toList()) {
-                try { Files.delete(p); } catch (IOException e) { ok = false; }
-            }
-        } catch (IOException e) {
-            return false;
-        }
-        return ok;
     }
 
     /** --dry-run: costruisce solo il prompt di generazione, lo salva con la stima dei token, non chiama ne' il modello ne' Maven. */
