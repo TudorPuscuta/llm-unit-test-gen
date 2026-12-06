@@ -104,7 +104,7 @@ public class ImportFixer {
         Set<String> have = new HashSet<>();
         var im = Pattern.compile("(?m)^import\\s+(static\\s+)?([\\w.*]+)\\s*;").matcher(code);
         while (im.find()) have.add((im.group(1) != null ? "static " : "") + im.group(2));
-        String body = code.replaceAll("(?m)^import .*$", "").replaceAll("(?s)/\\*.*?\\*/|//[^\\n]*", "");
+        String body = JavaText.stripComments(code.replaceAll("(?m)^import .*$", ""));
 
         List<String> toAdd = new ArrayList<>();
         for (var e : KNOWN.entrySet()) {

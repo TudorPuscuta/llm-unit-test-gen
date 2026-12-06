@@ -20,9 +20,6 @@ public final class Pruner {
     /** Esito: codice potato, test tolti, nomi chiesti ma non trovati come metodi della classe. */
     public record Result(String code, List<String> removed, List<String> notFound) {}
 
-    private static final Pattern TYPE_DECL = Pattern.compile("\\b(class|interface|record|enum)\\s+([A-Za-z_$][\\w$]*)");
-    private static final Pattern LEADING_ANNOTATIONS = Pattern.compile("^(?:\\s*@[\\w.]+(?:\\s*\\([^)]*\\))?)+");
-    private static final Pattern NAME_BEFORE_PAREN = Pattern.compile("([A-Za-z_$][\\w$]*)\\s*$");
     private static final Pattern TEST_ANNOTATION = Pattern.compile("@(?:org\\.junit\\.jupiter\\.api\\.)?(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\\b");
     private static final Pattern DISABLED_ANNOTATION = Pattern.compile("@(?:org\\.junit\\.jupiter\\.api\\.)?Disabled\\b");
     private static final String DISABLED_IMPORT = "import org.junit.jupiter.api.Disabled;";
@@ -45,7 +42,7 @@ public final class Pruner {
      */
     public static DisableResult disable(String code, Collection<String> names, Map<String, String> reasons) {
         Set<String> wanted = new LinkedHashSet<>(names);
-        String masked = maskCommentsAndLiterals(code);
+        String masked = JavaText.maskCommentsAndLiterals(code);
         List<MethodRange> hit = new ArrayList<>();
         Set<String> found = new HashSet<>();
         for (MethodRange m : methods(code))
@@ -80,7 +77,7 @@ public final class Pruner {
 
     /** Aggiunge import org.junit.jupiter.api.Disabled se manca (dopo l'ultimo import, o dopo il package). */
     static String addDisabledImport(String code) {
-        String masked = maskCommentsAndLiterals(code);
+        String masked = JavaText.maskCommentsAndLiterals(code);
         if (masked.contains(DISABLED_IMPORT) || masked.matches("(?s).*import\\s+org\\.junit\\.jupiter\\.api\\.\\*\\s*;.*")) return code;
         Matcher im = Pattern.compile("(?m)^\\s*import\\s+[^;]+;[ \\t]*\\r?\\n?").matcher(masked);
         int pos = -1;
@@ -165,8 +162,8 @@ public final class Pruner {
 
     /** Metodi del primo tipo del file, con la loro posizione nel testo originale. */
     static List<MethodRange> methods(String code) {
-        String masked = maskCommentsAndLiterals(code);
-        Matcher tm = TYPE_DECL.matcher(masked);
+        String masked = JavaText.maskCommentsAndLiterals(code);
+        Matcher tm = JavaText.TYPE_DECL.matcher(masked);
         int open = -1;
         while (tm.find()) {
             if (depthAt(masked, tm.start()) != 0) continue;
@@ -175,7 +172,7 @@ public final class Pruner {
         }
         List<MethodRange> out = new ArrayList<>();
         if (open < 0) return out;
-        int close = matching(masked, open);
+        int close = JavaText.matching(masked, open);
         if (close < 0) return out;
 
         int d = 0, start = open + 1, blockStart = -1;
@@ -188,7 +185,7 @@ public final class Pruner {
                 d--;
                 if (d == 0) {
                     String prefix = masked.substring(start, blockStart);
-                    Matcher pa = LEADING_ANNOTATIONS.matcher(prefix);
+                    Matcher pa = JavaText.LEADING_ANNOTATIONS.matcher(prefix);
                     String body = pa.find() ? prefix.substring(pa.end()) : prefix;
                     int par = body.indexOf('(');
                     if (body.substring(0, par < 0 ? body.length() : par).contains("=")) continue; // inizializzazione di un campo
@@ -204,12 +201,12 @@ public final class Pruner {
 
     private static void addMethod(List<MethodRange> out, String code, String masked, int start, int brace, int end) {
         String prefix = masked.substring(start, brace);
-        Matcher am = LEADING_ANNOTATIONS.matcher(prefix);
+        Matcher am = JavaText.LEADING_ANNOTATIONS.matcher(prefix);
         String annotations = am.find() ? prefix.substring(0, am.end()) : "";
         String rest = prefix.substring(annotations.length());
         int paren = rest.indexOf('(');
-        if (paren < 0 || TYPE_DECL.matcher(rest.substring(0, paren)).find()) return; // classe annidata o blocco
-        Matcher nm = NAME_BEFORE_PAREN.matcher(rest.substring(0, paren));
+        if (paren < 0 || JavaText.TYPE_DECL.matcher(rest.substring(0, paren)).find()) return; // classe annidata o blocco
+        Matcher nm = JavaText.NAME_BEFORE_PAREN.matcher(rest.substring(0, paren));
         if (!nm.find()) return;
         // il taglio parte dall'inizio della riga del primo carattere non vuoto e include l'a capo finale
         int first = start;
@@ -229,45 +226,6 @@ public final class Pruner {
         out.add(new MethodRange(nm.group(1), cut, stop, isTest, disabled));
     }
 
-    /** Stessa lunghezza dell'input: commenti, stringhe, caratteri e text block diventano spazi (gli a capo restano). */
-    static String maskCommentsAndLiterals(String s) {
-        char[] out = s.toCharArray();
-        int i = 0, n = s.length();
-        while (i < n) {
-            char c = s.charAt(i);
-            int end;
-            if (c == '/' && i + 1 < n && s.charAt(i + 1) == '/') {
-                end = s.indexOf('\n', i);
-                if (end < 0) end = n;
-                blank(out, i, end);
-            } else if (c == '/' && i + 1 < n && s.charAt(i + 1) == '*') {
-                end = s.indexOf("*/", i + 2);
-                end = end < 0 ? n : end + 2;
-                blank(out, i, end);
-            } else if (s.startsWith("\"\"\"", i)) {
-                end = s.indexOf("\"\"\"", i + 3);
-                end = end < 0 ? n : end + 3;
-                blank(out, i + 3, end - 3);
-            } else if (c == '"' || c == '\'') {
-                end = i + 1;
-                while (end < n) {
-                    char e = s.charAt(end);
-                    if (e == '\\') end += 2;
-                    else if (e == c || e == '\n') { end++; break; }
-                    else end++;
-                }
-                end = Math.min(end, n);
-                blank(out, i + 1, end - 1);
-            } else { i++; continue; }
-            i = end;
-        }
-        return new String(out);
-    }
-
-    private static void blank(char[] a, int from, int to) {
-        for (int k = Math.max(from, 0); k < to && k < a.length; k++) if (a[k] != '\n' && a[k] != '\r') a[k] = ' ';
-    }
-
     private static int depthAt(String masked, int pos) {
         int d = 0;
         for (int i = 0; i < pos; i++) {
@@ -276,15 +234,5 @@ public final class Pruner {
             else if (c == '}') d--;
         }
         return d;
-    }
-
-    private static int matching(String masked, int open) {
-        int d = 0;
-        for (int i = open; i < masked.length(); i++) {
-            char c = masked.charAt(i);
-            if (c == '{') d++;
-            else if (c == '}' && --d == 0) return i;
-        }
-        return -1;
     }
 }

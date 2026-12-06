@@ -1387,3 +1387,39 @@ Analisi Mockito (02/12/2026, scripts\analisi_mockito.bat; runs\finali\v0.8.1\moc
     Conclusione: Mockito usato "dove necessario"; i modelli sanno quando e cosa simulare, a volte sbagliano come si
     comportano i mock (vedi analisi del 7B su petclinic).
 PARTE SPERIMENTALE COMPLETA: 3 progetti, 40 metodi, 7B e 9B, Randoop 60 s (e 300 s su Lang e CLI), analisi Mockito.
+
+## Pulizia passo 3 (06/12/2026): classe JavaText e verifica dei prompt
+Cosa cambia: nuova classe JavaText con le funzioni comuni per leggere il codice Java come testo (commenti,
+stringhe, graffe), prima copiate in JavaOutline, Pruner e MockitoAnalysis. Corretto il bug della regex che
+vedeva "//" anche dentro le stringhe (es. "http://x") e cancellava il resto della riga. Test: da 38 a 42.
+
+### Passo A - salvare i prompt "prima" (cmd, con il codice ancora vecchio)
+    cd C:\dev\llm-unit-test-gen
+    mvn -q package
+    for %s in (sessioni\sessione1.txt sessioni\sessione2.txt sessioni\sessione3.txt sessioni\sessione4.txt) do @for /f "usebackq eol=# tokens=1-3 delims=|" %a in ("%s") do @java -jar target\llm-unit-test-gen.jar --dry-run --prompt v4 --num-ctx 7168 --num-predict 3072 --project "%a" --source %b --method %c --out C:\dev\_verifica\prima\%~nxa
+--dry-run costruisce solo il prompt (niente modello, niente Maven). Deve stampare 40 metodi.
+
+### Passo B - applicare la modifica salvata in un file .diff (cmd)
+    git apply --check C:\dev\_verifica\v084_passo3.diff
+    git apply C:\dev\_verifica\v084_passo3.diff
+    git status
+    mvn -q package
+--check controlla soltanto, non tocca nulla. git status: 10 file modificati e 2 nuovi.
+mvn -q package senza output = compila e i 42 test passano.
+
+### Passo C - salvare i prompt "dopo" (cmd)
+Stesso comando del passo A, con dopo al posto di prima alla fine.
+
+### Passo D - confrontare (PowerShell)
+    $f = { param($d) Get-ChildItem $d -Recurse -Filter prompt.txt | ForEach-Object { "{0}\{1} {2}" -f $_.Directory.Parent.Name, ($_.Directory.Name -replace '^\d{4}-\d{6}_',''), (Get-FileHash $_.FullName).Hash } | Sort-Object }
+    Compare-Object (& $f C:\dev\_verifica\prima) (& $f C:\dev\_verifica\dopo); (& $f C:\dev\_verifica\dopo).Count
+Risultato giusto: solo il numero 40 (prompt identici). Righe con => o <= = un prompt e' cambiato.
+Risultato del 06/12/2026: 40, prompt identici.
+
+### Passo E - commit (cmd)
+    git add -A
+    git status
+    git commit -m "Pulizia passo 3: classe JavaText comune, corretto // dentro le stringhe, 42 test; prompt dei 40 metodi invariati"
+    git push
+
+Da rifare (passi A, C, D) dopo ogni modifica che tocca la lettura del codice o i prompt.

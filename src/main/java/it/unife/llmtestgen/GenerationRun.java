@@ -378,7 +378,7 @@ public class GenerationRun {
     static List<String> suspicious(String code, String cls, int kept, JacocoReport.Coverage after) {
         List<String> out = new ArrayList<>();
         if (code != null) {
-            String c = Pruner.maskCommentsAndLiterals(code);
+            String c = JavaText.maskCommentsAndLiterals(code);
             String q = Pattern.quote(cls);
             boolean annotated = Pattern.compile("@(Mock|Spy)\\b[^;{]*?\\b" + q + "\\s+\\w+\\s*[;=]").matcher(c).find();
             boolean call = Pattern.compile("\\b(mock|spy)\\s*\\(\\s*" + q + "\\.class").matcher(c).find();

@@ -349,7 +349,7 @@ public final class RandoopRun {
                 });
             }
         }
-        String src = t.classSource().replaceAll("(?s)/\\*.*?\\*/|//[^\\n]*", "");
+        String src = JavaText.stripComments(t.classSource());
         Matcher m = Pattern.compile("(?m)^[ \\t]*((?:(?:public|protected|private|static|final|synchronized)\\s+)*)[\\w<>\\[\\],.? ]*?\\b\\w+\\s*\\(([^)]*)\\)\\s*(?:throws[^{;]*)?\\{").matcher(src);
         Set<String> out = new LinkedHashSet<>();
         while (m.find()) {

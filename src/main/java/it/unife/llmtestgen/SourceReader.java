@@ -58,7 +58,7 @@ public class SourceReader {
             }
         }
         Set<String> seen = new LinkedHashSet<>();
-        Matcher m = IDENT.matcher(src.replaceAll("(?s)/\\*.*?\\*/|//[^\\n]*", ""));
+        Matcher m = IDENT.matcher(JavaText.stripComments(src));
         while (m.find()) {
             String n = m.group(1);
             if (!n.equals(cls) && byName.containsKey(n) && !byName.get(n).equals(self)) seen.add(n);

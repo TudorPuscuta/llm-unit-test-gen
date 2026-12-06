@@ -15,9 +15,6 @@ public final class JavaOutline {
     /** Un membro del tipo. signature = dichiarazione senza corpo; text = testo completo (gia' senza commenti). */
     public record Member(Kind kind, String name, String signature, String text) {}
 
-    private static final Pattern TYPE_DECL = Pattern.compile("\\b(class|interface|record|enum)\\s+([A-Za-z_$][\\w$]*)");
-    private static final Pattern LEADING_ANNOTATIONS = Pattern.compile("^(?:\\s*@[\\w.]+(?:\\s*\\([^)]*\\))?)+");
-    private static final Pattern NAME_BEFORE_PAREN = Pattern.compile("([A-Za-z_$][\\w$]*)\\s*$");
     private static final Pattern FIELD_NAME = Pattern.compile("([A-Za-z_$][\\w$]*)\\s*(?:=|;|$)");
 
     private final String typeKind;
@@ -85,11 +82,11 @@ public final class JavaOutline {
     // ------------------------------------------------------------------ analisi
 
     public static JavaOutline parse(String source) {
-        String s = stripComments(source.replace("\r\n", "\n").replace('\r', '\n'));
-        String masked = maskLiterals(s);
+        String s = JavaText.stripComments(source.replace("\r\n", "\n").replace('\r', '\n'));
+        String masked = JavaText.maskLiterals(s);
         int[] depth = depths(masked);
 
-        Matcher tm = TYPE_DECL.matcher(masked);
+        Matcher tm = JavaText.TYPE_DECL.matcher(masked);
         int typeAt = -1;
         String kind = null, name = null;
         while (tm.find()) {
@@ -103,7 +100,8 @@ public final class JavaOutline {
         int open = -1;
         for (int i = tm.end(); i < masked.length(); i++) if (masked.charAt(i) == '{' && depth[i] == 0) { open = i; break; }
         if (open < 0) throw new IllegalArgumentException("Corpo del tipo non trovato");
-        int close = matching(masked, open);
+        int close = JavaText.matching(masked, open);
+        if (close < 0) throw new IllegalArgumentException("Graffe non bilanciate");
         String declaration = collapse(s.substring(declStart, open));
         String full = removeBlankLines(s.substring(declStart, close + 1).strip());
 
@@ -155,20 +153,20 @@ public final class JavaOutline {
         String prefixMasked = brace >= 0 ? masked.substring(0, brace) : masked.strip().replaceAll(";$", "");
         String prefixText = brace >= 0 ? text.substring(0, brace) : text.strip().replaceAll(";$", "");
         // le annotazioni iniziali non servono per classificare e si tolgono anche dalla firma
-        Matcher am = LEADING_ANNOTATIONS.matcher(prefixMasked);
+        Matcher am = JavaText.LEADING_ANNOTATIONS.matcher(prefixMasked);
         int cut = am.find() ? am.end() : 0;
         String pm = prefixMasked.substring(cut);
         String pt = collapse(prefixText.substring(cut));
 
         if (brace >= 0 && pm.isBlank() || pm.strip().equals("static")) return; // blocco di inizializzazione
-        Matcher td = TYPE_DECL.matcher(pm);
+        Matcher td = JavaText.TYPE_DECL.matcher(pm);
         int paren = pm.indexOf('(');
         if (td.find() && (paren < 0 || td.start() < paren) && !hasTopLevelEquals(pm)) {
             out.add(new Member(Kind.TYPE, td.group(2), pt, body));
             return;
         }
         if (paren >= 0 && pm.substring(0, paren).indexOf('=') < 0) {
-            Matcher nm = NAME_BEFORE_PAREN.matcher(pm.substring(0, paren));
+            Matcher nm = JavaText.NAME_BEFORE_PAREN.matcher(pm.substring(0, paren));
             String n = nm.find() ? nm.group(1) : "?";
             Kind k = n.equals(typeName) ? Kind.CONSTRUCTOR : Kind.METHOD;
             out.add(new Member(k, n, pt, body));
@@ -190,66 +188,6 @@ public final class JavaOutline {
 
     // ------------------------------------------------------------------ utilita'
 
-    /** Toglie i commenti (di riga e di blocco), lasciando intatte stringhe, caratteri e text block. */
-    static String stripComments(String s) {
-        StringBuilder out = new StringBuilder(s.length());
-        int i = 0, n = s.length();
-        while (i < n) {
-            char c = s.charAt(i);
-            if (c == '/' && i + 1 < n && s.charAt(i + 1) == '/') {
-                while (i < n && s.charAt(i) != '\n') i++;
-            } else if (c == '/' && i + 1 < n && s.charAt(i + 1) == '*') {
-                int end = s.indexOf("*/", i + 2);
-                i = end < 0 ? n : end + 2;
-                out.append(' ');
-            } else if (s.startsWith("\"\"\"", i)) {
-                int end = s.indexOf("\"\"\"", i + 3);
-                end = end < 0 ? n : end + 3;
-                out.append(s, i, end);
-                i = end;
-            } else if (c == '"' || c == '\'') {
-                int j = skipQuoted(s, i);
-                out.append(s, i, j);
-                i = j;
-            } else {
-                out.append(c);
-                i++;
-            }
-        }
-        return out.toString();
-    }
-
-    /** Stessa lunghezza dell'input, con il contenuto di stringhe/caratteri/text block sostituito da spazi. */
-    static String maskLiterals(String s) {
-        char[] out = s.toCharArray();
-        int i = 0, n = s.length();
-        while (i < n) {
-            if (s.startsWith("\"\"\"", i)) {
-                int end = s.indexOf("\"\"\"", i + 3);
-                end = end < 0 ? n : end + 3;
-                for (int k = i + 3; k < end - 3; k++) if (out[k] != '\n') out[k] = ' ';
-                i = end;
-            } else if (s.charAt(i) == '"' || s.charAt(i) == '\'') {
-                int j = skipQuoted(s, i);
-                for (int k = i + 1; k < j - 1; k++) out[k] = ' ';
-                i = j;
-            } else i++;
-        }
-        return new String(out);
-    }
-
-    private static int skipQuoted(String s, int i) {
-        char q = s.charAt(i);
-        int j = i + 1;
-        while (j < s.length()) {
-            char c = s.charAt(j);
-            if (c == '\\') j += 2;
-            else if (c == q || c == '\n') return j + 1;
-            else j++;
-        }
-        return s.length();
-    }
-
     private static int[] depths(String masked) {
         int[] d = new int[masked.length() + 1];
         int cur = 0;
@@ -261,16 +199,6 @@ public final class JavaOutline {
         }
         d[masked.length()] = cur;
         return d;
-    }
-
-    private static int matching(String masked, int open) {
-        int d = 0;
-        for (int i = open; i < masked.length(); i++) {
-            char c = masked.charAt(i);
-            if (c == '{') d++;
-            else if (c == '}' && --d == 0) return i;
-        }
-        throw new IllegalArgumentException("Graffe non bilanciate");
     }
 
     private static int topLevelBrace(String masked) {
