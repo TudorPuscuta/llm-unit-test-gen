@@ -102,7 +102,7 @@ public final class ContextBuilder {
 
     /** v0.6.2 (L5): dichiarazione della classe collegata con le sole firme dei metodi chiamati dal metodo da testare. */
     String calledMembers(JavaOutline o) {
-        String body = JavaOutline.maskLiterals(focal.text());
+        String body = JavaText.maskLiterals(focal.text());
         StringBuilder sb = new StringBuilder(o.declaration()).append(" {\n");
         for (var m : o.members()) {
             if (m.kind() != JavaOutline.Kind.METHOD && m.kind() != JavaOutline.Kind.CONSTRUCTOR) continue;
@@ -116,7 +116,7 @@ public final class ContextBuilder {
     List<JavaOutline.Member> privateHelpers() {
         List<JavaOutline.Member> out = new ArrayList<>();
         Deque<String> todo = new ArrayDeque<>();
-        todo.push(JavaOutline.maskLiterals(focal.text()));
+        todo.push(JavaText.maskLiterals(focal.text()));
         while (!todo.isEmpty()) {
             String body = todo.pop();
             for (var m : cls.members()) {
@@ -124,7 +124,7 @@ public final class ContextBuilder {
                 if (!m.signature().matches("(?s).*\\bprivate\\b.*")) continue;
                 if (Pattern.compile("\\b" + Pattern.quote(m.name()) + "\\s*\\(").matcher(body).find()) {
                     out.add(m);
-                    todo.push(JavaOutline.maskLiterals(m.text()));
+                    todo.push(JavaText.maskLiterals(m.text()));
                 }
             }
         }
@@ -153,7 +153,7 @@ public final class ContextBuilder {
 
     private static Set<String> typeNames(String code) {
         Set<String> out = new LinkedHashSet<>();
-        Matcher m = TYPE_NAME.matcher(JavaOutline.maskLiterals(code));
+        Matcher m = TYPE_NAME.matcher(JavaText.maskLiterals(code));
         while (m.find()) out.add(m.group(1));
         return out;
     }

@@ -58,6 +58,15 @@ class ImportFixerTest {
     }
 
     @Test
+    void unUrlInUnaStringaNonNascondeIlRestoDellaRiga() {
+        // fino alla v0.8.3 i commenti si toglievano con una regex: "//" dentro la stringa cancellava List dalla riga
+        String code = "class ATest { void t() { String u = \"http://x\"; List<String> l = null; } }\n";
+        List<String> added = new ArrayList<>();
+        ImportFixer.fix(code, added, List.of());
+        assertTrue(added.contains("java.util.List"));
+    }
+
+    @Test
     void nonToccaUnCodiceGiaCompleto() {
         String code = "import org.junit.jupiter.api.Test;\nclass ATest { @Test void t() {} }\n";
         List<String> added = new ArrayList<>();

@@ -105,7 +105,7 @@ public final class MockitoAnalysis {
         Path file = finalTestFile(run, res);
         if (valid == 0 || file == null)
             return new Row(project, cls, method, model, version, 0, false, Set.of(), 0, 0, false, run.getFileName().toString());
-        String code = stripComments(JavaOutline.maskLiterals(Files.readString(file)));
+        String code = JavaText.maskCommentsAndLiterals(Files.readString(file));
         boolean usesMock = USES_MOCK.matcher(code).find();
         Set<String> types = new TreeSet<>();
         for (Matcher m = MOCK_FIELD.matcher(code); m.find(); ) types.add(m.group(1).replaceAll("<.*", ""));
@@ -146,13 +146,5 @@ public final class MockitoAnalysis {
         try (Stream<Path> s = Files.list(dir)) {
             return s.filter(p -> p.getFileName().toString().endsWith(suffix)).findFirst().orElse(null);
         }
-    }
-
-    /** Toglie i commenti tenendo la lunghezza (le posizioni restano quelle di Pruner). */
-    private static String stripComments(String s) {
-        Matcher m = Pattern.compile("(?s)/\\*.*?\\*/|//[^\\n]*").matcher(s);
-        StringBuilder out = new StringBuilder(s);
-        while (m.find()) for (int i = m.start(); i < m.end(); i++) if (out.charAt(i) != '\n') out.setCharAt(i, ' ');
-        return out.toString();
     }
 }

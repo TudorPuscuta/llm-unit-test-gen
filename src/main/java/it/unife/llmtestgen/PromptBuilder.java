@@ -141,7 +141,7 @@ public class PromptBuilder {
     /** v0.6.1: vero se nell'intestazione del metodo (prima del nome, commenti esclusi) c'e' la parola static. */
     static boolean isStaticMethod(String methodSource, String method) {
         if (methodSource == null) return false;
-        String s = methodSource.replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", "");
+        String s = JavaText.stripComments(methodSource);
         int i = s.indexOf(method + "(");
         return i > 0 && s.substring(0, i).matches("(?s).*\\bstatic\\b.*");
     }
