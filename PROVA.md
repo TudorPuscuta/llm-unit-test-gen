@@ -1423,3 +1423,26 @@ Risultato del 06/12/2026: 40, prompt identici.
     git push
 
 Da rifare (passi A, C, D) dopo ogni modifica che tocca la lettura del codice o i prompt.
+
+## Pulizia passo 4 (06/12/2026): classi Processes e FileUtils
+Processes: un solo metodo per lanciare programmi esterni (Maven, git, Randoop), prima copiato in MavenRunner,
+EnvInfo e RandoopRun. FileUtils: deleteTree (spostato da GenerationRun) e cleanReports (pulizia dei report prima
+di una misura). Nessun test nuovo (restano 42): la verifica e' la prova vera qui sotto.
+Verifiche: mvn -q package senza output; prompt dei 40 metodi identici (passi C e D della sezione precedente,
+dopo aver cancellato la cartella dopo con  rmdir /s /q C:\dev\_verifica\dopo); prova vera con lo stesso risultato
+della prova del 1/12 (PASS al 1o tentativo, 3 test su 3, righe e branch del metodo 100%):
+    java -jar target\llm-unit-test-gen.jar --project C:\dev\progetti-input\spring-petclinic --source src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java --method parse --model qwen2.5-coder:7b --prompt v4 --num-ctx 7168 --num-predict 3072 --out C:\dev\_verifica\prova_passo4 --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true -P-jacoco -Dmaven.compiler.testRelease=17 -Dspring-javaformat.skip=true"
+Controlli in piu' (sera del 06/12), per eseguire ogni parte modificata almeno una volta:
+A) potatura con test che falliscono (7B, OwnerController.processFindForm), stesso risultato del 1/12:
+   TEST_FAILURE in 3 tentativi, 5 test, 2 passano, 3 disattivati con @Disabled, dopo righe 47,1% e branch 33,3%
+    java -jar target\llm-unit-test-gen.jar --project C:\dev\progetti-input\spring-petclinic --source src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java --method processFindForm --model qwen2.5-coder:7b --prompt v4 --num-ctx 7168 --num-predict 3072 --out C:\dev\_verifica\prova_passo4 --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true -P-jacoco -Dmaven.compiler.testRelease=17 -Dspring-javaformat.skip=true"
+B) rivalutazione senza modello delle prove di petclinic: 5 prove rivalutate, esiti identici agli originali
+    java -jar target\llm-unit-test-gen.jar --rivaluta runs\finali\v0.8.1 --progetti C:\dev\progetti-input --out C:\dev\_verifica\rivaluta_passo4 --mvn "(stesse opzioni di A)"
+C) Randoop su una classe (file di sessione con la sola riga di PetTypeFormatter): PASS, copertura di parse 0%
+   come il 2/12; i test generati cambiano (196 il 2/12, 551 oggi) perche' Randoop lavora a tempo e dipende dalla
+   velocita' del PC (oggi a batteria): il numero di test di Randoop non si confronta tra una prova e l'altra.
+    java -jar target\llm-unit-test-gen.jar --randoop C:\tools\randoop-4.3.4\randoop-all-4.3.4.jar --sessioni C:\dev\_verifica\sessione_passo4.txt --tempo 60 --seed 42 --out C:\dev\_verifica\randoop_passo4 --mvn "(stesse opzioni di A)"
+Commit:
+    git add -A
+    git commit -m "Pulizia passo 4: classi Processes e FileUtils comuni, comportamento invariato"
+    git push
