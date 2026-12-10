@@ -55,17 +55,21 @@ La pulizia NON deve cambiare il comportamento: le prove finali gia' fatte devono
      righe 47,1% e branch 33,3%;
    - se il passo tocca Randoop o la rivalutazione: anche i controlli B e C del passo 4.
    Il codice modificato deve essere eseguito almeno una volta da una di queste verifiche.
+4. Se il passo tocca recupero o valutazione: anche il controllo D (PROVA.md, "Pulizia passo 5"), rivalutazione
+   della prova di Util.stripLeadingAndTrailingQuotes prima e dopo, confronto che deve stampare solo 5.
 
 ## Stato della pulizia
 
 - Fatti: passo 1 (versioni, import, metodi inutilizzati), passo 2 (38 test JUnit 5), passo 3 (classe JavaText,
-  correzione di "//" dentro le stringhe, 42 test), passo 4 (classi Processes e FileUtils), README riscritto.
+  correzione di "//" dentro le stringhe, 42 test), passo 4 (classi Processes e FileUtils), README riscritto,
+  passo 5 (GenerationRun diviso in RepairLoop, Evaluation, CompileRescue, Reevaluation, DryRun, RunNames;
+  .gitattributes per tenere i prompt con a capo LF).
 - Da fare:
-  - Passo 5: dividere GenerationRun (circa 42 KB) in parti piu' piccole e leggibili (per esempio ciclo di
-    generazione e riparazione, valutazione e potatura, recupero dei test che non compilano, scrittura dei
-    risultati). Prima proporre la divisione e aspettare l'ok.
   - Passo 6: opzioni a riga di comando e script .bat coerenti; RandoopRun deve usare il nome semplice della
     classe per le cartelle.
 - Decisioni ancora aperte (chiedere a Tudor prima di toccarle):
   - punto 12: lingua delle opzioni a riga di comando (oggi miste, per esempio --rivaluta e --num-ctx);
-  - punto 16: i commenti con le versioni nel codice (es. "v0.6.3: ...") restano o si tolgono.
+  - punto 16: i commenti con le versioni nel codice (es. "v0.6.3: ...") restano o si tolgono;
+  - a capo dei file di runs/ in una copia nuova del repository (CRLF): aggiungere runs/ al .gitattributes?
+    Finche' non si decide, --rivaluta si lancia sulle prove del checkout principale (PROVA.md, passo 5);
+  - clone su Windows: le cartelle Randoop gia' in runs/ richiedono git -c core.longpaths=true clone.
