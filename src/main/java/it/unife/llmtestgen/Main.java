@@ -44,7 +44,7 @@ public class Main {
         }
         try {
             if (cfg.reevaluate() != null) {
-                new GenerationRun(cfg).reevaluateAll();
+                new Reevaluation(cfg).runAll();
                 System.exit(0);
             }
             if (cfg.dryRun()) {

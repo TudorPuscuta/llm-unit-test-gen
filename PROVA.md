@@ -1458,3 +1458,34 @@ copia). Il contenuto dei prompt nel repository non cambia: erano gia' salvati in
 Controllo:
     git ls-files --eol src/main/resources/prompts
 Ogni riga deve avere w/lf e attr/text eol=lf.
+
+## Pulizia passo 5 (10/12/2026): divisione di GenerationRun
+GenerationRun (676 righe) diviso in classi con un solo compito; codice spostato senza cambiarlo:
+RepairLoop (ciclo generazione e riparazione), Evaluation (copertura, potatura, test sospetti), CompileRescue
+(recupero dei test che compilano), Reevaluation (--rivaluta), DryRun (--dry-run), RunNames (nomi delle cartelle e
+intestazione di riepilogo.txt, usati anche da RandoopRun). GenerationRun (120 righe) resta la prova su un metodo.
+Test: restano 42 (spostati in RepairLoopTest, EvaluationTest, RunNamesTest).
+Verifiche, tutte con lo stesso risultato di prima:
+- mvn -q clean package senza output (clean: altrimenti restano in target i report del vecchio GenerationRunTest);
+- passi C e D (40 prompt identici); prove con il 7B su parse e processFindForm (stessi comandi del passo 4, con
+  --out C:\dev\_verifica\prova_passo5_finale): prompt, risposte, test e result.json identici a quelli del 6/12;
+- controlli B e C del passo 4; per il controllo B le prove vanno lette dal checkout principale
+  (--rivaluta C:\dev\llm-unit-test-gen\runs\finali\v0.8.1), vedi sotto;
+- controllo D (nuovo): recupero con Maven e potatura senza modello, su una prova in cui il recupero riesce
+  (commons-cli, Util.stripLeadingAndTrailingQuotes, 7B). Copia della prova, una volta sola:
+    robocopy C:\dev\llm-unit-test-gen\runs\finali\v0.6.2\commons-cli\Util\1120-211512_v062_q25c-7b_v4_stripLeadingAndTrailingQuotes C:\dev\_verifica\recupero_input\commons-cli\Util\1120-211512_v062_q25c-7b_v4_stripLeadingAndTrailingQuotes /e
+  Rivalutazione prima della modifica (--out recupero_prima) e dopo (--out recupero_dopo):
+    java -jar target\llm-unit-test-gen.jar --rivaluta C:\dev\_verifica\recupero_input --progetti C:\dev\progetti-input --out C:\dev\_verifica\recupero_prima --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true -P-jacoco -Dmaven.compiler.testRelease=17"
+  Risultato atteso: RESCUED al 1o giro, RESCUED_PRUNED_PASS, 15 test tenuti, righe 83,3%, branch 70,0%.
+  Confronto (PowerShell; result.json senza le righe con i secondi, senza log di Maven e report JaCoCo):
+    $g = { param($d) Get-ChildItem $d -Recurse -File | Where-Object { $_.Name -notlike '*maven*' -and $_.Extension -ne '.xml' -and $_.Name -ne 'riepilogo.txt' } | ForEach-Object { if ($_.Name -eq 'result.json') { $t = (Get-Content $_.FullName | Where-Object { $_ -notmatch 'Seconds' }) -join "`n"; $h = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($t))) } else { $h = (Get-FileHash $_.FullName).Hash }; "{0} {1}" -f $_.FullName.Substring($d.Length), $h } }
+    Compare-Object (& $g C:\dev\_verifica\recupero_prima) (& $g C:\dev\_verifica\recupero_dopo); (& $g C:\dev\_verifica\recupero_dopo).Count
+  Risultato giusto: solo il numero 5. Non verificate da nessuna prova: le righe del recupero per il 2o e 3o giro
+  e per l'esito BUILD_ (nessuna prova salvata ha un recupero con piu' di un giro).
+Da decidere: i file di runs\ in una copia nuova del repository (clone o worktree) hanno a capo CRLF, e
+--rivaluta produce classi recuperate con i CR (esiti e metriche uguali nelle 5 prove di petclinic). Si
+potrebbe aggiungere runs/ al .gitattributes; finche' non si decide, le prove si rivalutano dal checkout principale.
+Commit:
+    git add -A
+    git status
+    git commit -m "Pulizia passo 5c-5f: classi Evaluation, CompileRescue, Reevaluation e RepairLoop; GenerationRun da 676 a 120 righe, comportamento invariato"

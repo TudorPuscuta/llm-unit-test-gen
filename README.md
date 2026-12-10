@@ -122,7 +122,13 @@ Tutte le classi sono nel pacchetto `it.unife.llmtestgen`.
 | Classe | Ruolo |
 | --- | --- |
 | `Main`, `Config` | avvio e lettura delle opzioni |
-| `GenerationRun` | ciclo generazione, compilazione ed esecuzione, riparazione, valutazione |
+| `GenerationRun` | una prova su un metodo: copia di lavoro, ciclo, scelta del tentativo da valutare, recupero, valutazione, `result.json` |
+| `RepairLoop` | ciclo generazione, compilazione ed esecuzione, riparazione |
+| `CompileRescue` | recupero dei test che compilano quando nessun tentativo compila |
+| `Evaluation` | copertura, disattivazione dei test che falliscono, test sospetti |
+| `Reevaluation` | `--rivaluta`: recupero e valutazione delle prove già fatte, senza chiamare il modello |
+| `DryRun` | `--dry-run`: costruzione del solo prompt, senza modello né Maven |
+| `RunNames` | nomi delle cartelle delle prove e intestazione di `riepilogo.txt` |
 | `WorkspaceCopier` | copia del progetto nella cartella di lavoro |
 | `SourceReader`, `JavaOutline` | lettura della classe, estrazione del metodo e struttura essenziale delle classi |
 | `ContextBuilder` | contesto adattivo a livelli L1–L5 |
@@ -134,6 +140,8 @@ Tutte le classi sono nel pacchetto `it.unife.llmtestgen`.
 | `FeedbackBuilder` | riassunto degli errori di Maven da rimandare al modello |
 | `SurefireReport`, `JacocoReport` | lettura degli esiti dei test e della copertura |
 | `Pruner` | disattivazione con `@Disabled` dei test che falliscono |
+| `JavaText` | lettura del codice Java come testo: commenti, stringhe, graffe |
+| `Processes`, `FileUtils` | avvio dei programmi esterni, cancellazione di cartelle, pulizia dei report |
 | `EnvInfo` | versioni degli strumenti, salvate per la ripetibilità |
 | `RandoopRun` | confronto con Randoop |
 | `MockitoAnalysis` | analisi dell'uso di Mockito |
