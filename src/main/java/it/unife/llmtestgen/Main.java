@@ -48,7 +48,7 @@ public class Main {
                 System.exit(0);
             }
             if (cfg.dryRun()) {
-                new GenerationRun(cfg).dryRun();
+                new DryRun(cfg).run();
                 System.exit(0);
             }
             Outcome o = new GenerationRun(cfg).run();
