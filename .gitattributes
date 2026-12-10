@@ -1,0 +1,3 @@
+# Modelli dei prompt: sempre a capo LF, anche su Windows con core.autocrlf=true.
+# Con CRLF il testo inviato al modello cambia e le prove non sono piu' confrontabili (vedi PROVA.md).
+src/main/resources/prompts/*.txt text eol=lf

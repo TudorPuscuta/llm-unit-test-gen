@@ -1446,3 +1446,15 @@ Commit:
     git add -A
     git commit -m "Pulizia passo 4: classi Processes e FileUtils comuni, comportamento invariato"
     git push
+
+## Pulizia passo 5 (10/12/2026): a capo dei prompt e .gitattributes
+Problema: in una copia nuova del repository su Windows (clone o worktree, con core.autocrlf=true) Git scrive i
+modelli dei prompt (src/main/resources/prompts/*.txt) con a capo CRLF. Il prompt inviato al modello contiene
+allora un CR a fine riga (29 in piu' per generate_v4.txt): il contenuto e' lo stesso, ma per il modello il testo
+e' diverso e le prove non sono piu' confrontabili con quelle gia' fatte (fatte tutte con prompt in LF).
+Come si vede: il confronto dei passi C e D dava 40 righe diverse; senza i CR i prompt coincidevano.
+Soluzione: file .gitattributes con  src/main/resources/prompts/*.txt text eol=lf  (i prompt restano LF in ogni
+copia). Il contenuto dei prompt nel repository non cambia: erano gia' salvati in LF.
+Controllo:
+    git ls-files --eol src/main/resources/prompts
+Ogni riga deve avere w/lf e attr/text eol=lf.
