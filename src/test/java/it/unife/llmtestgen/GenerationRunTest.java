@@ -22,12 +22,6 @@ class GenerationRunTest {
     }
 
     @Test
-    void nomeBreveDelModello() {
-        assertEquals("q25c-7b", GenerationRun.shortModel("qwen2.5-coder:7b"));
-        assertEquals("q35-9b", GenerationRun.shortModel("qwen3.5:9b"));
-    }
-
-    @Test
     void testSospetti() {
         String mockDellaClasse = "class ATest { @Mock Calc calc; }";
         assertEquals(List.of("MOCK_CLASSE_TESTATA"), GenerationRun.suspicious(mockDellaClasse, "Calc", 1, null));

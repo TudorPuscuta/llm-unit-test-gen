@@ -98,7 +98,7 @@ public final class RandoopRun {
         Map<String, List<String>> byClass = readSessions();
         Files.createDirectories(outDir);
         Path riep = outDir.resolve("riepilogo.txt");
-        if (!Files.exists(riep)) Files.writeString(riep, GenerationRun.SUMMARY_HEADER + System.lineSeparator());
+        if (!Files.exists(riep)) Files.writeString(riep, RunNames.SUMMARY_HEADER + System.lineSeparator());
         int methods = byClass.values().stream().mapToInt(List::size).sum();
         System.out.println("Confronto con Randoop (v" + Main.VERSION + ", " + randoopJar.getFileName() + ", " + timeLimit
                 + " s a classe, seme " + seed + "): " + byClass.size() + " classi, " + methods + " metodi");
@@ -133,7 +133,7 @@ public final class RandoopRun {
         String start = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
         String tag = "randoop" + timeLimit;
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMdd-HHmmss"));
-        Path runDir = classDir.resolve(stamp + "_v" + Main.VERSION.replace(".", "") + "_" + tag + "_" + simple);
+        Path runDir = classDir.resolve(stamp + "_" + RunNames.versionTag() + "_" + tag + "_" + simple);
         Files.createDirectories(runDir);
         long t0 = System.currentTimeMillis();
         System.out.println();
@@ -273,7 +273,7 @@ public final class RandoopRun {
         for (String method : methods) {
             JacocoReport.Coverage cov = m == null ? null : m.coverage().get(method);
             String line = pct(cov, true), branch = pct(cov, false);
-            String row = String.join("  ", start, "randoop", "v" + Main.VERSION.replace(".", ""), "randoop-" + timeLimit + "s", "-",
+            String row = String.join("  ", start, "randoop", RunNames.versionTag(), "randoop-" + timeLimit + "s", "-",
                     proj, simple, method, outcome, "1", total + " s", String.valueOf(generated), String.valueOf(passed), prune,
                     String.valueOf(kept), line, branch, String.valueOf(m == null ? 0 : kept), "-", runDir.getFileName().toString());
             rows.add(row);

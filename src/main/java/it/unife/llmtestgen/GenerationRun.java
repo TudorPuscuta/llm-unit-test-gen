@@ -36,7 +36,7 @@ public class GenerationRun {
         SourceReader.Target target = new SourceReader().read(cfg.project(), cfg.sourceFile(), cfg.method());
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMdd-HHmmss"));
         // nome corto: data-ora, modello abbreviato, versione dei prompt, metodo (classe e dettagli sono in result.json)
-        String runName = stamp + "_" + versionTag() + "_" + shortModel(cfg.model()) + "_" + cfg.promptVersion() + "_" + cfg.method();
+        String runName = stamp + "_" + RunNames.versionTag() + "_" + RunNames.shortModel(cfg.model()) + "_" + cfg.promptVersion() + "_" + cfg.method();
         Path runDir = cfg.outDir().resolve(runName);
         Path ws = runDir.resolve("workspace");
         Files.createDirectories(ws);
@@ -475,10 +475,6 @@ public class GenerationRun {
         return new Rescue(ok, ok ? result : Outcome.COMPILE_ERROR, generated, removed);
     }
 
-    /** Intestazione di riepilogo.txt, uguale a quella degli script delle prove. */
-    static final String SUMMARY_HEADER = "inizio  sessione  versione  modello  prompt  progetto  classe  metodo  esito  tentativi  durata  "
-            + "test-generati  test-che-passano  potatura  test-tenuti  righe-metodo  branch-metodo  test-validi  sospetti  cartella";
-
     /**
      * v0.7.0, --rivaluta: applica il recupero dei test che compilano alle prove gia' fatte che non compilavano, senza
      * chiamare il modello. Cerca le prove in cfg.reevaluate() (struttura progetto/classe/prova), riprende il codice e
@@ -494,7 +490,7 @@ public class GenerationRun {
         }
         Files.createDirectories(cfg.outDir());
         Path riep = cfg.outDir().resolve("riepilogo.txt");
-        if (!Files.exists(riep)) Files.writeString(riep, SUMMARY_HEADER + System.lineSeparator());
+        if (!Files.exists(riep)) Files.writeString(riep, RunNames.SUMMARY_HEADER + System.lineSeparator());
         System.out.println("Rivalutazione v" + Main.VERSION + " di " + cfg.reevaluate() + ": " + runs.size() + " prove trovate");
         int done = 0;
         for (Path old : runs) {
@@ -530,7 +526,7 @@ public class GenerationRun {
         }
         String cls = old.getParent().getFileName().toString();
         String proj = old.getParent().getParent().getFileName().toString();
-        String newName = oldName.replaceFirst("_v\\d+_", "_" + versionTag() + "r_");
+        String newName = oldName.replaceFirst("_v\\d+_", "_" + RunNames.versionTag() + "r_");
         Path dir = cfg.outDir().resolve(proj).resolve(cls).resolve(newName);
         if (Files.exists(dir.resolve("result.json"))) {
             System.out.println("[" + oldName + "] gia' rivalutata, salto: " + newName);
@@ -578,16 +574,11 @@ public class GenerationRun {
         // stesse colonne di riepilogo.txt degli script: esito, tentativi e durata sono quelli della prova originale
         String[] parts = oldName.split("_");
         String shortModel = parts.length > 2 ? parts[2] : "?", prompt = parts.length > 3 ? parts[3] : "?";
-        String row = String.join("  ", start, "rivalutazione", versionTag() + "r", shortModel, prompt, proj, cls, method,
+        String row = String.join("  ", start, "rivalutazione", RunNames.versionTag() + "r", shortModel, prompt, proj, cls, method,
                 res.path("finalOutcome").asText(), String.valueOf(res.path("attemptsUsed").asInt()),
                 res.path("totalSeconds").asLong() + " s", line.replace("|", "  "), newName);
         System.out.println("    " + row);
         return row;
-    }
-
-    /** "v040" per la versione 0.4.0: entra nel nome delle cartelle. */
-    static String versionTag() {
-        return "v" + Main.VERSION.replace(".", "");
     }
 
     private record Measure(boolean compiled, List<SurefireReport.TestCase> cases, JacocoReport.Coverage coverage) {}
@@ -612,45 +603,6 @@ public class GenerationRun {
         if (c == null) return "-";
         Double p = (line ? c.methodLine() : c.methodBranch()).pct();
         return p == null ? "n/a" : p + "%";
-    }
-
-    /** Nome breve del modello per le cartelle: qwen2.5-coder:7b -> q25c-7b, qwen3:8b -> q3-8b, qwen3.5:9b -> q35-9b. */
-    static String shortModel(String model) {
-        return model.toLowerCase()
-                .replace("qwen", "q").replace("-coder", "c").replace(".", "")
-                .replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
-    }
-
-    /** --dry-run: costruisce solo il prompt di generazione, lo salva con la stima dei token, non chiama ne' il modello ne' Maven. */
-    public void dryRun() throws IOException {
-        SourceReader.Target target = new SourceReader().read(cfg.project(), cfg.sourceFile(), cfg.method());
-        String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMdd-HHmmss"));
-        Path dir = cfg.outDir().resolve(stamp + "_" + versionTag() + "_dryrun_" + cfg.promptVersion() + "_" + cfg.method());
-        Files.createDirectories(dir);
-        PromptBuilder pb = new PromptBuilder(cfg.promptVersion(), ContextBuilder.budget(cfg));
-        PromptBuilder.Built b = pb.generate(target, cfg.method(), null);
-        Files.writeString(dir.resolve("prompt.txt"), b.text());
-        ObjectNode o = json.createObjectNode();
-        o.put("dryRun", true);
-        o.put("promptVersion", cfg.promptVersion());
-        o.put("class", target.className());
-        o.put("method", cfg.method());
-        o.put("numCtx", cfg.numCtx());
-        o.put("numPredict", cfg.numPredict());
-        o.put("budget", pb.budget());
-        o.put("estimatedTokens", b.estimatedTokens());
-        o.put("promptChars", b.text().length());
-        if (pb.adaptive()) {
-            o.put("contextLevel", b.level());
-            o.put("skipped", b.skipped());
-            ArrayNode lt = o.putArray("levelsTried");
-            b.levelsTried().forEach(lt::add);
-        }
-        json.writeValue(dir.resolve("result.json").toFile(), o);
-        System.out.printf("%s.%s [%s]: %d caratteri, stima %d token, budget %d%s%n",
-                target.className(), cfg.method(), cfg.promptVersion(), b.text().length(), b.estimatedTokens(), pb.budget(),
-                pb.adaptive() ? (b.skipped() ? ", NON STA (saltato)" : ", livello " + b.level() + " " + b.levelsTried()) : "");
-        System.out.println("  prompt salvato in " + dir.resolve("prompt.txt"));
     }
 
     /**
