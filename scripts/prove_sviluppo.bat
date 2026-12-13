@@ -1,5 +1,6 @@
 @echo off
 setlocal EnableDelayedExpansion
+rem Script storico della v0.5.0: con il jar attuale le cartelle si chiamano _v083_ e la ripresa non le riconosce.
 rem Prove di sviluppo con il prototipo v0.5.0 (17/11/2026): 5 metodi di biblioteca-dev, 3 modelli, potatura e JaCoCo,
 rem   valutazione del miglior tentativo, limite di generazione 3072 token (num_ctx 7168: il budget del prompt resta 4032).
 rem Uso, dalla cartella C:\dev\llm-unit-test-gen:

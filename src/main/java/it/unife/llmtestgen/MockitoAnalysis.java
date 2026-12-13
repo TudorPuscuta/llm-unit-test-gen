@@ -20,13 +20,13 @@ import java.util.stream.Stream;
  *  - se c'e' uno stub nel setup (@BeforeEach), che vale per tutti i test.
  * Classe di test finale: potatura/<classe>_con_disabled (se c'e' stata potatura), altrimenti
  * recupero_compilazione/<classe>_recuperata (recupero v0.7.0), altrimenti il tentativo valutato.
- * Uso: --analisi-mockito "<cartella1;cartella2>" --out <file>
+ * Uso: --mockito-analysis "<cartella1;cartella2>" --out <file>
  */
 public final class MockitoAnalysis {
 
     public static final String USAGE = """
             Analisi dell'uso di Mockito (v0.8.3): legge i test validi gia' generati e conta mock, stub e verify.
-              java -jar llm-unit-test-gen.jar --analisi-mockito "<cartella delle prove>[;<altra cartella>...]" --out <file>
+              java -jar llm-unit-test-gen.jar --mockito-analysis "<cartella delle prove>[;<altra cartella>...]" --out <file>
             """;
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -43,11 +43,11 @@ public final class MockitoAnalysis {
     public static int main(String[] args) throws IOException {
         String roots = null, out = null;
         for (int i = 0; i < args.length; i++) {
-            if (args[i].equals("--analisi-mockito") && i + 1 < args.length) roots = args[++i];
+            if (args[i].equals("--mockito-analysis") && i + 1 < args.length) roots = args[++i];
             else if (args[i].equals("--out") && i + 1 < args.length) out = args[++i];
             else throw new IllegalArgumentException("Argomento inatteso: " + args[i]);
         }
-        if (roots == null || out == null) throw new IllegalArgumentException("Servono --analisi-mockito e --out");
+        if (roots == null || out == null) throw new IllegalArgumentException("Servono --mockito-analysis e --out");
         List<Row> rows = new ArrayList<>();
         for (String r : roots.split(";")) {
             if (r.isBlank()) continue;

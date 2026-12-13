@@ -1489,3 +1489,31 @@ Commit:
     git add -A
     git status
     git commit -m "Pulizia passo 5c-5f: classi Evaluation, CompileRescue, Reevaluation e RepairLoop; GenerationRun da 676 a 120 righe, comportamento invariato"
+
+## Pulizia passo 6 (12-13/12/2026): opzioni a riga di comando e script
+- --help stampa anche le opzioni di Randoop e dell'analisi di Mockito.
+- Le opzioni sconosciute sono rifiutate ("Opzione sconosciuta: --num-cxt", codice di uscita 2): prima un errore
+  di battitura passava inosservato e la prova partiva con il valore di default.
+- Opzioni in inglese: --reevaluate (era --rivaluta), --inputs (--progetti), --sessions (--sessioni),
+  --time-limit (--tempo), --mockito-analysis (--analisi-mockito). I nomi vecchi restano accettati: i comandi
+  scritti nelle sezioni precedenti di questo file funzionano ancora.
+- Script: prove_finali.bat con VER=v083 e risultati in runs\finali\v0.8.3 (con VER=v081 e il jar 0.8.3 la
+  ripresa non trovava le prove gia' fatte); rivaluta.bat con risultati in runs\finali\v0.8.3-rivalutate e
+  -Dspring-javaformat.skip=true; prove_randoop.bat e analisi_mockito.bat con i nomi nuovi.
+- RandoopRun tiene il nome completo della classe per le cartelle: in commons-cli ci sono due Util (cli e
+  cli.help) e con il nome semplice la seconda verrebbe saltata come gia' fatta.
+Test: 45 (ConfigTest: comando valido, opzione sconosciuta, nomi vecchi).
+Verifiche, tutte con lo stesso risultato di prima:
+- mvn -q clean package senza output; passi C e D (40 prompt identici);
+- analisi di Mockito con --analisi-mockito e con --mockito-analysis, uscita in C:\dev\_verifica: file identici
+  a runs\finali\v0.8.1\mockito.txt e runs\finali\mockito_lang_cli.txt (analisi_mockito.bat scrive in runs\,
+  per la verifica si lanciano i suoi due comandi con un altro --out);
+- prove con il 7B su parse e processFindForm (comandi del passo 4, --out C:\dev\_verifica\prova_passo6):
+  file identici a quelli del passo 5;
+- controllo C con i nomi nuovi:
+    java -jar target\llm-unit-test-gen.jar --randoop C:\tools\randoop-4.3.4\randoop-all-4.3.4.jar --sessions C:\dev\_verifica\sessione_passo4.txt --time-limit 60 --seed 42 --out C:\dev\_verifica\randoop_passo6 --mvn "(stesse opzioni del passo 4)"
+  PASS, parse 0% (il numero di test di Randoop cambia a ogni prova).
+Commit:
+    git add -A
+    git status
+    git commit -m "Pulizia passo 6: opzioni in inglese con i nomi vecchi accettati, opzioni sconosciute rifiutate, script coerenti con la v0.8.3"

@@ -25,4 +25,4 @@ if not exist "%RANDOOP%" (
   echo Non trovo Randoop in %RANDOOP%
   exit /b 1
 )
-java -jar %JAR% --randoop "%RANDOOP%" --sessioni "%SESSIONI%" --tempo %TEMPO% --seed 42 --out "%OUT%" --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true -P-jacoco -Dmaven.compiler.testRelease=17 -Dspring-javaformat.skip=true"
+java -jar %JAR% --randoop "%RANDOOP%" --sessions "%SESSIONI%" --time-limit %TEMPO% --seed 42 --out "%OUT%" --mvn "mvn -Drat.skip=true -Dcheckstyle.skip=true -Danimal.sniffer.skip=true -P-jacoco -Dmaven.compiler.testRelease=17 -Dspring-javaformat.skip=true"

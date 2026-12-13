@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** --rivaluta: recupero e valutazione delle prove gia' fatte che non compilavano, senza chiamare il modello. */
+/** --reevaluate: recupero e valutazione delle prove gia' fatte che non compilavano, senza chiamare il modello. */
 class Reevaluation {
 
     private final Config cfg;
@@ -31,7 +31,7 @@ class Reevaluation {
     }
 
     /**
-     * v0.7.0, --rivaluta: applica il recupero dei test che compilano alle prove gia' fatte che non compilavano, senza
+     * v0.7.0, --reevaluate: applica il recupero dei test che compilano alle prove gia' fatte che non compilavano, senza
      * chiamare il modello. Cerca le prove in cfg.reevaluate() (struttura progetto/classe/prova), riprende il codice e
      * l'output di Maven dell'ultimo tentativo con COMPILE_ERROR e rifa' solo recupero e valutazione su una copia nuova
      * del progetto (cfg.inputs()/progetto). Il risultato e' quello che la v0.7.0 avrebbe dato con le stesse risposte

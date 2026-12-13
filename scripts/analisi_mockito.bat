@@ -14,5 +14,5 @@ if not exist "%JAR%" (
   echo Manca %JAR%: lancia prima  mvn -q -DskipTests package  dalla cartella del prototipo.
   exit /b 1
 )
-java -jar %JAR% --analisi-mockito "%F%\v0.8.1" --out "%F%\v0.8.1\mockito.txt"
-java -jar %JAR% --analisi-mockito "%F%\v0.6.2;%F%\v0.6.3;%F%\v0.7.0;%F%\v0.7.0-rivalutate" --out "%F%\mockito_lang_cli.txt"
+java -jar %JAR% --mockito-analysis "%F%\v0.8.1" --out "%F%\v0.8.1\mockito.txt"
+java -jar %JAR% --mockito-analysis "%F%\v0.6.2;%F%\v0.6.3;%F%\v0.7.0;%F%\v0.7.0-rivalutate" --out "%F%\mockito_lang_cli.txt"

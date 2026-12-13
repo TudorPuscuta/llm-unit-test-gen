@@ -12,8 +12,11 @@ public class Main {
         if (args.length == 0 || args[0].equals("--help") || args[0].equals("-h")) {
             System.out.println("llm-unit-test-gen versione " + VERSION + "\n");
             System.out.println(Config.USAGE);
+            System.out.println(RandoopRun.USAGE);
+            System.out.println(MockitoAnalysis.USAGE);
             return;
         }
+        args = Config.newNames(args);
         // v0.8.0: confronto con Randoop, opzioni proprie (non usa il modello)
         if (Arrays.asList(args).contains("--randoop")) {
             try {
@@ -25,7 +28,7 @@ public class Main {
             return;
         }
         // v0.8.3: analisi dell'uso di Mockito nei test gia' generati (non usa il modello ne' Maven)
-        if (Arrays.asList(args).contains("--analisi-mockito")) {
+        if (Arrays.asList(args).contains("--mockito-analysis")) {
             try {
                 System.exit(MockitoAnalysis.main(args));
             } catch (IllegalArgumentException e) {

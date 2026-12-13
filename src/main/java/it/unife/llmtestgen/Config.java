@@ -1,8 +1,10 @@
 package it.unife.llmtestgen;
 
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /** Parametri di una esecuzione, letti dalla riga di comando. */
 public record Config(
@@ -39,22 +41,40 @@ public record Config(
               --no-prune            non toglie i test che falliscono (misura solo la copertura con tutti i test)
 
             Rivalutazione (v0.7.0): applica il recupero dei test che compilano alle prove gia' fatte, senza modello
-              java -jar llm-unit-test-gen.jar --rivaluta <cartella delle prove> --progetti <cartella dei progetti> --out <dir> [--mvn ...]
-              --rivaluta <dir>      prove da rivalutare (struttura progetto/classe/prova, es. runs\\finali\\v0.6.3)
-              --progetti <dir>      cartella con i progetti di input (es. C:\\dev\\progetti-input)
+              java -jar llm-unit-test-gen.jar --reevaluate <cartella delle prove> --inputs <cartella dei progetti> --out <dir> [--mvn ...]
+              --reevaluate <dir>    prove da rivalutare (struttura progetto/classe/prova, es. runs\\finali\\v0.6.3)
+              --inputs <dir>        cartella con i progetti di input (es. C:\\dev\\progetti-input)
+
+            Nomi di prima ancora accettati: --rivaluta, --progetti, --sessioni, --tempo, --analisi-mockito.
             """;
+
+    /** Nomi delle opzioni usati prima (in italiano), ancora accettati: vengono sostituiti con quelli nuovi. */
+    static final Map<String, String> OLD_NAMES = Map.of("--rivaluta", "--reevaluate", "--progetti", "--inputs",
+            "--sessioni", "--sessions", "--tempo", "--time-limit", "--analisi-mockito", "--mockito-analysis");
+
+    static String[] newNames(String[] args) {
+        return Arrays.stream(args).map(a -> OLD_NAMES.getOrDefault(a, a)).toArray(String[]::new);
+    }
+
+    /** Opzioni senza valore e opzioni con valore: le altre sono rifiutate (un errore di battitura non passa inosservato). */
+    private static final Set<String> FLAGS = Set.of("dry-run", "keep-workspace", "no-prune");
+    private static final Set<String> OPTIONS = Set.of("project", "source", "method", "model", "max-attempts", "think",
+            "temperature", "seed", "num-ctx", "num-predict", "ollama-url", "mvn", "out", "mvn-timeout", "llm-timeout",
+            "prompt", "reevaluate", "inputs");
 
     public static Config parse(String[] args) {
         Map<String, String> m = new HashMap<>();
         for (int i = 0; i < args.length; i++) {
             String a = args[i];
             if (!a.startsWith("--")) throw new IllegalArgumentException("Argomento inatteso: " + a);
-            if (a.equals("--dry-run") || a.equals("--keep-workspace") || a.equals("--no-prune")) { m.put(a.substring(2), "true"); continue; }
+            String k = a.substring(2);
+            if (FLAGS.contains(k)) { m.put(k, "true"); continue; }
+            if (!OPTIONS.contains(k)) throw new IllegalArgumentException("Opzione sconosciuta: " + a);
             if (i + 1 >= args.length) throw new IllegalArgumentException("Manca il valore di " + a);
-            m.put(a.substring(2), args[++i]);
+            m.put(k, args[++i]);
         }
-        boolean reeval = m.containsKey("rivaluta");
-        if (reeval && !m.containsKey("progetti")) throw new IllegalArgumentException("Con --rivaluta serve anche --progetti");
+        boolean reeval = m.containsKey("reevaluate");
+        if (reeval && !m.containsKey("inputs")) throw new IllegalArgumentException("Con --reevaluate serve anche --inputs");
         if (!reeval)
             for (String req : new String[]{"project", "source", "method"})
                 if (!m.containsKey(req)) throw new IllegalArgumentException("Manca --" + req);
@@ -80,7 +100,7 @@ public record Config(
                 m.containsKey("dry-run"),
                 m.containsKey("keep-workspace"),
                 m.containsKey("no-prune"),
-                reeval ? Path.of(m.get("rivaluta")).toAbsolutePath().normalize() : null,
-                reeval ? Path.of(m.get("progetti")).toAbsolutePath().normalize() : null);
+                reeval ? Path.of(m.get("reevaluate")).toAbsolutePath().normalize() : null,
+                reeval ? Path.of(m.get("inputs")).toAbsolutePath().normalize() : null);
     }
 }

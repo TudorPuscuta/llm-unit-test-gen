@@ -35,8 +35,8 @@ public final class RandoopRun {
     public static final String USAGE = """
             Confronto con Randoop (v0.8.0): test generati da Randoop per le classi dei metodi delle sessioni,
             copertura di quei metodi misurata con JaCoCo come per i modelli.
-              java -jar llm-unit-test-gen.jar --randoop <randoop-all-4.3.4.jar> --sessioni <file1;file2;...> --out <dir> [opzioni]
-              --tempo <sec>         tempo di generazione di Randoop per ogni classe (default 60)
+              java -jar llm-unit-test-gen.jar --randoop <randoop-all-4.3.4.jar> --sessions <file1;file2;...> --out <dir> [opzioni]
+              --time-limit <sec>    tempo di generazione di Randoop per ogni classe (default 60)
               --seed <n>            seme casuale di Randoop (default 42)
               --mvn "<comando>"     come per le prove dei modelli (default mvn)
               --mvn-timeout <sec>   default 1800 (i test di Randoop sono tanti)
@@ -45,6 +45,8 @@ public final class RandoopRun {
             """;
 
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
+    /** Opzioni con valore (--keep-workspace non ne ha): le altre sono rifiutate. */
+    private static final Set<String> OPTIONS = Set.of("randoop", "sessions", "out", "time-limit", "seed", "mvn", "mvn-timeout");
 
     private final Path randoopJar, outDir;
     private final List<Path> sessions;
@@ -53,12 +55,12 @@ public final class RandoopRun {
     private final MavenRunner mvn;
 
     private RandoopRun(Map<String, String> o) {
-        for (String req : new String[]{"randoop", "sessioni", "out"})
+        for (String req : new String[]{"randoop", "sessions", "out"})
             if (!o.containsKey(req)) throw new IllegalArgumentException("Manca --" + req);
         randoopJar = Path.of(o.get("randoop")).toAbsolutePath().normalize();
         outDir = Path.of(o.get("out")).toAbsolutePath().normalize();
-        sessions = Arrays.stream(o.get("sessioni").split(";")).filter(s -> !s.isBlank()).map(s -> Path.of(s.strip())).toList();
-        timeLimit = Integer.parseInt(o.getOrDefault("tempo", "60"));
+        sessions = Arrays.stream(o.get("sessions").split(";")).filter(s -> !s.isBlank()).map(s -> Path.of(s.strip())).toList();
+        timeLimit = Integer.parseInt(o.getOrDefault("time-limit", "60"));
         seed = Integer.parseInt(o.getOrDefault("seed", "42"));
         keepWorkspace = o.containsKey("keep-workspace");
         mvn = new MavenRunner(o.getOrDefault("mvn", "mvn"), Integer.parseInt(o.getOrDefault("mvn-timeout", "1800")));
@@ -70,6 +72,7 @@ public final class RandoopRun {
             if (!args[i].startsWith("--")) throw new IllegalArgumentException("Argomento inatteso: " + args[i]);
             String k = args[i].substring(2);
             if (k.equals("keep-workspace")) { o.put(k, "true"); continue; }
+            if (!OPTIONS.contains(k)) throw new IllegalArgumentException("Opzione sconosciuta: --" + k);
             if (i + 1 >= args.length) throw new IllegalArgumentException("Manca il valore di --" + k);
             o.put(k, args[++i]);
         }
@@ -121,6 +124,8 @@ public final class RandoopRun {
         String pkg = target.packageName(), simple = target.className();
         String fqn = pkg.isEmpty() ? simple : pkg + "." + simple;
         String proj = project.getFileName().toString();
+        // Cartella con il nome completo della classe: in commons-cli ci sono due Util (cli e cli.help); con il nome
+        // semplice la seconda verrebbe saltata come "gia' fatta".
         Path classDir = outDir.resolve(proj).resolve(fqn);
         if (Files.isDirectory(classDir)) {
             try (Stream<Path> s = Files.list(classDir)) {

@@ -80,9 +80,12 @@ Opzioni principali (l'elenco completo si ottiene con `java -jar target\llm-unit-
 
 Altre modalità:
 
-- `--randoop <jar> --sessioni <file;...> --out <dir>`: confronto con Randoop sugli stessi metodi;
-- `--rivaluta <cartella> --progetti <cartella>`: rivaluta prove già fatte senza chiamare il modello;
-- `--analisi-mockito "<cartella>" --out <file>`: conta mock, stub e verify nei test già generati.
+- `--randoop <jar> --sessions <file;...> --out <dir>`: confronto con Randoop sugli stessi metodi;
+- `--reevaluate <cartella> --inputs <cartella>`: rivaluta prove già fatte senza chiamare il modello;
+- `--mockito-analysis "<cartella>" --out <file>`: conta mock, stub e verify nei test già generati.
+
+I nomi usati nelle versioni precedenti (`--sessioni`, `--tempo`, `--rivaluta`, `--progetti`, `--analisi-mockito`)
+restano accettati.
 
 ## Script delle prove
 
@@ -126,7 +129,7 @@ Tutte le classi sono nel pacchetto `it.unife.llmtestgen`.
 | `RepairLoop` | ciclo generazione, compilazione ed esecuzione, riparazione |
 | `CompileRescue` | recupero dei test che compilano quando nessun tentativo compila |
 | `Evaluation` | copertura, disattivazione dei test che falliscono, test sospetti |
-| `Reevaluation` | `--rivaluta`: recupero e valutazione delle prove già fatte, senza chiamare il modello |
+| `Reevaluation` | `--reevaluate`: recupero e valutazione delle prove già fatte, senza chiamare il modello |
 | `DryRun` | `--dry-run`: costruzione del solo prompt, senza modello né Maven |
 | `RunNames` | nomi delle cartelle delle prove e intestazione di `riepilogo.txt` |
 | `WorkspaceCopier` | copia del progetto nella cartella di lavoro |
